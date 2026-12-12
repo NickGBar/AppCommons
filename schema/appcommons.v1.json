@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://nickgbar.github.io/VibeMarket/schema/vibemarket.v1.json",
-  "title": "vibemarket.json",
-  "description": "An app card that the app's author keeps in the root of its GitHub repository. VibeMarket and any other catalog can read it to list the app with the author's own name, category, platforms and descriptions in several languages. Every field is optional.",
+  "$id": "https://nickgbar.github.io/AppCommons/schema/appcommons.v1.json",
+  "title": "appcommons.json",
+  "description": "An app card that the app's author keeps in the root of its GitHub repository. AppCommons and any other catalog can read it to list the app with the author's own name, category, platforms and descriptions in several languages. Every field is optional.",
   "type": "object",
   "properties": {
     "$schema": {
@@ -68,7 +68,7 @@
         },
         {
           "type": "object",
-          "description": "Text per language. VibeMarket shows en, ru, es and zh; other languages are ignored. Missing languages are translated automatically when possible.",
+          "description": "Text per language. AppCommons shows en, ru, es and zh; other languages are ignored. Missing languages are translated automatically when possible.",
           "propertyNames": {
             "pattern": "^[a-z]{2}$"
           },
@@ -89,7 +89,7 @@
         },
         {
           "type": "object",
-          "description": "Text per language. VibeMarket shows en, ru, es and zh; other languages are ignored. Missing languages are translated automatically when possible.",
+          "description": "Text per language. AppCommons shows en, ru, es and zh; other languages are ignored. Missing languages are translated automatically when possible.",
           "propertyNames": {
             "pattern": "^[a-z]{2}$"
           },

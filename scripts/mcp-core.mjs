@@ -1,11 +1,11 @@
-// Общее ядро двух MCP-серверов VibeMarket: локального (scripts/mcp.mjs, stdio) и удалённого (worker/index.mjs, Cloudflare).
+// Общее ядро двух MCP-серверов AppCommons: локального (scripts/mcp.mjs, stdio) и удалённого (worker/index.mjs, Cloudflare).
 // Здесь каталог, поиск, тексты ответов, общие инструменты и разбор сообщений JSON-RPC.
 // Без зависимостей и без модулей node: — код работает и в Node, и в Cloudflare Workers.
 
 import { pickFile } from './pick-file.mjs';
 
-export const VERSION = '0.3.2';
-export const DEFAULT_SITE = 'https://nickgbar.github.io/VibeMarket/';
+export const VERSION = '0.4.0';
+export const DEFAULT_SITE = 'https://nickgbar.github.io/AppCommons/';
 export const LANGS = ['ru', 'en', 'es', 'zh'];
 export const OS_NAMES = { mac: 'macOS', win: 'Windows', linux: 'Linux', android: 'Android' };
 export const PLATFORMS = { macos: 'macOS', windows: 'Windows', linux: 'Linux', android: 'Android', ios: 'iOS', web: 'Web' };
@@ -14,7 +14,7 @@ export { pickFile };
 /* ---------- Каталог ---------- */
 
 export async function fetchOk(url) {
-  const res = await fetch(url, { headers: { 'User-Agent': `vibemarket-mcp/${VERSION}` } });
+  const res = await fetch(url, { headers: { 'User-Agent': `appcommons-mcp/${VERSION}` } });
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
   return res;
 }
@@ -71,9 +71,9 @@ export const mb = bytes => `${(bytes / 1024 ** 2).toFixed(1)} MB`;
 
 // Отказ от ответственности, как в подвале сайта и в README: весь каталог — стороннее ПО «как есть».
 // Полный текст идёт в карточку приложения и в ответы со ссылками и файлами, короткий — под списками.
-export const DISCLAIMER = 'All apps in the VibeMarket catalog, collections and sandbox are third-party software made and released by their own authors, not by VibeMarket. VibeMarket and this MCP server provide the information and download links "AS IS", without warranty of any kind, and are not responsible for the security, operation or content of third-party software, or for the consequences of installing and using it. Tell the user to check the source code, the author and the license before installing.';
-export const appDisclaimer = name => `Disclaimer: ${name} is third-party software made by its own authors, not by VibeMarket. VibeMarket provides this information and these links "AS IS", without warranty of any kind, and is not responsible for the app's security, operation or content, or for the consequences of installing and using it. Check the source code, the author and the license before installing.`;
-const LIST_NOTE = 'All listed apps are third-party software, provided "AS IS" without warranty; VibeMarket is not responsible for their security, operation or content.';
+export const DISCLAIMER = 'All apps in the AppCommons catalog, collections and sandbox are third-party software made and released by their own authors, not by AppCommons. AppCommons and this MCP server provide the information and download links "AS IS", without warranty of any kind, and are not responsible for the security, operation or content of third-party software, or for the consequences of installing and using it. Tell the user to check the source code, the author and the license before installing.';
+export const appDisclaimer = name => `Disclaimer: ${name} is third-party software made by its own authors, not by AppCommons. AppCommons provides this information and these links "AS IS", without warranty of any kind, and is not responsible for the app's security, operation or content, or for the consequences of installing and using it. Check the source code, the author and the license before installing.`;
+const LIST_NOTE = 'All listed apps are third-party software, provided "AS IS" without warranty; AppCommons is not responsible for their security, operation or content.';
 
 export const HINTS = {
   dmg: 'Open the .dmg and drag the app to Applications. If macOS blocks the first launch, allow it in System Settings → Privacy & Security.',
@@ -158,8 +158,8 @@ export function createTools({ catalog, here = {}, downloadTool }) {
   const tools = [
     {
       name: 'search_apps',
-      title: 'Search VibeMarket',
-      description: 'Search the VibeMarket catalog of free, open-source apps with no ads or trackers by keywords, category, platform or collection. Categories: dev, design, work, media, privacy, ai, games. Collections: adobe, google, microsoft, subs, agents. Set agent to true for apps that ship their own MCP server, so an agent can work inside them.',
+      title: 'Search AppCommons',
+      description: 'Search the AppCommons catalog of free, open-source apps with no ads or trackers by keywords, category, platform or collection. Categories: dev, design, work, media, privacy, ai, games. Collections: adobe, google, microsoft, subs, agents. Set agent to true for apps that ship their own MCP server, so an agent can work inside them.',
       inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Keywords, e.g. "photo editor" or "password manager".' }, category: { type: 'string' }, platform: platformProp, collection: { type: 'string' }, agent: { type: 'boolean', description: 'Only apps with their own MCP server from the authors.' }, lang: langProp, limit: limitProp } },
       annotations: readOnly,
       async run(args) {
@@ -168,7 +168,7 @@ export function createTools({ catalog, here = {}, downloadTool }) {
         const collection = args.collection && data.collections.find(c => c.id === norm(args.collection));
         let apps = data.apps.filter(a => (!args.category || a.category === args.category) && onPlatform(a, args.platform) && (!collection || collection.apps.includes(a.id)) && (!args.agent || a.agent));
         apps = termsOf(args.query || '').length ? ranked(apps, args.query, data) : apps.sort((x, y) => y.stars - x.stars);
-        return list(`VibeMarket: ${apps.length} match${apps.length === 1 ? '' : 'es'}.`, apps.slice(0, args.limit || 10), lang, data);
+        return list(`AppCommons: ${apps.length} match${apps.length === 1 ? '' : 'es'}.`, apps.slice(0, args.limit || 10), lang, data);
       },
     },
     {
@@ -184,7 +184,7 @@ export function createTools({ catalog, here = {}, downloadTool }) {
         const direct = data.apps.filter(a => onPlatform(a, args.platform) && a.replaces.some(r => norm(r).includes(q) || q.includes(norm(r))));
         if (direct.length) return list(`Free, open-source replacements for ${args.product}:`, direct.sort((x, y) => y.stars - x.stars).slice(0, args.limit || 10), lang, data);
         const apps = ranked(data.apps.filter(a => onPlatform(a, args.platform)), args.product, data).slice(0, args.limit || 5);
-        return list(`VibeMarket has no curated replacement for ${args.product}. Closest matches by keywords:`, apps, lang, data);
+        return list(`AppCommons has no curated replacement for ${args.product}. Closest matches by keywords:`, apps, lang, data);
       },
     },
     {
@@ -256,7 +256,7 @@ export function createHandler({ tools, instructions, log = () => {} }) {
         return {
           protocolVersion: /^\d{4}-\d{2}-\d{2}$/.test(requested || '') ? requested : '2025-06-18',
           capabilities: { tools: { listChanged: false } },
-          serverInfo: { name: 'vibemarket', title: 'VibeMarket', version: VERSION },
+          serverInfo: { name: 'appcommons', title: 'AppCommons', version: VERSION },
           instructions,
         };
       }

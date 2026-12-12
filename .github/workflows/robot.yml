@@ -1,6 +1,6 @@
-# Робот VibeMarket: проверяет заявки, считает голоса, обновляет catalog.json и публикует сайт на GitHub Pages.
+# Робот AppCommons: проверяет заявки, считает голоса, обновляет catalog.json и публикует сайт на GitHub Pages.
 # Запускается раз в час, на каждое событие в Issues, на push в main и вручную.
-name: Робот VibeMarket
+name: Робот AppCommons
 
 on:
   schedule:
@@ -13,7 +13,7 @@ on:
 
 # Запуски идут строго по очереди, чтобы два робота не записали catalog.json одновременно
 concurrency:
-  group: vibemarket-robot
+  group: appcommons-robot
   cancel-in-progress: false
 
 permissions:
@@ -48,7 +48,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          VIBEMARKET_TRANSLATE_MODEL: ${{ vars.VIBEMARKET_TRANSLATE_MODEL }}
+          APPCOMMONS_TRANSLATE_MODEL: ${{ vars.APPCOMMONS_TRANSLATE_MODEL }}
       - name: Сохранить каталог
         id: save
         run: |

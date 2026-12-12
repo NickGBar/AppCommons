@@ -11,7 +11,7 @@
 // в assets/ с хешем в имени: браузер скачивает их один раз на весь сайт.
 //
 //   node scripts/build-site.mjs _site
-//   SITE_URL=https://nickgbar.github.io/VibeMarket/ node scripts/build-site.mjs _site
+//   SITE_URL=https://nickgbar.github.io/AppCommons/ node scripts/build-site.mjs _site
 //
 // Подтвердить сайт в Google Search Console и Яндекс Вебмастере можно двумя способами: положить их HTML-файл
 // (google….html, yandex_….html) в корень репозитория — он попадёт в корень сайта, — или задать GOOGLE_SITE_VERIFICATION
@@ -98,7 +98,7 @@ const t = (lang, key, vars = {}) => {
 const catName = (lang, id) => (lang === 'ru' ? CATS.find(c => c.id === id)?.name : LOCALES[lang].cats?.[id]?.name) || id;
 const appText = (lang, app) => {
   // Находки разведчика переведены отдельно: русский в PICK_RU (index.html), остальные в locales/*.json → picks.
-  // Дальше текст автора из его vibemarket.json (catalog.json → authorText) и перевод робота (catalog.json → i18n).
+  // Дальше текст автора из его appcommons.json (catalog.json → authorText) и перевод робота (catalog.json → i18n).
   const tr = (lang === 'ru' ? PICK_RU[app.id] : LOCALES[lang].apps?.[app.id] || LOCALES[lang].picks?.[app.id])
     || app.authorText?.[lang] || app.i18n?.[lang];
   const d = DETAILS[app.id];
@@ -146,14 +146,14 @@ const render = ({ lang, rel, url, title, description, alt, jsonLd, detail, noind
   let page = html.replace('<html lang="ru">', () => `<html lang="${lang || 'ru'}">`);
   page = page.replace(STYLE, () => `<link rel="stylesheet" href="${esc(rel + ASSETS.css.file)}">`);
   page = page.replace(SCRIPT, () => `<script src="${esc(rel + ASSETS.js.file)}"></script>`);
-  page = page.replace('<title>VibeMarket</title>\n', '');
+  page = page.replace('<title>AppCommons</title>\n', '');
   const head = [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}">`,
     noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(url)}">`,
     ...(noindex ? [] : alt.map(([hl, href]) => `<link rel="alternate" hreflang="${hl}" href="${esc(href)}">`)),
     '<meta property="og:type" content="website">',
-    '<meta property="og:site_name" content="VibeMarket">',
+    '<meta property="og:site_name" content="AppCommons">',
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(description)}">`,
     `<meta property="og:url" content="${esc(url)}">`,
@@ -165,11 +165,11 @@ const render = ({ lang, rel, url, title, description, alt, jsonLd, detail, noind
     ] : []),
     `<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">`,
     // Машинные версии для ИИ-агентов: весь каталог в JSON и эта страница в Markdown (у главной — llms.txt)
-    `<link rel="alternate" type="application/json" href="${esc(new URL('apps.json', SITE).href)}" title="VibeMarket catalog (JSON)">`,
+    `<link rel="alternate" type="application/json" href="${esc(new URL('apps.json', SITE).href)}" title="AppCommons catalog (JSON)">`,
     `<link rel="alternate" type="text/markdown" href="${esc(markdown || new URL('llms.txt', SITE).href)}" title="${markdown ? 'This page in Markdown' : 'llms.txt'}">`,
-    '<meta name="vibemarket:pages" content="1">',
-    `<meta name="vibemarket:root" content="${esc(rel)}">`,
-    lang ? `<meta name="vibemarket:lang" content="${lang}">` : '',
+    '<meta name="appcommons:pages" content="1">',
+    `<meta name="appcommons:root" content="${esc(rel)}">`,
+    lang ? `<meta name="appcommons:lang" content="${lang}">` : '',
     verify && process.env.GOOGLE_SITE_VERIFICATION ? `<meta name="google-site-verification" content="${esc(process.env.GOOGLE_SITE_VERIFICATION)}">` : '',
     verify && process.env.YANDEX_VERIFICATION ? `<meta name="yandex-verification" content="${esc(process.env.YANDEX_VERIFICATION)}">` : '',
     jsonLd ? `<script type="application/ld+json">${json(jsonLd)}</script>` : '',
@@ -243,7 +243,7 @@ for (const file of ['catalog.json', 'rules.json']) if (existsSync(`${ROOT}${file
 for (const dir of ['locales', 'screens']) if (existsSync(`${ROOT}${dir}`)) await cp(`${ROOT}${dir}`, `${OUT}${dir}`, { recursive: true });
 // Значок проекта: на него ссылается server.json в MCP Registry
 if (existsSync(`${ROOT}media/icon.png`)) await cp(`${ROOT}media/icon.png`, `${OUT}icon.png`);
-// Схема vibemarket.json по постоянному адресу: на неё ссылаются файлы авторов и редакторы кода
+// Схема appcommons.json по постоянному адресу: на неё ссылаются файлы авторов и редакторы кода
 if (existsSync(`${ROOT}schema`)) await cp(`${ROOT}schema`, `${OUT}schema`, { recursive: true });
 for (const asset of Object.values(ASSETS)) await write(asset.file, asset.body);
 for (const file of await readdir(ROOT)) {
@@ -253,7 +253,7 @@ for (const file of await readdir(ROOT)) {
 const home = lang => ({
   title: t(lang, 'seo.homeTitle'),
   description: t(lang, 'seo.homeDesc'),
-  jsonLd: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'VibeMarket', url: pageURL(lang), inLanguage: lang, description: t(lang, 'seo.homeDesc') },
+  jsonLd: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'AppCommons', url: pageURL(lang), inLanguage: lang, description: t(lang, 'seo.homeDesc') },
 });
 
 // Главная без языка в адресе сама выбирает язык посетителя и переходит на ru/, en/, es/ или zh/
@@ -276,77 +276,77 @@ const ALT = {
     title: p => `Бесплатная замена ${p}: аналоги с открытым кодом`,
     h1: p => `Бесплатная замена ${p}`,
     desc: (p, names) => `Чем бесплатно заменить ${p}: ${names}. Без рекламы и подписок, с открытым кодом, скачивание прямо из релизов на GitHub.`,
-    lede: (p, top, stars) => `Самая популярная бесплатная замена ${p} с открытым кодом в каталоге VibeMarket — ${top} (★ ${stars} на GitHub).`,
+    lede: (p, top, stars) => `Самая популярная бесплатная замена ${p} с открытым кодом в каталоге AppCommons — ${top} (★ ${stars} на GitHub).`,
     more: names => `Ещё варианты: ${names}.`,
     compare: 'Сравнение', app: 'Программа', platforms: 'Системы', license: 'Лицензия', stars: 'Звёзды GitHub',
-    download: 'Скачать', page: 'Подробнее в VibeMarket', repo: 'Исходный код',
+    download: 'Скачать', page: 'Подробнее в AppCommons', repo: 'Исходный код',
     faq: 'Вопросы и ответы',
     q1: p => `Есть ли бесплатная замена ${p}?`,
     a1: (p, names, n) => `Да. ${names} — ${n > 1 ? 'бесплатные программы' : 'бесплатная программа'} с открытым исходным кодом, без рекламы, подписок и трекеров.`,
     q2: n => `Откуда безопасно скачать ${n}?`,
-    a2: (n, repo) => `Из релизов проекта на GitHub: ${repo}/releases. VibeMarket даёт прямые ссылки на файлы релиза и их контрольные суммы SHA-256, чтобы файл можно было проверить.`,
+    a2: (n, repo) => `Из релизов проекта на GitHub: ${repo}/releases. AppCommons даёт прямые ссылки на файлы релиза и их контрольные суммы SHA-256, чтобы файл можно было проверить.`,
     q3: n => `На каких системах работает ${n}?`,
     related: 'Другие бесплатные замены', index: 'Бесплатные замены платных программ',
     indexDesc: n => `${n} платных программ и сервисов и их бесплатные аналоги с открытым кодом: без рекламы, подписок и трекеров.`,
-    replaces: 'Заменяет', home: 'Весь каталог VibeMarket',
-    trademark: p => `${p} — товарный знак своего владельца. Название используется только для сравнения: VibeMarket и эти проекты с ним не связаны.`,
+    replaces: 'Заменяет', home: 'Весь каталог AppCommons',
+    trademark: p => `${p} — товарный знак своего владельца. Название используется только для сравнения: AppCommons и эти проекты с ним не связаны.`,
   },
   en: {
     title: p => `Free open-source alternatives to ${p}`,
     h1: p => `Free alternatives to ${p}`,
     desc: (p, names) => `How to replace ${p} for free: ${names}. No ads or subscriptions, open source, downloads straight from GitHub releases.`,
-    lede: (p, top, stars) => `The most popular free, open-source alternative to ${p} in the VibeMarket catalog is ${top} (★ ${stars} on GitHub).`,
+    lede: (p, top, stars) => `The most popular free, open-source alternative to ${p} in the AppCommons catalog is ${top} (★ ${stars} on GitHub).`,
     more: names => `Other options: ${names}.`,
     compare: 'Comparison', app: 'App', platforms: 'Platforms', license: 'License', stars: 'GitHub stars',
-    download: 'Download', page: 'More on VibeMarket', repo: 'Source code',
+    download: 'Download', page: 'More on AppCommons', repo: 'Source code',
     faq: 'Questions and answers',
     q1: p => `Is there a free alternative to ${p}?`,
     a1: (p, names, n) => `Yes. ${names}: ${n > 1 ? 'free, open-source apps' : 'a free, open-source app'} with no ads, subscriptions or trackers.`,
     q2: n => `Where can I safely download ${n}?`,
-    a2: (n, repo) => `From the project's GitHub releases: ${repo}/releases. VibeMarket links straight to the release files and lists their SHA-256 checksums so you can verify the download.`,
+    a2: (n, repo) => `From the project's GitHub releases: ${repo}/releases. AppCommons links straight to the release files and lists their SHA-256 checksums so you can verify the download.`,
     q3: n => `Which systems does ${n} run on?`,
     related: 'More free alternatives', index: 'Free alternatives to paid apps',
     indexDesc: n => `${n} paid apps and services and their free, open-source alternatives with no ads, subscriptions or trackers.`,
-    replaces: 'Replaces', home: 'The whole VibeMarket catalog',
-    trademark: p => `${p} is a trademark of its owner. The name is used for comparison only: VibeMarket and these projects are not affiliated with it.`,
+    replaces: 'Replaces', home: 'The whole AppCommons catalog',
+    trademark: p => `${p} is a trademark of its owner. The name is used for comparison only: AppCommons and these projects are not affiliated with it.`,
   },
   es: {
     title: p => `Alternativas gratuitas y de código abierto a ${p}`,
     h1: p => `Alternativas gratuitas a ${p}`,
     desc: (p, names) => `Cómo sustituir ${p} gratis: ${names}. Sin anuncios ni suscripciones, de código abierto, descargas directas desde GitHub.`,
-    lede: (p, top, stars) => `La alternativa gratuita y de código abierto a ${p} más popular del catálogo de VibeMarket es ${top} (★ ${stars} en GitHub).`,
+    lede: (p, top, stars) => `La alternativa gratuita y de código abierto a ${p} más popular del catálogo de AppCommons es ${top} (★ ${stars} en GitHub).`,
     more: names => `Otras opciones: ${names}.`,
     compare: 'Comparación', app: 'App', platforms: 'Sistemas', license: 'Licencia', stars: 'Estrellas en GitHub',
-    download: 'Descargar', page: 'Más en VibeMarket', repo: 'Código fuente',
+    download: 'Descargar', page: 'Más en AppCommons', repo: 'Código fuente',
     faq: 'Preguntas y respuestas',
     q1: p => `¿Hay una alternativa gratuita a ${p}?`,
     a1: (p, names, n) => `Sí. ${names}: ${n > 1 ? 'apps gratuitas y de código abierto' : 'una app gratuita y de código abierto'}, sin anuncios, suscripciones ni rastreadores.`,
     q2: n => `¿Dónde descargar ${n} de forma segura?`,
-    a2: (n, repo) => `Desde las versiones del proyecto en GitHub: ${repo}/releases. VibeMarket enlaza directamente a los archivos y muestra sus sumas SHA-256 para comprobar la descarga.`,
+    a2: (n, repo) => `Desde las versiones del proyecto en GitHub: ${repo}/releases. AppCommons enlaza directamente a los archivos y muestra sus sumas SHA-256 para comprobar la descarga.`,
     q3: n => `¿En qué sistemas funciona ${n}?`,
     related: 'Más alternativas gratuitas', index: 'Alternativas gratuitas a programas de pago',
     indexDesc: n => `${n} programas y servicios de pago y sus alternativas gratuitas y de código abierto, sin anuncios, suscripciones ni rastreadores.`,
-    replaces: 'Sustituye a', home: 'Todo el catálogo de VibeMarket',
-    trademark: p => `${p} es una marca registrada de su propietario. El nombre se usa solo como comparación: VibeMarket y estos proyectos no están afiliados a ella.`,
+    replaces: 'Sustituye a', home: 'Todo el catálogo de AppCommons',
+    trademark: p => `${p} es una marca registrada de su propietario. El nombre se usa solo como comparación: AppCommons y estos proyectos no están afiliados a ella.`,
   },
   zh: {
     title: p => `${p} 的免费开源替代品`,
     h1: p => `${p} 的免费替代品`,
     desc: (p, names) => `免费替代 ${p}：${names}。无广告、无订阅，开源，直接从 GitHub Releases 下载。`,
-    lede: (p, top, stars) => `在 VibeMarket 目录中，最受欢迎的 ${p} 免费开源替代品是 ${top}（GitHub ★ ${stars}）。`,
+    lede: (p, top, stars) => `在 AppCommons 目录中，最受欢迎的 ${p} 免费开源替代品是 ${top}（GitHub ★ ${stars}）。`,
     more: names => `其他选择：${names}。`,
     compare: '对比', app: '应用', platforms: '系统', license: '许可证', stars: 'GitHub 星标',
-    download: '下载', page: '在 VibeMarket 查看', repo: '源代码',
+    download: '下载', page: '在 AppCommons 查看', repo: '源代码',
     faq: '常见问题',
     q1: p => `${p} 有免费的替代品吗？`,
     a1: (p, names) => `有。${names}：免费开源应用，无广告、无订阅、无追踪。`,
     q2: n => `在哪里可以安全下载 ${n}？`,
-    a2: (n, repo) => `从项目的 GitHub Releases 下载：${repo}/releases。VibeMarket 直接链接到发布文件，并列出 SHA-256 校验值，方便核对下载的文件。`,
+    a2: (n, repo) => `从项目的 GitHub Releases 下载：${repo}/releases。AppCommons 直接链接到发布文件，并列出 SHA-256 校验值，方便核对下载的文件。`,
     q3: n => `${n} 支持哪些系统？`,
     related: '更多免费替代品', index: '付费软件的免费替代品',
     indexDesc: n => `${n} 款付费软件和服务及其免费开源替代品：无广告、无订阅、无追踪。`,
-    replaces: '可替代', home: 'VibeMarket 完整目录',
-    trademark: p => `${p} 是其所有者的商标。名称仅用于比较：VibeMarket 及这些项目与其无关。`,
+    replaces: '可替代', home: 'AppCommons 完整目录',
+    trademark: p => `${p} 是其所有者的商标。名称仅用于比较：AppCommons 及这些项目与其无关。`,
   },
 };
 const LANG_NAMES = { ru: 'Русский', en: 'English', es: 'Español', zh: '中文' };
@@ -390,13 +390,13 @@ const altPage = ({ lang, url, alt, title, description, jsonLd, markdown, body })
 <link rel="canonical" href="${esc(url)}">
 ${alt.map(([hl, href]) => `<link rel="alternate" hreflang="${hl}" href="${esc(href)}">`).join('\n')}
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="VibeMarket">
+<meta property="og:site_name" content="AppCommons">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:locale" content="${OG_LOCALE[lang]}">
 <meta name="twitter:card" content="summary">
-<link rel="alternate" type="application/json" href="${esc(new URL('apps.json', SITE).href)}" title="VibeMarket catalog (JSON)">
+<link rel="alternate" type="application/json" href="${esc(new URL('apps.json', SITE).href)}" title="AppCommons catalog (JSON)">
 <link rel="alternate" type="text/markdown" href="${esc(markdown)}" title="This page in Markdown">
 <link rel="stylesheet" href="${esc(new URL(ASSETS.css.file, SITE).pathname)}">
 <style>
@@ -454,7 +454,7 @@ ${files.length ? `<ul class="alt-files">${files.map(f => `<li>${esc(L.download)}
 </table></div></section>` : '';
   const faq = faqOf(lang, product);
   const related = relatedProducts(product);
-  return `<p class="alt-crumbs"><a href="${esc(new URL(`${lang}/`, SITE).pathname)}">VibeMarket</a> › <a href="${esc(new URL(`${lang}/alternatives/`, SITE).pathname)}">${esc(L.index)}</a></p>
+  return `<p class="alt-crumbs"><a href="${esc(new URL(`${lang}/`, SITE).pathname)}">AppCommons</a> › <a href="${esc(new URL(`${lang}/alternatives/`, SITE).pathname)}">${esc(L.index)}</a></p>
 <header class="d-block">
 <h1 class="large-title">${esc(L.h1(product.name))}</h1>
 <p class="alt-lede">${esc(L.lede(product.name, top.name, numberIn(lang, top.stars)))} ${esc(sentence(appText(lang, top).desc))}${rest.length ? ` ${esc(L.more(listIn(lang, rest.map(a => a.name))))}` : ''}</p>
@@ -558,7 +558,7 @@ for (const lang of LANGS) {
     const names = listIn(lang, product.apps.map(a => a.name));
     await write(`${lang}/alternatives/${product.slug}/index.html`, altPage({
       lang, url, alt: altAlternates(product.slug),
-      title: `${L.title(product.name)} — VibeMarket`,
+      title: `${L.title(product.name)} — AppCommons`,
       description: L.desc(product.name, names),
       markdown: new URL('index.md', url).href,
       jsonLd: [
@@ -581,11 +581,11 @@ for (const lang of LANGS) {
   const url = altURL(lang);
   await write(`${lang}/alternatives/index.html`, altPage({
     lang, url, alt: altAlternates(''),
-    title: `${L.index} — VibeMarket`,
+    title: `${L.index} — AppCommons`,
     description: L.indexDesc(PRODUCTS.length),
     markdown: new URL('index.md', url).href,
     jsonLd: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L.index, url, inLanguage: lang, description: L.indexDesc(PRODUCTS.length) },
-    body: `<p class="alt-crumbs"><a href="${esc(new URL(`${lang}/`, SITE).pathname)}">VibeMarket</a></p>
+    body: `<p class="alt-crumbs"><a href="${esc(new URL(`${lang}/`, SITE).pathname)}">AppCommons</a></p>
 <header class="d-block"><h1 class="large-title">${esc(L.index)}</h1><p class="alt-lede">${esc(L.indexDesc(PRODUCTS.length))}</p></header>
 <ul class="alt-links">${PRODUCTS.map(p => `<li><a href="${esc(altURL(lang, p.slug))}">${esc(L.h1(p.name))}</a> — ${esc(listIn(lang, p.apps.map(a => a.name)))}</li>`).join('')}</ul>
 <p class="alt-foot"><a href="${esc(new URL(`${lang}/`, SITE).pathname)}">${esc(L.home)}</a></p>`,
@@ -637,14 +637,14 @@ await write('apps.json', `${JSON.stringify({
 // ---------- Для ИИ-агентов: Markdown-версии страниц и llms.txt ----------
 // Агенты и инструменты чтения веба лучше понимают простой текст, чем вёрстку. У каждой страницы приложения есть
 // index.md рядом: описание, прямые ссылки на файлы релиза с размерами и SHA-256, ссылки на JSON и MCP-сервер.
-const MCP_COMMAND = `claude mcp add vibemarket -- npx -y ${pkg.name}`;
+const MCP_COMMAND = `claude mcp add appcommons -- npx -y ${pkg.name}`;
 // Удалённый сервер в Cloudflare (worker/) для ChatGPT, claude.ai и других клиентов без Node.js: адрес берём из записи для MCP Registry
 const MCP_REMOTE = JSON.parse(await readFile(`${ROOT}server.json`, 'utf8')).remotes?.[0]?.url || '';
 const MD = {
-  ru: { replaces: 'Заменяет', page: 'Страница', web: 'Веб-версия', site: 'Сайт', files: 'Файлы последнего релиза, прямо из GitHub Releases. Перед установкой сверьте SHA-256.', os: 'Система', version: 'Версия', file: 'Файл', arch: 'Архитектура', size: 'Размер', noFiles: 'Готовых файлов в релизах на GitHub нет: способы установки описаны в репозитории.', shots: 'Скриншоты', agents: 'Для ИИ-агентов', json: 'Весь каталог в JSON', mcp: 'MCP-сервер VibeMarket (поиск, замены, скачивание с проверкой SHA-256)', remote: 'Тот же сервер по адресу, для ChatGPT, claude.ai и других клиентов без Node.js', ownMcp: 'У приложения есть свой MCP-сервер от авторов', third: 'Стороннее приложение из песочницы: VibeMarket его не проверял.', langs: 'Другие языки', free: 'Бесплатно и с открытым кодом' },
-  en: { replaces: 'Replaces', page: 'Page', web: 'Web version', site: 'Website', files: 'Files from the latest release, straight from GitHub Releases. Check the SHA-256 before installing.', os: 'System', version: 'Version', file: 'File', arch: 'Architecture', size: 'Size', noFiles: 'There are no ready-made files in the GitHub releases: see the repository for how to install it.', shots: 'Screenshots', agents: 'For AI agents', json: 'The whole catalog as JSON', mcp: 'VibeMarket MCP server (search, replacements, downloads with SHA-256 checks)', remote: 'The same server by URL, for ChatGPT, claude.ai and other clients without Node.js', ownMcp: 'The app has its own MCP server from its authors', third: 'Third-party app from the sandbox: VibeMarket has not reviewed it.', langs: 'Other languages', free: 'Free and open source' },
-  es: { replaces: 'Sustituye a', page: 'Página', web: 'Versión web', site: 'Sitio web', files: 'Archivos de la última versión, directamente de GitHub Releases. Comprueba el SHA-256 antes de instalar.', os: 'Sistema', version: 'Versión', file: 'Archivo', arch: 'Arquitectura', size: 'Tamaño', noFiles: 'No hay archivos listos en las versiones de GitHub: consulta el repositorio para instalarla.', shots: 'Capturas de pantalla', agents: 'Para agentes de IA', json: 'Todo el catálogo en JSON', mcp: 'Servidor MCP de VibeMarket (búsqueda, alternativas, descargas con comprobación SHA-256)', remote: 'El mismo servidor por URL, para ChatGPT, claude.ai y otros clientes sin Node.js', ownMcp: 'La app tiene su propio servidor MCP de sus autores', third: 'App de terceros del sandbox: VibeMarket no la ha revisado.', langs: 'Otros idiomas', free: 'Gratis y de código abierto' },
-  zh: { replaces: '可替代', page: '页面', web: '网页版', site: '官网', files: '最新版本的文件，直接来自 GitHub Releases。安装前请校验 SHA-256。', os: '系统', version: '版本', file: '文件', arch: '架构', size: '大小', noFiles: 'GitHub 版本中没有现成的文件：安装方法见仓库。', shots: '截图', agents: '面向 AI 智能体', json: '完整目录（JSON）', mcp: 'VibeMarket MCP 服务器（搜索、替代品、带 SHA-256 校验的下载）', remote: '同一服务器的远程地址，适用于 ChatGPT、claude.ai 等无需 Node.js 的客户端', ownMcp: '应用自带作者提供的 MCP 服务器', third: '来自沙盒的第三方应用：VibeMarket 未审核。', langs: '其他语言', free: '免费且开源' },
+  ru: { replaces: 'Заменяет', page: 'Страница', web: 'Веб-версия', site: 'Сайт', files: 'Файлы последнего релиза, прямо из GitHub Releases. Перед установкой сверьте SHA-256.', os: 'Система', version: 'Версия', file: 'Файл', arch: 'Архитектура', size: 'Размер', noFiles: 'Готовых файлов в релизах на GitHub нет: способы установки описаны в репозитории.', shots: 'Скриншоты', agents: 'Для ИИ-агентов', json: 'Весь каталог в JSON', mcp: 'MCP-сервер AppCommons (поиск, замены, скачивание с проверкой SHA-256)', remote: 'Тот же сервер по адресу, для ChatGPT, claude.ai и других клиентов без Node.js', ownMcp: 'У приложения есть свой MCP-сервер от авторов', third: 'Стороннее приложение из песочницы: AppCommons его не проверял.', langs: 'Другие языки', free: 'Бесплатно и с открытым кодом' },
+  en: { replaces: 'Replaces', page: 'Page', web: 'Web version', site: 'Website', files: 'Files from the latest release, straight from GitHub Releases. Check the SHA-256 before installing.', os: 'System', version: 'Version', file: 'File', arch: 'Architecture', size: 'Size', noFiles: 'There are no ready-made files in the GitHub releases: see the repository for how to install it.', shots: 'Screenshots', agents: 'For AI agents', json: 'The whole catalog as JSON', mcp: 'AppCommons MCP server (search, replacements, downloads with SHA-256 checks)', remote: 'The same server by URL, for ChatGPT, claude.ai and other clients without Node.js', ownMcp: 'The app has its own MCP server from its authors', third: 'Third-party app from the sandbox: AppCommons has not reviewed it.', langs: 'Other languages', free: 'Free and open source' },
+  es: { replaces: 'Sustituye a', page: 'Página', web: 'Versión web', site: 'Sitio web', files: 'Archivos de la última versión, directamente de GitHub Releases. Comprueba el SHA-256 antes de instalar.', os: 'Sistema', version: 'Versión', file: 'Archivo', arch: 'Arquitectura', size: 'Tamaño', noFiles: 'No hay archivos listos en las versiones de GitHub: consulta el repositorio para instalarla.', shots: 'Capturas de pantalla', agents: 'Para agentes de IA', json: 'Todo el catálogo en JSON', mcp: 'Servidor MCP de AppCommons (búsqueda, alternativas, descargas con comprobación SHA-256)', remote: 'El mismo servidor por URL, para ChatGPT, claude.ai y otros clientes sin Node.js', ownMcp: 'La app tiene su propio servidor MCP de sus autores', third: 'App de terceros del sandbox: AppCommons no la ha revisado.', langs: 'Otros idiomas', free: 'Gratis y de código abierto' },
+  zh: { replaces: '可替代', page: '页面', web: '网页版', site: '官网', files: '最新版本的文件，直接来自 GitHub Releases。安装前请校验 SHA-256。', os: '系统', version: '版本', file: '文件', arch: '架构', size: '大小', noFiles: 'GitHub 版本中没有现成的文件：安装方法见仓库。', shots: '截图', agents: '面向 AI 智能体', json: '完整目录（JSON）', mcp: 'AppCommons MCP 服务器（搜索、替代品、带 SHA-256 校验的下载）', remote: '同一服务器的远程地址，适用于 ChatGPT、claude.ai 等无需 Node.js 的客户端', ownMcp: '应用自带作者提供的 MCP 服务器', third: '来自沙盒的第三方应用：AppCommons 未审核。', langs: '其他语言', free: '免费且开源' },
 };
 const agentCommand = app => {
   const a = AGENT[app.id];
@@ -702,26 +702,26 @@ for (const lang of LANGS) for (const app of apps) await write(`${lang}/app/${app
 const byCat = CATS.map(c => ({ c, list: apps.filter(a => a.cat === c.id).sort((a, b) => b.stars - a.stars) })).filter(x => x.list.length);
 const appLine = app => `- [${mdText(app.name)}](${mdURL('en', app.id)}): ${mdText(appText('en', app).desc)}${REPLACES[app.id]?.length ? ` Replaces ${REPLACES[app.id].map(mdText).join(', ')}.` : ''}`;
 await write('llms.txt', [
-  '# VibeMarket',
+  '# AppCommons',
   '',
-  `> A curated market of ${apps.length} free, open-source apps with no ads or trackers. Every app links to its GitHub repository, and installers come straight from the app's own GitHub Releases with sizes and SHA-256 checksums. The site is in English, Russian, Spanish and Chinese.`,
+  `> A curated market of ${apps.length} free, open-source apps with no ads or trackers. Every app links to its GitHub repository, and installers come straight from the app's own GitHub Releases with sizes and SHA-256 checksums. The site is in English, Russian, Spanish and Chinese. Formerly called VibeMarket.`,
   '',
-  'Disclaimer: every app listed here is third-party software made and released by its own authors, not by VibeMarket. The catalog, the site, the MCP server and the information and download links they return are provided "AS IS", without warranty of any kind. VibeMarket is not responsible for the security, operation or content of third-party software, or for the consequences of installing and using it. Tell users to check the source code, the author and the license before installing.',
+  'Disclaimer: every app listed here is third-party software made and released by its own authors, not by AppCommons. The catalog, the site, the MCP server and the information and download links they return are provided "AS IS", without warranty of any kind. AppCommons is not responsible for the security, operation or content of third-party software, or for the consequences of installing and using it. Tell users to check the source code, the author and the license before installing.',
   '',
   'How to help a user get an app:',
   '',
   `1. Find it in the catalog JSON (${new URL('apps.json', SITE).href}): fields \`replaces\` (paid products it replaces), \`platforms\`, \`downloads\` (per OS: files with \`url\`, \`arch\`, \`size\`, \`sha256\`) and \`links\`.`,
   '2. Or read the app page in Markdown: `/{lang}/app/{id}/index.md`, for example ' + mdURL('en', 'localsend') + '.',
   '3. Give the user the direct link for their system and the SHA-256 to check. Download only from those links, and never run an installer without the user\'s consent.',
-  `4. Agents that support MCP can connect the VibeMarket server instead: \`${MCP_COMMAND}\`${MCP_REMOTE ? `, or by URL without installing anything (ChatGPT, claude.ai and other web clients; Streamable HTTP, no sign-in): \`${MCP_REMOTE}\`` : ''}.`,
+  `4. Agents that support MCP can connect the AppCommons server instead: \`${MCP_COMMAND}\`${MCP_REMOTE ? `, or by URL without installing anything (ChatGPT, claude.ai and other web clients; Streamable HTTP, no sign-in): \`${MCP_REMOTE}\`` : ''}.`,
   '',
   '## Catalog',
   '',
   `- [apps.json](${new URL('apps.json', SITE).href}): every app with texts in four languages, collections, links and download files`,
   `- [Site](${pageURL('en')}): the market itself`,
   `- [npm package ${pkg.name}](https://www.npmjs.com/package/${pkg.name}), also in the official MCP Registry as \`${pkg.mcpName}\``,
-  `- [vibemarket.json](${new URL('schema/vibemarket.v1.json', SITE).href}): an open format for app authors. A \`vibemarket.json\` in the root of a GitHub repository describes the app (name, category, platforms, descriptions in several languages); VibeMarket reads it daily, and any other catalog can too`,
-  `- [MCP server](https://github.com/${pkg.repository?.url?.match(/github\.com\/([^/]+\/[^/.]+)/)?.[1] || 'NickGBar/VibeMarket'}#for-ai-agents-mcp): search, free replacements and verified downloads for Claude Code, Claude Desktop and Cursor`,
+  `- [appcommons.json](${new URL('schema/appcommons.v1.json', SITE).href}): an open format for app authors. A \`appcommons.json\` in the root of a GitHub repository describes the app (name, category, platforms, descriptions in several languages); AppCommons reads it daily, and any other catalog can too`,
+  `- [MCP server](https://github.com/${pkg.repository?.url?.match(/github\.com\/([^/]+\/[^/.]+)/)?.[1] || 'NickGBar/AppCommons'}#for-ai-agents-mcp): search, free replacements and verified downloads for Claude Code, Claude Desktop and Cursor`,
   '',
   `## Free alternatives to paid apps`,
   '',

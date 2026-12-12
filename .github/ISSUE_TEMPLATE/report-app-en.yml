@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        When an app collects as many open reports as set in [rules.json](https://github.com/NickGBar/VibeMarket/blob/main/rules.json), the robot hides it automatically until a maintainer looks into it. Only reports from different accounts older than 90 days count.
+        When an app collects as many open reports as set in [rules.json](https://github.com/NickGBar/AppCommons/blob/main/rules.json), the robot hides it automatically until a maintainer looks into it. Only reports from different accounts older than 90 days count.
   - type: input
     id: repo
     attributes:

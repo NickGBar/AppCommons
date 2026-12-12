@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const REPO = new URL('../../', import.meta.url).pathname;
-const TMP = mkdtempSync(join(tmpdir(), 'vibemarket-mcp-'));
+const TMP = mkdtempSync(join(tmpdir(), 'appcommons-mcp-'));
 const SAVE = join(TMP, 'downloads');
 let failures = 0;
 const check = (name, ok, detail = '') => {
@@ -20,7 +20,7 @@ const check = (name, ok, detail = '') => {
 // Каталог из настоящей сборки сайта, файлы трёх приложений ведут на локальный сервер
 execFileSync('node', [join(REPO, 'scripts/build-site.mjs'), join(TMP, 'site')], { stdio: 'ignore' });
 const data = JSON.parse(readFileSync(join(TMP, 'site/apps.json'), 'utf8'));
-const BODY = 'VibeMarket test installer\n';
+const BODY = 'AppCommons test installer\n';
 const SHA = createHash('sha256').update(BODY).digest('hex');
 const files = new Map();
 const server = createServer((req, res) => {
@@ -43,7 +43,7 @@ writeFileSync(join(TMP, 'apps.json'), JSON.stringify(data));
 
 // Сервер MCP и простой клиент JSON-RPC поверх stdio
 const mcp = spawn('node', [join(REPO, 'scripts/mcp.mjs')], {
-  env: { ...process.env, VIBEMARKET_DATA: join(TMP, 'apps.json'), VIBEMARKET_DOWNLOAD_ORIGIN: ORIGIN },
+  env: { ...process.env, APPCOMMONS_DATA: join(TMP, 'apps.json'), APPCOMMONS_DOWNLOAD_ORIGIN: ORIGIN },
   stdio: ['pipe', 'pipe', 'ignore'],
 });
 process.on('exit', () => mcp.kill());
@@ -72,7 +72,7 @@ const init = await rpc('initialize', { protocolVersion: '2025-06-18', capabiliti
 const pkg = JSON.parse(readFileSync(join(REPO, 'package.json'), 'utf8'));
 const registry = JSON.parse(readFileSync(join(REPO, 'server.json'), 'utf8'));
 check('версия одна в сервере, package.json и server.json', init.result?.serverInfo?.version === pkg.version && registry.version === pkg.version && registry.packages[0].version === pkg.version && registry.packages[0].identifier === pkg.name && registry.name === pkg.mcpName, `${init.result?.serverInfo?.version} ${pkg.version} ${registry.version}`);
-check('initialize: имя сервера и версия протокола', init.result?.serverInfo?.name === 'vibemarket' && init.result.protocolVersion === '2025-06-18' && init.result.capabilities.tools, JSON.stringify(init));
+check('initialize: имя сервера и версия протокола', init.result?.serverInfo?.name === 'appcommons' && init.result.protocolVersion === '2025-06-18' && init.result.capabilities.tools, JSON.stringify(init));
 mcp.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' })}\n`);
 const tools = await rpc('tools/list');
 check('шесть инструментов, у скачивания нет пометки «только чтение»', tools.result.tools.length === 6 && tools.result.tools.find(t => t.name === 'download_app').annotations.readOnlyHint === false,

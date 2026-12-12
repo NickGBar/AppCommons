@@ -9,8 +9,8 @@ import { join } from 'node:path';
 import { INDEXNOW_KEY, changedURLs, submit } from '../../scripts/indexnow.mjs';
 
 const REPO = new URL('../../', import.meta.url).pathname;
-const TMP = mkdtempSync(join(tmpdir(), 'vibemarket-site-'));
-const SITE = 'https://example.github.io/VibeMarket/';
+const TMP = mkdtempSync(join(tmpdir(), 'appcommons-site-'));
+const SITE = 'https://example.github.io/AppCommons/';
 const LANGS = ['ru', 'en', 'es', 'zh'];
 let failures = 0;
 const check = (name, ok, detail = '') => {
@@ -21,7 +21,7 @@ const build = dir => execFileSync('node', [join(REPO, 'scripts/build-site.mjs'),
 const read = (dir, file) => readFileSync(join(dir, file), 'utf8');
 // Адрес сайта → файл сборки
 const fileOf = (dir, url) => {
-  const path = new URL(url, SITE).pathname.replace(/^\/VibeMarket\//, '');
+  const path = new URL(url, SITE).pathname.replace(/^\/AppCommons\//, '');
   return join(dir, path.endsWith('/') || path === '' ? `${path}index.html` : path);
 };
 
@@ -47,7 +47,7 @@ try {
   check('Photoshop: разметка ItemList и FAQPage', types.includes('ItemList') && types.includes('FAQPage'), types.join());
   const list = ld.flat().find(x => x['@type'] === 'ItemList');
   check('ItemList: приложения со ссылками на свои страницы', list.itemListElement.length === apps.length && list.itemListElement.every((x, i) => x.url === `${SITE}ru/app/${apps[i].id}/`));
-  check('страница без скрипта витрины', !/<script src=/.test(page) && !page.includes('vibemarket:pages'));
+  check('страница без скрипта витрины', !/<script src=/.test(page) && !page.includes('appcommons:pages'));
   check('прямые ссылки на файлы — только релизы GitHub', [...page.matchAll(/href="(https:\/\/github\.com\/[^"]+\/releases\/download\/[^"]+)"/g)].length > 0
     && [...page.matchAll(/href="(https?:[^"]+)"/g)].map(m => m[1]).every(u => u.startsWith(SITE) || u.startsWith('https://github.com/')));
 
@@ -66,7 +66,7 @@ try {
   check('одна замена: «бесплатная программа» в единственном числе', /— бесплатная программа с открытым/.test(single) && !single.includes('Ещё варианты'));
   const zed = read(A, 'ru/app/photocraft/index.html');
   check('страница приложения ссылается на страницы замен', zed.includes('href="../../../ru/alternatives/adobe-photoshop/"'));
-  check('подвал витрины ведёт на список замен своего языка', read(A, 'es/index.html').includes('<p id="alt-index-wrap"><a id="alt-index" class="foot-link" href="/VibeMarket/es/alternatives/"'));
+  check('подвал витрины ведёт на список замен своего языка', read(A, 'es/index.html').includes('<p id="alt-index-wrap"><a id="alt-index" class="foot-link" href="/AppCommons/es/alternatives/"'));
   const llms = read(A, 'llms.txt');
   check('llms.txt: раздел со страницами замен', llms.includes('## Free alternatives to paid apps') && llms.includes(`${SITE}en/alternatives/adobe-photoshop/index.md`));
   const md = read(A, 'en/alternatives/adobe-photoshop/index.md');

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Мини-сервер VibeMarket: отдаёт index.html и проводит вход через GitHub.
+// Мини-сервер AppCommons: отдаёт index.html и проводит вход через GitHub.
 //
 //   npm start            (то же, что node --env-file-if-exists=.env server.mjs)
 //
@@ -37,7 +37,7 @@ const CATALOG_TTL = 60 * 1000;
 const RETURN_HASH = /^#app-[a-z0-9-]+$/i;
 const IMAGE_TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.avif': 'image/avif', '.gif': 'image/gif' };
 const AVATAR_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
-const GH_HEADERS = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'VibeMarket' };
+const GH_HEADERS = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'AppCommons' };
 
 class HttpError extends Error {
   constructor(status, code, message = code) {
@@ -109,7 +109,7 @@ const publicUser = session => session && {
 
 async function sendPage(req, res) {
   const p = await loadPage();
-  const data = JSON.stringify({ service: 'vibemarket', configured: CONFIGURED, user: publicUser(getSession(req)) })
+  const data = JSON.stringify({ service: 'appcommons', configured: CONFIGURED, user: publicUser(getSession(req)) })
     .replace(/</g, '\\u003c');
   res.writeHead(200, {
     'Content-Type': 'text/html; charset=utf-8',
@@ -168,11 +168,11 @@ function requireSession(req) {
   return session;
 }
 
-// Изменяющие запросы принимаются только со своей страницы: нужен заголовок X-VibeMarket,
+// Изменяющие запросы принимаются только со своей страницы: нужен заголовок X-AppCommons,
 // который чужой сайт не может отправить без CORS, и совпадающий Origin.
 function requireSameOrigin(req) {
   const origin = req.headers.origin;
-  if (req.headers['x-vibemarket'] !== '1' || (origin && origin !== ORIGIN)) {
+  if (req.headers['x-appcommons'] !== '1' || (origin && origin !== ORIGIN)) {
     throw new HttpError(403, 'forbidden', 'Запрос отклонён');
   }
 }
@@ -186,7 +186,7 @@ setInterval(() => {
 async function oauthToken(params) {
   const res = await fetch(`${GITHUB_URL}/login/oauth/access_token`, {
     method: 'POST',
-    headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'User-Agent': 'VibeMarket' },
+    headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'User-Agent': 'AppCommons' },
     body: JSON.stringify({ client_id: CLIENT_ID, client_secret: CLIENT_SECRET, ...params }),
   });
   const data = await res.json().catch(() => ({}));
@@ -362,7 +362,7 @@ async function avatar(req, res) {
     const src = new URL(session.user.avatar_url);
     if (src.hostname !== 'avatars.githubusercontent.com') throw new HttpError(404, 'no_avatar');
     src.searchParams.set('s', '96');
-    const r = await fetch(src, { headers: { 'User-Agent': 'VibeMarket' } });
+    const r = await fetch(src, { headers: { 'User-Agent': 'AppCommons' } });
     const type = (r.headers.get('content-type') || '').split(';')[0];
     if (!r.ok || !AVATAR_TYPES.has(type)) throw new HttpError(502, 'avatar_error');
     session.avatar = { type, body: Buffer.from(await r.arrayBuffer()) };
@@ -404,6 +404,6 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`VibeMarket: ${BASE_URL}`);
+  console.log(`AppCommons: ${BASE_URL}`);
   if (!CONFIGURED) console.log('Вход через GitHub выключен: задайте GITHUB_CLIENT_ID и GITHUB_CLIENT_SECRET (см. README.md).');
 });

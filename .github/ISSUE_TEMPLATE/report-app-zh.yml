@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        当一款应用收到的未关闭举报达到 [rules.json](https://github.com/NickGBar/VibeMarket/blob/main/rules.json) 中规定的数量时，机器人会自动将其隐藏，直到维护者处理。只统计来自不同、注册超过 90 天的账号的举报。
+        当一款应用收到的未关闭举报达到 [rules.json](https://github.com/NickGBar/AppCommons/blob/main/rules.json) 中规定的数量时，机器人会自动将其隐藏，直到维护者处理。只统计来自不同、注册超过 90 天的账号的举报。
   - type: input
     id: repo
     attributes:

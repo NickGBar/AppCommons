@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const REPO = new URL('../../', import.meta.url).pathname;
-const TMP = mkdtempSync(join(tmpdir(), 'vibemarket-remote-'));
+const TMP = mkdtempSync(join(tmpdir(), 'appcommons-remote-'));
 let failures = 0;
 const check = (name, ok, detail = '') => {
   console.log(`${ok ? 'OK  ' : 'FAIL'} ${name}${ok || !detail ? '' : `  → ${detail}`}`);
@@ -26,10 +26,10 @@ const site = createServer((req, res) => {
   res.end(JSON.stringify(data));
 });
 await new Promise(ok => site.listen(0, '127.0.0.1', ok));
-const env = { VIBEMARKET_URL: `http://127.0.0.1:${site.address().port}/` };
+const env = { APPCOMMONS_URL: `http://127.0.0.1:${site.address().port}/` };
 
 const worker = (await import(join(REPO, 'worker/index.mjs'))).default;
-const BASE = 'https://vibemarket-mcp.example.workers.dev';
+const BASE = 'https://appcommons-mcp.example.workers.dev';
 const call = (path, init) => worker.fetch(new Request(`${BASE}${path}`, init), env);
 const post = (body, path = '/mcp') => call(path, {
   method: 'POST',
@@ -54,7 +54,7 @@ try {
   const initRes = await post({ jsonrpc: '2.0', id: 0, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } } });
   const init = await initRes.json();
   check('initialize: JSON, имя и версия пакета', initRes.status === 200 && initRes.headers.get('Content-Type') === 'application/json'
-    && init.result?.serverInfo?.name === 'vibemarket' && init.result.serverInfo.version === pkg.version && init.result.protocolVersion === '2025-06-18', JSON.stringify(init).slice(0, 200));
+    && init.result?.serverInfo?.name === 'appcommons' && init.result.serverInfo.version === pkg.version && init.result.protocolVersion === '2025-06-18', JSON.stringify(init).slice(0, 200));
   check('initialize: инструкции про ссылки вместо скачивания', /get_download_links/.test(init.result?.instructions) && !/download_app/.test(init.result?.instructions));
   const note = await post({ jsonrpc: '2.0', method: 'notifications/initialized' });
   check('уведомление: 202 без тела', note.status === 202 && (await note.text()) === '');

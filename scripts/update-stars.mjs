@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Обновляет звёзды GitHub в каталоге VibeMarket через GitHub REST API.
+// Обновляет звёзды GitHub в каталоге AppCommons через GitHub REST API.
 //
 //   node scripts/update-stars.mjs [файл.html ...]     по умолчанию index.html
 //
@@ -21,7 +21,7 @@ async function fetchRepo(repo) {
     headers: {
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
-      'User-Agent': 'vibemarket-update-stars',
+      'User-Agent': 'appcommons-update-stars',
       ...(token && { Authorization: `Bearer ${token}` }),
     },
   });

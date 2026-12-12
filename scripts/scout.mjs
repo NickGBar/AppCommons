@@ -1,10 +1,10 @@
-// Робот-разведчик VibeMarket. Раз в неделю ищет на GitHub бесплатные приложения с открытым кодом,
+// Робот-разведчик AppCommons. Раз в неделю ищет на GitHub бесплатные приложения с открытым кодом,
 // которых ещё нет в каталоге, и заводит на каждое задачу с меткой scout. В задаче уже заполнены поля
 // карточки: название, категория, описание, платформы. Мейнтейнер проверяет их, правит прямо в описании задачи
 // и ставит метку approved, после чего робот (scripts/robot.mjs) добавляет приложение в каталог. Если мейнтейнер
 // ничего не сделал за rules.json → scout.autoApproveDays дней, робот одобряет находку сам.
 // Задача, закрытая без approved, значит «не подходит»: разведчик больше это приложение не предложит.
-// Если в репозитории есть vibemarket.json (scripts/manifest.mjs), поля карточки берутся из него, а не угадываются.
+// Если в репозитории есть appcommons.json (scripts/manifest.mjs), поля карточки берутся из него, а не угадываются.
 //
 // Что ищем (rules.json → scout): репозитории с темами из списка, не меньше minStars звёзд, с релизом
 // не старше releaseWithinDays дней и с открытой лицензией из rules.json → repo.licenses. У приложения должны быть
@@ -21,11 +21,13 @@ import { gh, ghAll, hasToken, requestCount } from './github.mjs';
 import { MANIFEST_FILE, fetchManifest } from './manifest.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const HOME = process.env.GITHUB_REPOSITORY || 'NickGBar/VibeMarket';
+const HOME = process.env.GITHUB_REPOSITORY || 'NickGBar/AppCommons';
 const DRY = process.argv.includes('--dry-run');
 const NOW = process.env.ROBOT_NOW ? new Date(process.env.ROBOT_NOW) : new Date(); // ROBOT_NOW нужен только тестам
 const DAY = 24 * 3600 * 1000;
-const MARK = 'vibemarket-scout';
+const MARK = 'appcommons-scout';
+// Метка до переименования VibeMarket → AppCommons: по ней узнаются старые находки
+const OLD_MARK = 'vibemarket-scout';
 
 const rules = JSON.parse(await readFile(`${ROOT}rules.json`, 'utf8'));
 const scout = {
@@ -95,7 +97,7 @@ async function knownRepos() {
     ...scout.skip,
   ].map(r => String(r).toLowerCase()));
   for (const issue of await ghAll(`/repos/${HOME}/issues?state=all&labels=scout`)) {
-    const marked = new RegExp(`<!-- ${MARK} (\\{.*?\\}) -->`).exec(issue.body || '')?.[1];
+    const marked = new RegExp(`<!-- (?:${MARK}|${OLD_MARK}) (\\{.*?\\}) -->`).exec(issue.body || '')?.[1];
     try { if (marked) known.add(String(JSON.parse(marked).repo).toLowerCase()); } catch { /* испорченная метка */ }
     const field = new RegExp(`### ${FORM_LABELS.ru.repo}\\s+([^\\s]+)`).exec(issue.body || '')?.[1];
     if (field) known.add(field.replace(/^https?:\/\/github\.com\//, '').toLowerCase());

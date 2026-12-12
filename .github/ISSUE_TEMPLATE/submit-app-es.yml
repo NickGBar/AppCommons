@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        El robot revisará la solicitud en pocos minutos y responderá con un comentario. Si todo está bien, empieza la votación: la comunidad pone 👍 en esta solicitud y, con los votos necesarios, la app aparece sola en el sandbox. Los umbrales están en [rules.json](https://github.com/NickGBar/VibeMarket/blob/main/rules.json).
+        El robot revisará la solicitud en pocos minutos y responderá con un comentario. Si todo está bien, empieza la votación: la comunidad pone 👍 en esta solicitud y, con los votos necesarios, la app aparece sola en el sandbox. Los umbrales están en [rules.json](https://github.com/NickGBar/AppCommons/blob/main/rules.json).
 
-        Antes de enviar, comprueba tu repositorio: tiene al menos 7 días, una licencia abierta, el tema `vibemarket` y al menos una release.
+        Antes de enviar, comprueba tu repositorio: tiene al menos 7 días, una licencia abierta, el tema `appcommons` y al menos una release.
   - type: input
     id: repo
     attributes:
@@ -71,5 +71,5 @@ body:
           required: true
         - label: Soy el autor o mantengo el proyecto, y respondo de la app, su funcionamiento y sus actualizaciones.
           required: true
-        - label: Entiendo que VibeMarket no revisa la seguridad de las apps y que la app se retirará si incumple las reglas.
+        - label: Entiendo que AppCommons no revisa la seguridad de las apps y que la app se retirará si incumple las reglas.
           required: true

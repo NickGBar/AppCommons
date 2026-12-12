@@ -1,11 +1,11 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.NickGBar/vibemarket",
-  "title": "VibeMarket",
+  "name": "io.github.NickGBar/appcommons",
+  "title": "AppCommons",
   "description": "Find free open-source replacements for paid apps and download verified installers (SHA-256)",
   "icons": [
     {
-      "src": "https://nickgbar.github.io/VibeMarket/icon.png",
+      "src": "https://nickgbar.github.io/AppCommons/icon.png",
       "mimeType": "image/png",
       "sizes": [
         "256x256"
@@ -13,17 +13,17 @@
     }
   ],
   "repository": {
-    "url": "https://github.com/NickGBar/VibeMarket",
+    "url": "https://github.com/NickGBar/AppCommons",
     "source": "github"
   },
-  "websiteUrl": "https://nickgbar.github.io/VibeMarket/",
-  "version": "0.3.2",
+  "websiteUrl": "https://nickgbar.github.io/AppCommons/",
+  "version": "0.4.0",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
-      "identifier": "vibemarket-mcp",
-      "version": "0.3.2",
+      "identifier": "appcommons-mcp",
+      "version": "0.4.0",
       "transport": {
         "type": "stdio"
       }
@@ -32,7 +32,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://vibemarket-mcp.nickgbar.workers.dev/mcp"
+      "url": "https://appcommons-mcp.nickgbar.workers.dev/mcp"
     }
   ]
 }

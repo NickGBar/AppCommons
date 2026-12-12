@@ -1,4 +1,4 @@
-// Удалённый MCP-сервер VibeMarket для Cloudflare Workers: его подключают по адресу ChatGPT, claude.ai и другие
+// Удалённый MCP-сервер AppCommons для Cloudflare Workers: его подключают по адресу ChatGPT, claude.ai и другие
 // клиенты, которые не запускают программы на компьютере пользователя.
 //
 //   POST /mcp   MCP поверх Streamable HTTP, без сессий: каждый запрос отвечает сам за себя (JSON)
@@ -9,7 +9,7 @@
 // ссылки на релизы GitHub с SHA-256. Ещё есть search и fetch: в таком виде каталог понимает поиск ChatGPT.
 // Сервер только читает публичный apps.json с сайта: без ключей, учётных записей и хранилища.
 //
-// VIBEMARKET_URL  адрес сайта (vars в worker/wrangler.jsonc), по умолчанию https://nickgbar.github.io/VibeMarket/
+// APPCOMMONS_URL  адрес сайта (vars в worker/wrangler.jsonc), по умолчанию https://nickgbar.github.io/AppCommons/
 
 import {
   DEFAULT_SITE, LANGS, OS_NAMES, VERSION, createCatalog, createHandler, createTools,
@@ -26,7 +26,7 @@ const CORS = {
 };
 const ARCHS = ['arm64', 'x64', 'x86'];
 
-const INSTRUCTIONS = 'VibeMarket is a curated catalog of free, open-source apps with no ads or trackers. Use find_alternative when the user wants a free replacement for a paid or proprietary product, search_apps for other questions, get_app for details and get_download_links for direct installer links. This server runs remotely and cannot save files to the user\'s device: give the user the link from get_download_links together with its SHA-256 so they can check the file, and the install hint. Apps marked as third-party come from the community sandbox and are not vetted. ' + DISCLAIMER;
+const INSTRUCTIONS = 'AppCommons is a curated catalog of free, open-source apps with no ads or trackers. Use find_alternative when the user wants a free replacement for a paid or proprietary product, search_apps for other questions, get_app for details and get_download_links for direct installer links. This server runs remotely and cannot save files to the user\'s device: give the user the link from get_download_links together with its SHA-256 so they can check the file, and the install hint. Apps marked as third-party come from the community sandbox and are not vetted. ' + DISCLAIMER;
 
 // Только файлы из релизов того же репозитория, как на странице: даже если apps.json подменили
 const releaseOf = (app, url) => url.toLowerCase().startsWith(`https://github.com/${app.repo}/releases/download/`.toLowerCase()) && !/["'<>\s]/.test(url);
@@ -86,7 +86,7 @@ function chatgptTools(catalog, shared) {
     {
       name: 'search',
       title: 'Search (ChatGPT format)',
-      description: 'Search the VibeMarket catalog of free, open-source apps. Returns a list of apps with id, title and URL; use fetch with an id for full details.',
+      description: 'Search the AppCommons catalog of free, open-source apps. Returns a list of apps with id, title and URL; use fetch with an id for full details.',
       inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Keywords or the name of a paid product to replace.' } }, required: ['query'] },
       annotations: readOnly,
       async run(args) {
@@ -98,7 +98,7 @@ function chatgptTools(catalog, shared) {
     {
       name: 'fetch',
       title: 'Fetch an app (ChatGPT format)',
-      description: 'Full details of one app from the VibeMarket catalog by the id that search returned.',
+      description: 'Full details of one app from the AppCommons catalog by the id that search returned.',
       inputSchema: { type: 'object', properties: { id: { type: 'string', description: 'App id from search.' } }, required: ['id'] },
       annotations: readOnly,
       async run(args) {
@@ -116,11 +116,11 @@ function chatgptTools(catalog, shared) {
 let server = null;
 function serverFor(env) {
   if (server) return server;
-  const site = (env?.VIBEMARKET_URL || DEFAULT_SITE).replace(/\/?$/, '/');
+  const site = (env?.APPCOMMONS_URL || DEFAULT_SITE).replace(/\/?$/, '/');
   const catalog = createCatalog({ site, maxAge: 600e3 });
   const shared = createTools({ catalog, downloadTool: 'get_download_links' });
   const tools = [...shared.tools, linksTool(catalog), ...chatgptTools(catalog, shared)];
-  server = { site, receive: createHandler({ tools, instructions: INSTRUCTIONS, log: (...args) => console.error('[vibemarket]', ...args) }) };
+  server = { site, receive: createHandler({ tools, instructions: INSTRUCTIONS, log: (...args) => console.error('[appcommons]', ...args) }) };
   return server;
 }
 
@@ -149,7 +149,7 @@ async function mcp(request, env) {
 function about(request, env) {
   const url = new URL('/mcp', request.url).href;
   const text = [
-    `VibeMarket MCP server ${VERSION}`,
+    `AppCommons MCP server ${VERSION}`,
     '',
     'Free, open-source apps with no ads or trackers: search the catalog, find a free replacement for a paid app, get verified download links.',
     '',
@@ -157,9 +157,9 @@ function about(request, env) {
     '',
     `claude.ai: Settings → Connectors → Add custom connector → ${url}`,
     `ChatGPT: turn on Developer mode in the settings, then add a connector with this URL and no authentication`,
-    `Claude Code: claude mcp add --transport http vibemarket ${url}`,
+    `Claude Code: claude mcp add --transport http appcommons ${url}`,
     '',
-    `Catalog: ${serverFor(env).site}  ·  Languages: ${LANGS.join(', ')}  ·  Source: https://github.com/NickGBar/VibeMarket`,
+    `Catalog: ${serverFor(env).site}  ·  Languages: ${LANGS.join(', ')}  ·  Source: https://github.com/NickGBar/AppCommons`,
   ].join('\n');
   return new Response(`${text}\n`, { headers: { 'Content-Type': 'text/plain; charset=utf-8', ...CORS } });
 }

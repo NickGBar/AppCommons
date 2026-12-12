@@ -1,13 +1,13 @@
-// vibemarket.json — карточка приложения, которую автор кладёт в корень своего репозитория.
+// appcommons.json — карточка приложения, которую автор кладёт в корень своего репозитория.
 // Разведчик берёт из неё поля для находки, робот раз в сутки обновляет по ней карточку в каталоге.
 // Так автор сам ведёт название, категорию, платформы и описания на любых языках сайта: без заявок и без переводчика.
-// Формат описан JSON-схемой schema/vibemarket.v1.json, на сайте она лежит по адресу SCHEMA_URL.
+// Формат описан JSON-схемой schema/appcommons.v1.json, на сайте она лежит по адресу SCHEMA_URL.
 //
 // Файл пишет кто угодно, поэтому всё проверяем: неизвестные поля и языки пропускаем, слишком длинный текст,
 // HTML и ссылки отклоняем. Ошибки не мешают остальному: годные поля применяются, о прочих робот пишет в журнал.
 
-export const MANIFEST_FILE = 'vibemarket.json';
-export const SCHEMA_URL = 'https://nickgbar.github.io/VibeMarket/schema/vibemarket.v1.json';
+export const MANIFEST_FILE = 'appcommons.json';
+export const SCHEMA_URL = 'https://nickgbar.github.io/AppCommons/schema/appcommons.v1.json';
 export const LANGS = ['ru', 'en', 'es', 'zh'];
 export const CATEGORIES = ['dev', 'design', 'work', 'media', 'privacy', 'ai', 'games'];
 // Платформы в файле → буквы, которыми каталог хранит их в поле os

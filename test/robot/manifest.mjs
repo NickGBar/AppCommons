@@ -1,4 +1,4 @@
-// Проверка разбора vibemarket.json (scripts/manifest.mjs) и схемы формата, без сети.
+// Проверка разбора appcommons.json (scripts/manifest.mjs) и схемы формата, без сети.
 //   npm test
 import { readFileSync } from 'node:fs';
 import { CATEGORIES, LIMITS, PLATFORMS, SCHEMA_URL, applyManifest, fetchManifest, parseManifest } from '../../scripts/manifest.mjs';
@@ -19,7 +19,7 @@ r = parse({ description: { fr: 'Bonjour le monde.', en: 'Hello world app.' } });
 check('языки, которых нет на сайте, пропускаются без ошибки', Object.keys(r.manifest.authorText).join() === 'en' && !r.problems.length, JSON.stringify(r));
 r = parse({ description: { en: 'x'.repeat(LIMITS.desc + 1) }, about: { en: 'y'.repeat(LIMITS.about + 1) } });
 check('слишком длинные тексты отклонены', !r.manifest.authorText && r.problems.length === 2, JSON.stringify(r.problems));
-for (const bad of ['<script>alert(1)</script>', 'See [site](https://x.example)', 'Visit https://evil.example now', '<!-- vibemarket-scout {} -->']) {
+for (const bad of ['<script>alert(1)</script>', 'See [site](https://x.example)', 'Visit https://evil.example now', '<!-- appcommons-scout {} -->']) {
   check(`разметка и ссылки отклонены: ${bad.slice(0, 24)}`, !parse({ description: { en: bad } }).manifest.authorText);
 }
 r = parse({ name: 'X', category: 'office', platforms: ['amiga', 'linux'] });
@@ -47,7 +47,7 @@ check('слишком большой файл отклонён', (await fetchMan
 check('папка вместо файла отклонена', (await fetchManifest(gh({ status: 200, data: [] }), 'a/b')).manifest === null);
 
 // Схема совпадает с проверкой
-const schema = JSON.parse(readFileSync(new URL('../../schema/vibemarket.v1.json', import.meta.url), 'utf8'));
+const schema = JSON.parse(readFileSync(new URL('../../schema/appcommons.v1.json', import.meta.url), 'utf8'));
 check('схема: адрес', schema.$id === SCHEMA_URL);
 check('схема: категории и платформы', schema.properties.category.enum.join() === CATEGORIES.join() && schema.properties.platforms.items.enum.join() === Object.keys(PLATFORMS).join());
 check('схема: пределы длины', schema.properties.name.maxLength === LIMITS.name && schema.$defs.shortTexts.oneOf[0].maxLength === LIMITS.desc && schema.$defs.texts.oneOf[0].maxLength === LIMITS.about);

@@ -6,7 +6,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
-<title>VibeMarket</title>
+<title>AppCommons</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: стеклянная панель с каруселью категорий → «Сегодня» в Bento Grid → полки во всю ширину, каждая со своей горизонтальной прокруткой и снапом */
@@ -930,11 +930,11 @@ select.input option { background: var(--surface); color: var(--fg); }
 
 <header class="bar" id="bar">
   <div class="bar-row">
-    <a class="brand" href="#today" data-target="today" aria-label="VibeMarket: в начало" data-i18n-attr="aria-label:brand.home">
+    <a class="brand" href="#today" data-target="today" aria-label="AppCommons: в начало" data-i18n-attr="aria-label:brand.home">
       <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l7 13 7-13"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l7-14 7 14M7.5 14h9"/></svg>
       </span>
-      <span class="brand-name">VibeMarket</span>
+      <span class="brand-name">AppCommons</span>
     </a>
     <label class="search">
       <span class="sr-only" data-i18n="search.label">Поиск по каталогу</span>
@@ -1039,13 +1039,13 @@ select.input option { background: var(--surface); color: var(--fg); }
       <article class="tile t-agent" aria-labelledby="mcp-title">
         <div class="t-agent-text">
           <p class="eyebrow is-accent" data-i18n="mcp.eyebrow">Для ИИ-агентов</p>
-          <h2 class="tile-title" id="mcp-title" data-i18n="mcp.title">Подключите VibeMarket к Claude Code</h2>
+          <h2 class="tile-title" id="mcp-title" data-i18n="mcp.title">Подключите AppCommons к Claude Code</h2>
           <p class="tile-text" data-i18n="mcp.text">Агент найдёт бесплатную замену платной программе, скачает установщик под ваш компьютер и сверит SHA-256. Устанавливаете вы сами.</p>
         </div>
         <div class="t-agent-how">
-          <div class="cmd"><code id="mcp-cmd">claude mcp add vibemarket -- npx -y vibemarket-mcp</code><button class="link-btn copy-btn" type="button" id="mcp-copy" data-copy="claude mcp add vibemarket -- npx -y vibemarket-mcp" data-i18n="agent.copy">Скопировать</button></div>
-          <p class="agent-note" data-i18n="mcp.other">В Claude Desktop и Cursor — та же команда npx в настройках MCP. В claude.ai и ChatGPT — коннектор по адресу https://vibemarket-mcp.nickgbar.workers.dev/mcp</p>
-          <p class="t-agent-links"><a id="mcp-more" href="https://github.com/NickGBar/VibeMarket#for-ai-agents-mcp" target="_blank" rel="noopener" data-i18n="mcp.more">Как это работает</a><a href="#agents" data-target="agents" data-i18n="mcp.apps">Приложения, с которыми работает агент</a></p>
+          <div class="cmd"><code id="mcp-cmd">claude mcp add appcommons -- npx -y appcommons-mcp</code><button class="link-btn copy-btn" type="button" id="mcp-copy" data-copy="claude mcp add appcommons -- npx -y appcommons-mcp" data-i18n="agent.copy">Скопировать</button></div>
+          <p class="agent-note" data-i18n="mcp.other">В Claude Desktop и Cursor — та же команда npx в настройках MCP. В claude.ai и ChatGPT — коннектор по адресу https://appcommons-mcp.nickgbar.workers.dev/mcp</p>
+          <p class="t-agent-links"><a id="mcp-more" href="https://github.com/NickGBar/AppCommons#for-ai-agents-mcp" target="_blank" rel="noopener" data-i18n="mcp.more">Как это работает</a><a href="#agents" data-target="agents" data-i18n="mcp.apps">Приложения, с которыми работает агент</a></p>
         </div>
       </article>
     </div>
@@ -1155,14 +1155,14 @@ select.input option { background: var(--surface); color: var(--fg); }
         <div class="notice" role="note">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.2 2.6 17.6a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5V14M12 17.2h.01"/></svg>
           <p class="notice-title" data-i18n="sandbox.noticeTitle">Эти приложения сторонние</p>
-          <p class="notice-text" data-i18n="sandbox.noticeText">Их публикуют сами авторы, а не VibeMarket. Мы не проверяем приложения из песочницы и не несём ответственности за их работу, безопасность и содержание. Перед установкой посмотрите исходный код и автора. Устанавливайте на свой риск.</p>
+          <p class="notice-text" data-i18n="sandbox.noticeText">Их публикуют сами авторы, а не AppCommons. Мы не проверяем приложения из песочницы и не несём ответственности за их работу, безопасность и содержание. Перед установкой посмотрите исходный код и автора. Устанавливайте на свой риск.</p>
         </div>
         <div class="rules">
           <p class="rules-title" data-i18n="rules.title">Как попасть в песочницу</p>
           <ol class="rules-steps" id="rules-steps"></ol>
           <div class="rules-actions">
             <button class="rules-cta" type="button" data-submit-open aria-controls="submit" aria-expanded="false" data-i18n="rules.cta">Предложить приложение</button>
-            <a class="link-btn" href="https://github.com/NickGBar/VibeMarket/blob/main/rules.json" target="_blank" rel="noopener" data-i18n="rules.all">Все правила</a>
+            <a class="link-btn" href="https://github.com/NickGBar/AppCommons/blob/main/rules.json" target="_blank" rel="noopener" data-i18n="rules.all">Все правила</a>
           </div>
         </div>
       </div>
@@ -1184,7 +1184,7 @@ select.input option { background: var(--surface); color: var(--fg); }
           <div class="submit-head">
             <div class="submit-heading">
               <h3 class="submit-title" id="submit-title" data-i18n="submit.title">Предложить приложение</h3>
-              <p class="submit-sub"><span data-i18n="submit.sub">Форма откроется на GitHub уже заполненной. Робот проверит заявку за несколько минут, а потом сообщество проголосует.</span> <a class="link-btn" href="https://github.com/NickGBar/VibeMarket/issues?q=is%3Aissue%20author%3A%40me%20label%3Asubmission" target="_blank" rel="noopener" data-i18n="submit.mine">Мои заявки на GitHub</a></p>
+              <p class="submit-sub"><span data-i18n="submit.sub">Форма откроется на GitHub уже заполненной. Робот проверит заявку за несколько минут, а потом сообщество проголосует.</span> <a class="link-btn" href="https://github.com/NickGBar/AppCommons/issues?q=is%3Aissue%20author%3A%40me%20label%3Asubmission" target="_blank" rel="noopener" data-i18n="submit.mine">Мои заявки на GitHub</a></p>
             </div>
             <button class="link-btn" type="button" data-submit-close data-i18n="submit.collapse">Свернуть</button>
           </div>
@@ -1192,7 +1192,7 @@ select.input option { background: var(--surface); color: var(--fg); }
           <div class="submit-done" id="submit-done" tabindex="-1" hidden>
             <p class="notice-title" data-i18n="submit.doneTitle">Форма заявки открыта на GitHub</p>
             <p class="submit-sub" data-i18n="submit.doneText">Проверьте поля, отметьте три подтверждения и нажмите «Submit new issue». Робот ответит в комментарии к заявке.</p>
-            <p class="submit-sub"><span data-i18n="submit.notOpened">Вкладка не открылась?</span> <a class="link-btn" id="f-github-link" href="https://github.com/NickGBar/VibeMarket/issues/new?template=submit-app.yml" target="_blank" rel="noopener" data-i18n="submit.openForm">Открыть форму на GitHub</a></p>
+            <p class="submit-sub"><span data-i18n="submit.notOpened">Вкладка не открылась?</span> <a class="link-btn" id="f-github-link" href="https://github.com/NickGBar/AppCommons/issues/new?template=submit-app.yml" target="_blank" rel="noopener" data-i18n="submit.openForm">Открыть форму на GitHub</a></p>
             <button class="link-btn" type="button" data-submit-again data-i18n="submit.again">Заполнить ещё одну заявку</button>
           </div>
 
@@ -1275,12 +1275,12 @@ select.input option { background: var(--surface); color: var(--fg); }
 
 <footer class="foot-wrap">
   <div class="foot">
-    <p class="foot-lead">VibeMarket · OpenCraft Hub</p>
+    <p class="foot-lead">AppCommons · OpenCraft Hub</p>
     <p id="alt-index-wrap" hidden><a id="alt-index" class="foot-link" href="ru/alternatives/" data-i18n="foot.alts">Бесплатные замены платных программ: Photoshop, Notion, 1Password и другие</a></p>
     <p data-i18n="foot.about">В каталоге только проекты с открытым исходным кодом. Всё бесплатно: без рекламы, баннеров, поп-апов и трекеров. Эта страница не загружает ни одного внешнего скрипта, шрифта или пикселя.</p>
-    <p id="auth-note" data-i18n="foot.auth" hidden>Вход через GitHub необязателен. После входа звёзды обновляются через ваш аккаунт, а все запросы к GitHub идут через сервер VibeMarket, поэтому токен не попадает в браузер.</p>
-    <p data-i18n="foot.trademarks">Adobe, Photoshop, Lightroom, Illustrator, InDesign, Acrobat, Premiere Pro и After Effects — товарные знаки Adobe. Их названия используются только для сравнения: VibeMarket и ArtCraft не связаны с Adobe.</p>
-    <p data-i18n="foot.disclaimer">Все приложения в каталоге, подборках и песочнице — стороннее ПО: их создают и выпускают авторы, а не VibeMarket. Каталог, сайт и MCP-сервер VibeMarket, а также сведения и ссылки на скачивание, которые они выдают, предоставляются «как есть» (AS IS), без каких-либо гарантий. VibeMarket не несёт ответственности за безопасность, работу и содержание стороннего ПО и за последствия его установки и использования. Перед установкой проверьте исходный код, автора и лицензию.</p>
+    <p id="auth-note" data-i18n="foot.auth" hidden>Вход через GitHub необязателен. После входа звёзды обновляются через ваш аккаунт, а все запросы к GitHub идут через сервер AppCommons, поэтому токен не попадает в браузер.</p>
+    <p data-i18n="foot.trademarks">Adobe, Photoshop, Lightroom, Illustrator, InDesign, Acrobat, Premiere Pro и After Effects — товарные знаки Adobe. Их названия используются только для сравнения: AppCommons и ArtCraft не связаны с Adobe.</p>
+    <p data-i18n="foot.disclaimer">Все приложения в каталоге, подборках и песочнице — стороннее ПО: их создают и выпускают авторы, а не AppCommons. Каталог, сайт и MCP-сервер AppCommons, а также сведения и ссылки на скачивание, которые они выдают, предоставляются «как есть» (AS IS), без каких-либо гарантий. AppCommons не несёт ответственности за безопасность, работу и содержание стороннего ПО и за последствия его установки и использования. Перед установкой проверьте исходный код, автора и лицензию.</p>
     <p><span id="stars-date">Звёзды взяты из GitHub API 21 октября 2026 г.</span> <span data-i18n="foot.rating">Рейтинг считается из них по логарифмической шкале: 1&nbsp;000 звёзд дают 1 балл, 200&nbsp;000 звёзд дают 5 баллов. Нажмите на рейтинг, чтобы открыть репозиторий.</span></p>
   </div>
 </footer>
@@ -1291,7 +1291,7 @@ select.input option { background: var(--surface); color: var(--fg); }
 <!-- Русский словарь интерфейса. Переводы лежат в locales/*.json с теми же ключами. -->
 <script type="application/json" id="i18n-ru">
 {
- "brand.home": "VibeMarket: в начало",
+ "brand.home": "AppCommons: в начало",
  "search.label": "Поиск по каталогу",
  "search.placeholder": "Название, категория, лицензия",
  "search.sandboxTerms": "песочница стороннее",
@@ -1334,9 +1334,9 @@ select.input option { background: var(--surface); color: var(--fg); }
  "daily.luanti.text": "Luanti, бывший Minetest, — воксельный движок с тысячами игр и модов на Lua. Можно поднять собственный сервер и играть с друзьями.",
  "daily.logseq.title": "Заметки, где всё связано",
  "daily.logseq.text": "В Logseq каждая мысль — отдельный блок, который связывается с другими через ссылки и теги. Начинайте с ежедневного журнала, а файлы останутся у вас в Markdown.",
- "seo.homeTitle": "VibeMarket — бесплатные приложения с открытым кодом",
+ "seo.homeTitle": "AppCommons — бесплатные приложения с открытым кодом",
  "seo.homeDesc": "Витрина бесплатных программ с открытым кодом для macOS, Windows, Linux и Android. Без рекламы и трекеров, скачивание одной кнопкой прямо из релизов на GitHub.",
- "seo.appTitle": "{name}: скачать бесплатно, открытый код · VibeMarket",
+ "seo.appTitle": "{name}: скачать бесплатно, открытый код · AppCommons",
  "seo.appDesc": "{desc} Бесплатно, без рекламы, лицензия {lic}.",
  "manifest.eyebrow": "Открытый маркет",
  "manifest.title": "Бесплатно, без рекламы и с открытым кодом. У каждого приложения.",
@@ -1372,9 +1372,9 @@ select.input option { background: var(--surface); color: var(--fg); }
  "agents.chip": "ИИ-агенты",
  "agents.sub": "У этих приложений есть свой MCP-сервер от авторов, и ИИ-агент вроде Claude Code может работать прямо в них. Как подключить — на странице приложения.",
  "mcp.eyebrow": "Для ИИ-агентов",
- "mcp.title": "Подключите VibeMarket к Claude Code",
+ "mcp.title": "Подключите AppCommons к Claude Code",
  "mcp.text": "Агент найдёт бесплатную замену платной программе, скачает установщик под ваш компьютер и сверит SHA-256. Устанавливаете вы сами.",
- "mcp.other": "В Claude Desktop и Cursor — та же команда npx в настройках MCP. В claude.ai и ChatGPT — коннектор по адресу https://vibemarket-mcp.nickgbar.workers.dev/mcp",
+ "mcp.other": "В Claude Desktop и Cursor — та же команда npx в настройках MCP. В claude.ai и ChatGPT — коннектор по адресу https://appcommons-mcp.nickgbar.workers.dev/mcp",
  "mcp.more": "Как это работает",
  "mcp.apps": "Приложения, с которыми работает агент",
  "mine.title": "Ваши звёзды",
@@ -1392,7 +1392,7 @@ select.input option { background: var(--surface); color: var(--fg); }
  "sandbox.title": "Песочница",
  "sandbox.sub": "Бесплатные приложения от независимых авторов",
  "sandbox.noticeTitle": "Эти приложения сторонние",
- "sandbox.noticeText": "Их публикуют сами авторы, а не VibeMarket. Мы не проверяем приложения из песочницы и не несём ответственности за их работу, безопасность и содержание. Перед установкой посмотрите исходный код и автора. Устанавливайте на свой риск.",
+ "sandbox.noticeText": "Их публикуют сами авторы, а не AppCommons. Мы не проверяем приложения из песочницы и не несём ответственности за их работу, безопасность и содержание. Перед установкой посмотрите исходный код и автора. Устанавливайте на свой риск.",
  "sandbox.published": "Опубликованные",
  "rules.title": "Как попасть в песочницу",
  "rules.step1": "Приложение бесплатное, с открытой лицензией и хотя бы одним релизом на GitHub, а репозиторию не меньше {age}. Добавьте ему тему «{topic}».",
@@ -1466,7 +1466,7 @@ select.input option { background: var(--surface); color: var(--fg); }
  "form.draftDesc": "Здесь будет короткое описание приложения.",
  "form.draftLicense": "лицензия",
  "repo.format": "Укажите репозиторий как владелец/название или ссылкой на github.com.",
- "repo.duplicate": "Это приложение уже есть в VibeMarket или на голосовании.",
+ "repo.duplicate": "Это приложение уже есть в AppCommons или на голосовании.",
  "repo.checking": "Проверяем репозиторий на GitHub…",
  "repo.missing": "Репозиторий не найден. Проверьте адрес: он должен быть публичным.",
  "repo.archived": "Репозиторий в архиве, робот его не примет.",
@@ -1495,12 +1495,12 @@ select.input option { background: var(--surface); color: var(--fg); }
  },
  "results.empty": "Ничего не нашлось. Попробуйте название приложения, категорию вроде «{example}» или лицензию, например MIT.",
  "foot.about": "В каталоге только проекты с открытым исходным кодом. Всё бесплатно: без рекламы, баннеров, поп-апов и трекеров. Эта страница не загружает ни одного внешнего скрипта, шрифта или пикселя.",
- "foot.auth": "Вход через GitHub необязателен. После входа звёзды обновляются через ваш аккаунт, а все запросы к GitHub идут через сервер VibeMarket, поэтому токен не попадает в браузер.",
- "foot.trademarks": "Adobe, Google, Microsoft и другие названия продуктов и сервисов в подборках — товарные знаки их владельцев. Названия используются только для сравнения: VibeMarket и проекты из подборок с этими компаниями не связаны.",
+ "foot.auth": "Вход через GitHub необязателен. После входа звёзды обновляются через ваш аккаунт, а все запросы к GitHub идут через сервер AppCommons, поэтому токен не попадает в браузер.",
+ "foot.trademarks": "Adobe, Google, Microsoft и другие названия продуктов и сервисов в подборках — товарные знаки их владельцев. Названия используются только для сравнения: AppCommons и проекты из подборок с этими компаниями не связаны.",
  "foot.alts": "Бесплатные замены платных программ: Photoshop, Notion, 1Password и другие",
- "foot.disclaimer": "Все приложения в каталоге, подборках и песочнице — стороннее ПО: их создают и выпускают авторы, а не VibeMarket. Каталог, сайт и MCP-сервер VibeMarket, а также сведения и ссылки на скачивание, которые они выдают, предоставляются «как есть» (AS IS), без каких-либо гарантий. VibeMarket не несёт ответственности за безопасность, работу и содержание стороннего ПО и за последствия его установки и использования. Перед установкой проверьте исходный код, автора и лицензию.",
+ "foot.disclaimer": "Все приложения в каталоге, подборках и песочнице — стороннее ПО: их создают и выпускают авторы, а не AppCommons. Каталог, сайт и MCP-сервер AppCommons, а также сведения и ссылки на скачивание, которые они выдают, предоставляются «как есть» (AS IS), без каких-либо гарантий. AppCommons не несёт ответственности за безопасность, работу и содержание стороннего ПО и за последствия его установки и использования. Перед установкой проверьте исходный код, автора и лицензию.",
  "foot.starsSnapshot": "Звёзды взяты из GitHub API {date}.",
- "foot.starsRobot": "Звёзды обновляет робот VibeMarket, последнее обновление: {date}.",
+ "foot.starsRobot": "Звёзды обновляет робот AppCommons, последнее обновление: {date}.",
  "foot.starsLive": "Звёзды обновлены только что через ваш аккаунт GitHub.",
  "foot.rating": "Рейтинг считается из них по логарифмической шкале: 1 000 звёзд дают 1 балл, 200 000 звёзд дают 5 баллов. Нажмите на рейтинг, чтобы открыть репозиторий.",
  "stars.onGithub": {
@@ -1530,7 +1530,7 @@ select.input option { background: var(--surface); color: var(--fg); }
  "get.siteTitle": "Загрузка на сайте {host}",
  "get.repoTitle": "Готовых файлов для вашей системы нет, инструкции на GitHub",
  "dl.title": "Загрузка",
- "dl.lead": "Файлы скачиваются напрямую из релизов {repo} на GitHub. Робот VibeMarket проверяет новые версии каждый час.",
+ "dl.lead": "Файлы скачиваются напрямую из релизов {repo} на GitHub. Робот AppCommons проверяет новые версии каждый час.",
  "dl.version": "{tag}, {date}",
  "dl.yours": "Для вашего компьютера",
  "dl.copy": "Скопировать SHA-256",
@@ -1563,7 +1563,7 @@ select.input option { background: var(--surface); color: var(--fg); }
  "detail.announce": "Страница приложения {name}",
  "detail.source": "Исходный код",
  "detail.thirdTitle": "Стороннее приложение",
- "detail.thirdText": "Его опубликовал автор, а не VibeMarket. Мы не проверяли это приложение и не несём ответственности за его работу, безопасность и содержание. Перед установкой посмотрите исходный код. Устанавливайте на свой риск.",
+ "detail.thirdText": "Его опубликовал автор, а не AppCommons. Мы не проверяли это приложение и не несём ответственности за его работу, безопасность и содержание. Перед установкой посмотрите исходный код. Устанавливайте на свой риск.",
  "detail.facts": "Коротко о приложении",
  "detail.shots": "Скриншоты",
  "detail.shotsSub": "Иллюстрации интерфейса {name}",
@@ -1909,7 +1909,7 @@ select.input option { background: var(--surface); color: var(--fg); }
   const SERVER = (() => {
     try {
       const data = JSON.parse(document.getElementById('vm-server')?.textContent || 'null');
-      return data && data.service === 'vibemarket' ? data : null;
+      return data && data.service === 'appcommons' ? data : null;
     } catch (e) {
       return null;
     }
@@ -1928,7 +1928,7 @@ select.input option { background: var(--surface); color: var(--fg); }
     const valid = raw && /^[a-z0-9-]+$/.test(raw.id) && !seenIds.has(raw.id)
       && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(raw.repo) && raw.name && raw.desc;
     if (!valid) {
-      console.warn('VibeMarket: запись песочницы пропущена, проверьте id, repo, name и desc', raw);
+      console.warn('AppCommons: запись песочницы пропущена, проверьте id, repo, name и desc', raw);
       return [];
     }
     seenIds.add(raw.id);
@@ -1943,7 +1943,7 @@ select.input option { background: var(--surface); color: var(--fg); }
       about: raw.about ? esc(raw.about) : '',
       srcDesc: esc(raw.desc),
       srcAbout: raw.about ? esc(raw.about) : '',
-      // Тексты на языках сайта: от автора приложения (vibemarket.json) и перевод робота. Только строки, экранируем
+      // Тексты на языках сайта: от автора приложения (appcommons.json) и перевод робота. Только строки, экранируем
       authorText: safeTexts(raw.authorText),
       i18n: safeTexts(raw.i18n),
       lic: esc(raw.lic || 'нет'),
@@ -2024,9 +2024,9 @@ select.input option { background: var(--surface); color: var(--fg); }
   let LOCALE = {};
 
   // Адреса. На GitHub Pages у каждого приложения своя страница на каждом языке: ru/app/zed/, en/app/zed/.
-  // Их собирает scripts/build-site.mjs и помечает метками vibemarket:*. Без собранных страниц
+  // Их собирает scripts/build-site.mjs и помечает метками appcommons:*. Без собранных страниц
   // (server.mjs, превью, файл с диска) приложения открываются по #app-zed, как раньше.
-  const metaContent = name => document.querySelector(`meta[name="vibemarket:${name}"]`)?.content || '';
+  const metaContent = name => document.querySelector(`meta[name="appcommons:${name}"]`)?.content || '';
   const PAGES = metaContent('pages') === '1';
   const ROOT_URL = new URL(metaContent('root') || './', location.href);
   const PAGE_LANG = metaContent('lang');
@@ -2070,7 +2070,7 @@ select.input option { background: var(--surface); color: var(--fg); }
     desc: Object.fromEntries(APPS.map(a => [a.id, a.desc])),
     details: Object.fromEntries(Object.entries(DETAILS).map(([id, d]) => [id, { about: d.about, captions: d.shots.map(shot => shot[1]) }])),
   };
-  // Приложение из catalog.json на языке страницы: ручной перевод находки, текст автора из vibemarket.json,
+  // Приложение из catalog.json на языке страницы: ручной перевод находки, текст автора из appcommons.json,
   // перевод робота, иначе исходный текст
   const localizePick = app => {
     const tr = app.picked ? (lang === 'ru' ? PICK_RU[app.id] : LOCALE.picks?.[app.id]) : null;
@@ -3032,7 +3032,7 @@ select.input option { background: var(--surface); color: var(--fg); }
   const baseTitle = document.title;
   // На собранных страницах заголовок главной свой на каждом языке, его же видят поисковики
   const homeTitle = () => (PAGES ? t('seo.homeTitle') : baseTitle);
-  const appTitle = app => (PAGES ? t('seo.appTitle', { name: plainName(app) }) : `${plainName(app)} · VibeMarket`);
+  const appTitle = app => (PAGES ? t('seo.appTitle', { name: plainName(app) }) : `${plainName(app)} · AppCommons`);
   const starsDate = new Date(STARS_UPDATED + 'T00:00:00');
   const arrowOut = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
   const checkIcon = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="m5.8 10.3 2.7 2.7 5.7-5.9"/></svg>';
@@ -3203,7 +3203,7 @@ select.input option { background: var(--surface); color: var(--fg); }
   const currentBack = () => (trail.length ? byId[trail[trail.length - 1]]?.name : sectionLabel(returnTo?.section)) || t('nav.today');
   const showView = v => { browse.hidden = v !== 'browse'; results.hidden = v !== 'results'; detail.hidden = v !== 'detail'; };
   const pushEntry = id => {
-    try { history.pushState({ vibemarket: true }, '', id ? appHref(id) : homeHref()); }
+    try { history.pushState({ appcommons: true }, '', id ? appHref(id) : homeHref()); }
     catch (e) { /* встроенное окно без истории: работаем без неё */ }
   };
 
@@ -3242,7 +3242,7 @@ select.input option { background: var(--surface); color: var(--fg); }
   };
 
   const goBack = () => {
-    if (history.state && history.state.vibemarket) { history.back(); return; }
+    if (history.state && history.state.appcommons) { history.back(); return; }
     if (trail.length) { openApp(trail[trail.length - 1], { push: false }); return; }
     closeApp();
     try { history.replaceState(null, '', homeHref()); } catch (e) { /* без истории */ }
@@ -3367,7 +3367,7 @@ select.input option { background: var(--surface); color: var(--fg); }
     setStarred(app, on);
     showDetailNote('');
     try {
-      const res = await fetch(`/api/star/${app.repo}`, { method: on ? 'PUT' : 'DELETE', headers: { 'X-VibeMarket': '1' } });
+      const res = await fetch(`/api/star/${app.repo}`, { method: on ? 'PUT' : 'DELETE', headers: { 'X-AppCommons': '1' } });
       if (res.status === 401) { location.href = signinHref(); return; }
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).message || t('error.http', { status: res.status }));
       announce(t(on ? 'star.added' : 'star.removed', { name: plainName(app) }));
@@ -3415,7 +3415,7 @@ select.input option { background: var(--surface); color: var(--fg); }
         renderFooterStars();
       }
     } catch (err) {
-      console.warn('VibeMarket: не удалось получить звёзды из GitHub:', err.message);
+      console.warn('AppCommons: не удалось получить звёзды из GitHub:', err.message);
     }
     auth.loaded = true;
     refreshViews();
@@ -3423,7 +3423,7 @@ select.input option { background: var(--surface); color: var(--fg); }
 
   const logout = async () => {
     try {
-      const res = await fetch('/auth/logout', { method: 'POST', headers: { 'X-VibeMarket': '1' } });
+      const res = await fetch('/auth/logout', { method: 'POST', headers: { 'X-AppCommons': '1' } });
       if (!res.ok) throw new Error(t('error.http', { status: res.status }));
       location.reload();
     } catch (err) {
@@ -3447,10 +3447,10 @@ select.input option { background: var(--surface); color: var(--fg); }
   /* ---------- Каталог от робота ---------- */
   // catalog.json ведёт робот в GitHub Actions: звёзды, песочница, голосование, скрытые по жалобам.
   // Без него страница работает на встроенном снимке.
-  let HOME_REPO = 'NickGBar/VibeMarket';
+  let HOME_REPO = 'NickGBar/AppCommons';
   // Плитка «Для ИИ-агентов»: команда подключения нашего MCP-сервера и README на языке страницы
   const renderMcpTile = () => {
-    const command = 'claude mcp add vibemarket -- npx -y vibemarket-mcp';
+    const command = 'claude mcp add appcommons -- npx -y appcommons-mcp';
     document.getElementById('mcp-cmd').textContent = command;
     document.getElementById('mcp-copy').dataset.copy = command;
     document.getElementById('mcp-more').href = `https://github.com/${HOME_REPO}/blob/main/${lang === 'ru' ? 'README.ru.md#для-ии-агентов-mcp' : 'README.md#for-ai-agents-mcp'}`;
@@ -3458,7 +3458,7 @@ select.input option { background: var(--surface); color: var(--fg); }
   renderMcpTile();
   const issueTemplate = base => `${base}${lang === 'ru' ? '' : `-${lang}`}.yml`;
   const reportURL = app => `https://github.com/${HOME_REPO}/issues/new?${new URLSearchParams({ template: issueTemplate('report-app'), title: t('detail.reportTitle', { name: plainName(app) }), repo: app.repo })}`;
-  const RULES = { minAgeDays: 7, votesNeeded: 3, voteDays: 14, downvoteWeight: 2, voterMinAgeDays: 90, topic: 'vibemarket' };
+  const RULES = { minAgeDays: 7, votesNeeded: 3, voteDays: 14, downvoteWeight: 2, voterMinAgeDays: 90, topic: 'appcommons' };
   let candidates = [];
 
   const renderRules = () => {
@@ -3805,7 +3805,8 @@ select.input option { background: var(--surface); color: var(--fg); }
 
 
   /* ---------- Переключение языка ---------- */
-  const LANG_KEY = 'vibemarket:lang';
+  const LANG_KEY = 'appcommons:lang';
+  const OLD_LANG_KEY = 'vibemarket:lang'; // до переименования VibeMarket → AppCommons
   const langSelect = document.getElementById('lang');
 
   const applyStatic = () => {
@@ -3887,7 +3888,7 @@ select.input option { background: var(--surface); color: var(--fg); }
   const detectLanguage = () => {
     if (LANGS[PAGE_LANG]) return PAGE_LANG;
     try {
-      const saved = localStorage.getItem(LANG_KEY);
+      const saved = localStorage.getItem(LANG_KEY) || localStorage.getItem(OLD_LANG_KEY);
       if (LANGS[saved]) return saved;
     } catch (e) { /* хранилище недоступно */ }
     for (const tag of navigator.languages?.length ? navigator.languages : [navigator.language || '']) {

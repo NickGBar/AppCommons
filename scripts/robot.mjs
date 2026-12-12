@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Робот VibeMarket. Работает в GitHub Actions и ведёт каталог без участия людей:
+// Робот AppCommons. Работает в GitHub Actions и ведёт каталог без участия людей:
 // проверяет заявки, считает голоса, публикует и снимает приложения, скрывает их по жалобам,
 // добавляет одобренные находки разведчика (scripts/scout.mjs), обновляет звёзды и собирает файлы
 // для кнопки «Скачать». Результат записывается в catalog.json, его читает страница.
@@ -21,12 +21,14 @@ import { LANGS, createTranslator } from './translate.mjs';
 import { applyManifest, fetchManifest } from './manifest.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const HOME = process.env.GITHUB_REPOSITORY || 'NickGBar/VibeMarket';
+const HOME = process.env.GITHUB_REPOSITORY || 'NickGBar/AppCommons';
 const BOT = process.env.ROBOT_LOGIN || 'github-actions[bot]';
 const DRY = process.argv.includes('--dry-run');
 const NOW = process.env.ROBOT_NOW ? new Date(process.env.ROBOT_NOW) : new Date(); // ROBOT_NOW нужен только тестам
 const DAY = 24 * 3600 * 1000;
-const MARK = 'vibemarket-robot';
+const MARK = 'appcommons-robot';
+// Так метка называлась до переименования VibeMarket → AppCommons: старые заявки читаются по ней
+const OLD_MARK = 'vibemarket-robot';
 
 const LABELS = {
   submission: ['0A84FF', 'Заявка в песочницу'],
@@ -103,10 +105,12 @@ async function closeIssue(issue, reason) {
 // Доверяем только комментариям самого робота, иначе можно было бы подделать дату начала голосования.
 async function robotComment(issue) {
   const comments = await ghAll(`/repos/${HOME}/issues/${issue.number}/comments`);
-  const own = comments.find(c => c.user?.login === BOT && c.body?.includes(`<!-- ${MARK} `));
+  const mark = m => `<!-- ${m} `;
+  const own = comments.find(c => c.user?.login === BOT && [MARK, OLD_MARK].some(m => c.body?.includes(mark(m))));
   if (!own) return { comment: null, meta: null };
   try {
-    return { comment: own, meta: JSON.parse(own.body.split(`<!-- ${MARK} `)[1].split(' -->')[0]) };
+    const found = own.body.includes(mark(MARK)) ? MARK : OLD_MARK;
+    return { comment: own, meta: JSON.parse(own.body.split(mark(found))[1].split(' -->')[0]) };
   } catch {
     return { comment: own, meta: null };
   }
@@ -380,11 +384,11 @@ function pickId(name, repo, ctx) {
   return id;
 }
 
-// Карточка автора из vibemarket.json в его репозитории (scripts/manifest.mjs). Файла нет — поля автора снимаются,
+// Карточка автора из appcommons.json в его репозитории (scripts/manifest.mjs). Файла нет — поля автора снимаются,
 // файл испорчен — карточка остаётся прежней, а ошибки идут в журнал.
 async function authorCard(app) {
   const own = await fetchManifest(gh, app.repo);
-  if (own?.problems.length) console.warn(`${app.repo}: vibemarket.json: ${own.problems.join('; ')}`);
+  if (own?.problems.length) console.warn(`${app.repo}: appcommons.json: ${own.problems.join('; ')}`);
   if (own && !own.manifest) return app;
   return applyManifest(app, own?.manifest || null);
 }
@@ -416,7 +420,7 @@ async function approvePick(issue, ctx, { auto = false } = {}) {
   let facts = null;
   if (repo) {
     facts = await repoFacts(repo);
-    // Мейнтейнер выбрал приложение сам: тема vibemarket, возраст и релиз не обязательны, только открытость и лицензия
+    // Мейнтейнер выбрал приложение сам: тема appcommons, возраст и релиз не обязательны, только открытость и лицензия
     problems.push(...repoBreaks(facts));
     const key = (facts.repo || repo).toLowerCase();
     if (ctx.site.repos.some(r => r.toLowerCase() === key) || ctx.catalog.sandbox.some(a => a.repo.toLowerCase() === key)
@@ -448,7 +452,7 @@ async function approvePick(issue, ctx, { auto = false } = {}) {
   };
   const own = await authorCard(entry);
   ctx.catalog.picks.push(own);
-  console.log(`находка добавлена: ${own.repo} → ${own.id}${own.authorText ? ` (vibemarket.json: ${Object.keys(own.authorText).join(', ')})` : ''}`);
+  console.log(`находка добавлена: ${own.repo} → ${own.id}${own.authorText ? ` (appcommons.json: ${Object.keys(own.authorText).join(', ')})` : ''}`);
   await change(`#${issue.number}: находка добавлена`, () => gh(`/repos/${HOME}/issues/${issue.number}/comments`, {
     method: 'POST', body: { body: [auto && msg('ru', 'autoApproved', { days: rules.scout.autoApproveDays }), msg('ru', 'picked', { url: `${siteURL()}ru/app/${own.id}/` })].filter(Boolean).join('\n\n') },
   }));

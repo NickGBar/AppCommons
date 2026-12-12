@@ -1,13 +1,22 @@
-// Удалённый MCP-сервер VibeMarket в Cloudflare Workers (бесплатный тариф: 100 000 запросов в сутки).
+// Удалённый MCP-сервер AppCommons в Cloudflare Workers (бесплатный тариф: 100 000 запросов в сутки).
 //   npm run worker:dev      локально на http://localhost:8787
-//   npm run worker:deploy   выкатить на https://vibemarket-mcp.<ваш-поддомен>.workers.dev
+//   npm run worker:deploy   выкатить на https://appcommons-mcp.<ваш-поддомен>.workers.dev
 {
-  "name": "vibemarket-mcp",
+  "name": "appcommons-mcp",
   "main": "index.mjs",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
   "vars": {
-    "VIBEMARKET_URL": "https://nickgbar.github.io/VibeMarket/"
+    "APPCOMMONS_URL": "https://nickgbar.github.io/AppCommons/"
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Старый адрес vibemarket-mcp.<поддомен>.workers.dev (до переименования VibeMarket → AppCommons):
+  // тот же сервер под прежним именем, чтобы не сломались уже подключённые коннекторы.
+  //   npm run worker:deploy:legacy
+  "env": {
+    "legacy": {
+      "name": "vibemarket-mcp",
+      "vars": { "APPCOMMONS_URL": "https://nickgbar.github.io/AppCommons/" }
+    }
+  }
 }

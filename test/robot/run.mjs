@@ -15,7 +15,7 @@ process.env.T0 ||= '2026-10-22T12:00:00Z';
 const T0 = Date.parse(process.env.T0);
 
 // Копия сайта: робот пишет catalog.json рядом со своим index.html, настоящий каталог не трогаем
-const SITE = mkdtempSync(join(tmpdir(), 'vibemarket-robot-'));
+const SITE = mkdtempSync(join(tmpdir(), 'appcommons-robot-'));
 for (const file of ['index.html', 'rules.json', 'scripts', 'locales']) cpSync(join(REPO, file), join(SITE, file), { recursive: true });
 writeFileSync(join(SITE, 'catalog.json'), '{ "version": 1, "sandbox": [] }\n');
 // Сценарий считает голоса и дни по своим порогам и не зависит от текущих значений в rules.json
@@ -38,14 +38,14 @@ let failures = 0;
 
 const scoutRun = now => {
   const out = execFileSync('node', [`${SITE}/scripts/scout.mjs`], {
-    env: { ...process.env, ROBOT_NOW: now, GITHUB_API_URL: M, GITHUB_TOKEN: 'test', GITHUB_REPOSITORY: 'NickGBar/VibeMarket' },
+    env: { ...process.env, ROBOT_NOW: now, GITHUB_API_URL: M, GITHUB_TOKEN: 'test', GITHUB_REPOSITORY: 'NickGBar/AppCommons' },
     encoding: 'utf8',
   });
   console.log(out.trim().split('\n').map(l => `    | ${l}`).join('\n'));
 };
 const tick = (now, extra = {}) => {
   const out = execFileSync('node', [`${SITE}/scripts/robot.mjs`], {
-    env: { ...process.env, ROBOT_NOW: now, GITHUB_API_URL: M, GITHUB_TOKEN: 'test', GITHUB_REPOSITORY: 'NickGBar/VibeMarket', ...extra },
+    env: { ...process.env, ROBOT_NOW: now, GITHUB_API_URL: M, GITHUB_TOKEN: 'test', GITHUB_REPOSITORY: 'NickGBar/AppCommons', ...extra },
     encoding: 'utf8',
   });
   console.log(out.trim().split('\n').map(l => `    | ${l}`).join('\n'));
@@ -71,7 +71,7 @@ check('#3 без метки опознана как заявка', labels(s, 3) 
 check('#4 без метки опознана как жалоба', labels(s, 4) === 'report', labels(s, 4));
 check('#7 обычный вопрос не тронут', labels(s, 7) === '' && !robotText(s, 7));
 check('#8 поддельный маркер не помешал', labels(s, 8) === 'candidate,submission' && (s.comments[8] || []).length === 2);
-check('#9 дубль каталога отклонён', robotText(s, 9).includes('уже есть в VibeMarket'), robotText(s, 9));
+check('#9 дубль каталога отклонён', robotText(s, 9).includes('уже есть в AppCommons'), robotText(s, 9));
 check('кандидаты в catalog.json', c.candidates.map(x => x.issue).join(',') === '1,3,8', JSON.stringify(c.candidates.map(x => x.issue)));
 check('платформы и цвет разобраны', (() => { const x = c.candidates.find(x => x.issue === 1); return x && x.c[0] === '#63D471' && x.repo === 'alice/tiny-timer'; })(), JSON.stringify(c.candidates[0]));
 check('звёзды каталога записаны', c.stars['ollama/ollama'] === 184000 && Object.keys(c.stars).length >= 42, Object.keys(c.stars).length);
@@ -98,6 +98,8 @@ await post('/__react', { issue: 1, user: 'both', content: '-1', at: at(1) });
 for (let i = 0; i < 3; i++) await post('/__react', { issue: 3, user: `voter${i}`, content: '+1', at: at(1) });
 for (let i = 0; i < 11; i++) await post('/__react', { issue: 8, user: `voter${i}`, content: '+1', at: at(-480) });
 
+// Дальше робот работает с комментариями, написанными ещё под старым именем VibeMarket
+await post('/__legacy-marks', {});
 console.log('== Проход 2: через двое суток, GitHub не отдаёт релизы');
 await post('/__fail-releases', { on: true });
 tick(at(48));
@@ -192,6 +194,7 @@ s = await state();
 c = catalog();
 check('робот не принял находку за заявку и не добавил без approved', labels(s, notes.number) === 'scout' && !(c.picks || []).length, labels(s, notes.number));
 
+await post('/__legacy-marks', {});
 console.log('== Проход 11: мейнтейнер одобряет находку');
 await post('/__label', { issue: notes.number, name: 'approved' });
 await post('/__issue', { number: 40, login: 'nick', title: 'Находка: вручную', labels: ['scout', 'approved'], body: '### Репозиторий\n\nneo/notes\n\n### Название\n\nX\n\n### Категория\n\nwork\n\n### Коротко о приложении\n\nкоротко' });
@@ -202,7 +205,7 @@ c = catalog();
 const pick = (c.picks || []).find(a => a.repo === 'neo/notes');
 check('без пакета Claude API находка добавлена без перевода', pick && !('i18n' in pick) && !('translateTriedAt' in pick), JSON.stringify(pick));
 check('находка в каталоге с полями из задачи', pick?.id === 'notes' && pick.name === 'Notes' && pick.cat === 'work' && pick.os === 'mwl' && pick.lic === 'MIT' && pick.issue === notes.number, JSON.stringify(c.picks));
-check('задача находки закрыта со ссылкой на страницу', s.issues.find(i => i.number === notes.number).state === 'closed' && robotText(s, notes.number).includes('https://nickgbar.github.io/VibeMarket/ru/app/notes/'), robotText(s, notes.number));
+check('задача находки закрыта со ссылкой на страницу', s.issues.find(i => i.number === notes.number).state === 'closed' && robotText(s, notes.number).includes('https://nickgbar.github.io/AppCommons/ru/app/notes/'), robotText(s, notes.number));
 check('у находки сразу есть файлы для скачивания и звёзды', c.downloads?.['neo/notes']?.mac?.files[0]?.name === 'Notes-2.dmg' && c.stars?.['neo/notes'] === 5000, JSON.stringify(c.downloads?.['neo/notes']));
 check('ошибочная находка не добавлена, approved снят, причины в комментарии', labels(s, 40) === 'scout' && robotText(s, 40).includes('Не получилось добавить') && (c.picks || []).length === 1, labels(s, 40) + ' ' + robotText(s, 40));
 
@@ -221,7 +224,7 @@ const firstText = robotText(s, 50);
 tick(at(17 * 24 + 6));
 s = await state();
 check('без изменений комментарий не переписан', robotText(s, 50) === firstText && (s.comments[50] || []).length === 1);
-await post('/__repo', { repo: 'bob/bad', patch: { topics: ['vibemarket'], license: { spdx_id: 'MIT' }, release: true } });
+await post('/__repo', { repo: 'bob/bad', patch: { topics: ['appcommons'], license: { spdx_id: 'MIT' }, release: true } });
 tick(at(17 * 24 + 7));
 s = await state();
 check('#50 исправленное убрано из отказа без правки заявки', labels(s, 50) === 'invalid,submission' && !robotText(s, 50).includes('тему (topic)') && robotText(s, 50).includes('Условие выполнится') && (s.comments[50] || []).length === 1, robotText(s, 50));
@@ -233,21 +236,21 @@ tick(at(17 * 24 + 9));
 s = await state();
 check('уведомление не повторяется', (s.comments[50] || []).length === 2);
 
-console.log('== Проход 14: автор кладёт vibemarket.json, разведчик находит, робот одобряет сам');
+console.log('== Проход 14: автор кладёт appcommons.json, разведчик находит, робот одобряет сам');
 const clipCard = {
-  $schema: 'https://nickgbar.github.io/VibeMarket/schema/vibemarket.v1.json',
+  $schema: 'https://nickgbar.github.io/AppCommons/schema/appcommons.v1.json',
   name: 'Clip', category: 'privacy', platforms: ['macos', 'web'],
   description: { en: 'Clipboard history that stays on your Mac.', ru: 'История буфера обмена, которая остаётся на вашем Mac.', de: 'Wird ignoriert.' },
   about: { en: 'Clip keeps a searchable history of everything you copy. Nothing leaves the computer.', ru: 'Clip хранит историю всего, что вы копируете, с поиском. Ничего не уходит с компьютера.' },
 };
 await post('/__manifest', { repo: 'dev/clip', text: JSON.stringify(clipCard) });
-await post('/__search', { repo: { full_name: 'dev/clip', name: 'clip', description: 'clipboard manager', stargazers_count: 2000, license: { spdx_id: 'MIT' }, topics: ['vibemarket', 'clipboard'] } });
+await post('/__search', { repo: { full_name: 'dev/clip', name: 'clip', description: 'clipboard manager', stargazers_count: 2000, license: { spdx_id: 'MIT' }, topics: ['appcommons', 'clipboard'] } });
 await post('/__now', { at: at(18 * 24) });
 scoutRun(at(18 * 24));
 s = await state();
 const clip = s.issues.find(i => i.title.includes('dev/clip'));
-check('разведчик нашёл приложение по теме vibemarket', clip?.title === 'Находка: Clip (dev/clip)', s.issues.map(i => i.title).slice(-2).join(' | '));
-check('поля находки из vibemarket.json, а не угаданы', clip && ['### Название\n\nClip', '### Категория\n\nprivacy', '### Платформы\n\nmacOS, Web', '### Коротко о приложении\n\nClipboard history that stays on your Mac.', 'vibemarket.json', 'через 7 дн.'].every(t => clip.body.includes(t)), clip?.body);
+check('разведчик нашёл приложение по теме appcommons', clip?.title === 'Находка: Clip (dev/clip)', s.issues.map(i => i.title).slice(-2).join(' | '));
+check('поля находки из appcommons.json, а не угаданы', clip && ['### Название\n\nClip', '### Категория\n\nprivacy', '### Платформы\n\nmacOS, Web', '### Коротко о приложении\n\nClipboard history that stays on your Mac.', 'appcommons.json', 'через 7 дн.'].every(t => clip.body.includes(t)), clip?.body);
 tick(at(18 * 24 + 2));
 c = catalog();
 check('раньше срока робот не одобряет', !(c.picks || []).some(a => a.repo === 'dev/clip'));
@@ -267,7 +270,7 @@ await post('/__manifest', { repo: 'dev/clip', text: JSON.stringify(clipCard) });
 tick(at(26 * 24 + 4));
 c = catalog();
 let clipNow = c.picks.find(a => a.repo === 'dev/clip');
-check('правка vibemarket.json попадает в каталог при перепроверке', clipNow.authorText.ru.desc === clipCard.description.ru && clipNow.authorText.es.desc === clipCard.description.es && clipNow.authorText.es.about === '', JSON.stringify(clipNow.authorText));
+check('правка appcommons.json попадает в каталог при перепроверке', clipNow.authorText.ru.desc === clipCard.description.ru && clipNow.authorText.es.desc === clipCard.description.es && clipNow.authorText.es.about === '', JSON.stringify(clipNow.authorText));
 await post('/__manifest', { repo: 'dev/clip', text: '{ broken' });
 tick(at(27 * 24 + 5));
 c = catalog();

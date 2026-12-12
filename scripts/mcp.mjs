@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// MCP-сервер VibeMarket. Даёт ИИ-агентам (Claude Code, Claude Desktop, Cursor и другим) искать по каталогу,
+// MCP-сервер AppCommons. Даёт ИИ-агентам (Claude Code, Claude Desktop, Cursor и другим) искать по каталогу,
 // подбирать бесплатную замену платным программам и скачивать нужный файл для этого компьютера с проверкой SHA-256.
-// Работает у пользователя на компьютере через stdio, без зависимостей, и читает apps.json с сайта VibeMarket.
+// Работает у пользователя на компьютере через stdio, без зависимостей, и читает apps.json с сайта AppCommons.
 //
-//   claude mcp add vibemarket -- npx -y vibemarket-mcp
+//   claude mcp add appcommons -- npx -y appcommons-mcp
 //
 // Установщики сервер не запускает: он только скачивает и проверяет файл, установку делает человек.
 //
-// VIBEMARKET_URL             адрес сайта, по умолчанию https://nickgbar.github.io/VibeMarket/
-// VIBEMARKET_DATA            локальный apps.json вместо сайта: для разработки и тестов
-// VIBEMARKET_DOWNLOAD_ORIGIN откуда разрешено скачивать, по умолчанию https://github.com/; подменяют только тесты
+// APPCOMMONS_URL             адрес сайта, по умолчанию https://nickgbar.github.io/AppCommons/
+// APPCOMMONS_DATA            локальный apps.json вместо сайта: для разработки и тестов
+// APPCOMMONS_DOWNLOAD_ORIGIN откуда разрешено скачивать, по умолчанию https://github.com/; подменяют только тесты
 //
 // Поиск, ответы и протокол общие с удалённым сервером в Cloudflare (worker/index.mjs): они в scripts/mcp-core.mjs.
 
@@ -22,15 +22,15 @@ import { extname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { DEFAULT_SITE, DISCLAIMER, OS_NAMES, appDisclaimer, createCatalog, createHandler, createTools, failure, fetchOk, installHint, mb, pickFile, reply, resolveApp } from './mcp-core.mjs';
 
-const SITE = (process.env.VIBEMARKET_URL || DEFAULT_SITE).replace(/\/?$/, '/');
-const DATA = process.env.VIBEMARKET_DATA || '';
-const ORIGIN = (process.env.VIBEMARKET_DOWNLOAD_ORIGIN || 'https://github.com/').replace(/\/?$/, '/');
+const SITE = (process.env.APPCOMMONS_URL || DEFAULT_SITE).replace(/\/?$/, '/');
+const DATA = process.env.APPCOMMONS_DATA || '';
+const ORIGIN = (process.env.APPCOMMONS_DOWNLOAD_ORIGIN || 'https://github.com/').replace(/\/?$/, '/');
 // Этот компьютер: система и процессор известны точно, без догадок, как в браузере
 const HERE = {
   os: { darwin: 'mac', win32: 'win', linux: 'linux', android: 'android' }[process.platform] || null,
   arch: { arm64: 'arm64', x64: 'x64', ia32: 'x86' }[process.arch] || null,
 };
-const log = (...args) => console.error('[vibemarket]', ...args);
+const log = (...args) => console.error('[appcommons]', ...args);
 const catalog = createCatalog({ site: SITE, load: DATA && (() => readFile(DATA, 'utf8')) });
 
 /* ---------- Скачивание ---------- */
@@ -124,7 +124,7 @@ tools.push(
   },
 );
 
-const INSTRUCTIONS = 'VibeMarket is a curated catalog of free, open-source apps with no ads or trackers. Use find_alternative when the user wants a free replacement for a paid or proprietary product, search_apps for other questions, get_app for details and download_app to fetch the right installer for this computer. download_app only downloads and verifies the file: never open or run an installer without asking the user. Apps marked as third-party come from the community sandbox and are not vetted. ' + DISCLAIMER;
+const INSTRUCTIONS = 'AppCommons is a curated catalog of free, open-source apps with no ads or trackers. Use find_alternative when the user wants a free replacement for a paid or proprietary product, search_apps for other questions, get_app for details and download_app to fetch the right installer for this computer. download_app only downloads and verifies the file: never open or run an installer without asking the user. Apps marked as third-party come from the community sandbox and are not vetted. ' + DISCLAIMER;
 const receive = createHandler({ tools, instructions: INSTRUCTIONS, log });
 
 /* ---------- MCP поверх stdio ---------- */

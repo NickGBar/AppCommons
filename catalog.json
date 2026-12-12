@@ -1,13 +1,13 @@
 {
   "version": 1,
   "updated": "2026-12-12T09:22:33.898Z",
-  "home": "NickGBar/VibeMarket",
+  "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
     "voteDays": 14,
     "downvoteWeight": 2,
     "voterMinAgeDays": 90,
-    "topic": "vibemarket",
+    "topic": "appcommons",
     "promotionDays": 90,
     "promotionStars": 500,
     "reportsToHide": 3

@@ -1,7 +1,7 @@
 {
-  "name": "vibemarket-mcp",
-  "version": "0.3.2",
-  "description": "MCP server for VibeMarket: find free open-source replacements for paid apps and download verified installers",
+  "name": "appcommons-mcp",
+  "version": "0.4.0",
+  "description": "MCP server for AppCommons: find free open-source replacements for paid apps and download verified installers",
   "keywords": [
     "mcp",
     "mcp-server",
@@ -14,18 +14,18 @@
     "downloads"
   ],
   "license": "MIT",
-  "homepage": "https://nickgbar.github.io/VibeMarket/",
+  "homepage": "https://nickgbar.github.io/AppCommons/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/NickGBar/VibeMarket.git"
+    "url": "git+https://github.com/NickGBar/AppCommons.git"
   },
   "bugs": {
-    "url": "https://github.com/NickGBar/VibeMarket/issues"
+    "url": "https://github.com/NickGBar/AppCommons/issues"
   },
-  "mcpName": "io.github.NickGBar/vibemarket",
+  "mcpName": "io.github.NickGBar/appcommons",
   "type": "module",
   "bin": {
-    "vibemarket-mcp": "scripts/mcp.mjs"
+    "appcommons-mcp": "scripts/mcp.mjs"
   },
   "files": [
     "scripts/mcp.mjs",
@@ -44,7 +44,8 @@
     "test": "node test/robot/run.mjs && node test/robot/translate.mjs && node test/robot/manifest.mjs && node test/site/run.mjs && node test/mcp/run.mjs && node test/mcp/remote.mjs",
     "mcp": "node scripts/mcp.mjs",
     "worker:dev": "npx -y wrangler@4 dev -c worker/wrangler.jsonc",
-    "worker:deploy": "npx -y wrangler@4 deploy -c worker/wrangler.jsonc"
+    "worker:deploy": "npx -y wrangler@4 deploy -c worker/wrangler.jsonc",
+    "worker:deploy:legacy": "npx -y wrangler@4 deploy -c worker/wrangler.jsonc --env legacy"
   },
   "engines": {
     "node": ">=22.9"

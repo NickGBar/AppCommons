@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Если открытых жалоб на одно приложение наберётся столько, сколько указано в [rules.json](https://github.com/NickGBar/VibeMarket/blob/main/rules.json), робот скроет его автоматически, пока мейнтейнер не разберётся. Учитываются жалобы от разных аккаунтов старше 90 дней.
+        Если открытых жалоб на одно приложение наберётся столько, сколько указано в [rules.json](https://github.com/NickGBar/AppCommons/blob/main/rules.json), робот скроет его автоматически, пока мейнтейнер не разберётся. Учитываются жалобы от разных аккаунтов старше 90 дней.
   - type: input
     id: repo
     attributes:

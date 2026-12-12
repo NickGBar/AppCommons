@@ -2,7 +2,7 @@
 import { createServer } from 'node:http';
 
 const PORT = Number(process.env.MOCK_PORT || 3141);
-const HOME = 'NickGBar/VibeMarket';
+const HOME = 'NickGBar/AppCommons';
 const BOT = 'github-actions[bot]';
 const DAY = 86400000;
 const T0 = Date.parse(process.env.T0 || '2026-10-22T12:00:00Z');
@@ -46,17 +46,17 @@ const state = {
     newbie: ago(10), kim: ago(400), li: ago(400), ana: ago(400), both: ago(400), ...Object.fromEntries(Array.from({ length: 14 }, (_, i) => [`voter${i}`, ago(200)])),
   },
   repos: {
-    'alice/tiny-timer': { created_at: ago(200), topics: ['vibemarket'], license: { spdx_id: 'MIT' }, release: true, stargazers_count: 120 },
+    'alice/tiny-timer': { created_at: ago(200), topics: ['appcommons'], license: { spdx_id: 'MIT' }, release: true, stargazers_count: 120 },
     'bob/bad': { created_at: ago(5), topics: [], license: null, release: false, stargazers_count: 1 },
-    'carol/pixel-paint': { created_at: ago(100), topics: ['vibemarket', 'paint'], license: { spdx_id: 'GPL-3.0' }, release: true, stargazers_count: 9 },
-    'mallory/thing': { created_at: ago(100), topics: ['vibemarket'], license: { spdx_id: 'Apache-2.0' }, release: true, stargazers_count: 3 },
-    'kim/notes-app': { created_at: ago(300), topics: ['vibemarket'], license: { spdx_id: 'MIT' }, release: true, stargazers_count: 77 },
-    'li/game': { created_at: ago(300), topics: ['vibemarket'], license: { spdx_id: 'GPL-3.0' }, release: true, stargazers_count: 5 },
+    'carol/pixel-paint': { created_at: ago(100), topics: ['appcommons', 'paint'], license: { spdx_id: 'GPL-3.0' }, release: true, stargazers_count: 9 },
+    'mallory/thing': { created_at: ago(100), topics: ['appcommons'], license: { spdx_id: 'Apache-2.0' }, release: true, stargazers_count: 3 },
+    'kim/notes-app': { created_at: ago(300), topics: ['appcommons'], license: { spdx_id: 'MIT' }, release: true, stargazers_count: 77 },
+    'li/game': { created_at: ago(300), topics: ['appcommons'], license: { spdx_id: 'GPL-3.0' }, release: true, stargazers_count: 5 },
     'ollama/ollama': { created_at: ago(900), topics: [], license: { spdx_id: 'MIT' }, release: true, stargazers_count: 184000 },
     'neo/notes': { created_at: ago(700), topics: ['desktop-app', 'note-taking'], license: { spdx_id: 'MIT' }, release: true, stargazers_count: 5000 },
-    'dev/clip': { created_at: ago(500), topics: ['vibemarket', 'clipboard'], license: { spdx_id: 'MIT' }, release: true, stargazers_count: 2000 },
+    'dev/clip': { created_at: ago(500), topics: ['appcommons', 'clipboard'], license: { spdx_id: 'MIT' }, release: true, stargazers_count: 2000 },
   },
-  // vibemarket.json в репозиториях приложений: строка, как она лежит в файле
+  // appcommons.json в репозиториях приложений: строка, как она лежит в файле
   manifests: {},
   // Часы для задач, которые заводят робот и разведчик: created_at новой задачи
   now: null,
@@ -124,6 +124,12 @@ createServer(async (req, res) => {
   if (req.method === 'POST' && p === '/__issue') { const b = await readBody(req); state.issues.push(issue(b.number, b.login, b.title, b.body ?? (b.kind === 'report' ? report(b.repo) : form(b.form)), b.labels || [])); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__label') { const b = await readBody(req); findIssue(b.issue).labels.push({ name: b.name }); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__edit') { const b = await readBody(req); findIssue(b.issue).body = form(b.form); return json(res, 200, {}); }
+  // История до переименования VibeMarket → AppCommons: служебные метки робота и разведчика со старым именем
+  if (req.method === 'POST' && p === '/__legacy-marks') {
+    for (const list of Object.values(state.comments)) for (const c of list) if (c.user?.login === BOT) c.body = c.body.replace('<!-- appcommons-robot ', '<!-- vibemarket-robot ');
+    for (const i of state.issues) i.body = (i.body || '').replace('<!-- appcommons-scout ', '<!-- vibemarket-scout ');
+    return json(res, 200, {});
+  }
   if (req.method === 'POST' && p === '/__now') { state.now = (await readBody(req)).at; return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__search') { state.search.push((await readBody(req)).repo); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__manifest') { const b = await readBody(req); if (b.text === null) delete state.manifests[b.repo]; else state.manifests[b.repo] = b.text; return json(res, 200, {}); }
@@ -153,25 +159,25 @@ createServer(async (req, res) => {
     const label = url.searchParams.get('labels');
     return list(state.issues.filter(i => (st === 'all' || i.state === st) && (!label || i.labels.some(l => l.name === label))));
   }
-  if ((r = m(/^\/repos\/NickGBar\/VibeMarket\/issues\/(\d+)\/comments$/))) {
+  if ((r = m(/^\/repos\/NickGBar\/AppCommons\/issues\/(\d+)\/comments$/))) {
     if (req.method === 'POST') { const b = await readBody(req); (state.comments[r[1]] ||= []).push({ id: nextComment++, user: { login: BOT }, body: b.body }); return json(res, 201, {}); }
     return list(state.comments[r[1]] || []);
   }
-  if ((r = m(/^\/repos\/NickGBar\/VibeMarket\/issues\/comments\/(\d+)$/)) && req.method === 'PATCH') {
+  if ((r = m(/^\/repos\/NickGBar\/AppCommons\/issues\/comments\/(\d+)$/)) && req.method === 'PATCH') {
     const b = await readBody(req);
     for (const list of Object.values(state.comments)) for (const c of list) if (c.id === Number(r[1])) c.body = b.body;
     return json(res, 200, {});
   }
-  if ((r = m(/^\/repos\/NickGBar\/VibeMarket\/issues\/(\d+)\/labels$/)) && req.method === 'POST') {
+  if ((r = m(/^\/repos\/NickGBar\/AppCommons\/issues\/(\d+)\/labels$/)) && req.method === 'POST') {
     const b = await readBody(req); const i = findIssue(r[1]);
     for (const name of b.labels) if (!i.labels.some(l => l.name === name)) i.labels.push({ name });
     return json(res, 200, i.labels);
   }
-  if ((r = m(/^\/repos\/NickGBar\/VibeMarket\/issues\/(\d+)\/labels\/(.+)$/)) && req.method === 'DELETE') {
+  if ((r = m(/^\/repos\/NickGBar\/AppCommons\/issues\/(\d+)\/labels\/(.+)$/)) && req.method === 'DELETE') {
     const i = findIssue(r[1]); i.labels = i.labels.filter(l => l.name !== decodeURIComponent(r[2])); return json(res, 200, i.labels);
   }
-  if ((r = m(/^\/repos\/NickGBar\/VibeMarket\/issues\/(\d+)\/reactions$/))) return list(state.reactions[r[1]] || []);
-  if ((r = m(/^\/repos\/NickGBar\/VibeMarket\/issues\/(\d+)$/)) && req.method === 'PATCH') {
+  if ((r = m(/^\/repos\/NickGBar\/AppCommons\/issues\/(\d+)\/reactions$/))) return list(state.reactions[r[1]] || []);
+  if ((r = m(/^\/repos\/NickGBar\/AppCommons\/issues\/(\d+)$/)) && req.method === 'PATCH') {
     const b = await readBody(req); Object.assign(findIssue(r[1]), b); return json(res, 200, {});
   }
   // --- пользователи и репозитории приложений ---
@@ -179,10 +185,10 @@ createServer(async (req, res) => {
     const login = decodeURIComponent(r[1]);
     return state.users[login] ? json(res, 200, { login, type: 'User', created_at: state.users[login] }) : json(res, 404, { message: 'Not Found' });
   }
-  if ((r = m(/^\/repos\/([^/]+\/[^/]+)\/contents\/vibemarket\.json$/))) {
+  if ((r = m(/^\/repos\/([^/]+\/[^/]+)\/contents\/appcommons\.json$/))) {
     const text = state.manifests[r[1]];
     if (text === undefined) return json(res, 404, { message: 'Not Found' });
-    return json(res, 200, { type: 'file', name: 'vibemarket.json', size: Buffer.byteLength(text), encoding: 'base64', content: Buffer.from(text).toString('base64') });
+    return json(res, 200, { type: 'file', name: 'appcommons.json', size: Buffer.byteLength(text), encoding: 'base64', content: Buffer.from(text).toString('base64') });
   }
   if ((r = m(/^\/repos\/([^/]+\/[^/]+)\/releases\/latest$/))) {
     return state.repos[r[1]]?.release ? json(res, 200, { tag_name: 'v1' }) : json(res, 404, { message: 'Not Found' });

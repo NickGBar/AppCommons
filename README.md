@@ -1,14 +1,14 @@
-# VibeMarket
+# AppCommons
 
 **English** · [Русский](README.ru.md)
 
-An autonomous market for free, open-source apps. No ads, banners or trackers. Part of OpenCraft Hub.
+An autonomous market for free, open-source apps. No ads, banners or trackers. Part of OpenCraft Hub. Formerly VibeMarket.
 
-Live site: https://nickgbar.github.io/VibeMarket/
+Live site: https://nickgbar.github.io/AppCommons/
 
-[![VibeMarket: the Today page, collections, the top chart and an app page](media/demo-en.webp)](https://nickgbar.github.io/VibeMarket/en/)
+[![AppCommons: the Today page, collections, the top chart and an app page](media/demo-en.webp)](https://nickgbar.github.io/AppCommons/en/)
 
-[![PhotoCraft page in VibeMarket](media/app-page-en.webp)](https://nickgbar.github.io/VibeMarket/en/app/photocraft/)
+[![PhotoCraft page in AppCommons](media/app-page-en.webp)](https://nickgbar.github.io/AppCommons/en/app/photocraft/)
 
 The market runs without a server and without day-to-day moderators. The site is hosted on GitHub Pages. Developers submit apps through GitHub, the community votes with reactions, and a robot in GitHub Actions publishes, promotes and removes apps by the rules in `rules.json`.
 
@@ -27,8 +27,8 @@ The market runs without a server and without day-to-day moderators. The site is 
 | `scripts/build-site.mjs` | Builds the site for GitHub Pages: a page for every app in four languages and `sitemap.xml` |
 | `scripts/github.mjs` | GitHub API requests shared by the robot and the scout |
 | `scripts/translate.mjs` | Translation of new finds into the site languages through the Claude API |
-| `scripts/manifest.mjs` | Reading and checking `vibemarket.json` from app repositories |
-| `schema/vibemarket.v1.json` | JSON Schema of the `vibemarket.json` format |
+| `scripts/manifest.mjs` | Reading and checking `appcommons.json` from app repositories |
+| `schema/appcommons.v1.json` | JSON Schema of the `appcommons.json` format |
 | `scripts/mcp.mjs` | MCP server for AI agents, see below |
 | `scripts/check-locales.mjs` | Checks translations against the Russian source |
 | `.github/workflows/robot.yml` | Runs the robot and publishes the site |
@@ -40,7 +40,7 @@ The market runs without a server and without day-to-day moderators. The site is 
 
 ## How an app gets into the market
 
-1. The author adds the `vibemarket` topic to their repository and publishes a release. Only people with rights to a repository can set its topics, so nobody can submit someone else's project.
+1. The author adds the `appcommons` topic to their repository and publishes a release. Only people with rights to a repository can set its topics, so nobody can submit someone else's project.
 2. In the Sandbox section the author clicks «Submit an app» and fills in the form. It opens an already filled-in submission on GitHub in the site's language; the author ticks three confirmations and submits it.
 3. The robot checks the submission within a few minutes and replies with a comment in the language of the form. If something is wrong, the author fixes the submission or the repository. The robot rechecks open submissions about once an hour, and when a repository is too young it names the date the condition will be met.
 4. The community votes 👍 or 👎 on the submission. Voting lasts 14 days, and while it's open the submission is shown on the site's «Voting now» shelf.
@@ -55,7 +55,7 @@ All numbers come from `rules.json`.
 | --- | --- | --- |
 | `repo.minAgeDays` | Minimum repository age, days | 7 |
 | `repo.requireRelease` | At least one release is required | yes |
-| `repo.requireTopic` | Topic that proves rights to the repository | `vibemarket` |
+| `repo.requireTopic` | Topic that proves rights to the repository | `appcommons` |
 | `repo.allowForks` | Accept forks | no |
 | `repo.licenses` | Allowed licenses (SPDX) | MIT, Apache-2.0, GPL and other open licenses |
 | `voting.days` | Voting period, days | 14 |
@@ -65,7 +65,7 @@ All numbers come from `rules.json`.
 | `promotion.minDays`, `promotion.minStars` | When to move an app to the main page | 90 days, 500 stars |
 | `reports.toHide` | Reports from different accounts that hide an app | 3 |
 | `limits.candidatesPerAuthor` | Submissions one author can have in voting at the same time | 3 |
-| `scout.topics` | GitHub topics the scout searches | `vibemarket`, `desktop-app`, `electron-app`, `tauri-app` and others |
+| `scout.topics` | GitHub topics the scout searches | `appcommons`, `desktop-app`, `electron-app`, `tauri-app` and others |
 | `scout.minStars` | Minimum stars for a find | 1000 |
 | `scout.releaseWithinDays` | The latest release must be no older than this, days | 365 |
 | `scout.perRun` | Finds per run | 5 |
@@ -98,7 +98,7 @@ Once a week the scout (`scripts/scout.mjs`) searches GitHub for free open-source
 - have a release no older than `scout.releaseWithinDays` days;
 - have ready-made files for the Get button, found by the same release sorting the button uses.
 
-For every find the scout opens an issue labeled `scout` with the card fields already filled in. If the repository has a [`vibemarket.json`](#vibemarketjson-for-app-authors), the fields come from it; otherwise the scout builds the name from the repository name and guesses the category from its topics and description.
+For every find the scout opens an issue labeled `scout` with the card fields already filled in. If the repository has a [`appcommons.json`](#appcommonsjson-for-app-authors), the fields come from it; otherwise the scout builds the name from the repository name and guesses the category from its topics and description.
 
 1. **Do nothing.** After `scout.autoApproveDays` days (7) the robot approves the find by itself, if the repository still meets the scout's rules: it adds the app to the main page, comments with a link to its page and closes the issue.
 2. **Or approve it sooner** with the `approved` label, after fixing the fields in the issue description if needed.
@@ -108,13 +108,13 @@ Approved finds have no «Third-party» badge: they passed the scout's rules and 
 
 An approved find is removed with the `blocked` label, and the daily re-check applies to it just like to sandbox apps. You can also add an app by hand: open an issue with the same fields and add the `scout` and `approved` labels.
 
-### vibemarket.json for app authors
+### appcommons.json for app authors
 
-An app's author can describe the app with a `vibemarket.json` file in the root of its repository. The format is open and described by a JSON Schema: [`schema/vibemarket.v1.json`](schema/vibemarket.v1.json), also at https://nickgbar.github.io/VibeMarket/schema/vibemarket.v1.json. Any other catalog can read the same file.
+An app's author can describe the app with a `appcommons.json` file in the root of its repository. The format is open and described by a JSON Schema: [`schema/appcommons.v1.json`](schema/appcommons.v1.json), also at https://nickgbar.github.io/AppCommons/schema/appcommons.v1.json. Any other catalog can read the same file.
 
 ```json
 {
-  "$schema": "https://nickgbar.github.io/VibeMarket/schema/vibemarket.v1.json",
+  "$schema": "https://nickgbar.github.io/AppCommons/schema/appcommons.v1.json",
   "name": "Clip",
   "category": "privacy",
   "platforms": ["macos", "windows", "linux"],
@@ -132,13 +132,13 @@ An app's author can describe the app with a `vibemarket.json` file in the root o
 - `description` is one plain sentence up to 90 characters per language, `about` up to 600. A plain string means English. The site shows `en`, `ru`, `es` and `zh`; other languages are ignored, missing ones are translated by the robot if translation is on.
 - Plain text only: HTML, Markdown and links are rejected.
 
-With the `vibemarket` topic on the repository the scout finds the app by itself (it still needs at least `scout.minStars` stars, a recent release with ready-made files and an open license). The robot re-reads the file once a day for every app in `catalog.json`, finds and sandbox apps alike, so the author updates the card by editing the file. A broken file leaves the card as it was; a deleted file removes the author's texts. The author's texts win over the robot's translation; a hand-written translation in `index.html` and `locales/` wins over both.
+With the `appcommons` topic on the repository the scout finds the app by itself (it still needs at least `scout.minStars` stars, a recent release with ready-made files and an open license). The robot re-reads the file once a day for every app in `catalog.json`, finds and sandbox apps alike, so the author updates the card by editing the file. A broken file leaves the card as it was; a deleted file removes the author's texts. The author's texts win over the robot's translation; a hand-written translation in `index.html` and `locales/` wins over both.
 
 ### Translating finds
 
 A find's description comes from GitHub, usually in English. The robot can translate it into all four site languages right away (`scripts/translate.mjs`): it sends the name and both descriptions to the Claude API and saves the answer to `catalog.json` → `i18n`. The page, the app pages and the MCP servers then show the text in the visitor's language.
 
-Translation is off until you add the repository secret `ANTHROPIC_API_KEY` (**Settings → Secrets and variables → Actions → Secrets**). Without it nothing changes: new finds keep the English text. A key is created in the [Claude Console](https://platform.claude.com/); the API is paid per use, and one find is a single short request. The model is `claude-opus-5-5` by default; a cheaper one can be set in the repository variable `VIBEMARKET_TRANSLATE_MODEL` (for example `claude-haiku-5-5`).
+Translation is off until you add the repository secret `ANTHROPIC_API_KEY` (**Settings → Secrets and variables → Actions → Secrets**). Without it nothing changes: new finds keep the English text. A key is created in the [Claude Console](https://platform.claude.com/); the API is paid per use, and one find is a single short request. The model is `claude-opus-5-5` by default; a cheaper one can be set in the repository variable `APPCOMMONS_TRANSLATE_MODEL` (for example `claude-haiku-5-5`).
 
 The robot translates up to 5 finds per run and retries a failed one after a week. A hand-written translation (`PICK_RU` in `index.html` and `picks` in `locales/*.json`) always wins over the robot's.
 
@@ -152,7 +152,7 @@ To get the site indexed faster, add it to Google Search Console and Yandex Webma
 
 ### Free alternatives to paid apps
 
-People ask search engines and AI assistants things like «a free alternative to Photoshop». Every paid product the catalog replaces (47 so far: Photoshop, Notion, 1Password, Figma, Slack…) gets its own page in every language, for example [`en/alternatives/adobe-photoshop/`](https://nickgbar.github.io/VibeMarket/en/alternatives/adobe-photoshop/): a direct answer with the most popular replacement, a card for each app with direct links to release files, a comparison table and questions and answers with `ItemList` and `FAQPage` markup. The list of all of them is at [`en/alternatives/`](https://nickgbar.github.io/VibeMarket/en/alternatives/), and the market's footer links to it. The pages are static, without the market's script, so search engines and AI assistants see them whole. Each one has an `index.md` next to it, and `llms.txt` lists them. The pages come from the «replaces» lists of the apps, so a new replacement in the catalog gets its page automatically.
+People ask search engines and AI assistants things like «a free alternative to Photoshop». Every paid product the catalog replaces (47 so far: Photoshop, Notion, 1Password, Figma, Slack…) gets its own page in every language, for example [`en/alternatives/adobe-photoshop/`](https://nickgbar.github.io/AppCommons/en/alternatives/adobe-photoshop/): a direct answer with the most popular replacement, a card for each app with direct links to release files, a comparison table and questions and answers with `ItemList` and `FAQPage` markup. The list of all of them is at [`en/alternatives/`](https://nickgbar.github.io/AppCommons/en/alternatives/), and the market's footer links to it. The pages are static, without the market's script, so search engines and AI assistants see them whole. Each one has an `index.md` next to it, and `llms.txt` lists them. The pages come from the «replaces» lists of the apps, so a new replacement in the catalog gets its page automatically.
 
 ### IndexNow: Bing and Yandex find out right away
 
@@ -162,21 +162,21 @@ To get the whole site into Bing, add it in [Bing Webmaster Tools](https://www.bi
 
 ## For AI agents (MCP)
 
-VibeMarket has its own MCP server, `scripts/mcp.mjs`. An AI agent such as Claude Code, Claude Desktop or Cursor can use it to search the catalog, find free replacements for paid products and download the right installer for the computer it runs on.
+AppCommons has its own MCP server, `scripts/mcp.mjs`. An AI agent such as Claude Code, Claude Desktop or Cursor can use it to search the catalog, find free replacements for paid products and download the right installer for the computer it runs on.
 
 Claude Code:
 
 ```
-claude mcp add vibemarket -- npx -y vibemarket-mcp
+claude mcp add appcommons -- npx -y appcommons-mcp
 ```
 
 Claude Desktop, Cursor and other clients, in the `mcpServers` section of their settings:
 
 ```json
-{ "mcpServers": { "vibemarket": { "command": "npx", "args": ["-y", "vibemarket-mcp"] } } }
+{ "mcpServers": { "appcommons": { "command": "npx", "args": ["-y", "appcommons-mcp"] } } }
 ```
 
-The server is published on npm as [`vibemarket-mcp`](https://www.npmjs.com/package/vibemarket-mcp) and in the official [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.NickGBar/vibemarket`, so MCP clients with a server search can find it there. `server.json` holds the registry entry; its version must match `package.json` and the server, and `npm test` checks that.
+The server is published on npm as [`appcommons-mcp`](https://www.npmjs.com/package/appcommons-mcp) and in the official [MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.NickGBar/appcommons`, so MCP clients with a server search can find it there. `server.json` holds the registry entry; its version must match `package.json` and the server, and `npm test` checks that.
 
 | Tool | What it does |
 |---|---|
@@ -191,11 +191,11 @@ The server runs on your computer, has no dependencies and needs Node.js 22.9 or 
 
 ### Remote server: ChatGPT, claude.ai and other web clients
 
-Clients that can't start programs on your computer connect to MCP servers by URL. For them the same server runs on Cloudflare Workers: `worker/index.mjs`, built from the same code as the local one (`scripts/mcp-core.mjs`). Address: `https://vibemarket-mcp.nickgbar.workers.dev/mcp`, Streamable HTTP, no sign-in.
+Clients that can't start programs on your computer connect to MCP servers by URL. For them the same server runs on Cloudflare Workers: `worker/index.mjs`, built from the same code as the local one (`scripts/mcp-core.mjs`). Address: `https://appcommons-mcp.nickgbar.workers.dev/mcp`, Streamable HTTP, no sign-in.
 
 - **claude.ai**: Settings → Connectors → Add custom connector, paste the address.
 - **ChatGPT**: turn on Developer mode in the settings, add a connector with the address and no authentication.
-- **Claude Code** without Node.js: `claude mcp add --transport http vibemarket https://vibemarket-mcp.nickgbar.workers.dev/mcp`.
+- **Claude Code** without Node.js: `claude mcp add --transport http appcommons https://appcommons-mcp.nickgbar.workers.dev/mcp`.
 
 It has the same tools except `download_app`: a remote server can't save files on your computer, so `get_download_links` gives direct links to the app's GitHub releases with sizes, SHA-256 and install hints instead. `search` and `fetch` return the catalog in the format ChatGPT search expects. The server only reads the public `apps.json`: no keys, accounts or storage. The free Cloudflare plan allows 100,000 requests a day.
 
@@ -212,8 +212,8 @@ npm run worker:deploy
 
 Agents that only read the web get machine-friendly versions of the site, generated by `scripts/build-site.mjs`:
 
-- [`llms.txt`](https://nickgbar.github.io/VibeMarket/llms.txt) (the [llmstxt.org](https://llmstxt.org) format): what the market is, how to help a user get an app, and every app by collection and category.
-- `index.md` next to every app page, for example [`/en/app/localsend/index.md`](https://nickgbar.github.io/VibeMarket/en/app/localsend/index.md): description, what it replaces, and the latest release files with direct links, sizes and SHA-256.
+- [`llms.txt`](https://nickgbar.github.io/AppCommons/llms.txt) (the [llmstxt.org](https://llmstxt.org) format): what the market is, how to help a user get an app, and every app by collection and category.
+- `index.md` next to every app page, for example [`/en/app/localsend/index.md`](https://nickgbar.github.io/AppCommons/en/app/localsend/index.md): description, what it replaces, and the latest release files with direct links, sizes and SHA-256.
 - Every page links to `apps.json` and to its Markdown version with `<link rel="alternate">`.
 
 ### Apps that work with AI agents
@@ -265,13 +265,13 @@ One-time setup:
 
 1. Push the code to the repository's `main` branch.
 2. Open **Settings → Pages** in the repository and set **Source** to **GitHub Actions**.
-3. Open **Actions → Робот VibeMarket → Run workflow**, or wait for the next scheduled run.
+3. Open **Actions → Робот AppCommons → Run workflow**, or wait for the next scheduled run.
 
 The robot runs every hour, on every Issues event, on every push to `main`, and manually. Runs are queued one at a time. If a run drops out of the queue, the next scheduled run catches up: the robot re-reads all open submissions every time.
 
 GitHub disables schedules in public repositories after 60 days without activity. The robot commits `catalog.json` whenever star counts change, so a live catalog always has activity.
 
-The scout runs on Mondays and manually: **Actions → Разведчик VibeMarket → Run workflow**.
+The scout runs on Mondays and manually: **Actions → Разведчик AppCommons → Run workflow**.
 
 ### Robot security
 
@@ -336,6 +336,6 @@ How the server works:
 
 ## License
 
-VibeMarket's code and texts are released under the [MIT License](LICENSE). Apps in the catalog and the sandbox belong to their authors and are distributed under their own licenses, which are shown on their cards.
+AppCommons's code and texts are released under the [MIT License](LICENSE). Apps in the catalog and the sandbox belong to their authors and are distributed under their own licenses, which are shown on their cards.
 
-**Disclaimer.** Every app in the catalog, the collections and the sandbox is third-party software made and released by its own authors, not by VibeMarket. VibeMarket, its site, `catalog.json` and `apps.json`, both MCP servers (the npm package and the remote server) and all information and download links they provide are provided “AS IS”, without warranty of any kind, express or implied. VibeMarket and its contributors are not responsible for the security, operation or content of third-party software, or for any damage caused by installing or using it. Check the source code, the author and the license before installing.
+**Disclaimer.** Every app in the catalog, the collections and the sandbox is third-party software made and released by its own authors, not by AppCommons. AppCommons, its site, `catalog.json` and `apps.json`, both MCP servers (the npm package and the remote server) and all information and download links they provide are provided “AS IS”, without warranty of any kind, express or implied. AppCommons and its contributors are not responsible for the security, operation or content of third-party software, or for any damage caused by installing or using it. Check the source code, the author and the license before installing.

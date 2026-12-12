@@ -61,7 +61,7 @@ check('пустой about допустим', validTranslation(broken('es', 'abou
 check('без ANTHROPIC_API_KEY переводчика нет', (await createTranslator({})) === null);
 
 // Сборка: перевод робота из catalog.json → i18n попадает на страницы, ручной перевод важнее
-const TMP = mkdtempSync(join(tmpdir(), 'vibemarket-translate-'));
+const TMP = mkdtempSync(join(tmpdir(), 'appcommons-translate-'));
 try {
   for (const file of ['index.html', 'locales', 'scripts', 'rules.json', 'server.json', 'package.json']) cpSync(join(REPO, file), join(TMP, file), { recursive: true });
   const catalog = JSON.parse(readFileSync(join(REPO, 'catalog.json'), 'utf8'));
@@ -74,14 +74,14 @@ try {
       addedAt: '2026-12-01T00:00:00Z', checkedAt: '2026-12-01T00:00:00Z', authorText: { ru: { desc: 'ТЕКСТ АВТОРА.', about: '' } }, i18n: { ru: { desc: 'ПЕРЕВОД РОБОТА.', about: '' }, es: { desc: 'Traducción del robot.', about: '' } } },
   ];
   writeFileSync(join(TMP, 'catalog.json'), JSON.stringify(catalog));
-  execFileSync('node', [join(TMP, 'scripts/build-site.mjs'), join(TMP, '_site')], { env: { ...process.env, SITE_URL: 'https://example.github.io/VibeMarket/' }, stdio: 'ignore' });
+  execFileSync('node', [join(TMP, 'scripts/build-site.mjs'), join(TMP, '_site')], { env: { ...process.env, SITE_URL: 'https://example.github.io/AppCommons/' }, stdio: 'ignore' });
   const page = lang => readFileSync(join(TMP, `_site/${lang}/app/notes-test/index.html`), 'utf8');
   check('страница находки: русский перевод робота', page('ru').includes(good.ru.desc) && page('ru').includes(good.ru.about));
   check('страница находки: китайский и испанский', page('zh').includes(good.zh.desc) && page('es').includes(good.es.about));
   check('страница находки: перевод экранирован', page('en').includes('Markdown &lt;b&gt;notes&lt;/b&gt;') && !page('en').includes('<b>notes</b>'));
   check('пустой about перевода — берётся about из GitHub', page('en').includes('>src<'));
   const clipPage = l => readFileSync(join(TMP, `_site/${l}/app/clip-test/index.html`), 'utf8');
-  check('текст автора из vibemarket.json важнее перевода робота', clipPage('ru').includes('ТЕКСТ АВТОРА.') && !clipPage('ru').includes('ПЕРЕВОД РОБОТА.'));
+  check('текст автора из appcommons.json важнее перевода робота', clipPage('ru').includes('ТЕКСТ АВТОРА.') && !clipPage('ru').includes('ПЕРЕВОД РОБОТА.'));
   check('язык без текста автора берёт перевод робота', clipPage('es').includes('Traducción del robot.'));
   const manualPage = readFileSync(join(TMP, `_site/ru/app/${manual.id}/index.html`), 'utf8');
   check('ручной перевод (PICK_RU) важнее перевода робота', !manualPage.includes('НЕ ДОЛЖНО ПОПАСТЬ'));

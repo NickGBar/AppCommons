@@ -3,7 +3,7 @@
 // на ru, en, es и zh. Без секрета ANTHROPIC_API_KEY или без пакета @anthropic-ai/sdk перевод выключен,
 // и на сайте остаётся текст из catalog.json, как раньше.
 //   ANTHROPIC_API_KEY             ключ Claude API (секрет репозитория)
-//   VIBEMARKET_TRANSLATE_MODEL    модель, по умолчанию claude-opus-5-5
+//   APPCOMMONS_TRANSLATE_MODEL    модель, по умолчанию claude-opus-5-5
 
 export const LANGS = ['ru', 'en', 'es', 'zh'];
 export const DEFAULT_MODEL = 'claude-opus-5-5';
@@ -11,7 +11,7 @@ export const LIMITS = { desc: 120, about: 800 };
 
 const oneLine = text => String(text ?? '').replace(/\s+/g, ' ').trim();
 
-const SYSTEM = `You translate short app store listings for VibeMarket, a free catalog of open-source apps.
+const SYSTEM = `You translate short app store listings for AppCommons, a free catalog of open-source apps.
 You get a JSON object with the app name, a one-line description (desc) and a longer description (about), usually in English.
 Write both texts in four languages: Russian (ru), English (en), Spanish (es) and Simplified Chinese (zh).
 
@@ -82,6 +82,6 @@ export async function createTranslator(env = process.env) {
     return null;
   }
   const client = new Anthropic();
-  const model = env.VIBEMARKET_TRANSLATE_MODEL || DEFAULT_MODEL;
+  const model = env.APPCOMMONS_TRANSLATE_MODEL || DEFAULT_MODEL;
   return pick => translatePick(client, pick, model);
 }

@@ -16,7 +16,7 @@ export async function gh(path, { method = 'GET', body, allow = [] } = {}) {
     headers: {
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
-      'User-Agent': 'vibemarket-robot',
+      'User-Agent': 'appcommons-robot',
       ...(TOKEN && { Authorization: `Bearer ${TOKEN}` }),
       ...(body && { 'Content-Type': 'application/json' }),
     },
