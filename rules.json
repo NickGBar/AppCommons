@@ -50,7 +50,9 @@
     "minStars": 1000,
     "releaseWithinDays": 365,
     "checkLimit": 40,
+    "autoApproveDays": 7,
     "topics": [
+      "vibemarket",
       "desktop-app",
       "electron-app",
       "tauri-app",

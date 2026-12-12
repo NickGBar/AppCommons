@@ -1,8 +1,10 @@
 // Робот-разведчик VibeMarket. Раз в неделю ищет на GitHub бесплатные приложения с открытым кодом,
 // которых ещё нет в каталоге, и заводит на каждое задачу с меткой scout. В задаче уже заполнены поля
 // карточки: название, категория, описание, платформы. Мейнтейнер проверяет их, правит прямо в описании задачи
-// и ставит метку approved, после чего робот (scripts/robot.mjs) добавляет приложение в каталог.
+// и ставит метку approved, после чего робот (scripts/robot.mjs) добавляет приложение в каталог. Если мейнтейнер
+// ничего не сделал за rules.json → scout.autoApproveDays дней, робот одобряет находку сам.
 // Задача, закрытая без approved, значит «не подходит»: разведчик больше это приложение не предложит.
+// Если в репозитории есть vibemarket.json (scripts/manifest.mjs), поля карточки берутся из него, а не угадываются.
 //
 // Что ищем (rules.json → scout): репозитории с темами из списка, не меньше minStars звёзд, с релизом
 // не старше releaseWithinDays дней и с открытой лицензией из rules.json → repo.licenses. У приложения должны быть
@@ -16,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { fetchReleases, pickDownloads, releaseOrder } from './downloads.mjs';
 import { FORM_LABELS } from './robot-i18n.mjs';
 import { gh, ghAll, hasToken, requestCount } from './github.mjs';
+import { MANIFEST_FILE, fetchManifest } from './manifest.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const HOME = process.env.GITHUB_REPOSITORY || 'NickGBar/VibeMarket';
@@ -43,6 +46,7 @@ const CAT_HINTS = {
 const CAT_GLYPH = { dev: 'code', design: 'brush', work: 'note', media: 'play', privacy: 'shield', ai: 'sparkle', games: 'gamepad' };
 const COLORS = ['blue', 'purple', 'pink', 'orange', 'yellow', 'green', 'teal']; // id из PALETTE, без графитового
 const OS_LABEL = { mac: 'macOS', win: 'Windows', linux: 'Linux', android: 'Android' };
+const OS_CODE_LABEL = { m: 'macOS', w: 'Windows', l: 'Linux', a: 'Android', i: 'iOS', b: 'Web' };
 // Не приложения: списки, шаблоны, библиотеки и фреймворки
 const NOT_APP = /\b(awesome|boilerplate|template|starter|sdk|library|framework|bindings?|plugin for)\b/i;
 
@@ -126,23 +130,32 @@ async function withFiles(repos) {
     if (!latest || (NOW - new Date(latest.publishedAt)) / DAY > scout.releaseWithinDays) continue;
     const files = pickDownloads(rel);
     if (!Object.keys(files).length) continue;
-    out.push({ repo, latest, files });
+    // Карточка автора, если он её положил. Испорченный файл не мешает: поля угадываются как обычно.
+    const own = await fetchManifest(gh, repo.full_name);
+    if (own?.problems.length) console.warn(`${repo.full_name}: ${MANIFEST_FILE}: ${own.problems.join('; ')}`);
+    out.push({ repo, latest, files, manifest: own?.manifest });
     if (out.length >= scout.perRun) break;
   }
   return out;
 }
 
-function issueFor({ repo, latest, files }) {
+function issueFor({ repo, latest, files, manifest }) {
   const L = FORM_LABELS.ru;
-  const cat = guessCategory(repo);
-  const name = prettyName(repo.name);
-  const platforms = Object.keys(OS_LABEL).filter(os => files[os]).map(os => OS_LABEL[os]);
+  // Карточка автора важнее догадок разведчика
+  const own = manifest || {};
+  const text = own.authorText?.en || Object.values(own.authorText || {})[0];
+  const cat = own.category || guessCategory(repo);
+  const name = own.name ? oneLine(own.name, 40) : prettyName(repo.name);
+  const platforms = own.os ? [...own.os].map(code => OS_CODE_LABEL[code]) : Object.keys(OS_LABEL).filter(os => files[os]).map(os => OS_LABEL[os]);
   const fileList = Object.keys(OS_LABEL).filter(os => files[os]).map(os => `${OS_LABEL[os]}: \`${files[os].files[0].name}\``).join('<br>');
   const field = (label, value) => `### ${label}\n\n${value}`;
   const body = [
     'Разведчик нашёл приложение, которое подходит под правила каталога.',
     '',
-    'Проверьте поля ниже и поправьте их прямо в описании задачи: название разведчик собирает из имени репозитория, а категорию угадывает по темам и описанию. Чтобы добавить приложение на главную, поставьте метку `approved`. Если не подходит, просто закройте задачу: разведчик больше его не предложит.',
+    manifest
+      ? `Поля ниже взяты из \`${MANIFEST_FILE}\` в репозитории: их заполнил автор. Чтобы добавить приложение на главную, поставьте метку \`approved\`. Если не подходит, просто закройте задачу: разведчик больше его не предложит.`
+      : 'Проверьте поля ниже и поправьте их прямо в описании задачи: название разведчик собирает из имени репозитория, а категорию угадывает по темам и описанию. Чтобы добавить приложение на главную, поставьте метку `approved`. Если не подходит, просто закройте задачу: разведчик больше его не предложит.',
+    scout.autoApproveDays ? `Если ничего не делать, через ${scout.autoApproveDays} дн. робот одобрит находку сам, при условии что репозиторий всё ещё подходит под правила. Чтобы этого не случилось, закройте задачу или поставьте метку \`blocked\`.` : '',
     '',
     '| | |',
     '|---|---|',
@@ -152,13 +165,15 @@ function issueFor({ repo, latest, files }) {
     `| Последний релиз | [${latest.tagName}](${latest.url}), ${fmtDate(latest.publishedAt)} |`,
     `| Файлы для «Скачать» | ${fileList} |`,
     repo.topics?.length ? `| Темы | ${repo.topics.slice(0, 12).join(', ')} |` : '',
+    own.authorText ? `| ${MANIFEST_FILE} | описания автора: ${Object.keys(own.authorText).join(', ')} |` : '',
     /^https?:\/\/[^\s|<>]+$/.test(repo.homepage || '') ? `| Сайт | ${repo.homepage} |` : '',
     '',
     field(L.repo, repo.full_name),
     field(L.name, name),
     field(L.category, cat),
-    field(L.desc, oneLine(repo.description, 90)),
-    field(L.about, oneLine(repo.description, 600)),
+    // Тексты автора проходят ту же чистку, что и описание репозитория: без упоминаний и меток
+    field(L.desc, oneLine(text?.desc || repo.description, 90)),
+    field(L.about, oneLine(text?.about || text?.desc || repo.description, 600)),
     field(L.platforms, platforms.join(', ')),
     field(L.glyph, CAT_GLYPH[cat]),
     field(L.color, colorFor(repo.full_name)),

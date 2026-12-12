@@ -54,7 +54,12 @@ const state = {
     'li/game': { created_at: ago(300), topics: ['vibemarket'], license: { spdx_id: 'GPL-3.0' }, release: true, stargazers_count: 5 },
     'ollama/ollama': { created_at: ago(900), topics: [], license: { spdx_id: 'MIT' }, release: true, stargazers_count: 184000 },
     'neo/notes': { created_at: ago(700), topics: ['desktop-app', 'note-taking'], license: { spdx_id: 'MIT' }, release: true, stargazers_count: 5000 },
+    'dev/clip': { created_at: ago(500), topics: ['vibemarket', 'clipboard'], license: { spdx_id: 'MIT' }, release: true, stargazers_count: 2000 },
   },
+  // vibemarket.json в репозиториях приложений: строка, как она лежит в файле
+  manifests: {},
+  // Часы для задач, которые заводят робот и разведчик: created_at новой задачи
+  now: null,
   // Поиск разведчика: подходит только neo/notes, остальные отсеиваются по разным причинам
   search: [
     { full_name: 'neo/notes', name: 'notes', description: 'Fast local-first notes app with markdown and sync', stargazers_count: 5000, license: { spdx_id: 'MIT' }, topics: ['desktop-app', 'note-taking'] },
@@ -82,6 +87,7 @@ const state = {
     // Размеры по порядку: 1, 2, 3 МБ. 32-битный установщик меньше x64, общий для всех процессоров — того же размера
     'notepad-plus-plus/notepad-plus-plus': [rel(44, 'v8', true, ['npp.8.Installer.exe', 'npp.8.Installer.x64.exe', 'npp.8.Installer.arm64.exe'])],
     'neo/notes': [rel(31, 'v2', true, ['Notes-2.dmg', 'Notes-Setup-2.exe', 'notes-2.AppImage', 'checksums.txt'])],
+    'dev/clip': [rel(34, 'v1.4', true, ['Clip-1.4.dmg'], new Date(T0 + 17 * DAY).toISOString())],
     'old/editor': [rel(32, 'v1', true, ['Editor-1.dmg'], ago(800))],
     'src/only': [rel(33, 'v3', true, [])],
     'mullvad/mullvadvpn-app': [
@@ -118,6 +124,9 @@ createServer(async (req, res) => {
   if (req.method === 'POST' && p === '/__issue') { const b = await readBody(req); state.issues.push(issue(b.number, b.login, b.title, b.body ?? (b.kind === 'report' ? report(b.repo) : form(b.form)), b.labels || [])); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__label') { const b = await readBody(req); findIssue(b.issue).labels.push({ name: b.name }); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__edit') { const b = await readBody(req); findIssue(b.issue).body = form(b.form); return json(res, 200, {}); }
+  if (req.method === 'POST' && p === '/__now') { state.now = (await readBody(req)).at; return json(res, 200, {}); }
+  if (req.method === 'POST' && p === '/__search') { state.search.push((await readBody(req)).repo); return json(res, 200, {}); }
+  if (req.method === 'POST' && p === '/__manifest') { const b = await readBody(req); if (b.text === null) delete state.manifests[b.repo]; else state.manifests[b.repo] = b.text; return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__repo') { const b = await readBody(req); Object.assign(state.repos[b.repo], b.patch); return json(res, 200, {}); }
   log.push(`${req.method} ${p}${url.search}`);
   // --- метки ---
@@ -136,7 +145,7 @@ createServer(async (req, res) => {
   if (p === `/repos/${HOME}/issues` && req.method === 'POST') {
     const b = await readBody(req);
     const number = Math.max(0, ...state.issues.map(i => i.number)) + 1;
-    state.issues.push(issue(number, BOT, b.title, b.body, b.labels || []));
+    state.issues.push({ ...issue(number, BOT, b.title, b.body, b.labels || []), ...(state.now && { created_at: state.now }) });
     return json(res, 201, { number });
   }
   if (p === `/repos/${HOME}/issues` && req.method === 'GET') {
@@ -169,6 +178,11 @@ createServer(async (req, res) => {
   if ((r = m(/^\/users\/([^/]+)$/))) {
     const login = decodeURIComponent(r[1]);
     return state.users[login] ? json(res, 200, { login, type: 'User', created_at: state.users[login] }) : json(res, 404, { message: 'Not Found' });
+  }
+  if ((r = m(/^\/repos\/([^/]+\/[^/]+)\/contents\/vibemarket\.json$/))) {
+    const text = state.manifests[r[1]];
+    if (text === undefined) return json(res, 404, { message: 'Not Found' });
+    return json(res, 200, { type: 'file', name: 'vibemarket.json', size: Buffer.byteLength(text), encoding: 'base64', content: Buffer.from(text).toString('base64') });
   }
   if ((r = m(/^\/repos\/([^/]+\/[^/]+)\/releases\/latest$/))) {
     return state.repos[r[1]]?.release ? json(res, 200, { tag_name: 'v1' }) : json(res, 404, { message: 'Not Found' });

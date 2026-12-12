@@ -70,6 +70,8 @@ try {
     { ...manual, i18n: { ru: { desc: 'НЕ ДОЛЖНО ПОПАСТЬ.', about: '' } } },
     { id: 'notes-test', name: 'Notes', cat: 'work', repo: 'neo/notes', lic: 'MIT', stars: 10, glyph: 'blocks', c: 'ff0000', desc: pick.desc, about: 'src', os: 'mwl', issue: 1,
       addedAt: '2026-12-01T00:00:00Z', checkedAt: '2026-12-01T00:00:00Z', i18n: { ...good, en: { desc: 'Markdown <b>notes</b> without a cloud.', about: '' } } },
+    { id: 'clip-test', name: 'Clip', cat: 'work', repo: 'dev/clip', lic: 'MIT', stars: 10, glyph: 'blocks', c: '00ff00', desc: 'clip src', about: '', os: 'm', issue: 2,
+      addedAt: '2026-12-01T00:00:00Z', checkedAt: '2026-12-01T00:00:00Z', authorText: { ru: { desc: 'ТЕКСТ АВТОРА.', about: '' } }, i18n: { ru: { desc: 'ПЕРЕВОД РОБОТА.', about: '' }, es: { desc: 'Traducción del robot.', about: '' } } },
   ];
   writeFileSync(join(TMP, 'catalog.json'), JSON.stringify(catalog));
   execFileSync('node', [join(TMP, 'scripts/build-site.mjs'), join(TMP, '_site')], { env: { ...process.env, SITE_URL: 'https://example.github.io/VibeMarket/' }, stdio: 'ignore' });
@@ -78,6 +80,9 @@ try {
   check('страница находки: китайский и испанский', page('zh').includes(good.zh.desc) && page('es').includes(good.es.about));
   check('страница находки: перевод экранирован', page('en').includes('Markdown &lt;b&gt;notes&lt;/b&gt;') && !page('en').includes('<b>notes</b>'));
   check('пустой about перевода — берётся about из GitHub', page('en').includes('>src<'));
+  const clipPage = l => readFileSync(join(TMP, `_site/${l}/app/clip-test/index.html`), 'utf8');
+  check('текст автора из vibemarket.json важнее перевода робота', clipPage('ru').includes('ТЕКСТ АВТОРА.') && !clipPage('ru').includes('ПЕРЕВОД РОБОТА.'));
+  check('язык без текста автора берёт перевод робота', clipPage('es').includes('Traducción del robot.'));
   const manualPage = readFileSync(join(TMP, `_site/ru/app/${manual.id}/index.html`), 'utf8');
   check('ручной перевод (PICK_RU) важнее перевода робота', !manualPage.includes('НЕ ДОЛЖНО ПОПАСТЬ'));
 } finally {

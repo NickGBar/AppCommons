@@ -55,6 +55,7 @@ const MESSAGES = {
     removed: ({ reasons }) => `Приложение снято с публикации: ${reasons}`,
     picked: ({ url }) => `✅ **Добавлено в каталог.** Страница приложения: ${url}\n\nЧтобы снять его, поставьте на эту задачу метку \`blocked\`.`,
     pickInvalid: () => '**Не получилось добавить.** Поправьте поля в описании задачи и поставьте метку `approved` ещё раз:',
+    autoApproved: ({ days }) => `🤖 **Одобрено автоматически.** За ${days} дн. находку никто не снял, а репозиторий по-прежнему подходит под правила разведчика.`,
   },
   en: {
     repoFormat: () => 'Enter the repository as owner/name, for example octocat/my-app.',
@@ -94,6 +95,7 @@ const MESSAGES = {
     removed: ({ reasons }) => `The app was unpublished: ${reasons}`,
     picked: ({ url }) => `✅ **Added to the catalog.** App page: ${url}\n\nTo remove it, add the \`blocked\` label to this issue.`,
     pickInvalid: () => '**Could not add the app.** Fix the fields in the issue description and add the `approved` label again:',
+    autoApproved: ({ days }) => `🤖 **Approved automatically.** Nobody removed this find in ${days} days, and the repository still meets the scout's rules.`,
   },
   es: {
     repoFormat: () => 'Indica el repositorio como propietario/nombre, por ejemplo octocat/my-app.',

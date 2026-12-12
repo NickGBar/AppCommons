@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nickgbar.github.io/VibeMarket/schema/vibemarket.v1.json",
+  "title": "vibemarket.json",
+  "description": "An app card that the app's author keeps in the root of its GitHub repository. VibeMarket and any other catalog can read it to list the app with the author's own name, category, platforms and descriptions in several languages. Every field is optional.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Link to this schema, so editors can check the file."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 40,
+      "description": "The app's name as users see it."
+    },
+    "category": {
+      "enum": [
+        "dev",
+        "design",
+        "work",
+        "media",
+        "privacy",
+        "ai",
+        "games"
+      ],
+      "description": "dev: developer tools; design: graphics, photo, 3D; work: notes, office, productivity; media: video, audio, reading; privacy: security, passwords, sync, messaging; ai: AI and machine learning; games: games and emulators."
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "macos",
+          "windows",
+          "linux",
+          "android",
+          "ios",
+          "web"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Where the app runs."
+    },
+    "description": {
+      "$ref": "#/$defs/shortTexts",
+      "description": "One plain sentence about what the app does, up to 90 characters per language. A plain string means English.",
+      "examples": [
+        {
+          "en": "Markdown notes that stay on your disk.",
+          "ru": "Заметки в Markdown, которые хранятся на вашем диске."
+        }
+      ]
+    },
+    "about": {
+      "$ref": "#/$defs/texts",
+      "description": "Two or three plain sentences, up to 600 characters per language. Used only for languages that also have a description."
+    }
+  },
+  "$defs": {
+    "shortTexts": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 90
+        },
+        {
+          "type": "object",
+          "description": "Text per language. VibeMarket shows en, ru, es and zh; other languages are ignored. Missing languages are translated automatically when possible.",
+          "propertyNames": {
+            "pattern": "^[a-z]{2}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 90
+          }
+        }
+      ]
+    },
+    "texts": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        {
+          "type": "object",
+          "description": "Text per language. VibeMarket shows en, ru, es and zh; other languages are ignored. Missing languages are translated automatically when possible.",
+          "propertyNames": {
+            "pattern": "^[a-z]{2}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          }
+        }
+      ]
+    }
+  }
+}

@@ -27,6 +27,8 @@ The market runs without a server and without day-to-day moderators. The site is 
 | `scripts/build-site.mjs` | Builds the site for GitHub Pages: a page for every app in four languages and `sitemap.xml` |
 | `scripts/github.mjs` | GitHub API requests shared by the robot and the scout |
 | `scripts/translate.mjs` | Translation of new finds into the site languages through the Claude API |
+| `scripts/manifest.mjs` | Reading and checking `vibemarket.json` from app repositories |
+| `schema/vibemarket.v1.json` | JSON Schema of the `vibemarket.json` format |
 | `scripts/mcp.mjs` | MCP server for AI agents, see below |
 | `scripts/check-locales.mjs` | Checks translations against the Russian source |
 | `.github/workflows/robot.yml` | Runs the robot and publishes the site |
@@ -63,10 +65,11 @@ All numbers come from `rules.json`.
 | `promotion.minDays`, `promotion.minStars` | When to move an app to the main page | 90 days, 500 stars |
 | `reports.toHide` | Reports from different accounts that hide an app | 3 |
 | `limits.candidatesPerAuthor` | Submissions one author can have in voting at the same time | 3 |
-| `scout.topics` | GitHub topics the scout searches | `desktop-app`, `electron-app`, `tauri-app` and others |
+| `scout.topics` | GitHub topics the scout searches | `vibemarket`, `desktop-app`, `electron-app`, `tauri-app` and others |
 | `scout.minStars` | Minimum stars for a find | 1000 |
 | `scout.releaseWithinDays` | The latest release must be no older than this, days | 365 |
 | `scout.perRun` | Finds per run | 5 |
+| `scout.autoApproveDays` | Days after which the robot approves a find by itself if nobody closed or blocked it; 0 turns this off | 7 |
 | `scout.skip` | Repositories the scout never suggests | none |
 
 Votes from the submission author, from accounts younger than the threshold, votes cast before voting started, and a 👍 together with a 👎 from the same person don't count. If the author changes the repository in the submission, voting starts over.
@@ -95,13 +98,41 @@ Once a week the scout (`scripts/scout.mjs`) searches GitHub for free open-source
 - have a release no older than `scout.releaseWithinDays` days;
 - have ready-made files for the Get button, found by the same release sorting the button uses.
 
-For every find the scout opens an issue labeled `scout` with the card fields already filled in. It builds the name from the repository name and guesses the category from its topics and description.
+For every find the scout opens an issue labeled `scout` with the card fields already filled in. If the repository has a [`vibemarket.json`](#vibemarketjson-for-app-authors), the fields come from it; otherwise the scout builds the name from the repository name and guesses the category from its topics and description.
 
-1. **Check the fields.** Edit them right in the issue description if needed.
-2. **Add the `approved` label.** On its next run the robot adds the app to its category on the main page, comments with a link to its page and closes the issue. Approved finds have no «Third-party» badge: the maintainer picked them.
-3. **Or close the issue** if the app doesn't fit. The scout won't suggest it again.
+1. **Do nothing.** After `scout.autoApproveDays` days (7) the robot approves the find by itself, if the repository still meets the scout's rules: it adds the app to the main page, comments with a link to its page and closes the issue.
+2. **Or approve it sooner** with the `approved` label, after fixing the fields in the issue description if needed.
+3. **Or close the issue**, or add the `blocked` label, if the app doesn't fit. The scout won't suggest it again.
+
+Approved finds have no «Third-party» badge: they passed the scout's rules and the maintainer could veto them. If the fields of a find don't pass the check, the robot adds the `invalid` label and stops trying until the maintainer fixes them and adds `approved`. Only issues the scout opened itself are approved automatically.
 
 An approved find is removed with the `blocked` label, and the daily re-check applies to it just like to sandbox apps. You can also add an app by hand: open an issue with the same fields and add the `scout` and `approved` labels.
+
+### vibemarket.json for app authors
+
+An app's author can describe the app with a `vibemarket.json` file in the root of its repository. The format is open and described by a JSON Schema: [`schema/vibemarket.v1.json`](schema/vibemarket.v1.json), also at https://nickgbar.github.io/VibeMarket/schema/vibemarket.v1.json. Any other catalog can read the same file.
+
+```json
+{
+  "$schema": "https://nickgbar.github.io/VibeMarket/schema/vibemarket.v1.json",
+  "name": "Clip",
+  "category": "privacy",
+  "platforms": ["macos", "windows", "linux"],
+  "description": {
+    "en": "Clipboard history that stays on your computer.",
+    "ru": "История буфера обмена, которая остаётся на вашем компьютере."
+  },
+  "about": {
+    "en": "Clip keeps a searchable history of everything you copy. Nothing leaves the computer."
+  }
+}
+```
+
+- Every field is optional. `category` is one of `dev`, `design`, `work`, `media`, `privacy`, `ai`, `games`; `platforms` takes `macos`, `windows`, `linux`, `android`, `ios`, `web`.
+- `description` is one plain sentence up to 90 characters per language, `about` up to 600. A plain string means English. The site shows `en`, `ru`, `es` and `zh`; other languages are ignored, missing ones are translated by the robot if translation is on.
+- Plain text only: HTML, Markdown and links are rejected.
+
+With the `vibemarket` topic on the repository the scout finds the app by itself (it still needs at least `scout.minStars` stars, a recent release with ready-made files and an open license). The robot re-reads the file once a day for every app in `catalog.json`, finds and sandbox apps alike, so the author updates the card by editing the file. A broken file leaves the card as it was; a deleted file removes the author's texts. The author's texts win over the robot's translation; a hand-written translation in `index.html` and `locales/` wins over both.
 
 ### Translating finds
 

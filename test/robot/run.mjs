@@ -177,6 +177,7 @@ const pub = c.sandbox.find(a => a.repo === 'kim/notes-app');
 check('#11 опубликована, итог на английском', pub?.lang === 'en' && pub.os === 'mb' && robotText(s, 11).includes('Published in the sandbox'), JSON.stringify(pub) + robotText(s, 11).slice(0, 80));
 
 console.log('== Проход 10: разведчик ищет новые приложения');
+await post('/__now', { at: at(17 * 24) });
 scoutRun(at(17 * 24));
 s = await state();
 const found = s.issues.filter(i => i.labels.some(l => l.name === 'scout'));
@@ -231,6 +232,52 @@ check('#50 стала кандидатом, автор получил уведо
 tick(at(17 * 24 + 9));
 s = await state();
 check('уведомление не повторяется', (s.comments[50] || []).length === 2);
+
+console.log('== Проход 14: автор кладёт vibemarket.json, разведчик находит, робот одобряет сам');
+const clipCard = {
+  $schema: 'https://nickgbar.github.io/VibeMarket/schema/vibemarket.v1.json',
+  name: 'Clip', category: 'privacy', platforms: ['macos', 'web'],
+  description: { en: 'Clipboard history that stays on your Mac.', ru: 'История буфера обмена, которая остаётся на вашем Mac.', de: 'Wird ignoriert.' },
+  about: { en: 'Clip keeps a searchable history of everything you copy. Nothing leaves the computer.', ru: 'Clip хранит историю всего, что вы копируете, с поиском. Ничего не уходит с компьютера.' },
+};
+await post('/__manifest', { repo: 'dev/clip', text: JSON.stringify(clipCard) });
+await post('/__search', { repo: { full_name: 'dev/clip', name: 'clip', description: 'clipboard manager', stargazers_count: 2000, license: { spdx_id: 'MIT' }, topics: ['vibemarket', 'clipboard'] } });
+await post('/__now', { at: at(18 * 24) });
+scoutRun(at(18 * 24));
+s = await state();
+const clip = s.issues.find(i => i.title.includes('dev/clip'));
+check('разведчик нашёл приложение по теме vibemarket', clip?.title === 'Находка: Clip (dev/clip)', s.issues.map(i => i.title).slice(-2).join(' | '));
+check('поля находки из vibemarket.json, а не угаданы', clip && ['### Название\n\nClip', '### Категория\n\nprivacy', '### Платформы\n\nmacOS, Web', '### Коротко о приложении\n\nClipboard history that stays on your Mac.', 'vibemarket.json', 'через 7 дн.'].every(t => clip.body.includes(t)), clip?.body);
+tick(at(18 * 24 + 2));
+c = catalog();
+check('раньше срока робот не одобряет', !(c.picks || []).some(a => a.repo === 'dev/clip'));
+await post('/__issue', { number: 60, login: 'nick', title: 'Находка: чужая', labels: ['scout'], body: '### Репозиторий\n\ndev/clip\n\n### Название\n\nFake\n\n### Категория\n\nwork\n\n### Коротко о приложении\n\nЗадача не от разведчика' });
+tick(at(25 * 24 + 3));
+s = await state();
+c = catalog();
+const clipPick = (c.picks || []).find(a => a.repo === 'dev/clip');
+check('через 7 дней находка одобрена автоматически', clipPick && s.issues.find(i => i.number === clip.number).state === 'closed' && robotText(s, clip.number).includes('Одобрено автоматически') && robotText(s, clip.number).includes('/ru/app/clip/'), robotText(s, clip.number));
+check('задачу не от разведчика робот сам не одобряет', labels(s, 60) === 'scout' && s.issues.find(i => i.number === 60).state === 'open', labels(s, 60));
+check('карточка с текстами автора на его языках', clipPick?.name === 'Clip' && clipPick.cat === 'privacy' && clipPick.os === 'mb' && clipPick.authorText?.ru?.desc === clipCard.description.ru
+  && clipPick.authorText.en.about === clipCard.about.en && !clipPick.authorText.de && clipPick.desc === clipCard.description.en, JSON.stringify(clipPick));
+
+clipCard.description.ru = 'Новая история буфера обмена для Mac.';
+clipCard.description.es = 'Historial del portapapeles para Mac.';
+await post('/__manifest', { repo: 'dev/clip', text: JSON.stringify(clipCard) });
+tick(at(26 * 24 + 4));
+c = catalog();
+let clipNow = c.picks.find(a => a.repo === 'dev/clip');
+check('правка vibemarket.json попадает в каталог при перепроверке', clipNow.authorText.ru.desc === clipCard.description.ru && clipNow.authorText.es.desc === clipCard.description.es && clipNow.authorText.es.about === '', JSON.stringify(clipNow.authorText));
+await post('/__manifest', { repo: 'dev/clip', text: '{ broken' });
+tick(at(27 * 24 + 5));
+c = catalog();
+clipNow = c.picks.find(a => a.repo === 'dev/clip');
+check('испорченный файл не стирает карточку', clipNow.authorText?.ru?.desc === clipCard.description.ru, JSON.stringify(clipNow));
+await post('/__manifest', { repo: 'dev/clip', text: null });
+tick(at(28 * 24 + 6));
+c = catalog();
+clipNow = c.picks.find(a => a.repo === 'dev/clip');
+check('файл удалён — тексты автора сняты, карточка осталась', clipNow && !('authorText' in clipNow) && clipNow.name === 'Clip', JSON.stringify(clipNow));
 
 console.log('== Пороги на сайте и в формах совпадают с rules.json');
 const page = readFileSync(join(REPO, 'index.html'), 'utf8');

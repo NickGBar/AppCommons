@@ -17,7 +17,8 @@ import { fileURLToPath } from 'node:url';
 import { FORM_LABELS, formatDate, msg } from './robot-i18n.mjs';
 import { fetchReleases, pickDownloads } from './downloads.mjs';
 import { gh, ghAll, graphqlRepos, hasToken, requestCount } from './github.mjs';
-import { createTranslator } from './translate.mjs';
+import { LANGS, createTranslator } from './translate.mjs';
+import { applyManifest, fetchManifest } from './manifest.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const HOME = process.env.GITHUB_REPOSITORY || 'NickGBar/VibeMarket';
@@ -379,7 +380,27 @@ function pickId(name, repo, ctx) {
   return id;
 }
 
-async function approvePick(issue, ctx) {
+// Карточка автора из vibemarket.json в его репозитории (scripts/manifest.mjs). Файла нет — поля автора снимаются,
+// файл испорчен — карточка остаётся прежней, а ошибки идут в журнал.
+async function authorCard(app) {
+  const own = await fetchManifest(gh, app.repo);
+  if (own?.problems.length) console.warn(`${app.repo}: vibemarket.json: ${own.problems.join('; ')}`);
+  if (own && !own.manifest) return app;
+  return applyManifest(app, own?.manifest || null);
+}
+
+// Автоодобрение находок разведчика (rules.json → scout.autoApproveDays). Мейнтейнер ничего не делает:
+// если за эти дни задачу не закрыли и не поставили blocked, а репозиторий всё ещё подходит, находка уходит в каталог.
+async function autoApprovable(issue) {
+  const days = rules.scout?.autoApproveDays || 0;
+  if (!days || issue.user?.login !== BOT || hasLabel(issue, 'invalid') || age(issue.created_at) < days) return false;
+  const repo = parseRepo(parseForm(issue.body).form.repo);
+  if (!repo) return false;
+  const facts = await repoFacts(repo);
+  return !repoBreaks(facts).length && facts.stars >= (rules.scout?.minStars || 0);
+}
+
+async function approvePick(issue, ctx, { auto = false } = {}) {
   const { form } = parseForm(issue.body);
   const problems = [];
   const repo = parseRepo(form.repo);
@@ -406,7 +427,7 @@ async function approvePick(issue, ctx) {
       method: 'POST', body: { body: [msg('ru', 'pickInvalid'), '', ...render('ru', problems).map(p => `- ${p}`)].join('\n') },
     }));
     await setLabels(issue, [], ['approved']);
-    return;
+    return false;
   }
   const glyph = /^[a-z0-9]{1,20}$/.test(norm(form.glyph)) ? norm(form.glyph) : 'blocks';
   const entry = {
@@ -425,12 +446,14 @@ async function approvePick(issue, ctx) {
     addedAt: NOW.toISOString(),
     checkedAt: NOW.toISOString(),
   };
-  ctx.catalog.picks.push(entry);
-  console.log(`находка добавлена: ${entry.repo} → ${entry.id}`);
+  const own = await authorCard(entry);
+  ctx.catalog.picks.push(own);
+  console.log(`находка добавлена: ${own.repo} → ${own.id}${own.authorText ? ` (vibemarket.json: ${Object.keys(own.authorText).join(', ')})` : ''}`);
   await change(`#${issue.number}: находка добавлена`, () => gh(`/repos/${HOME}/issues/${issue.number}/comments`, {
-    method: 'POST', body: { body: msg('ru', 'picked', { url: `${siteURL()}ru/app/${entry.id}/` }) },
+    method: 'POST', body: { body: [auto && msg('ru', 'autoApproved', { days: rules.scout.autoApproveDays }), msg('ru', 'picked', { url: `${siteURL()}ru/app/${own.id}/` })].filter(Boolean).join('\n\n') },
   }));
   await closeIssue(issue, 'completed');
+  return true;
 }
 
 /* ---------- Основной проход ---------- */
@@ -498,6 +521,12 @@ async function main() {
   // 3а. Находки разведчика, которые мейнтейнер одобрил меткой approved
   for (const issue of scouted) {
     if (hasLabel(issue, 'approved')) await approvePick(issue, ctx);
+    else if (await autoApprovable(issue)) {
+      console.log(`#${issue.number}: одобрено автоматически`);
+      await setLabels(issue, ['approved']);
+      // Поля задачи не прошли проверку: метка invalid, чтобы не повторять попытку каждый час
+      if (!(await approvePick(issue, ctx, { auto: true }))) await setLabels(issue, ['invalid']);
+    }
   }
 
   // 4. Мейнтейнер поставил метку blocked: приложение снимается сразу
@@ -526,7 +555,7 @@ async function main() {
         }
         continue;
       }
-      kept.push({ ...app, repo: facts.repo, lic: facts.license, checkedAt: NOW.toISOString() });
+      kept.push(await authorCard({ ...app, repo: facts.repo, lic: facts.license, checkedAt: NOW.toISOString() }));
     }
     return kept;
   };
@@ -537,7 +566,7 @@ async function main() {
   // Неудачную попытку повторяем через неделю, чтобы не платить за один и тот же отказ каждый час.
   const translate = await createTranslator();
   if (translate) {
-    const waiting = catalog.picks.filter(app => !app.i18n && !site.pickRu.has(app.id)
+    const waiting = catalog.picks.filter(app => !app.i18n && !site.pickRu.has(app.id) && LANGS.some(lang => !app.authorText?.[lang])
       && !(app.translateTriedAt && age(app.translateTriedAt) < 7)).slice(0, 5);
     for (const app of waiting) {
       if (DRY) { console.log(`[dry-run] перевести находку ${app.id}`); continue; }

@@ -1921,6 +1921,9 @@ select.input option { background: var(--surface); color: var(--fg); }
   const SAFE_IMAGE = /^(?!.*\.\.)[\w./-]+\.(png|jpe?g|webp|avif|gif)$/i;
   const safeColor = (value, fallback) => /^#[0-9a-f]{3,8}$/i.test(value) ? value : fallback;
   let seenIds = new Set();
+  const safeTexts = map => Object.fromEntries(Object.entries(map && typeof map === 'object' ? map : {})
+    .filter(([code, tr]) => /^[a-z]{2}$/.test(code) && tr && typeof tr.desc === 'string' && tr.desc)
+    .map(([code, tr]) => [code, { desc: esc(tr.desc), about: typeof tr.about === 'string' ? esc(tr.about) : '' }]));
   const sanitizeSandbox = raw => {
     const valid = raw && /^[a-z0-9-]+$/.test(raw.id) && !seenIds.has(raw.id)
       && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(raw.repo) && raw.name && raw.desc;
@@ -1940,10 +1943,9 @@ select.input option { background: var(--surface); color: var(--fg); }
       about: raw.about ? esc(raw.about) : '',
       srcDesc: esc(raw.desc),
       srcAbout: raw.about ? esc(raw.about) : '',
-      // Перевод находки, который робот получил автоматически: только строки, экранируем как остальной текст
-      i18n: Object.fromEntries(Object.entries(raw.i18n && typeof raw.i18n === 'object' ? raw.i18n : {})
-        .filter(([code, tr]) => /^[a-z]{2}$/.test(code) && tr && typeof tr.desc === 'string' && tr.desc)
-        .map(([code, tr]) => [code, { desc: esc(tr.desc), about: typeof tr.about === 'string' ? esc(tr.about) : '' }])),
+      // Тексты на языках сайта: от автора приложения (vibemarket.json) и перевод робота. Только строки, экранируем
+      authorText: safeTexts(raw.authorText),
+      i18n: safeTexts(raw.i18n),
       lic: esc(raw.lic || 'нет'),
       stars: Number.isFinite(raw.stars) ? raw.stars : 0,
       glyph: GLYPHS[raw.glyph] ? raw.glyph : 'blocks',
@@ -2068,11 +2070,11 @@ select.input option { background: var(--surface); color: var(--fg); }
     desc: Object.fromEntries(APPS.map(a => [a.id, a.desc])),
     details: Object.fromEntries(Object.entries(DETAILS).map(([id, d]) => [id, { about: d.about, captions: d.shots.map(shot => shot[1]) }])),
   };
-  // Находка разведчика на языке страницы: ручной перевод, затем перевод робота, иначе текст из catalog.json
+  // Приложение из catalog.json на языке страницы: ручной перевод находки, текст автора из vibemarket.json,
+  // перевод робота, иначе исходный текст
   const localizePick = app => {
-    if (!app.picked) return;
-    const tr = lang === 'ru' ? PICK_RU[app.id] : LOCALE.picks?.[app.id];
-    const auto = app.i18n[lang];
+    const tr = app.picked ? (lang === 'ru' ? PICK_RU[app.id] : LOCALE.picks?.[app.id]) : null;
+    const auto = app.authorText[lang] || app.i18n[lang];
     app.desc = tr?.desc ? esc(tr.desc) : auto?.desc || app.srcDesc;
     app.about = tr?.about ? esc(tr.about) : auto?.about || app.srcAbout;
   };

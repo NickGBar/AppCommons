@@ -98,8 +98,9 @@ const t = (lang, key, vars = {}) => {
 const catName = (lang, id) => (lang === 'ru' ? CATS.find(c => c.id === id)?.name : LOCALES[lang].cats?.[id]?.name) || id;
 const appText = (lang, app) => {
   // Находки разведчика переведены отдельно: русский в PICK_RU (index.html), остальные в locales/*.json → picks.
-  // Новые находки робот переводит сам и хранит перевод в catalog.json → i18n.
-  const tr = (lang === 'ru' ? PICK_RU[app.id] : LOCALES[lang].apps?.[app.id] || LOCALES[lang].picks?.[app.id]) || app.i18n?.[lang];
+  // Дальше текст автора из его vibemarket.json (catalog.json → authorText) и перевод робота (catalog.json → i18n).
+  const tr = (lang === 'ru' ? PICK_RU[app.id] : LOCALES[lang].apps?.[app.id] || LOCALES[lang].picks?.[app.id])
+    || app.authorText?.[lang] || app.i18n?.[lang];
   const d = DETAILS[app.id];
   return {
     desc: tr?.desc || app.desc,
@@ -242,6 +243,8 @@ for (const file of ['catalog.json', 'rules.json']) if (existsSync(`${ROOT}${file
 for (const dir of ['locales', 'screens']) if (existsSync(`${ROOT}${dir}`)) await cp(`${ROOT}${dir}`, `${OUT}${dir}`, { recursive: true });
 // Значок проекта: на него ссылается server.json в MCP Registry
 if (existsSync(`${ROOT}media/icon.png`)) await cp(`${ROOT}media/icon.png`, `${OUT}icon.png`);
+// Схема vibemarket.json по постоянному адресу: на неё ссылаются файлы авторов и редакторы кода
+if (existsSync(`${ROOT}schema`)) await cp(`${ROOT}schema`, `${OUT}schema`, { recursive: true });
 for (const asset of Object.values(ASSETS)) await write(asset.file, asset.body);
 for (const file of await readdir(ROOT)) {
   if (/^(google[0-9a-f]{16}|yandex_[0-9a-f]{16})\.html$/.test(file)) await cp(`${ROOT}${file}`, `${OUT}${file}`);
@@ -717,6 +720,7 @@ await write('llms.txt', [
   `- [apps.json](${new URL('apps.json', SITE).href}): every app with texts in four languages, collections, links and download files`,
   `- [Site](${pageURL('en')}): the market itself`,
   `- [npm package ${pkg.name}](https://www.npmjs.com/package/${pkg.name}), also in the official MCP Registry as \`${pkg.mcpName}\``,
+  `- [vibemarket.json](${new URL('schema/vibemarket.v1.json', SITE).href}): an open format for app authors. A \`vibemarket.json\` in the root of a GitHub repository describes the app (name, category, platforms, descriptions in several languages); VibeMarket reads it daily, and any other catalog can too`,
   `- [MCP server](https://github.com/${pkg.repository?.url?.match(/github\.com\/([^/]+\/[^/.]+)/)?.[1] || 'NickGBar/VibeMarket'}#for-ai-agents-mcp): search, free replacements and verified downloads for Claude Code, Claude Desktop and Cursor`,
   '',
   `## Free alternatives to paid apps`,
