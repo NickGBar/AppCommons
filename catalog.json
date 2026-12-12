@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-12T09:22:33.898Z",
+  "updated": "2026-12-12T22:20:46.837Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -13,90 +13,90 @@
     "reportsToHide": 3
   },
   "stars": {
-    "00-Evan/shattered-pixel-dungeon": 6952,
-    "ActivityWatch/activitywatch": 20031,
-    "amir1376/ab-download-manager": 19832,
-    "ankitects/anki": 33451,
-    "Anuken/Mindustry": 30112,
-    "AppFlowy-IO/AppFlowy": 80290,
-    "audacity/audacity": 19320,
-    "AUTOMATIC1111/stable-diffusion-webui": 165423,
-    "balena-io/etcher": 34863,
-    "bitwarden/clients": 14430,
-    "blender/blender": 23387,
-    "cjpais/Handy": 42262,
-    "Comfy-Org/ComfyUI": 150978,
-    "dbeaver/dbeaver": 52675,
-    "ente/ente": 31022,
-    "excalidraw/excalidraw": 137294,
-    "flameshot-org/flameshot": 31886,
-    "FreeTubeApp/FreeTube": 22687,
-    "ggml-org/llama.cpp": 138879,
-    "ggml-org/whisper.cpp": 56097,
-    "GNOME/gimp": 6659,
-    "godotengine/godot": 121977,
-    "GopeedLab/gopeed": 29702,
-    "GyulyVGC/sniffnet": 43827,
-    "HandBrake/HandBrake": 25346,
-    "HeliBorg/HeliBoard": 6801,
-    "immich-app/immich": 121238,
-    "ImranR98/Obtainium": 22526,
-    "inkscape/inkscape": 4192,
-    "janhq/jan": 46618,
-    "jellyfin/jellyfin": 60410,
-    "jesseduffield/lazygit": 84452,
-    "jgraph/drawio-desktop": 64392,
+    "00-Evan/shattered-pixel-dungeon": 6957,
+    "ActivityWatch/activitywatch": 20044,
+    "amir1376/ab-download-manager": 19845,
+    "ankitects/anki": 33460,
+    "Anuken/Mindustry": 30114,
+    "AppFlowy-IO/AppFlowy": 80328,
+    "audacity/audacity": 19324,
+    "AUTOMATIC1111/stable-diffusion-webui": 165432,
+    "balena-io/etcher": 34869,
+    "bitwarden/clients": 14434,
+    "blender/blender": 23411,
+    "cjpais/Handy": 42337,
+    "Comfy-Org/ComfyUI": 151055,
+    "dbeaver/dbeaver": 52683,
+    "ente/ente": 31033,
+    "excalidraw/excalidraw": 137322,
+    "flameshot-org/flameshot": 31892,
+    "FreeTubeApp/FreeTube": 22686,
+    "ggml-org/llama.cpp": 138980,
+    "ggml-org/whisper.cpp": 56115,
+    "GNOME/gimp": 6660,
+    "godotengine/godot": 122014,
+    "GopeedLab/gopeed": 29756,
+    "GyulyVGC/sniffnet": 43836,
+    "HandBrake/HandBrake": 25355,
+    "HeliBorg/HeliBoard": 6805,
+    "immich-app/immich": 121285,
+    "ImranR98/Obtainium": 22560,
+    "inkscape/inkscape": 4195,
+    "janhq/jan": 46629,
+    "jellyfin/jellyfin": 60429,
+    "jesseduffield/lazygit": 84466,
+    "jgraph/drawio-desktop": 64400,
     "jitsi/jitsi-meet-electron": 1639,
-    "KDE/krita": 10939,
-    "keepassxreboot/keepassxc": 30537,
-    "Kong/insomnia": 40225,
-    "laurent22/joplin": 57568,
-    "LibreOffice/core": 4776,
-    "localsend/localsend": 103437,
-    "logseq/logseq": 45863,
-    "luanti-org/luanti": 13957,
+    "KDE/krita": 10945,
+    "keepassxreboot/keepassxc": 30549,
+    "Kong/insomnia": 40224,
+    "laurent22/joplin": 57580,
+    "LibreOffice/core": 4777,
+    "localsend/localsend": 103533,
+    "logseq/logseq": 45869,
+    "luanti-org/luanti": 13962,
     "mattermost/desktop": 2294,
-    "micro-editor/micro": 30162,
-    "mltframework/shotcut": 15927,
-    "MonitorControl/MonitorControl": 34990,
-    "moonlight-stream/moonlight-qt": 20156,
-    "mpv-player/mpv": 38555,
-    "mullvad/mullvadvpn-app": 7866,
-    "neovim/neovim": 104301,
-    "nomic-ai/gpt4all": 77325,
-    "notepad-plus-plus/notepad-plus-plus": 30127,
-    "obsproject/obs-studio": 80823,
-    "ollama/ollama": 189922,
-    "OpenTTD/OpenTTD": 8579,
-    "organicmaps/organicmaps": 16305,
-    "pear-devs/pear-desktop": 34221,
-    "penpot/penpot": 63416,
+    "micro-editor/micro": 30174,
+    "mltframework/shotcut": 15930,
+    "MonitorControl/MonitorControl": 34997,
+    "moonlight-stream/moonlight-qt": 20173,
+    "mpv-player/mpv": 38565,
+    "mullvad/mullvadvpn-app": 7871,
+    "neovim/neovim": 104309,
+    "nomic-ai/gpt4all": 77326,
+    "notepad-plus-plus/notepad-plus-plus": 30133,
+    "obsproject/obs-studio": 80847,
+    "ollama/ollama": 189987,
+    "OpenTTD/OpenTTD": 8583,
+    "organicmaps/organicmaps": 16308,
+    "pear-devs/pear-desktop": 34225,
+    "penpot/penpot": 63434,
     "PintaProject/Pinta": 4185,
-    "readest/readest": 27257,
-    "rizinorg/cutter": 20388,
-    "signalapp/Signal-Desktop": 16786,
-    "storytold/designcraft": 5555,
-    "storytold/effectcraft": 9781,
-    "storytold/filmcraft": 19796,
-    "storytold/lightcraft": 16923,
-    "storytold/pdfcraft": 22957,
-    "storytold/photocraft": 84210,
-    "storytold/vectorcraft": 12494,
-    "super-productivity/super-productivity": 24553,
-    "supertuxkart/stk-code": 5524,
-    "sxyazi/yazi": 44085,
-    "syncthing/syncthing": 91587,
-    "t8y2/dbx": 33078,
-    "tauri-apps/tauri": 113564,
-    "TeamNewPipe/NewPipe": 41356,
-    "thunderbird/thunderbird-android": 14369,
-    "TriliumNext/Trilium": 39422,
-    "ungoogled-software/ungoogled-chromium": 28486,
-    "videolan/vlc": 20787,
-    "VSCodium/vscodium": 34472,
-    "wesnoth/wesnoth": 7032,
-    "yorukot/superfile": 24228,
-    "zed-industries/zed": 96656
+    "readest/readest": 27281,
+    "rizinorg/cutter": 20390,
+    "signalapp/Signal-Desktop": 16787,
+    "storytold/designcraft": 5560,
+    "storytold/effectcraft": 9802,
+    "storytold/filmcraft": 19826,
+    "storytold/lightcraft": 16938,
+    "storytold/pdfcraft": 23007,
+    "storytold/photocraft": 84279,
+    "storytold/vectorcraft": 12503,
+    "super-productivity/super-productivity": 24569,
+    "supertuxkart/stk-code": 5526,
+    "sxyazi/yazi": 44101,
+    "syncthing/syncthing": 91623,
+    "t8y2/dbx": 33100,
+    "tauri-apps/tauri": 113575,
+    "TeamNewPipe/NewPipe": 41372,
+    "thunderbird/thunderbird-android": 14374,
+    "TriliumNext/Trilium": 39433,
+    "ungoogled-software/ungoogled-chromium": 28490,
+    "videolan/vlc": 20798,
+    "VSCodium/vscodium": 34475,
+    "wesnoth/wesnoth": 7035,
+    "yorukot/superfile": 24233,
+    "zed-industries/zed": 96685
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -2120,87 +2120,87 @@
     },
     "jesseduffield/lazygit": {
       "mac": {
-        "tag": "v0.67.0",
-        "date": "2026-12-02T12:43:59Z",
-        "page": "https://github.com/jesseduffield/lazygit/releases/tag/v0.67.0",
+        "tag": "v0.68.0",
+        "date": "2026-12-12T15:26:25Z",
+        "page": "https://github.com/jesseduffield/lazygit/releases/tag/v0.68.0",
         "files": [
           {
             "arch": "x64",
             "kind": "tar",
-            "name": "lazygit_0.67.0_darwin_x86_64.tar.gz",
-            "size": 7665888,
-            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.67.0/lazygit_0.67.0_darwin_x86_64.tar.gz",
-            "sha256": "3038d8745ae35bba758351995967db76e7c5e8b88da80d0f86fb4f55211754eb"
+            "name": "lazygit_0.68.0_darwin_x86_64.tar.gz",
+            "size": 8060951,
+            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_darwin_x86_64.tar.gz",
+            "sha256": "c1959acf74a07087eb5892a7064981a16b8438973723950a2936d6e76a3b1901"
           },
           {
             "arch": "arm64",
             "kind": "tar",
-            "name": "lazygit_0.67.0_darwin_arm64.tar.gz",
-            "size": 7117936,
-            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.67.0/lazygit_0.67.0_darwin_arm64.tar.gz",
-            "sha256": "aa022063125f758ba32acde9f983d86cf61ed29251bc591e15c663ff9db97f08"
+            "name": "lazygit_0.68.0_darwin_arm64.tar.gz",
+            "size": 7460940,
+            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_darwin_arm64.tar.gz",
+            "sha256": "fe9fec74347dd42eb82d89c85ad0cfc8182b127d64ab1abc10168ae5c810862e"
           }
         ]
       },
       "win": {
-        "tag": "v0.67.0",
-        "date": "2026-12-02T12:43:59Z",
-        "page": "https://github.com/jesseduffield/lazygit/releases/tag/v0.67.0",
+        "tag": "v0.68.0",
+        "date": "2026-12-12T15:26:25Z",
+        "page": "https://github.com/jesseduffield/lazygit/releases/tag/v0.68.0",
         "files": [
           {
             "arch": "x64",
             "kind": "zip",
-            "name": "lazygit_0.67.0_windows_x86_64.zip",
-            "size": 7787606,
-            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.67.0/lazygit_0.67.0_windows_x86_64.zip",
-            "sha256": "beda3b6aa59d78224264d2b98748c231bb34b66525e5553b66af7c854a64a24e"
+            "name": "lazygit_0.68.0_windows_x86_64.zip",
+            "size": 8167824,
+            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_windows_x86_64.zip",
+            "sha256": "b8268b59245b7c78267137000194ff23c9072c9d7797689b82f8c7f67e1687b8"
           },
           {
             "arch": "x86",
             "kind": "zip",
-            "name": "lazygit_0.67.0_windows_32-bit.zip",
-            "size": 7481959,
-            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.67.0/lazygit_0.67.0_windows_32-bit.zip",
-            "sha256": "18af391b11ff1c3a6696f8e74cd212042f8e495d04ef777703ca5e9730518e61"
+            "name": "lazygit_0.68.0_windows_32-bit.zip",
+            "size": 7899829,
+            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_windows_32-bit.zip",
+            "sha256": "ff126553223e294d68a9ff05ef5baab16dc13054314b66ba5580acef49405fbb"
           },
           {
             "arch": "arm64",
             "kind": "zip",
-            "name": "lazygit_0.67.0_windows_arm64.zip",
-            "size": 6942464,
-            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.67.0/lazygit_0.67.0_windows_arm64.zip",
-            "sha256": "c0508ad1c2dfc4cb20e87d2ece1c326d3ccdc66e18a985ebfea7655da06f025d"
+            "name": "lazygit_0.68.0_windows_arm64.zip",
+            "size": 7270710,
+            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_windows_arm64.zip",
+            "sha256": "842765e15b6fd4ac6460a689db2569bb3d051bdd59ce31742c8ff54e816804b0"
           }
         ]
       },
       "linux": {
-        "tag": "v0.67.0",
-        "date": "2026-12-02T12:43:59Z",
-        "page": "https://github.com/jesseduffield/lazygit/releases/tag/v0.67.0",
+        "tag": "v0.68.0",
+        "date": "2026-12-12T15:26:25Z",
+        "page": "https://github.com/jesseduffield/lazygit/releases/tag/v0.68.0",
         "files": [
           {
             "arch": "x64",
             "kind": "tar",
-            "name": "lazygit_0.67.0_linux_x86_64.tar.gz",
-            "size": 7545602,
-            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.67.0/lazygit_0.67.0_linux_x86_64.tar.gz",
-            "sha256": "0347b058ceccd067f412e6db1a40217a4161fca53663183ffe34d0ac429a3f87"
+            "name": "lazygit_0.68.0_linux_x86_64.tar.gz",
+            "size": 7922088,
+            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_linux_x86_64.tar.gz",
+            "sha256": "a6d8b2b1e193f5a51cd69d7f33009d38842e57740a38099deb0a2865cd7c58a4"
           },
           {
             "arch": "x86",
             "kind": "tar",
-            "name": "lazygit_0.67.0_linux_32-bit.tar.gz",
-            "size": 7181325,
-            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.67.0/lazygit_0.67.0_linux_32-bit.tar.gz",
-            "sha256": "798dffe65724819a3b2afa3828939d0cf01e18ab9e05d48439d3832651f6a057"
+            "name": "lazygit_0.68.0_linux_32-bit.tar.gz",
+            "size": 7562342,
+            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_linux_32-bit.tar.gz",
+            "sha256": "f76dfd1f4c20064e6ef8dea041985ddebfc07f0f455b0e7ee549d4da82dc1891"
           },
           {
             "arch": "arm64",
             "kind": "tar",
-            "name": "lazygit_0.67.0_linux_arm64.tar.gz",
-            "size": 6841043,
-            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.67.0/lazygit_0.67.0_linux_arm64.tar.gz",
-            "sha256": "9d526b51c288110f5bf5d799075ba877705d350ca19537d2b8d8a7c8e5c2b1db"
+            "name": "lazygit_0.68.0_linux_arm64.tar.gz",
+            "size": 7155634,
+            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_linux_arm64.tar.gz",
+            "sha256": "13b33efd07da18bb72728c794aafbcd5a5f6dd21ad427a235e4edf161660ccce"
           }
         ]
       }
@@ -2334,71 +2334,71 @@
     },
     "jitsi/jitsi-meet-electron": {
       "mac": {
-        "tag": "v2026.10.0",
-        "date": "2026-10-21T17:20:01Z",
-        "page": "https://github.com/jitsi/jitsi-meet-electron/releases/tag/v2026.10.0",
+        "tag": "v2026.12.0",
+        "date": "2026-12-12T20:10:41Z",
+        "page": "https://github.com/jitsi/jitsi-meet-electron/releases/tag/v2026.12.0",
         "files": [
           {
             "arch": "any",
             "kind": "dmg",
             "name": "jitsi-meet.dmg",
-            "size": 227227387,
-            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.10.0/jitsi-meet.dmg",
-            "sha256": "6e45229b85b82ec5461636f5720e1283bda094d1677cb5b753e1c024eba62d4f"
+            "size": 225923539,
+            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet.dmg",
+            "sha256": "e60b2a0af35f6e41868ea5d6b84fbc85de6739f894c4d901f71a33a9bd244a25"
           }
         ]
       },
       "win": {
-        "tag": "v2026.10.0",
-        "date": "2026-10-21T17:20:01Z",
-        "page": "https://github.com/jitsi/jitsi-meet-electron/releases/tag/v2026.10.0",
+        "tag": "v2026.12.0",
+        "date": "2026-12-12T20:10:41Z",
+        "page": "https://github.com/jitsi/jitsi-meet-electron/releases/tag/v2026.12.0",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
             "name": "jitsi-meet.exe",
-            "size": 323096616,
-            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.10.0/jitsi-meet.exe",
-            "sha256": "30e56ea530efd1eeee44ef9ef9f8db9e3d2890f1543024574de5d56bffe5d9dc"
+            "size": 239008710,
+            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet.exe",
+            "sha256": "9ecf95698ded7e3166a2f90c33e4e5580bad2ad8e3b2131b5d5a9f5b2c041bb8"
           }
         ]
       },
       "linux": {
-        "tag": "v2026.10.0",
-        "date": "2026-10-21T17:20:01Z",
-        "page": "https://github.com/jitsi/jitsi-meet-electron/releases/tag/v2026.10.0",
+        "tag": "v2026.12.0",
+        "date": "2026-12-12T20:10:41Z",
+        "page": "https://github.com/jitsi/jitsi-meet-electron/releases/tag/v2026.12.0",
         "files": [
           {
             "arch": "arm64",
             "kind": "appimage",
             "name": "jitsi-meet-arm64.AppImage",
-            "size": 122381016,
-            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.10.0/jitsi-meet-arm64.AppImage",
-            "sha256": "a7bb3f29e3dfb7628bda22eabd269291661419e64924c2a4cca11937a4a874c0"
+            "size": 119316998,
+            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet-arm64.AppImage",
+            "sha256": "245540127b5d66751559832378cf7b7ed26b7b69792cb53f45cd60253d5b0fbe"
           },
           {
             "arch": "x64",
             "kind": "appimage",
             "name": "jitsi-meet-x86_64.AppImage",
-            "size": 122248893,
-            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.10.0/jitsi-meet-x86_64.AppImage",
-            "sha256": "e0fcac6c8a560ade5ae13d518a9efe17115e5375c4a5cb02fcbf6313bfd8a4e4"
+            "size": 119138241,
+            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet-x86_64.AppImage",
+            "sha256": "683232be9d368367c214dad81726a522afa6a9d2c9dde0c3ed2712e633222234"
           },
           {
             "arch": "x64",
             "kind": "deb",
             "name": "jitsi-meet-amd64.deb",
-            "size": 102222608,
-            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.10.0/jitsi-meet-amd64.deb",
-            "sha256": "6af39ff99d83cd6d9832283133d77197a14c4df528ab3b33561350725c536357"
+            "size": 102777700,
+            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet-amd64.deb",
+            "sha256": "ac0b9323735c3463495852a28b67281cd5122203a5f10dd8e437eb8a2d606cfc"
           },
           {
             "arch": "arm64",
             "kind": "deb",
             "name": "jitsi-meet-arm64.deb",
-            "size": 97197116,
-            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.10.0/jitsi-meet-arm64.deb",
-            "sha256": "cdd280b7bcfb374ff336f81c7b7915f681064630de33a9caf5c08fd5d372c05a"
+            "size": 97613476,
+            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet-arm64.deb",
+            "sha256": "b8b7d8ff9acf517716f699e4cb246968ce2e55dcc65a81864188905e8bcece1d"
           }
         ]
       }
@@ -2682,94 +2682,94 @@
     },
     "localsend/localsend": {
       "mac": {
-        "tag": "v1.19.0",
-        "date": "2026-11-24T15:18:46Z",
-        "page": "https://github.com/localsend/localsend/releases/tag/v1.19.0",
+        "tag": "v1.19.1",
+        "date": "2026-12-12T13:22:09Z",
+        "page": "https://github.com/localsend/localsend/releases/tag/v1.19.1",
         "files": [
           {
             "arch": "any",
             "kind": "dmg",
-            "name": "LocalSend-1.19.0.dmg",
-            "size": 52878051,
-            "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0.dmg",
-            "sha256": "5645789cc976298b893267c025f0945d8673baed3bb302a201eb8b96991e43d4"
+            "name": "LocalSend-1.19.1.dmg",
+            "size": 52946666,
+            "url": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1.dmg",
+            "sha256": "92e70bef9a521623de8e2575fe2f2092e72e72fa7c5482b8b4db3ce6a6649b8c"
           }
         ]
       },
       "win": {
-        "tag": "v1.19.0",
-        "date": "2026-11-24T15:18:46Z",
-        "page": "https://github.com/localsend/localsend/releases/tag/v1.19.0",
+        "tag": "v1.19.1",
+        "date": "2026-12-12T13:22:09Z",
+        "page": "https://github.com/localsend/localsend/releases/tag/v1.19.1",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "LocalSend-1.19.0-windows-x86-64.exe",
-            "size": 19907936,
-            "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-windows-x86-64.exe",
-            "sha256": "0df76352124634c8d998867b813cb5ae96613f4a3b6e52d8d3e497dba63c01e0"
+            "name": "LocalSend-1.19.1-windows-x86-64.exe",
+            "size": 19942288,
+            "url": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-windows-x86-64.exe",
+            "sha256": "3769facc20090100b40b68836d8dee24fb4a7d5321124af6aad2281f483df98a"
           },
           {
             "arch": "x64",
             "kind": "zip",
-            "name": "LocalSend-1.19.0-windows-x86-64.zip",
-            "size": 26092132,
-            "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-windows-x86-64.zip",
-            "sha256": "1b131a225e30bb46c7b4ffee23577716b2d0605108aded27899375033ff69abc"
+            "name": "LocalSend-1.19.1-windows-x86-64.zip",
+            "size": 26125828,
+            "url": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-windows-x86-64.zip",
+            "sha256": "d1053adabb90d8bf957506edb6579be72470fd9fded855b12fa5d06b59994250"
           }
         ]
       },
       "linux": {
-        "tag": "v1.19.0",
-        "date": "2026-11-24T15:18:46Z",
-        "page": "https://github.com/localsend/localsend/releases/tag/v1.19.0",
+        "tag": "v1.19.1",
+        "date": "2026-12-12T13:22:09Z",
+        "page": "https://github.com/localsend/localsend/releases/tag/v1.19.1",
         "files": [
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "LocalSend-1.19.0-linux-x86-64.AppImage",
-            "size": 61752512,
-            "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-linux-x86-64.AppImage",
-            "sha256": "e72ce88383a32beec9701583c22e298037f7683f9590cea7b3a281f58c2ec2b3"
+            "name": "LocalSend-1.19.1-linux-x86-64.AppImage",
+            "size": 61809856,
+            "url": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-linux-x86-64.AppImage",
+            "sha256": "4759ffbe0e6bfe126ff27025b151a803333ed05afe97a9407b5457812a6800ff"
           },
           {
             "arch": "x64",
             "kind": "deb",
-            "name": "LocalSend-1.19.0-linux-x86-64.deb",
-            "size": 24632546,
-            "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-linux-x86-64.deb",
-            "sha256": "f2cc2d1f8a2542799576e4c1cc61ed1f35c6a7dba2f375870e8500eab6fbfe66"
+            "name": "LocalSend-1.19.1-linux-x86-64.deb",
+            "size": 24667436,
+            "url": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-linux-x86-64.deb",
+            "sha256": "18b5973b332144b75470f1a28d51321da33ba698e286211226fe5278a0181ef8"
           },
           {
             "arch": "x64",
             "kind": "rpm",
-            "name": "LocalSend-1.19.0-linux-x86-64.rpm",
-            "size": 18170328,
-            "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-linux-x86-64.rpm",
-            "sha256": "06ff8b12d6edb8a361151d46c652bd465e6df88ee20aec25ec78e913eee1b135"
+            "name": "LocalSend-1.19.1-linux-x86-64.rpm",
+            "size": 18208976,
+            "url": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-linux-x86-64.rpm",
+            "sha256": "ce972dd8044437a3f88f3832babdf8a30eac219ee6d7aebd7fcb27a2be8ba606"
           }
         ]
       },
       "android": {
-        "tag": "v1.19.0",
-        "date": "2026-11-24T15:18:46Z",
-        "page": "https://github.com/localsend/localsend/releases/tag/v1.19.0",
+        "tag": "v1.19.1",
+        "date": "2026-12-12T13:22:09Z",
+        "page": "https://github.com/localsend/localsend/releases/tag/v1.19.1",
         "files": [
           {
             "arch": "x64",
             "kind": "apk",
-            "name": "LocalSend-1.19.0-android-x64.apk",
-            "size": 49115738,
-            "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-x64.apk",
-            "sha256": "6eabd6a6074b2f03632cf521244d4d972bfdd4b9e9dfd201002cb9240930359b"
+            "name": "LocalSend-1.19.1-android-x64.apk",
+            "size": 49180014,
+            "url": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-android-x64.apk",
+            "sha256": "137205a00e0b4fe73886f6e1e4bbb5d5569786020f042568e0df0a541f69631a"
           },
           {
             "arch": "arm64",
             "kind": "apk",
-            "name": "LocalSend-1.19.0-android-arm64v8.apk",
-            "size": 46760593,
-            "url": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-arm64v8.apk",
-            "sha256": "bdc69f794ef493dbcf437f2ba8d959ece1712eff50f3f6274970f11c5bdb1bce"
+            "name": "LocalSend-1.19.1-android-arm64v8.apk",
+            "size": 46890169,
+            "url": "https://github.com/localsend/localsend/releases/download/v1.19.1/LocalSend-1.19.1-android-arm64v8.apk",
+            "sha256": "9e392521bab55d38a893b506da66700a5712b874fea63182932ed0b8aa8ccf2d"
           }
         ]
       }
@@ -6013,7 +6013,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52675,
+      "stars": 52683,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6032,7 +6032,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 19832,
+      "stars": 19845,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6051,7 +6051,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20031,
+      "stars": 20044,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6070,7 +6070,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27257,
+      "stars": 27281,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6089,7 +6089,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 29702,
+      "stars": 29756,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6108,7 +6108,7 @@
       "cat": "work",
       "repo": "flameshot-org/flameshot",
       "lic": "GPL-3.0",
-      "stars": 31886,
+      "stars": 31892,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6127,7 +6127,7 @@
       "cat": "work",
       "repo": "MonitorControl/MonitorControl",
       "lic": "MIT",
-      "stars": 34990,
+      "stars": 34997,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6146,7 +6146,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 34863,
+      "stars": 34869,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6165,7 +6165,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39422,
+      "stars": 39433,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6184,7 +6184,7 @@
       "cat": "dev",
       "repo": "Kong/insomnia",
       "lic": "Apache-2.0",
-      "stars": 40225,
+      "stars": 40224,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6203,7 +6203,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 43827,
+      "stars": 43836,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -6222,7 +6222,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20156,
+      "stars": 20173,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6241,7 +6241,7 @@
       "cat": "dev",
       "repo": "rizinorg/cutter",
       "lic": "GPL-3.0",
-      "stars": 20388,
+      "stars": 20390,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -6260,7 +6260,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24228,
+      "stars": 24233,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6279,7 +6279,7 @@
       "cat": "dev",
       "repo": "micro-editor/micro",
       "lic": "MIT",
-      "stars": 30162,
+      "stars": 30174,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6298,7 +6298,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 33078,
+      "stars": 33100,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6317,7 +6317,7 @@
       "cat": "media",
       "repo": "pear-devs/pear-desktop",
       "lic": "MIT",
-      "stars": 34221,
+      "stars": 34225,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -6336,7 +6336,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 42262,
+      "stars": 42337,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6355,7 +6355,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44085,
+      "stars": 44101,
       "glyph": "code",
       "c": [
         "#4AA8FF",
