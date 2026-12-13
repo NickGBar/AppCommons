@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-12T22:20:46.837Z",
+  "updated": "2026-12-13T10:00:49.238Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -13,90 +13,90 @@
     "reportsToHide": 3
   },
   "stars": {
-    "00-Evan/shattered-pixel-dungeon": 6957,
-    "ActivityWatch/activitywatch": 20044,
-    "amir1376/ab-download-manager": 19845,
-    "ankitects/anki": 33460,
-    "Anuken/Mindustry": 30114,
-    "AppFlowy-IO/AppFlowy": 80328,
-    "audacity/audacity": 19324,
-    "AUTOMATIC1111/stable-diffusion-webui": 165432,
-    "balena-io/etcher": 34869,
-    "bitwarden/clients": 14434,
-    "blender/blender": 23411,
-    "cjpais/Handy": 42337,
-    "Comfy-Org/ComfyUI": 151055,
-    "dbeaver/dbeaver": 52683,
-    "ente/ente": 31033,
-    "excalidraw/excalidraw": 137322,
-    "flameshot-org/flameshot": 31892,
-    "FreeTubeApp/FreeTube": 22686,
-    "ggml-org/llama.cpp": 138980,
-    "ggml-org/whisper.cpp": 56115,
-    "GNOME/gimp": 6660,
-    "godotengine/godot": 122014,
-    "GopeedLab/gopeed": 29756,
-    "GyulyVGC/sniffnet": 43836,
-    "HandBrake/HandBrake": 25355,
-    "HeliBorg/HeliBoard": 6805,
-    "immich-app/immich": 121285,
-    "ImranR98/Obtainium": 22560,
+    "00-Evan/shattered-pixel-dungeon": 6959,
+    "ActivityWatch/activitywatch": 20055,
+    "amir1376/ab-download-manager": 19858,
+    "ankitects/anki": 33466,
+    "Anuken/Mindustry": 30120,
+    "AppFlowy-IO/AppFlowy": 80348,
+    "audacity/audacity": 19330,
+    "AUTOMATIC1111/stable-diffusion-webui": 165437,
+    "balena-io/etcher": 34878,
+    "bitwarden/clients": 14438,
+    "blender/blender": 23461,
+    "cjpais/Handy": 42380,
+    "Comfy-Org/ComfyUI": 151112,
+    "dbeaver/dbeaver": 52691,
+    "ente/ente": 31039,
+    "excalidraw/excalidraw": 137338,
+    "flameshot-org/flameshot": 31895,
+    "FreeTubeApp/FreeTube": 22691,
+    "ggml-org/llama.cpp": 139061,
+    "ggml-org/whisper.cpp": 56135,
+    "GNOME/gimp": 6661,
+    "godotengine/godot": 122042,
+    "GopeedLab/gopeed": 29799,
+    "GyulyVGC/sniffnet": 43841,
+    "HandBrake/HandBrake": 25360,
+    "HeliBorg/HeliBoard": 6810,
+    "immich-app/immich": 121313,
+    "ImranR98/Obtainium": 22577,
     "inkscape/inkscape": 4195,
-    "janhq/jan": 46629,
-    "jellyfin/jellyfin": 60429,
-    "jesseduffield/lazygit": 84466,
-    "jgraph/drawio-desktop": 64400,
+    "janhq/jan": 46630,
+    "jellyfin/jellyfin": 60455,
+    "jesseduffield/lazygit": 84479,
+    "jgraph/drawio-desktop": 64408,
     "jitsi/jitsi-meet-electron": 1639,
-    "KDE/krita": 10945,
-    "keepassxreboot/keepassxc": 30549,
+    "KDE/krita": 10947,
+    "keepassxreboot/keepassxc": 30558,
     "Kong/insomnia": 40224,
-    "laurent22/joplin": 57580,
-    "LibreOffice/core": 4777,
-    "localsend/localsend": 103533,
-    "logseq/logseq": 45869,
-    "luanti-org/luanti": 13962,
+    "laurent22/joplin": 57595,
+    "LibreOffice/core": 4779,
+    "localsend/localsend": 103634,
+    "logseq/logseq": 45873,
+    "luanti-org/luanti": 13969,
     "mattermost/desktop": 2294,
-    "micro-editor/micro": 30174,
-    "mltframework/shotcut": 15930,
-    "MonitorControl/MonitorControl": 34997,
-    "moonlight-stream/moonlight-qt": 20173,
-    "mpv-player/mpv": 38565,
+    "micro-editor/micro": 30178,
+    "mltframework/shotcut": 15933,
+    "MonitorControl/MonitorControl": 35003,
+    "moonlight-stream/moonlight-qt": 20180,
+    "mpv-player/mpv": 38571,
     "mullvad/mullvadvpn-app": 7871,
-    "neovim/neovim": 104309,
+    "neovim/neovim": 104326,
     "nomic-ai/gpt4all": 77326,
-    "notepad-plus-plus/notepad-plus-plus": 30133,
-    "obsproject/obs-studio": 80847,
-    "ollama/ollama": 189987,
-    "OpenTTD/OpenTTD": 8583,
-    "organicmaps/organicmaps": 16308,
-    "pear-devs/pear-desktop": 34225,
-    "penpot/penpot": 63434,
-    "PintaProject/Pinta": 4185,
-    "readest/readest": 27281,
-    "rizinorg/cutter": 20390,
-    "signalapp/Signal-Desktop": 16787,
-    "storytold/designcraft": 5560,
-    "storytold/effectcraft": 9802,
-    "storytold/filmcraft": 19826,
-    "storytold/lightcraft": 16938,
-    "storytold/pdfcraft": 23007,
-    "storytold/photocraft": 84279,
-    "storytold/vectorcraft": 12503,
-    "super-productivity/super-productivity": 24569,
-    "supertuxkart/stk-code": 5526,
-    "sxyazi/yazi": 44101,
-    "syncthing/syncthing": 91623,
-    "t8y2/dbx": 33100,
-    "tauri-apps/tauri": 113575,
-    "TeamNewPipe/NewPipe": 41372,
-    "thunderbird/thunderbird-android": 14374,
-    "TriliumNext/Trilium": 39433,
-    "ungoogled-software/ungoogled-chromium": 28490,
-    "videolan/vlc": 20798,
-    "VSCodium/vscodium": 34475,
-    "wesnoth/wesnoth": 7035,
-    "yorukot/superfile": 24233,
-    "zed-industries/zed": 96685
+    "notepad-plus-plus/notepad-plus-plus": 30134,
+    "obsproject/obs-studio": 80871,
+    "ollama/ollama": 190041,
+    "OpenTTD/OpenTTD": 8585,
+    "organicmaps/organicmaps": 16317,
+    "pear-devs/pear-desktop": 34228,
+    "penpot/penpot": 63449,
+    "PintaProject/Pinta": 4186,
+    "readest/readest": 27288,
+    "rizinorg/cutter": 20386,
+    "signalapp/Signal-Desktop": 16789,
+    "storytold/designcraft": 5565,
+    "storytold/effectcraft": 9813,
+    "storytold/filmcraft": 19853,
+    "storytold/lightcraft": 16950,
+    "storytold/pdfcraft": 23045,
+    "storytold/photocraft": 84326,
+    "storytold/vectorcraft": 12513,
+    "super-productivity/super-productivity": 24583,
+    "supertuxkart/stk-code": 5527,
+    "sxyazi/yazi": 44109,
+    "syncthing/syncthing": 91648,
+    "t8y2/dbx": 33118,
+    "tauri-apps/tauri": 113578,
+    "TeamNewPipe/NewPipe": 41388,
+    "thunderbird/thunderbird-android": 14375,
+    "TriliumNext/Trilium": 39444,
+    "ungoogled-software/ungoogled-chromium": 28493,
+    "videolan/vlc": 20803,
+    "VSCodium/vscodium": 34480,
+    "wesnoth/wesnoth": 7036,
+    "yorukot/superfile": 24238,
+    "zed-industries/zed": 96717
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -5402,135 +5402,135 @@
     },
     "t8y2/dbx": {
       "mac": {
-        "tag": "v0.6.79",
-        "date": "2026-12-09T21:38:13Z",
-        "page": "https://github.com/t8y2/dbx/releases/tag/v0.6.79",
+        "tag": "v0.6.80",
+        "date": "2026-12-12T20:19:22Z",
+        "page": "https://github.com/t8y2/dbx/releases/tag/v0.6.80",
         "files": [
           {
             "arch": "x64",
             "kind": "dmg",
-            "name": "DBX_0.6.79-beta.20261209.1_x64.dmg",
-            "size": 56155417,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.79/DBX_0.6.79-beta.20261209.1_x64.dmg",
-            "sha256": "24d4cc6ed47d4a1b418a39aff392c3af3f2d93b011eb0d945e523f6097acf749"
+            "name": "DBX_0.6.80-beta.20261212.1_x64.dmg",
+            "size": 56555489,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80-beta.20261212.1_x64.dmg",
+            "sha256": "3904b71effd4f748a315fbd5be593b31b4d07f8e0c1f4beaed2a113784bdd8d3"
           },
           {
             "arch": "x64",
             "kind": "dmg",
-            "name": "DBX_0.6.79_x64.dmg",
-            "size": 56155417,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.79/DBX_0.6.79_x64.dmg",
-            "sha256": "24d4cc6ed47d4a1b418a39aff392c3af3f2d93b011eb0d945e523f6097acf749"
+            "name": "DBX_0.6.80_x64.dmg",
+            "size": 56555489,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_x64.dmg",
+            "sha256": "3904b71effd4f748a315fbd5be593b31b4d07f8e0c1f4beaed2a113784bdd8d3"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
-            "name": "DBX_0.6.79-beta.20261209.1_arm64.dmg",
-            "size": 50831059,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.79/DBX_0.6.79-beta.20261209.1_arm64.dmg",
-            "sha256": "3b504149006446543a9b0e2742c5c7dfca0938164b6aeabaaf5c6f019cd9e255"
+            "name": "DBX_0.6.80-beta.20261212.1_arm64.dmg",
+            "size": 51140172,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80-beta.20261212.1_arm64.dmg",
+            "sha256": "78e375b87833558ae09e4e62683514545fd35251e9393a225173b2dfc8b7adcb"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
-            "name": "DBX_0.6.79_arm64.dmg",
-            "size": 50831059,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.79/DBX_0.6.79_arm64.dmg",
-            "sha256": "3b504149006446543a9b0e2742c5c7dfca0938164b6aeabaaf5c6f019cd9e255"
+            "name": "DBX_0.6.80_arm64.dmg",
+            "size": 51140172,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_arm64.dmg",
+            "sha256": "78e375b87833558ae09e4e62683514545fd35251e9393a225173b2dfc8b7adcb"
           }
         ]
       },
       "win": {
-        "tag": "v0.6.79",
-        "date": "2026-12-09T21:38:13Z",
-        "page": "https://github.com/t8y2/dbx/releases/tag/v0.6.79",
+        "tag": "v0.6.80",
+        "date": "2026-12-12T20:19:22Z",
+        "page": "https://github.com/t8y2/dbx/releases/tag/v0.6.80",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "DBX_0.6.79_x64-offline-setup.exe",
-            "size": 338011328,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.79/DBX_0.6.79_x64-offline-setup.exe",
-            "sha256": "8a36999e927471932503beb6499557e2d631293696d319b44c45fbdbed9eb176"
+            "name": "DBX_0.6.80_x64-offline-setup.exe",
+            "size": 338989176,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_x64-offline-setup.exe",
+            "sha256": "3690c526db50310748b33dbb1adc26dadb20489c248ba626f1df8e9ed77a9562"
           },
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "DBX_0.6.79_x64-win7-server2008r2-offline-setup.exe",
-            "size": 193088112,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.79/DBX_0.6.79_x64-win7-server2008r2-offline-setup.exe",
-            "sha256": "dfa58197b96f75b784d959072cdc65594195c241c6a57341a4cf49cfbc80868b"
+            "name": "DBX_0.6.80_x64-win7-server2008r2-offline-setup.exe",
+            "size": 193310704,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_x64-win7-server2008r2-offline-setup.exe",
+            "sha256": "8e0f779275eed1948dd607a47106c79664f43c859eeedb99cbc5cc343e5c031a"
           },
           {
             "arch": "arm64",
             "kind": "exe",
-            "name": "DBX_0.6.79-beta.20261209.1_arm64-setup.exe",
-            "size": 36577232,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.79/DBX_0.6.79-beta.20261209.1_arm64-setup.exe",
-            "sha256": "f7926410d0a26a6b826ce8c298d938571901b64f716b3e728d9ecf9ab5e54c66"
+            "name": "DBX_0.6.80-beta.20261212.1_arm64-setup.exe",
+            "size": 36771584,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80-beta.20261212.1_arm64-setup.exe",
+            "sha256": "99fc7509fabb29092af8e5fd08480d3802f35cf7de67f3098ea21776255b5782"
           },
           {
             "arch": "arm64",
             "kind": "exe",
-            "name": "DBX_0.6.79_arm64-setup.exe",
-            "size": 36577232,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.79/DBX_0.6.79_arm64-setup.exe",
-            "sha256": "f7926410d0a26a6b826ce8c298d938571901b64f716b3e728d9ecf9ab5e54c66"
+            "name": "DBX_0.6.80_arm64-setup.exe",
+            "size": 36771584,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_arm64-setup.exe",
+            "sha256": "99fc7509fabb29092af8e5fd08480d3802f35cf7de67f3098ea21776255b5782"
           }
         ]
       },
       "linux": {
-        "tag": "v0.6.79",
-        "date": "2026-12-09T21:38:13Z",
-        "page": "https://github.com/t8y2/dbx/releases/tag/v0.6.79",
+        "tag": "v0.6.80",
+        "date": "2026-12-12T20:19:22Z",
+        "page": "https://github.com/t8y2/dbx/releases/tag/v0.6.80",
         "files": [
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "DBX_0.6.79-beta.20261209.1_amd64.AppImage",
-            "size": 129354232,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.79/DBX_0.6.79-beta.20261209.1_amd64.AppImage",
-            "sha256": "40df955b7d1dd66ebe57c4769b06c88bac6d02e015b4593ede587f54ad7f453d"
+            "name": "DBX_0.6.80-beta.20261212.1_amd64.AppImage",
+            "size": 129608184,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80-beta.20261212.1_amd64.AppImage",
+            "sha256": "fe7d3d985ee5c92071ea053de16d01a97cc5aaa839a54fab54e7cd24e1657312"
           },
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "DBX_0.6.79_amd64.AppImage",
-            "size": 129354232,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.79/DBX_0.6.79_amd64.AppImage",
-            "sha256": "40df955b7d1dd66ebe57c4769b06c88bac6d02e015b4593ede587f54ad7f453d"
+            "name": "DBX_0.6.80_amd64.AppImage",
+            "size": 129608184,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_amd64.AppImage",
+            "sha256": "fe7d3d985ee5c92071ea053de16d01a97cc5aaa839a54fab54e7cd24e1657312"
           },
           {
             "arch": "arm64",
             "kind": "appimage",
-            "name": "DBX_0.6.79-beta.20261209.1_arm64.AppImage",
-            "size": 125852168,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.79/DBX_0.6.79-beta.20261209.1_arm64.AppImage",
-            "sha256": "6c7976bae6519a53d28e1e3a56eed9c44526dc35af01ce65f9ce4ed709070eb7"
+            "name": "DBX_0.6.80-beta.20261212.1_arm64.AppImage",
+            "size": 126159368,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80-beta.20261212.1_arm64.AppImage",
+            "sha256": "f298481743667c13e5b267bdd2b71f807789854625e6a538aa0d3478ecc54e8f"
           },
           {
             "arch": "arm64",
             "kind": "appimage",
-            "name": "DBX_0.6.79_arm64.AppImage",
-            "size": 125852168,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.79/DBX_0.6.79_arm64.AppImage",
-            "sha256": "6c7976bae6519a53d28e1e3a56eed9c44526dc35af01ce65f9ce4ed709070eb7"
+            "name": "DBX_0.6.80_arm64.AppImage",
+            "size": 126159368,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_arm64.AppImage",
+            "sha256": "f298481743667c13e5b267bdd2b71f807789854625e6a538aa0d3478ecc54e8f"
           },
           {
             "arch": "x64",
             "kind": "deb",
-            "name": "DBX_0.6.79-beta.20261209.1_amd64.deb",
-            "size": 55229532,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.79/DBX_0.6.79-beta.20261209.1_amd64.deb",
-            "sha256": "db3526abf1357355a2b323c31c9e5b0cf796d67919c9a62080ee106014ad9cb7"
+            "name": "DBX_0.6.80-beta.20261212.1_amd64.deb",
+            "size": 55581942,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80-beta.20261212.1_amd64.deb",
+            "sha256": "9e4cf17143d062dd59749837de03a6bb4dd321b7b12324bace5dd77e1f04f3d9"
           },
           {
             "arch": "arm64",
             "kind": "deb",
-            "name": "DBX_0.6.79-beta.20261209.1_arm64.deb",
-            "size": 53479564,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.79/DBX_0.6.79-beta.20261209.1_arm64.deb",
-            "sha256": "94d5ecac0638e61c8d05ae28f6291dd312338b533b9ddcee3a2286baf66d2d95"
+            "name": "DBX_0.6.80-beta.20261212.1_arm64.deb",
+            "size": 53805952,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80-beta.20261212.1_arm64.deb",
+            "sha256": "df6106ab3580803a674b87fd714ae0067b319bb555f1300eece97b97a508a08f"
           }
         ]
       }
@@ -6013,7 +6013,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52683,
+      "stars": 52691,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6024,7 +6024,7 @@
       "os": "mwl",
       "issue": 5,
       "addedAt": "2026-10-26T15:15:07.055Z",
-      "checkedAt": "2026-12-12T05:55:29.010Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     },
     {
       "id": "ab-download-manager",
@@ -6032,7 +6032,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 19845,
+      "stars": 19858,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6043,7 +6043,7 @@
       "os": "mwla",
       "issue": 41,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-12T09:21:24.052Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     },
     {
       "id": "activitywatch",
@@ -6051,7 +6051,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20044,
+      "stars": 20055,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6062,7 +6062,7 @@
       "os": "mwl",
       "issue": 40,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-12T09:21:24.052Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     },
     {
       "id": "readest",
@@ -6070,7 +6070,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27281,
+      "stars": 27288,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6081,7 +6081,7 @@
       "os": "mwla",
       "issue": 32,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-12T09:21:24.052Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     },
     {
       "id": "gopeed",
@@ -6089,7 +6089,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 29756,
+      "stars": 29799,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6100,7 +6100,7 @@
       "os": "mwla",
       "issue": 29,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-12T09:21:24.052Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     },
     {
       "id": "flameshot",
@@ -6108,7 +6108,7 @@
       "cat": "work",
       "repo": "flameshot-org/flameshot",
       "lic": "GPL-3.0",
-      "stars": 31892,
+      "stars": 31895,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6119,7 +6119,7 @@
       "os": "mwl",
       "issue": 22,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-12T09:21:24.052Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     },
     {
       "id": "monitorcontrol",
@@ -6127,7 +6127,7 @@
       "cat": "work",
       "repo": "MonitorControl/MonitorControl",
       "lic": "MIT",
-      "stars": 34997,
+      "stars": 35003,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6138,7 +6138,7 @@
       "os": "m",
       "issue": 20,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-12T09:21:24.052Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     },
     {
       "id": "etcher",
@@ -6146,7 +6146,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 34869,
+      "stars": 34878,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6157,7 +6157,7 @@
       "os": "mwl",
       "issue": 19,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-12T09:21:24.052Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     },
     {
       "id": "trilium",
@@ -6165,7 +6165,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39433,
+      "stars": 39444,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6176,7 +6176,7 @@
       "os": "mwl",
       "issue": 17,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-12T09:21:24.052Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     },
     {
       "id": "insomnia",
@@ -6195,7 +6195,7 @@
       "os": "mwl",
       "issue": 16,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-12T09:21:24.052Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     },
     {
       "id": "sniffnet",
@@ -6203,7 +6203,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 43836,
+      "stars": 43841,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -6214,7 +6214,7 @@
       "os": "mwl",
       "issue": 14,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-12T09:21:24.052Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     },
     {
       "id": "moonlight-qt",
@@ -6222,7 +6222,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20173,
+      "stars": 20180,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6233,7 +6233,7 @@
       "os": "mwl",
       "issue": 39,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-12T09:22:33.898Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     },
     {
       "id": "cutter",
@@ -6241,7 +6241,7 @@
       "cat": "dev",
       "repo": "rizinorg/cutter",
       "lic": "GPL-3.0",
-      "stars": 20390,
+      "stars": 20386,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -6252,7 +6252,7 @@
       "os": "mwl",
       "issue": 38,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-12T09:22:33.898Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     },
     {
       "id": "superfile",
@@ -6260,7 +6260,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24233,
+      "stars": 24238,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6271,7 +6271,7 @@
       "os": "mwl",
       "issue": 35,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-12T09:22:33.898Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     },
     {
       "id": "micro",
@@ -6279,7 +6279,7 @@
       "cat": "dev",
       "repo": "micro-editor/micro",
       "lic": "MIT",
-      "stars": 30174,
+      "stars": 30178,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6290,7 +6290,7 @@
       "os": "mwl",
       "issue": 24,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-12T09:22:33.898Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     },
     {
       "id": "dbx",
@@ -6298,7 +6298,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 33100,
+      "stars": 33118,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6309,7 +6309,7 @@
       "os": "mwl",
       "issue": 23,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-12T09:22:33.898Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     },
     {
       "id": "pear",
@@ -6317,7 +6317,7 @@
       "cat": "media",
       "repo": "pear-devs/pear-desktop",
       "lic": "MIT",
-      "stars": 34225,
+      "stars": 34228,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -6328,7 +6328,7 @@
       "os": "mwl",
       "issue": 21,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-12T09:22:33.898Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     },
     {
       "id": "handy",
@@ -6336,7 +6336,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 42337,
+      "stars": 42380,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6347,7 +6347,7 @@
       "os": "mwl",
       "issue": 18,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-12T09:22:33.898Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     },
     {
       "id": "yazi",
@@ -6355,7 +6355,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44101,
+      "stars": 44109,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6366,7 +6366,7 @@
       "os": "mwl",
       "issue": 13,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-12T09:22:33.898Z"
+      "checkedAt": "2026-12-13T10:00:49.238Z"
     }
   ],
   "candidates": [],
