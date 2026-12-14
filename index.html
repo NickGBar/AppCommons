@@ -826,6 +826,7 @@ button.pill-link:disabled { opacity: 0.5; cursor: progress; }
 .t-agent-links { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; line-height: 20px; }
 .t-agent-links a { color: var(--accent); font-weight: 600; }
 .t-agent-links a:hover { text-decoration: underline; }
+.t-agent-install span { color: var(--fg-2); }
 @media (min-width: 900px) {
   .t-agent { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 32px; }
   .t-agent-text { display: flex; flex-direction: column; gap: 12px; }
@@ -1050,7 +1051,8 @@ select.input option { background: var(--surface); color: var(--fg); }
         </div>
         <div class="t-agent-how">
           <div class="cmd"><code id="mcp-cmd">claude mcp add appcommons -- npx -y appcommons-mcp</code><button class="link-btn copy-btn" type="button" id="mcp-copy" data-copy="claude mcp add appcommons -- npx -y appcommons-mcp" data-i18n="agent.copy">Скопировать</button></div>
-          <p class="agent-note" data-i18n="mcp.other">В Claude Desktop и Cursor — та же команда npx в настройках MCP. В claude.ai и ChatGPT — коннектор по адресу https://appcommons-mcp.nickgbar.workers.dev/mcp</p>
+          <p class="t-agent-links t-agent-install"><span data-i18n="mcp.install">Установить в один клик:</span><a href="https://github.com/NickGBar/AppCommons/releases/latest/download/appcommons.mcpb">Claude Desktop</a><a href="https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522appcommons%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522appcommons-mcp%2522%255D%257D" target="_blank" rel="noopener">VS Code</a><a href="https://cursor.com/install-mcp?name=appcommons&amp;config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImFwcGNvbW1vbnMtbWNwIl19" target="_blank" rel="noopener">Cursor</a></p>
+          <p class="agent-note" data-i18n="mcp.other">В claude.ai и ChatGPT — коннектор по адресу https://appcommons-mcp.nickgbar.workers.dev/mcp</p>
           <p class="t-agent-links"><a id="mcp-more" href="https://github.com/NickGBar/AppCommons#for-ai-agents-mcp" target="_blank" rel="noopener" data-i18n="mcp.more">Как это работает</a><a href="#agents" data-target="agents" data-i18n="mcp.apps">Приложения, с которыми работает агент</a></p>
         </div>
       </article>
@@ -1380,7 +1382,8 @@ select.input option { background: var(--surface); color: var(--fg); }
  "mcp.eyebrow": "Для ИИ-агентов",
  "mcp.title": "Подключите AppCommons к Claude Code",
  "mcp.text": "Агент найдёт бесплатную замену платной программе, скачает установщик под ваш компьютер и сверит SHA-256. Устанавливаете вы сами.",
- "mcp.other": "В Claude Desktop и Cursor — та же команда npx в настройках MCP. В claude.ai и ChatGPT — коннектор по адресу https://appcommons-mcp.nickgbar.workers.dev/mcp",
+ "mcp.install": "Установить в один клик:",
+ "mcp.other": "В claude.ai и ChatGPT — коннектор по адресу https://appcommons-mcp.nickgbar.workers.dev/mcp",
  "mcp.more": "Как это работает",
  "mcp.apps": "Приложения, с которыми работает агент",
  "mine.title": "Ваши звёзды",

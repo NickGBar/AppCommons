@@ -17,13 +17,13 @@
     "source": "github"
   },
   "websiteUrl": "https://nickgbar.github.io/AppCommons/",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "appcommons-mcp",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "transport": {
         "type": "stdio"
       }

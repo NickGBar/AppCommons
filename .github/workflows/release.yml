@@ -1,4 +1,5 @@
-# Выпуск MCP-сервера AppCommons без ручных шагов: npm, реестр MCP, Cloudflare Workers и релиз на GitHub.
+# Выпуск MCP-сервера AppCommons без ручных шагов: npm, релиз на GitHub с расширением для Claude Desktop,
+# реестр MCP и Cloudflare Workers.
 # Запускается, когда в main меняется package.json (новая версия), и вручную. Каждый шаг сначала проверяет,
 # не сделан ли он уже, поэтому упавший выпуск можно просто перезапустить.
 #
@@ -62,6 +63,32 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
+      # Расширение для Claude Desktop (.mcpb) прикладывается к релизу: реестр MCP и Claude Desktop берут его оттуда.
+      # Архив собирается одинаково из одного кода, поэтому повторный запуск даёт тот же SHA-256.
+      # Релиз идёт раньше npm: расширение не зависит от npm и выходит, даже если публикация в npm не удалась.
+      # Копия под постоянным именем appcommons.mcpb: ссылка releases/latest/download/appcommons.mcpb ведёт на последнюю версию.
+      # Уже выпущенную версию не трогаем, чтобы под её номером не оказался новый код.
+      - name: Собрать расширение для Claude Desktop
+        id: mcpb
+        if: steps.state.outputs.release == 'todo' || steps.state.outputs.registry == 'todo'
+        run: |
+          node scripts/build-mcpb.mjs
+          file=appcommons-${{ steps.state.outputs.version }}.mcpb
+          cp "dist/$file" dist/appcommons.mcpb
+          echo "file=dist/$file" >> "$GITHUB_OUTPUT"
+          echo "url=https://github.com/$GITHUB_REPOSITORY/releases/download/v${{ steps.state.outputs.version }}/$file" >> "$GITHUB_OUTPUT"
+      - name: Релиз на GitHub
+        if: steps.state.outputs.release == 'todo' || steps.state.outputs.registry == 'todo'
+        run: |
+          tag="v${{ steps.state.outputs.version }}"
+          if [ "${{ steps.state.outputs.release }}" = todo ]; then
+            gh release create "$tag" "${{ steps.mcpb.outputs.file }}" dist/appcommons.mcpb --target "$GITHUB_SHA" --title "$tag" --generate-notes
+          else
+            gh release upload "$tag" "${{ steps.mcpb.outputs.file }}" dist/appcommons.mcpb --clobber
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       # Сразу в общий доступ, без ручного одобрения; provenance npm добавляет сам
       - name: Опубликовать в npm
         if: steps.state.outputs.npm == 'todo'
@@ -76,6 +103,8 @@ jobs:
           done
           echo "::error::Версия ${{ steps.state.outputs.version }} не появилась в npm за 5 минут"; exit 1
 
+      # Расширение для Claude Desktop (.mcpb) прикладывается к релизу: реестр MCP и Claude Desktop берут его оттуда.
+      # Архив собирается одинаково из одного кода, поэтому повторный запуск даёт тот же SHA-256.
       - name: Установить cosign
         if: steps.state.outputs.registry == 'todo'
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
@@ -95,6 +124,7 @@ jobs:
       - name: Опубликовать в реестре MCP
         if: steps.state.outputs.registry == 'todo'
         run: |
+          node scripts/build-mcpb.mjs --server-json "${{ steps.mcpb.outputs.url }}"
           ./mcp-publisher login github-oidc
           ./mcp-publisher publish
 
@@ -110,8 +140,3 @@ jobs:
         if: env.HAS_CLOUDFLARE != 'true'
         run: echo "::warning::Нет секрета CLOUDFLARE_API_TOKEN, воркер Cloudflare остался прежним (npm run worker:deploy вручную)"
 
-      - name: Релиз на GitHub
-        if: steps.state.outputs.release == 'todo'
-        run: gh release create "v${{ steps.state.outputs.version }}" --target "$GITHUB_SHA" --title "v${{ steps.state.outputs.version }}" --generate-notes
-        env:
-          GH_TOKEN: ${{ github.token }}

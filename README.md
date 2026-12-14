@@ -31,6 +31,8 @@ The market runs without a server and without day-to-day moderators. The site is 
 | `scripts/manifest.mjs` | Reading and checking `appcommons.json` from app repositories |
 | `schema/appcommons.v1.json` | JSON Schema of the `appcommons.json` format |
 | `scripts/mcp.mjs` | MCP server for AI agents, see below |
+| `scripts/build-mcpb.mjs` | Builds the Claude Desktop extension (`.mcpb`) from the MCP server |
+| `glama.json` | Claims the server's listing in the Glama MCP directory |
 | `scripts/check-locales.mjs` | Checks translations against the Russian source |
 | `.github/workflows/robot.yml` | Runs the robot and publishes the site |
 | `.github/workflows/scout.yml` | Runs the scout once a week |
@@ -177,6 +179,11 @@ To get the whole site into Bing, add it in [Bing Webmaster Tools](https://www.bi
 
 AppCommons has its own MCP server, `scripts/mcp.mjs`. An AI agent such as Claude Code, Claude Desktop or Cursor can use it to search the catalog, find free replacements for paid products and download the right installer for the computer it runs on.
 
+[![Install in Claude Desktop](https://img.shields.io/badge/Claude_Desktop-AppCommons-D97757?logo=claude&logoColor=white)](https://github.com/NickGBar/AppCommons/releases/latest/download/appcommons.mcpb) [![Install in VS Code](https://img.shields.io/badge/VS_Code-AppCommons-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522appcommons%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522appcommons-mcp%2522%255D%257D) [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=appcommons&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImFwcGNvbW1vbnMtbWNwIl19)
+
+- **Claude Desktop**: download [`appcommons.mcpb`](https://github.com/NickGBar/AppCommons/releases/latest/download/appcommons.mcpb) and open it, or drag it to **Settings → Extensions**. It's a Claude Desktop extension (MCP Bundle): Claude Desktop shows its tools and runs it with its own Node.js, nothing else to install. `scripts/build-mcpb.mjs` builds it, and every release attaches it.
+- **VS Code** and **Cursor**: the buttons open the editor and ask to add the server; it needs Node.js.
+
 Claude Code:
 
 ```
@@ -290,10 +297,10 @@ The scout runs on Mondays and manually: **Actions → Разведчик AppComm
 
 A release is one commit: raise `version` in `package.json`, both versions in `server.json` and `VERSION` in `scripts/mcp-core.mjs` (`npm test` checks they match) and push to `main`. The «Выпуск AppCommons» workflow (`.github/workflows/release.yml`) then runs the tests and:
 
-1. publishes the package to npm with provenance;
-2. waits until npm shows the new version and publishes `server.json` to the MCP Registry;
-3. deploys the remote server to Cloudflare, at the new address and the old `vibemarket-mcp` one;
-4. creates the `v…` tag and a GitHub release with notes.
+1. builds the Claude Desktop extension and creates the `v…` tag and a GitHub release with notes and the extension attached, both as `appcommons-<version>.mcpb` and as `appcommons.mcpb` for the permanent `releases/latest/download/appcommons.mcpb` link;
+2. publishes the package to npm with provenance;
+3. waits until npm shows the new version and publishes `server.json` to the MCP Registry, with the extension added as a second package (its release URL and SHA-256), so registry clients can install either;
+4. deploys the remote server to Cloudflare, at the new address and the old `vibemarket-mcp` one.
 
 Every step first checks whether it's already done, so a failed release is fixed by re-running the workflow: **Actions → Выпуск AppCommons → Run workflow**. No passwords or npm and registry tokens are stored: both trust the workflow through GitHub OIDC.
 

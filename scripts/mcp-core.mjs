@@ -4,7 +4,7 @@
 
 import { pickFile } from './pick-file.mjs';
 
-export const VERSION = '0.4.0';
+export const VERSION = '0.4.1';
 export const DEFAULT_SITE = 'https://nickgbar.github.io/AppCommons/';
 export const LANGS = ['ru', 'en', 'es', 'zh'];
 export const OS_NAMES = { mac: 'macOS', win: 'Windows', linux: 'Linux', android: 'Android' };

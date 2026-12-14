@@ -31,6 +31,8 @@
 | `scripts/manifest.mjs` | Чтение и проверка `appcommons.json` из репозиториев приложений |
 | `schema/appcommons.v1.json` | JSON-схема формата `appcommons.json` |
 | `scripts/mcp.mjs` | MCP-сервер для ИИ-агентов, см. ниже |
+| `scripts/build-mcpb.mjs` | Сборка расширения для Claude Desktop (`.mcpb`) из MCP-сервера |
+| `glama.json` | Подтверждает авторство сервера в каталоге MCP Glama |
 | `scripts/check-locales.mjs` | Сверка переводов с русским исходником |
 | `.github/workflows/robot.yml` | Запускает робота и публикует сайт |
 | `.github/workflows/scout.yml` | Запускает разведчика раз в неделю |
@@ -177,6 +179,11 @@
 
 У AppCommons есть свой MCP-сервер, `scripts/mcp.mjs`. Через него ИИ-агент вроде Claude Code, Claude Desktop или Cursor ищет по каталогу, подбирает бесплатную замену платным программам и скачивает нужный установщик для компьютера, на котором работает.
 
+[![Установить в Claude Desktop](https://img.shields.io/badge/Claude_Desktop-AppCommons-D97757?logo=claude&logoColor=white)](https://github.com/NickGBar/AppCommons/releases/latest/download/appcommons.mcpb) [![Установить в VS Code](https://img.shields.io/badge/VS_Code-AppCommons-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522appcommons%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522appcommons-mcp%2522%255D%257D) [![Добавить в Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=appcommons&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImFwcGNvbW1vbnMtbWNwIl19)
+
+- **Claude Desktop**: скачайте [`appcommons.mcpb`](https://github.com/NickGBar/AppCommons/releases/latest/download/appcommons.mcpb) и откройте его или перетащите в **Settings → Extensions**. Это расширение Claude Desktop (MCP Bundle): Claude Desktop показывает его инструменты и запускает его своим Node.js, больше ничего ставить не нужно. Собирает его `scripts/build-mcpb.mjs`, к каждому релизу он прикладывается.
+- **VS Code** и **Cursor**: кнопки открывают редактор и предлагают добавить сервер; нужен Node.js.
+
 Claude Code:
 
 ```
@@ -290,10 +297,10 @@ GitHub отключает расписание в публичном репоз�
 
 Выпуск — это один коммит: поднять `version` в `package.json`, обе версии в `server.json` и `VERSION` в `scripts/mcp-core.mjs` (`npm test` проверяет, что они совпадают) и отправить в `main`. Дальше workflow «Выпуск AppCommons» (`.github/workflows/release.yml`) прогоняет тесты и:
 
-1. публикует пакет в npm с provenance;
-2. ждёт, пока новая версия появится в npm, и публикует `server.json` в реестре MCP;
-3. выкатывает удалённый сервер в Cloudflare — на новый адрес и на старый `vibemarket-mcp`;
-4. создаёт тег `v…` и релиз на GitHub с описанием изменений.
+1. собирает расширение для Claude Desktop и создаёт тег `v…` и релиз на GitHub с описанием изменений и расширением — как `appcommons-<версия>.mcpb` и как `appcommons.mcpb` для постоянной ссылки `releases/latest/download/appcommons.mcpb`;
+2. публикует пакет в npm с provenance;
+3. ждёт, пока новая версия появится в npm, и публикует `server.json` в реестре MCP, добавив расширение вторым пакетом (адрес в релизе и SHA-256), чтобы клиенты реестра могли поставить любой из двух;
+4. выкатывает удалённый сервер в Cloudflare — на новый адрес и на старый `vibemarket-mcp`.
 
 Каждый шаг сначала проверяет, не сделан ли он уже, поэтому упавший выпуск чинится перезапуском: **Actions → Выпуск AppCommons → Run workflow**. Паролей и токенов npm и реестра нигде нет: оба доверяют workflow через GitHub OIDC.
 
