@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-13T10:00:49.238Z",
+  "updated": "2026-12-14T01:58:11.767Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -13,90 +13,90 @@
     "reportsToHide": 3
   },
   "stars": {
-    "00-Evan/shattered-pixel-dungeon": 6959,
-    "ActivityWatch/activitywatch": 20055,
-    "amir1376/ab-download-manager": 19858,
-    "ankitects/anki": 33466,
-    "Anuken/Mindustry": 30120,
-    "AppFlowy-IO/AppFlowy": 80348,
+    "00-Evan/shattered-pixel-dungeon": 6964,
+    "ActivityWatch/activitywatch": 20069,
+    "amir1376/ab-download-manager": 19870,
+    "ankitects/anki": 33484,
+    "Anuken/Mindustry": 30126,
+    "AppFlowy-IO/AppFlowy": 80389,
     "audacity/audacity": 19330,
     "AUTOMATIC1111/stable-diffusion-webui": 165437,
-    "balena-io/etcher": 34878,
-    "bitwarden/clients": 14438,
-    "blender/blender": 23461,
-    "cjpais/Handy": 42380,
-    "Comfy-Org/ComfyUI": 151112,
-    "dbeaver/dbeaver": 52691,
-    "ente/ente": 31039,
-    "excalidraw/excalidraw": 137338,
-    "flameshot-org/flameshot": 31895,
-    "FreeTubeApp/FreeTube": 22691,
-    "ggml-org/llama.cpp": 139061,
-    "ggml-org/whisper.cpp": 56135,
+    "balena-io/etcher": 34883,
+    "bitwarden/clients": 14439,
+    "blender/blender": 23509,
+    "cjpais/Handy": 42443,
+    "Comfy-Org/ComfyUI": 151197,
+    "dbeaver/dbeaver": 52689,
+    "ente/ente": 31056,
+    "excalidraw/excalidraw": 137374,
+    "flameshot-org/flameshot": 31898,
+    "FreeTubeApp/FreeTube": 22702,
+    "ggml-org/llama.cpp": 139152,
+    "ggml-org/whisper.cpp": 56154,
     "GNOME/gimp": 6661,
-    "godotengine/godot": 122042,
-    "GopeedLab/gopeed": 29799,
-    "GyulyVGC/sniffnet": 43841,
-    "HandBrake/HandBrake": 25360,
-    "HeliBorg/HeliBoard": 6810,
-    "immich-app/immich": 121313,
-    "ImranR98/Obtainium": 22577,
+    "godotengine/godot": 122081,
+    "GopeedLab/gopeed": 29854,
+    "GyulyVGC/sniffnet": 43853,
+    "HandBrake/HandBrake": 25365,
+    "HeliBorg/HeliBoard": 6817,
+    "immich-app/immich": 121367,
+    "ImranR98/Obtainium": 22601,
     "inkscape/inkscape": 4195,
-    "janhq/jan": 46630,
-    "jellyfin/jellyfin": 60455,
-    "jesseduffield/lazygit": 84479,
-    "jgraph/drawio-desktop": 64408,
+    "janhq/jan": 46652,
+    "jellyfin/jellyfin": 60483,
+    "jesseduffield/lazygit": 84489,
+    "jgraph/drawio-desktop": 64414,
     "jitsi/jitsi-meet-electron": 1639,
-    "KDE/krita": 10947,
-    "keepassxreboot/keepassxc": 30558,
-    "Kong/insomnia": 40224,
-    "laurent22/joplin": 57595,
+    "KDE/krita": 10948,
+    "keepassxreboot/keepassxc": 30568,
+    "Kong/insomnia": 40223,
+    "laurent22/joplin": 57601,
     "LibreOffice/core": 4779,
-    "localsend/localsend": 103634,
-    "logseq/logseq": 45873,
-    "luanti-org/luanti": 13969,
+    "localsend/localsend": 103731,
+    "logseq/logseq": 45872,
+    "luanti-org/luanti": 13972,
     "mattermost/desktop": 2294,
-    "micro-editor/micro": 30178,
-    "mltframework/shotcut": 15933,
-    "MonitorControl/MonitorControl": 35003,
-    "moonlight-stream/moonlight-qt": 20180,
-    "mpv-player/mpv": 38571,
-    "mullvad/mullvadvpn-app": 7871,
-    "neovim/neovim": 104326,
-    "nomic-ai/gpt4all": 77326,
-    "notepad-plus-plus/notepad-plus-plus": 30134,
-    "obsproject/obs-studio": 80871,
-    "ollama/ollama": 190041,
-    "OpenTTD/OpenTTD": 8585,
-    "organicmaps/organicmaps": 16317,
-    "pear-devs/pear-desktop": 34228,
-    "penpot/penpot": 63449,
+    "micro-editor/micro": 30184,
+    "mltframework/shotcut": 15939,
+    "MonitorControl/MonitorControl": 35013,
+    "moonlight-stream/moonlight-qt": 20190,
+    "mpv-player/mpv": 38578,
+    "mullvad/mullvadvpn-app": 7876,
+    "neovim/neovim": 104347,
+    "nomic-ai/gpt4all": 77325,
+    "notepad-plus-plus/notepad-plus-plus": 30138,
+    "obsproject/obs-studio": 80900,
+    "ollama/ollama": 190128,
+    "OpenTTD/OpenTTD": 8587,
+    "organicmaps/organicmaps": 16324,
+    "pear-devs/pear-desktop": 34233,
+    "penpot/penpot": 63456,
     "PintaProject/Pinta": 4186,
-    "readest/readest": 27288,
-    "rizinorg/cutter": 20386,
-    "signalapp/Signal-Desktop": 16789,
-    "storytold/designcraft": 5565,
-    "storytold/effectcraft": 9813,
-    "storytold/filmcraft": 19853,
-    "storytold/lightcraft": 16950,
-    "storytold/pdfcraft": 23045,
-    "storytold/photocraft": 84326,
-    "storytold/vectorcraft": 12513,
-    "super-productivity/super-productivity": 24583,
+    "readest/readest": 27316,
+    "rizinorg/cutter": 20387,
+    "signalapp/Signal-Desktop": 16792,
+    "storytold/designcraft": 5571,
+    "storytold/effectcraft": 9836,
+    "storytold/filmcraft": 19877,
+    "storytold/lightcraft": 16971,
+    "storytold/pdfcraft": 23086,
+    "storytold/photocraft": 84389,
+    "storytold/vectorcraft": 12531,
+    "super-productivity/super-productivity": 24604,
     "supertuxkart/stk-code": 5527,
-    "sxyazi/yazi": 44109,
-    "syncthing/syncthing": 91648,
-    "t8y2/dbx": 33118,
-    "tauri-apps/tauri": 113578,
-    "TeamNewPipe/NewPipe": 41388,
-    "thunderbird/thunderbird-android": 14375,
-    "TriliumNext/Trilium": 39444,
-    "ungoogled-software/ungoogled-chromium": 28493,
-    "videolan/vlc": 20803,
-    "VSCodium/vscodium": 34480,
-    "wesnoth/wesnoth": 7036,
-    "yorukot/superfile": 24238,
-    "zed-industries/zed": 96717
+    "sxyazi/yazi": 44121,
+    "syncthing/syncthing": 91679,
+    "t8y2/dbx": 33142,
+    "tauri-apps/tauri": 113594,
+    "TeamNewPipe/NewPipe": 41398,
+    "thunderbird/thunderbird-android": 14382,
+    "TriliumNext/Trilium": 39458,
+    "ungoogled-software/ungoogled-chromium": 28500,
+    "videolan/vlc": 20808,
+    "VSCodium/vscodium": 34494,
+    "wesnoth/wesnoth": 7035,
+    "yorukot/superfile": 24243,
+    "zed-industries/zed": 96761
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -2334,71 +2334,71 @@
     },
     "jitsi/jitsi-meet-electron": {
       "mac": {
-        "tag": "v2026.12.0",
-        "date": "2026-12-12T20:10:41Z",
-        "page": "https://github.com/jitsi/jitsi-meet-electron/releases/tag/v2026.12.0",
+        "tag": "v2026.12.1",
+        "date": "2026-12-13T18:26:53Z",
+        "page": "https://github.com/jitsi/jitsi-meet-electron/releases/tag/v2026.12.1",
         "files": [
           {
             "arch": "any",
             "kind": "dmg",
             "name": "jitsi-meet.dmg",
-            "size": 225923539,
-            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet.dmg",
-            "sha256": "e60b2a0af35f6e41868ea5d6b84fbc85de6739f894c4d901f71a33a9bd244a25"
+            "size": 225868606,
+            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.1/jitsi-meet.dmg",
+            "sha256": "d1d7de98e804d19e544b8ed895045f85bddabca3e6e3fc9fc242f64d701ab63a"
           }
         ]
       },
       "win": {
-        "tag": "v2026.12.0",
-        "date": "2026-12-12T20:10:41Z",
-        "page": "https://github.com/jitsi/jitsi-meet-electron/releases/tag/v2026.12.0",
+        "tag": "v2026.12.1",
+        "date": "2026-12-13T18:26:53Z",
+        "page": "https://github.com/jitsi/jitsi-meet-electron/releases/tag/v2026.12.1",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
             "name": "jitsi-meet.exe",
-            "size": 239008710,
-            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet.exe",
-            "sha256": "9ecf95698ded7e3166a2f90c33e4e5580bad2ad8e3b2131b5d5a9f5b2c041bb8"
+            "size": 238926082,
+            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.1/jitsi-meet.exe",
+            "sha256": "b5a37947a69b9ddad3cca8d329d7ae9a7472d47a9a5e220fa665cd3def22be28"
           }
         ]
       },
       "linux": {
-        "tag": "v2026.12.0",
-        "date": "2026-12-12T20:10:41Z",
-        "page": "https://github.com/jitsi/jitsi-meet-electron/releases/tag/v2026.12.0",
+        "tag": "v2026.12.1",
+        "date": "2026-12-13T18:26:53Z",
+        "page": "https://github.com/jitsi/jitsi-meet-electron/releases/tag/v2026.12.1",
         "files": [
           {
             "arch": "arm64",
             "kind": "appimage",
             "name": "jitsi-meet-arm64.AppImage",
-            "size": 119316998,
-            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet-arm64.AppImage",
-            "sha256": "245540127b5d66751559832378cf7b7ed26b7b69792cb53f45cd60253d5b0fbe"
+            "size": 119267894,
+            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.1/jitsi-meet-arm64.AppImage",
+            "sha256": "dbeb2eb369b0b37e5c989014647e334f3ca9a40a3a34191e96971507736258f9"
           },
           {
             "arch": "x64",
             "kind": "appimage",
             "name": "jitsi-meet-x86_64.AppImage",
-            "size": 119138241,
-            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet-x86_64.AppImage",
-            "sha256": "683232be9d368367c214dad81726a522afa6a9d2c9dde0c3ed2712e633222234"
+            "size": 119089155,
+            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.1/jitsi-meet-x86_64.AppImage",
+            "sha256": "958f278ee3aaf1b971c87ce24171bed273c39bdb21ace39c72215bf4f4145416"
           },
           {
             "arch": "x64",
             "kind": "deb",
             "name": "jitsi-meet-amd64.deb",
-            "size": 102777700,
-            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet-amd64.deb",
-            "sha256": "ac0b9323735c3463495852a28b67281cd5122203a5f10dd8e437eb8a2d606cfc"
+            "size": 102749968,
+            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.1/jitsi-meet-amd64.deb",
+            "sha256": "693b446050394859fa2adb74e9bcbd5a69b603415332db0fe58bfea3821dc077"
           },
           {
             "arch": "arm64",
             "kind": "deb",
             "name": "jitsi-meet-arm64.deb",
-            "size": 97613476,
-            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.0/jitsi-meet-arm64.deb",
-            "sha256": "b8b7d8ff9acf517716f699e4cb246968ce2e55dcc65a81864188905e8bcece1d"
+            "size": 97571128,
+            "url": "https://github.com/jitsi/jitsi-meet-electron/releases/download/v2026.12.1/jitsi-meet-arm64.deb",
+            "sha256": "935c1e2d31d6a8993396520e48bb0e47fd292628b9a208f49e5709ce6b2bac2b"
           }
         ]
       }
@@ -4516,111 +4516,111 @@
     },
     "storytold/lightcraft": {
       "mac": {
-        "tag": "v0.22.0",
-        "date": "2026-11-28T21:39:38Z",
-        "page": "https://github.com/storytold/lightcraft/releases/tag/v0.22.0",
+        "tag": "v0.23.0",
+        "date": "2026-12-13T22:58:14Z",
+        "page": "https://github.com/storytold/lightcraft/releases/tag/v0.23.0",
         "files": [
           {
             "arch": "universal",
             "kind": "dmg",
-            "name": "lightcraft-0.22.0-macos-universal.dmg",
-            "size": 137553072,
-            "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-macos-universal.dmg",
-            "sha256": "296583a9771d5c14525d32a43f70275699303a6910774f49f14e4dcaf31a8c24"
+            "name": "lightcraft-0.23.0-macos-universal.dmg",
+            "size": 330857924,
+            "url": "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-macos-universal.dmg",
+            "sha256": "02b3d91b4cdc409cf423a0443906f275ee26993ee2705254f303dd2a001b5dc1"
           }
         ]
       },
       "win": {
-        "tag": "v0.22.0",
-        "date": "2026-11-28T21:39:38Z",
-        "page": "https://github.com/storytold/lightcraft/releases/tag/v0.22.0",
+        "tag": "v0.23.0",
+        "date": "2026-12-13T22:58:14Z",
+        "page": "https://github.com/storytold/lightcraft/releases/tag/v0.23.0",
         "files": [
           {
             "arch": "x64",
             "kind": "msi",
-            "name": "lightcraft-0.22.0-windows-x64.msi",
-            "size": 108363776,
-            "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-windows-x64.msi",
-            "sha256": "4b5aac051e096b1fd61951ab193b9223f3699cccc9f4d024bb8af8ee691effff"
+            "name": "lightcraft-0.23.0-windows-x64.msi",
+            "size": 127336448,
+            "url": "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-windows-x64.msi",
+            "sha256": "267cc12d5d7f6249bd26d47d7a6425d8b1b2d09fd5a152c11d8b06aac686e0da"
           },
           {
             "arch": "arm64",
             "kind": "msi",
-            "name": "lightcraft-0.22.0-windows-arm64.msi",
-            "size": 103284736,
-            "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-windows-arm64.msi",
-            "sha256": "7bcd0ea63b5b57cc196803e5048fac4185bf5bd5df181be7b527dc5929623b44"
+            "name": "lightcraft-0.23.0-windows-arm64.msi",
+            "size": 121253888,
+            "url": "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-windows-arm64.msi",
+            "sha256": "f6ba3b50ce90df092a0a3bf958aff859f1a1b4438b0fed88edb3a3c137ed6c98"
           },
           {
             "arch": "x64",
             "kind": "zip",
-            "name": "lightcraft-0.22.0-windows-x64-portable.zip",
-            "size": 134076804,
-            "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-windows-x64-portable.zip",
-            "sha256": "7be5bb8028fc79345483e0312a9c9114e62a211e505d4b59bf09474a61032f19"
+            "name": "lightcraft-0.23.0-windows-x64-portable.zip",
+            "size": 161150491,
+            "url": "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-windows-x64-portable.zip",
+            "sha256": "e2098447cfe78dbbf4e0a52e73ea63f75eaa543b93ee5a3571cbbb0373965fe6"
           },
           {
             "arch": "arm64",
             "kind": "zip",
-            "name": "lightcraft-0.22.0-windows-arm64-portable.zip",
-            "size": 128116014,
-            "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-windows-arm64-portable.zip",
-            "sha256": "4da0eb4bd14138caa113fc3337b3740f5a6c7ed01afdcd7c4f2a69ac9595b0fc"
+            "name": "lightcraft-0.23.0-windows-arm64-portable.zip",
+            "size": 153191385,
+            "url": "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-windows-arm64-portable.zip",
+            "sha256": "443ba684c7325e8cd5368388a2545aa9b9c207c256c8fba358edcb97bc946d00"
           }
         ]
       },
       "linux": {
-        "tag": "v0.22.0",
-        "date": "2026-11-28T21:39:38Z",
-        "page": "https://github.com/storytold/lightcraft/releases/tag/v0.22.0",
+        "tag": "v0.23.0",
+        "date": "2026-12-13T22:58:14Z",
+        "page": "https://github.com/storytold/lightcraft/releases/tag/v0.23.0",
         "files": [
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "lightcraft-0.22.0-linux-x86_64.AppImage",
-            "size": 125008376,
-            "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-linux-x86_64.AppImage",
-            "sha256": "ffcc2c93c821a49aea5daf3fe16e4925055d051889822e58ab115aee1aa381d3"
+            "name": "lightcraft-0.23.0-linux-x86_64.AppImage",
+            "size": 150104568,
+            "url": "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-linux-x86_64.AppImage",
+            "sha256": "3ff667803365f92868a20ca3ae9f71fbb3de51c36f677cf62eea96bfde123606"
           },
           {
             "arch": "arm64",
             "kind": "appimage",
-            "name": "lightcraft-0.22.0-linux-aarch64.AppImage",
-            "size": 119040520,
-            "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-linux-aarch64.AppImage",
-            "sha256": "c2b0249c4923b0b0c9ad7d5d102cff13c9e6690c749b62d96709a28de145744f"
+            "name": "lightcraft-0.23.0-linux-aarch64.AppImage",
+            "size": 141961736,
+            "url": "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-linux-aarch64.AppImage",
+            "sha256": "feb453d6b30111f259e9192d5a1789e77b41b0e33aba4ffc04f73533b8c4e84d"
           },
           {
             "arch": "x64",
             "kind": "deb",
-            "name": "lightcraft-0.22.0-linux-x86_64.deb",
-            "size": 134735976,
-            "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-linux-x86_64.deb",
-            "sha256": "e386b65f7a064eee76441aa1894fe41e5f840e783d3a0c7ed6b5c9638bbb7b85"
+            "name": "lightcraft-0.23.0-linux-x86_64.deb",
+            "size": 163195062,
+            "url": "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-linux-x86_64.deb",
+            "sha256": "575d446fdb6901d8e2adc28fb3f14ccce2f277ce2ce6f70b307b816d3e16f1e7"
           },
           {
             "arch": "arm64",
             "kind": "deb",
-            "name": "lightcraft-0.22.0-linux-aarch64.deb",
-            "size": 129596882,
-            "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-linux-aarch64.deb",
-            "sha256": "f82c9c997154f8b5d34b86996e26c2bc11dec08a7204952a72c547ea17cae266"
+            "name": "lightcraft-0.23.0-linux-aarch64.deb",
+            "size": 156002998,
+            "url": "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-linux-aarch64.deb",
+            "sha256": "543e329146c0245fef672903a57ffa4b610bc8a80d6e78bc69d7f6b40b465f5f"
           },
           {
             "arch": "x64",
             "kind": "rpm",
-            "name": "lightcraft-0.22.0-linux-x86_64.rpm",
-            "size": 133954993,
-            "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-linux-x86_64.rpm",
-            "sha256": "4055fe01968a1c2d271b60132f9984add9e2fc8586eaada201ae857d0af8ed33"
+            "name": "lightcraft-0.23.0-linux-x86_64.rpm",
+            "size": 162301235,
+            "url": "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-linux-x86_64.rpm",
+            "sha256": "d274fec5a23c55582211e02f367b953ddd798799dcb2f6c1881ece29f6b6f1df"
           },
           {
             "arch": "arm64",
             "kind": "rpm",
-            "name": "lightcraft-0.22.0-linux-aarch64.rpm",
-            "size": 128663664,
-            "url": "https://github.com/storytold/lightcraft/releases/download/v0.22.0/lightcraft-0.22.0-linux-aarch64.rpm",
-            "sha256": "9ae341fbf72351d7973de0dccc0f7e1d21dfe9f00b21a0baa793eb53076d7215"
+            "name": "lightcraft-0.23.0-linux-aarch64.rpm",
+            "size": 154863885,
+            "url": "https://github.com/storytold/lightcraft/releases/download/v0.23.0/lightcraft-0.23.0-linux-aarch64.rpm",
+            "sha256": "d07e2b510802ccdc821130018f45c4e3bfcfcea4f77c74b387b24b050cca1728"
           }
         ]
       }
@@ -6013,7 +6013,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52691,
+      "stars": 52689,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6032,7 +6032,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 19858,
+      "stars": 19870,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6051,7 +6051,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20055,
+      "stars": 20069,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6070,7 +6070,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27288,
+      "stars": 27316,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6089,7 +6089,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 29799,
+      "stars": 29854,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6108,7 +6108,7 @@
       "cat": "work",
       "repo": "flameshot-org/flameshot",
       "lic": "GPL-3.0",
-      "stars": 31895,
+      "stars": 31898,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6127,7 +6127,7 @@
       "cat": "work",
       "repo": "MonitorControl/MonitorControl",
       "lic": "MIT",
-      "stars": 35003,
+      "stars": 35013,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6146,7 +6146,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 34878,
+      "stars": 34883,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6165,7 +6165,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39444,
+      "stars": 39458,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6184,7 +6184,7 @@
       "cat": "dev",
       "repo": "Kong/insomnia",
       "lic": "Apache-2.0",
-      "stars": 40224,
+      "stars": 40223,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6203,7 +6203,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 43841,
+      "stars": 43853,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -6222,7 +6222,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20180,
+      "stars": 20190,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6241,7 +6241,7 @@
       "cat": "dev",
       "repo": "rizinorg/cutter",
       "lic": "GPL-3.0",
-      "stars": 20386,
+      "stars": 20387,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -6260,7 +6260,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24238,
+      "stars": 24243,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6279,7 +6279,7 @@
       "cat": "dev",
       "repo": "micro-editor/micro",
       "lic": "MIT",
-      "stars": 30178,
+      "stars": 30184,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6298,7 +6298,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 33118,
+      "stars": 33142,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6317,7 +6317,7 @@
       "cat": "media",
       "repo": "pear-devs/pear-desktop",
       "lic": "MIT",
-      "stars": 34228,
+      "stars": 34233,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -6336,7 +6336,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 42380,
+      "stars": 42443,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6355,7 +6355,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44109,
+      "stars": 44121,
       "glyph": "code",
       "c": [
         "#4AA8FF",
