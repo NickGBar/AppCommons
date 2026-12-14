@@ -46,6 +46,9 @@ const tool = async (name, args) => (await rpc('tools/call', { name, arguments: a
 try {
   const pkg = JSON.parse(readFileSync(join(REPO, 'package.json'), 'utf8'));
 
+  check('без кода OpenAI адрес подтверждения домена — 404', (await call('/.well-known/openai-apps-challenge')).status === 404);
+  const challenge = await worker.fetch(new Request(`${BASE}/.well-known/openai-apps-challenge`), { ...env, OPENAI_APPS_CHALLENGE: 'test-token' });
+  check('с кодом OpenAI адрес отдаёт его текстом', challenge.status === 200 && await challenge.text() === 'test-token');
   const home = await call('/');
   const homeText = await home.text();
   check('GET /: справка с адресом /mcp', home.status === 200 && homeText.includes(`${BASE}/mcp`) && homeText.includes(pkg.version), homeText.slice(0, 120));

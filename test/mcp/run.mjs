@@ -95,6 +95,10 @@ check('под списком — короткий дисклеймер', /"AS IS
 check('инструкции: весь каталог «AS IS»', /"AS IS"/.test(init.result?.instructions) && /not responsible/.test(init.result.instructions));
 r = await tool('find_alternative', { product: 'photoshop', lang: 'ru' });
 check('замены Photoshop, описание на русском', ids(r).includes('photocraft') && ids(r).includes('gimp') && /Фоторедактор/.test(r.content[0].text), ids(r).join(','));
+r = await tool('find_alternative', { product: 'Photoshop', platform: 'mac' });
+check('платформа «mac» понимается как macOS', ids(r).includes('gimp') && ids(r).includes('krita'), ids(r).join(','));
+r = await tool('search_apps', { query: 'password manager', platform: 'win' });
+check('платформа «win» понимается как Windows', ids(r).includes('keepassxc'), ids(r).join(','));
 r = await tool('search_apps', { query: 'password manager' });
 check('поиск «password manager»', ids(r).includes('keepassxc') && ids(r).includes('bitwarden'), ids(r).join(','));
 r = await tool('search_apps', { collection: 'google', limit: 50 });

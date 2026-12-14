@@ -172,6 +172,10 @@ export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+    // Подтверждение домена для каталога приложений ChatGPT: код из кабинета OpenAI в переменной OPENAI_APPS_CHALLENGE
+    if (pathname === '/.well-known/openai-apps-challenge' && env.OPENAI_APPS_CHALLENGE) {
+      return new Response(env.OPENAI_APPS_CHALLENGE, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+    }
     if (pathname === '/mcp' || pathname === '/mcp/') return mcp(request, env);
     if (pathname === '/' && request.method === 'POST') return mcp(request, env); // клиенты, которым дали адрес без /mcp
     if (pathname === '/' && (request.method === 'GET' || request.method === 'HEAD')) return about(request, env);

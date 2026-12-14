@@ -56,7 +56,13 @@ function score(app, terms, data) {
 const ranked = (apps, query, data) => apps.map(a => [a, score(a, termsOf(query), data)]).filter(([, s]) => s > 0)
   .sort((x, y) => y[1] - x[1] || y[0].stars - x[0].stars).map(([a]) => a);
 
-const onPlatform = (app, platform) => !platform || app.platforms.includes(PLATFORMS[norm(platform)] || platform);
+// Другие написания системы: у get_download_links свои короткие имена (mac, win), модели их путают
+const PLATFORM_ALIASES = { mac: 'macos', osx: 'macos', darwin: 'macos', win: 'windows', win32: 'windows', win64: 'windows' };
+const onPlatform = (app, platform) => {
+  if (!platform) return true;
+  const key = norm(platform);
+  return app.platforms.includes(PLATFORMS[PLATFORM_ALIASES[key] || key] || platform);
+};
 
 export function resolveApp(data, query) {
   const q = norm(query);

@@ -32,8 +32,10 @@
 | `schema/appcommons.v1.json` | JSON-схема формата `appcommons.json` |
 | `scripts/mcp.mjs` | MCP-сервер для ИИ-агентов, см. ниже |
 | `scripts/build-mcpb.mjs` | Сборка расширения для Claude Desktop (`.mcpb`) из MCP-сервера |
+| `scripts/build-chatgpt.mjs`, `chatgpt/` | Пакет для каталога приложений ChatGPT: манифест, тесты и навык первого запуска в `chatgpt/`, скрипт сверяет его с правилами OpenAI и собирает ZIP |
 | `glama.json` | Подтверждает авторство сервера в каталоге MCP Glama |
 | `privacy.html` | Политика конфиденциальности по адресу [/privacy/](https://nickgbar.github.io/AppCommons/privacy/): её требуют каталоги ИИ-коннекторов и расширение для Claude Desktop |
+| `terms.html` | Условия использования по адресу [/terms/](https://nickgbar.github.io/AppCommons/terms/) |
 | `scripts/check-locales.mjs` | Сверка переводов с русским исходником |
 | `.github/workflows/robot.yml` | Запускает робота и публикует сайт |
 | `.github/workflows/scout.yml` | Запускает разведчика раз в неделю |

@@ -245,8 +245,8 @@ for (const dir of ['locales', 'screens']) if (existsSync(`${ROOT}${dir}`)) await
 // Значок проекта: на него ссылается server.json в MCP Registry
 if (existsSync(`${ROOT}media/icon.png`)) await cp(`${ROOT}media/icon.png`, `${OUT}icon.png`);
 // Схема appcommons.json по постоянному адресу: на неё ссылаются файлы авторов и редакторы кода
-// Политика конфиденциальности по постоянному адресу privacy/: на неё ссылаются каталоги ИИ-коннекторов и расширение
-if (existsSync(`${ROOT}privacy.html`)) await cp(`${ROOT}privacy.html`, `${OUT}privacy/index.html`);
+// Политика конфиденциальности и условия использования по постоянным адресам privacy/ и terms/: на них ссылаются каталоги ИИ-коннекторов и расширение
+for (const page of ['privacy', 'terms']) if (existsSync(`${ROOT}${page}.html`)) await cp(`${ROOT}${page}.html`, `${OUT}${page}/index.html`);
 if (existsSync(`${ROOT}schema`)) await cp(`${ROOT}schema`, `${OUT}schema`, { recursive: true });
 for (const asset of Object.values(ASSETS)) await write(asset.file, asset.body);
 for (const file of await readdir(ROOT)) {

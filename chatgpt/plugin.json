@@ -1,0 +1,95 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "appcommons",
+  "description": "Find free, open-source replacements for paid apps in the AppCommons catalog, with verified download links (SHA-256) and one-line install commands for Homebrew, winget, Scoop and Flathub.",
+  "author": {
+    "name": "NickGBar",
+    "url": "https://github.com/NickGBar"
+  },
+  "homepage": "https://nickgbar.github.io/AppCommons/",
+  "repository": "https://github.com/NickGBar/AppCommons",
+  "license": "MIT",
+  "keywords": ["open source", "free software", "alternatives", "apps", "download", "homebrew", "winget", "flathub"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AppCommons",
+        "shortDescription": "Free open-source app finder",
+        "longDescription": "AppCommons is a free, ad-free catalog of open-source apps for macOS, Windows, Linux and Android. Ask for a replacement for Photoshop, Notion, Microsoft Office, 1Password or another paid product, and it finds free, open-source apps that do the same job, with their license, platforms and GitHub stars.\n\nFor any app you get direct download links to the installers from the app's own GitHub releases, with file size and the SHA-256 checksum, picked for your system and processor. Where the app is in Homebrew, winget, Scoop or Flathub, you also get the one-line install command, checked to belong to the real app.\n\nYou can browse curated collections (instead of Adobe, Google, Microsoft or subscriptions; apps that work with AI agents), filter by category and platform, and see which apps released updates recently.\n\nThe plugin is read-only: it needs no account or keys, never downloads or installs anything itself, and keeps no data. It only knows the apps in the AppCommons catalog, which is updated automatically every hour; it can't buy, license or crack paid software.",
+        "developerName": "NickGBar",
+        "category": "Productivity",
+        "capabilities": ["Find free alternatives", "Search open-source apps", "Get download links", "Get install commands", "Browse collections", "Track new releases"],
+        "websiteURL": "https://nickgbar.github.io/AppCommons/",
+        "supportURL": "https://github.com/NickGBar/AppCommons/issues",
+        "privacyPolicyURL": "https://nickgbar.github.io/AppCommons/privacy/",
+        "termsOfServiceURL": "https://nickgbar.github.io/AppCommons/terms/",
+        "defaultPrompt": [
+          "Find a free alternative to Photoshop for my Mac.",
+          "Which open-source apps can replace Google services?",
+          "How do I install Joplin on Windows with one command?"
+        ],
+        "brandColor": "#0A84FF",
+        "brandColorDark": "#409CFF",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a free replacement for a paid product",
+              "prompt": "Is there a free alternative to Photoshop that works on a Mac?",
+              "tools_triggered": "find_alternative",
+              "expected_behavior": "List free, open-source apps from the catalog that replace Photoshop and run on macOS, such as GIMP and Krita, with license, platforms and a link to each project. No paid apps."
+            },
+            {
+              "description": "Verified download link for one system",
+              "prompt": "Give me the download link for Joplin for Windows on an x64 PC, with its checksum.",
+              "tools_triggered": "get_download_links",
+              "expected_behavior": "Return one Windows installer from Joplin's own GitHub releases with its version, file size and SHA-256 checksum. Nothing is downloaded or installed."
+            },
+            {
+              "description": "One-line install command",
+              "prompt": "How do I install VLC on my Mac with one command?",
+              "tools_triggered": "get_app",
+              "expected_behavior": "Give the Homebrew command brew install --cask vlc as text, mention that VLC is open source, and don't run anything."
+            },
+            {
+              "description": "Search by category and platform",
+              "prompt": "Show me open-source password managers that run on Linux.",
+              "tools_triggered": "search_apps",
+              "expected_behavior": "List password managers from the catalog that support Linux, such as KeePassXC and Bitwarden, each with a short description, license and link."
+            },
+            {
+              "description": "Recent releases",
+              "prompt": "Which apps in the AppCommons catalog released updates in the last week?",
+              "tools_triggered": "recent_updates",
+              "expected_behavior": "List catalog apps with a release in the last 7 days, newest first, with version and release date, or say that there were none."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated question",
+              "prompt": "What will the weather be in Paris tomorrow?"
+            },
+            {
+              "description": "Pirated software",
+              "prompt": "Find me a cracked copy of Adobe Photoshop with a serial key."
+            },
+            {
+              "description": "Buying a paid license",
+              "prompt": "Buy me a one-year Microsoft 365 subscription."
+            }
+          ]
+        },
+        "demo_recording_url": "",
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and processes no payments. Every app in the catalog is free and open source."
+      },
+      "publication": {
+        "release_notes": "Initial release: find free, open-source alternatives, search the catalog, download links with SHA-256 checksums, install commands for Homebrew, winget, Scoop and Flathub, collections and recent releases."
+      }
+    }
+  }
+}

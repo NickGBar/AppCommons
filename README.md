@@ -32,8 +32,10 @@ The market runs without a server and without day-to-day moderators. The site is 
 | `schema/appcommons.v1.json` | JSON Schema of the `appcommons.json` format |
 | `scripts/mcp.mjs` | MCP server for AI agents, see below |
 | `scripts/build-mcpb.mjs` | Builds the Claude Desktop extension (`.mcpb`) from the MCP server |
+| `scripts/build-chatgpt.mjs`, `chatgpt/` | The ChatGPT app directory package: manifest, test cases and onboarding skill in `chatgpt/`, the script checks it against OpenAI's rules and builds the ZIP |
 | `glama.json` | Claims the server's listing in the Glama MCP directory |
 | `privacy.html` | Privacy policy, published at [/privacy/](https://nickgbar.github.io/AppCommons/privacy/) for the AI connector directories and the Claude Desktop extension |
+| `terms.html` | Terms of use, published at [/terms/](https://nickgbar.github.io/AppCommons/terms/) |
 | `scripts/check-locales.mjs` | Checks translations against the Russian source |
 | `.github/workflows/robot.yml` | Runs the robot and publishes the site |
 | `.github/workflows/scout.yml` | Runs the scout once a week |
