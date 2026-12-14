@@ -20,6 +20,9 @@ const data = JSON.parse(readFileSync(join(TMP, 'site/apps.json'), 'utf8'));
 // Подделка: ссылка на файл не из релизов своего репозитория. Удалённый сервер не должен её отдавать.
 const evil = data.apps.find(a => a.id === 'neovim');
 evil.downloads = { linux: { tag: 'v9', date: new Date().toISOString(), files: [{ name: 'nvim.AppImage', size: 10, arch: 'x64', kind: 'appimage', sha256: '0'.repeat(64), url: 'https://evil.example/nvim.AppImage' }] } };
+// Команда менеджера пакетов: удалённый сервер добавляет её к ссылкам той же системы
+const flat = data.apps.find(a => a.id !== 'neovim' && Object.keys(a.downloads || {}).length >= 2);
+flat.install = [{ manager: 'flathub', id: 'org.test.App', platforms: ['Linux'], command: 'flatpak install flathub org.test.App' }];
 const site = createServer((req, res) => {
   if (req.url !== '/apps.json') { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -78,6 +81,10 @@ try {
   check('инструкции: весь каталог «AS IS»', /"AS IS"/.test(init.result?.instructions) && /not responsible/.test(init.result.instructions));
   check('get_download_links: дисклеймер в тексте и в данных', /third-party software/.test(one.content[0].text) && /"AS IS"/.test(one.structuredContent.disclaimer));
   check('get_download_links: SHA-256 в тексте', one.structuredContent.links[0].sha256 ? one.content[0].text.includes(one.structuredContent.links[0].sha256) : true);
+  const linux = await tool('get_download_links', { app: flat.id, platform: 'linux' });
+  check('get_download_links: команда менеджера пакетов для своей системы', linux.content[0].text.includes('flatpak install flathub org.test.App') && linux.structuredContent.install.length === 1, linux.content[0].text.slice(-700));
+  const mac = await tool('get_download_links', { app: flat.id, platform: 'mac' });
+  check('get_download_links: чужой системе команда не показывается', !mac.content[0].text.includes('flatpak') && mac.structuredContent.install.length === 0);
   const bad = await tool('get_download_links', { app: 'neovim' });
   check('get_download_links: чужой адрес не отдаёт', bad.structuredContent.links.length === 0 && !bad.content[0].text.includes('evil.example'), bad.content[0].text);
   check('get_download_links: неизвестное приложение — ошибка', (await tool('get_download_links', { app: 'qqqxyzw' })).isError === true);

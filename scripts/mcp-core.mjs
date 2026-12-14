@@ -84,6 +84,17 @@ export const HINTS = {
   apk: 'Copy it to the Android device and open it there; Android will ask to allow installs from this source.',
   zip: 'Unpack the archive and run the app inside.', tar: 'Unpack the archive and run the app inside.', '7z': 'Unpack the archive and run the app inside.',
 };
+// Установка одной командой (apps.json → install). Команда уйдёт в терминал пользователя, поэтому
+// и здесь пропускаются только известные менеджеры и безопасные символы, даже если apps.json подменили.
+const MANAGERS = { homebrew: 'Homebrew', winget: 'winget', scoop: 'Scoop', flathub: 'Flathub' };
+const SAFE_COMMAND = /^(brew install (--cask )?[a-z0-9][a-z0-9+._@-]*|winget install --id [A-Za-z0-9][A-Za-z0-9+._-]* --exact|(scoop bucket add extras; )?scoop install (extras\/)?[A-Za-z0-9][A-Za-z0-9+._-]*|flatpak install flathub [A-Za-z][A-Za-z0-9_.-]*)$/;
+export const installOf = (app, platform) => (Array.isArray(app.install) ? app.install : [])
+  .filter(c => MANAGERS[c?.manager] && typeof c.command === 'string' && c.command.length <= 200 && SAFE_COMMAND.test(c.command) && Array.isArray(c.platforms))
+  .filter(c => !platform || c.platforms.includes(platform))
+  .map(c => ({ manager: c.manager, id: c.id, platforms: c.platforms.filter(p => typeof p === 'string'), command: c.command }));
+export const installLines = commands => commands.map(c => `- ${MANAGERS[c.manager]} (${c.platforms.join(', ')}): \`${c.command}\``);
+export const INSTALL_NOTE = 'One-line install with a package manager; AppCommons checked that each package is this app (it links to the app\'s repository or official website). Run it only with the user\'s consent.';
+
 export const installHint = (kind, name) => (HINTS[kind] || 'Open the file to install the app.').replace('FILE', name);
 
 // Как подключить MCP-сервер самого приложения: пусть агент предложит это человеку
@@ -126,12 +137,14 @@ export function createTools({ catalog, here = {}, downloadTool }) {
     page: app.page[lang],
     downloadForThisComputer: downloadableHere(app),
     downloadsFor: Object.keys(app.downloads || {}),
+    installWith: installOf(app).map(c => c.manager),
     worksWithAgents: Boolean(app.agent),
     thirdParty: app.thirdParty,
   });
   const line = b => `- **${b.name}** (id: ${b.id}): ${b.description} ${b.category} · ${b.license} · ★ ${b.stars.toLocaleString('en-US')} · ${b.platforms.join(', ') || 'see page'}`
     + `${b.replaces.length ? ` · replaces ${b.replaces.join(', ')}` : ''}${b.thirdParty ? ' · third-party sandbox app, not vetted' : ''}`
-    + `${b.worksWithAgents ? ' · works with AI agents: has its own MCP server' : ''}${b.downloadForThisComputer ? ' · one-click download for this computer' : ''}\n  ${b.page}`;
+    + `${b.worksWithAgents ? ' · works with AI agents: has its own MCP server' : ''}${b.downloadForThisComputer ? ' · one-click download for this computer' : ''}`
+    + `${b.installWith.length ? ` · one-line install via ${b.installWith.map(m => MANAGERS[m]).join(', ')}` : ''}\n  ${b.page}`;
   const list = (title, apps, lang, data) => {
     const items = apps.map(a => brief(a, lang, data));
     return reply(items.length ? `${title}\n\n${items.map(line).join('\n')}\n\n${LIST_NOTE}` : `${title}\n\nNothing found.`, { apps: items, ...(items.length && { disclaimer: LIST_NOTE }) });
@@ -140,6 +153,7 @@ export function createTools({ catalog, here = {}, downloadTool }) {
   // Полное описание приложения: его отдают get_app и fetch удалённого сервера
   function details(app, lang, data) {
     const b = brief(app, lang, data);
+    const install = installOf(app);
     const files = Object.entries(app.downloads || {}).map(([os, rel]) => `${OS_NAMES[os] || os} (${rel.tag}): ${rel.files.map(f => `${f.name} [${f.arch}, ${mb(f.size)}]`).join(', ')}`);
     const text = [
       `**${app.name}** (id: ${app.id}), ${b.category}, ${app.license}, ★ ${app.stars.toLocaleString('en-US')}`,
@@ -147,12 +161,13 @@ export function createTools({ catalog, here = {}, downloadTool }) {
       `Platforms: ${app.platforms.join(', ') || 'see page'}.${app.replaces.length ? ` Replaces: ${app.replaces.join(', ')}.` : ''}`,
       app.thirdParty ? 'Third-party sandbox app: published by community vote, not vetted by the maintainer.' : '',
       `Page: ${app.page[lang]}`, `Repository: ${app.links.repo}`, app.links.web ? `Web version: ${app.links.web}` : '', app.links.site ? `Website: ${app.links.site}` : '',
+      install.length ? `Install with one command:\n${installLines(install).join('\n')}\n${INSTALL_NOTE}` : '',
       files.length ? `Files:\n${files.map(f => `- ${f}`).join('\n')}` : 'No ready-made files in GitHub releases.',
       files.length && downloadTool ? `${downloadTool} gives ${b.downloadForThisComputer ? 'the right file for this computer' : 'the file for a chosen system'} with its SHA-256.` : '',
       ...agentLines(app),
       appDisclaimer(app.name),
     ].filter(Boolean).join('\n');
-    return { text, structured: { ...b, about: app.about[lang], links: app.links, downloads: app.downloads, screenshots: (app.screenshots || []).map(x => x.url), disclaimer: appDisclaimer(app.name) } };
+    return { text, structured: { ...b, about: app.about[lang], links: app.links, install, downloads: app.downloads, screenshots: (app.screenshots || []).map(x => x.url), disclaimer: appDisclaimer(app.name) } };
   }
 
   const tools = [
@@ -190,7 +205,7 @@ export function createTools({ catalog, here = {}, downloadTool }) {
     {
       name: 'get_app',
       title: 'App details',
-      description: 'Full details about one app: description, platforms, license, stars, what it replaces, links and the files available for download with sizes and SHA-256.',
+      description: 'Full details about one app: description, platforms, license, stars, what it replaces, links, one-line install commands for Homebrew, winget, Scoop and Flathub, and the files available for download with sizes and SHA-256.',
       inputSchema: { type: 'object', properties: { app: { type: 'string', description: 'App id or name, e.g. "zed" or "Zed".' }, lang: langProp }, required: ['app'] },
       annotations: readOnly,
       async run(args) {

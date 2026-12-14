@@ -23,6 +23,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { INDEXNOW_KEY } from './indexnow.mjs';
+import { installCommands } from './packages.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const OUT = new URL(`${process.argv[2] || '_site'}/`, `file://${process.cwd()}/`).pathname;
@@ -227,7 +228,7 @@ const detailHTML = (lang, app, rel) => {
           </dl>
         </section>
       </div>
-      ${files.length ? `<section class="d-block wrap dl-block"><h2 class="shelf-title">${esc(t(lang, 'dl.title'))}</h2><ul>${files.join('')}</ul></section>` : ''}
+      ${files.length || installOf(app).length ? `<section class="d-block wrap dl-block"><h2 class="shelf-title">${esc(t(lang, 'dl.title'))}</h2>${files.length ? `<ul>${files.join('')}</ul>` : ''}${installOf(app).length ? `<div class="dl-pm"><h3 class="dl-pm-title">${esc(t(lang, 'dl.pm'))}</h3><p class="d-text">${esc(t(lang, 'dl.pmLead'))}</p><ul>${installOf(app).map(c => `<li>${esc(MANAGER_NAME[c.manager])} (${esc(c.platforms.join(', '))}): <code>${esc(c.command)}</code></li>`).join('')}</ul></div>` : ''}</section>` : ''}
       ${related.length ? `<section class="d-block wrap"><h2 class="shelf-title">${esc(t(lang, 'detail.moreCat', { cat: catName(lang, app.cat) }))}</h2><ul>${related.map(a => `<li><a href="${esc(`${rel}${lang}/app/${a.id}/`)}">${esc(a.name)}</a> — ${esc(appText(lang, a).desc)}</li>`).join('')}</ul></section>` : ''}`;
 };
 
@@ -377,6 +378,10 @@ const relatedProducts = product => {
   return PRODUCTS.filter(p => p !== product && p.apps.some(a => cats.has(a.cat))).slice(0, 12);
 };
 // Файлы последнего релиза: лучший файл на каждую систему
+// Команды менеджеров пакетов для приложения (catalog.json → packages, проверяет scripts/packages.mjs)
+const installOf = app => installCommands(catalog.packages?.[app.repo]);
+const MANAGER_NAME = { homebrew: 'Homebrew', winget: 'winget', scoop: 'Scoop', flathub: 'Flathub' };
+
 const bestFiles = app => Object.entries(catalog.downloads?.[app.repo] || {}).filter(([os]) => DL_OS[os])
   .map(([os, rel]) => ({ os, tag: rel.tag, file: rel.files[0] })).filter(x => x.file);
 
@@ -629,6 +634,8 @@ await write('apps.json', `${JSON.stringify({
       claudeCode: AGENT[app.id].url ? `claude mcp add --transport http ${app.id} ${AGENT[app.id].url}` : AGENT[app.id].cli ? `claude mcp add ${app.id} -- ${AGENT[app.id].cli}` : undefined,
     } : null,
     downloads: catalog.downloads?.[app.repo] || {},
+    // Установка одной командой через Homebrew, winget, Scoop или Flathub: пакет сверен с репозиторием приложения
+    install: installOf(app),
     // Снимки экрана из репозитория приложения; пусто, если у приложения есть только иллюстрации
     screenshots: screensOf(app.id),
   })),
@@ -683,6 +690,7 @@ const appMarkdown = (lang, app) => {
     rows.length ? [L.files, '', `| ${L.os} | ${L.version} | ${L.file} | ${L.arch} | ${L.size} | SHA-256 |`, '|---|---|---|---|---|---|', ...rows].join('\n') : L.noFiles,
     '',
     `https://github.com/${app.repo}/releases`,
+    ...(installOf(app).length ? ['', `### ${t(lang, 'dl.pm')}`, '', t(lang, 'dl.pmLead'), '', ...installOf(app).map(c => `- ${MANAGER_NAME[c.manager]} (${c.platforms.join(', ')}): \`${c.command}\``)] : []),
     ...(screensOf(app.id).length ? ['', `## ${L.shots}`, '', ...screensOf(app.id).map(x => `- ${x.url}`)] : []),
     '',
     `## ${L.agents}`,
@@ -704,15 +712,15 @@ const appLine = app => `- [${mdText(app.name)}](${mdURL('en', app.id)}): ${mdTex
 await write('llms.txt', [
   '# AppCommons',
   '',
-  `> A curated market of ${apps.length} free, open-source apps with no ads or trackers. Every app links to its GitHub repository, and installers come straight from the app's own GitHub Releases with sizes and SHA-256 checksums. The site is in English, Russian, Spanish and Chinese. Formerly called VibeMarket.`,
+  `> A curated market of ${apps.length} free, open-source apps with no ads or trackers. Every app links to its GitHub repository, and installers come straight from the app's own GitHub Releases with sizes and SHA-256 checksums. ${apps.filter(a => installOf(a).length).length} of them also install with one command through Homebrew, winget, Scoop or Flathub. The site is in English, Russian, Spanish and Chinese. Formerly called VibeMarket.`,
   '',
   'Disclaimer: every app listed here is third-party software made and released by its own authors, not by AppCommons. The catalog, the site, the MCP server and the information and download links they return are provided "AS IS", without warranty of any kind. AppCommons is not responsible for the security, operation or content of third-party software, or for the consequences of installing and using it. Tell users to check the source code, the author and the license before installing.',
   '',
   'How to help a user get an app:',
   '',
-  `1. Find it in the catalog JSON (${new URL('apps.json', SITE).href}): fields \`replaces\` (paid products it replaces), \`platforms\`, \`downloads\` (per OS: files with \`url\`, \`arch\`, \`size\`, \`sha256\`) and \`links\`.`,
+  `1. Find it in the catalog JSON (${new URL('apps.json', SITE).href}): fields \`replaces\` (paid products it replaces), \`platforms\`, \`install\` (one-line install commands for Homebrew, winget, Scoop and Flathub, each package verified against the app's repository), \`downloads\` (per OS: files with \`url\`, \`arch\`, \`size\`, \`sha256\`) and \`links\`.`,
   '2. Or read the app page in Markdown: `/{lang}/app/{id}/index.md`, for example ' + mdURL('en', 'localsend') + '.',
-  '3. Give the user the direct link for their system and the SHA-256 to check. Download only from those links, and never run an installer without the user\'s consent.',
+  '3. If the user has a package manager, prefer the matching `install` command: the app then updates with the rest of the system. Otherwise give the direct link for their system and the SHA-256 to check. Download only from those links, and never install anything without the user\'s consent.',
   `4. Agents that support MCP can connect the AppCommons server instead: \`${MCP_COMMAND}\`${MCP_REMOTE ? `, or by URL without installing anything (ChatGPT, claude.ai and other web clients; Streamable HTTP, no sign-in): \`${MCP_REMOTE}\`` : ''}.`,
   '',
   '## Catalog',

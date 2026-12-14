@@ -18,11 +18,12 @@ The market runs without a server and without day-to-day moderators. The site is 
 | --- | --- |
 | `index.html` | The whole market page, no build step and no dependencies. Russian is built into it |
 | `locales/` | Site translations into English, Spanish and Chinese |
-| `catalog.json` | Data from the robot: stars, download files, sandbox, voting, hidden apps |
+| `catalog.json` | Data from the robot: stars, download files, package manager IDs, sandbox, voting, hidden apps |
 | `rules.json` | The rules the robot follows |
 | `scripts/robot.mjs` | The robot |
 | `scripts/robot-i18n.mjs` | Robot replies and form field labels in every language |
 | `scripts/downloads.mjs` | Sorts release files by system and processor for the Get button |
+| `scripts/packages.mjs` | Finds each app in Homebrew, winget, Scoop and Flathub for one-line install commands |
 | `scripts/scout.mjs` | The scout: finds new open-source apps on GitHub every week |
 | `scripts/build-site.mjs` | Builds the site for GitHub Pages: a page for every app in four languages and `sitemap.xml` |
 | `scripts/github.mjs` | GitHub API requests shared by the robot and the scout |
@@ -90,6 +91,17 @@ The Get button downloads the app with one click, straight from the project's Git
 3. **The button says what it will do.** «Get» downloads the file. «Open» opens the web version. «Website» and «GitHub» lead to the project's download page when its releases have no ready-made files. The app page lists every file by system with its size and SHA-256.
 
 `downloads.skip` in `rules.json` lists repositories whose release files aren't the app itself, such as a framework's command-line tool. `downloads.tags` keeps only matching releases when a repository publishes several products. Links to official download pages and web versions are in `LINKS` in `index.html`.
+
+### Package managers
+
+Most apps also install with one command: `brew install --cask zed`, `winget install --id ZedIndustries.Zed --exact`, `scoop install extras/zed`, `flatpak install flathub dev.zed.Zed`. An AI agent can run that command for the user, and the app then updates along with the rest of the system.
+
+Once a day the robot looks for every app in the public indexes, with no keys or accounts (`scripts/packages.mjs`): the Homebrew cask and formula lists, the official winget index (the same SQLite database the winget client downloads) and its manifests, the Scoop Main and Extras buckets, and the Flathub API. A package counts only with proof that it is this app:
+
+- its metadata links to the app's GitHub repository (Flathub also accepts a developer verified through the same GitHub account), or
+- its name matches the app and its website matches the app's own (the repository's homepage or a link in `LINKS`). That's how GIMP, Blender and LibreOffice are found, since their packages point to official sites, not to GitHub.
+
+Beta, nightly and preview builds are skipped. If a source doesn't answer, the previous IDs stay. IDs go into commands that run in a terminal, so the robot, the page and the MCP server only accept safe characters. The IDs are stored in `catalog.json` → `packages`; the page shows the commands under Downloads with a copy button, and `apps.json` has them in `install`. `node scripts/packages.mjs owner/repo` checks a repository by hand (Node 22.13 or newer).
 
 ## Scout: new apps for the catalog
 
@@ -198,7 +210,7 @@ Clients that can't start programs on your computer connect to MCP servers by URL
 - **ChatGPT**: turn on Developer mode in the settings, add a connector with the address and no authentication.
 - **Claude Code** without Node.js: `claude mcp add --transport http appcommons https://appcommons-mcp.nickgbar.workers.dev/mcp`.
 
-It has the same tools except `download_app`: a remote server can't save files on your computer, so `get_download_links` gives direct links to the app's GitHub releases with sizes, SHA-256 and install hints instead. `search` and `fetch` return the catalog in the format ChatGPT search expects. The server only reads the public `apps.json`: no keys, accounts or storage. The free Cloudflare plan allows 100,000 requests a day.
+It has the same tools except `download_app`: a remote server can't save files on your computer, so `get_download_links` gives direct links to the app's GitHub releases with sizes, SHA-256 and install hints instead, plus the package manager command for the same system. `search` and `fetch` return the catalog in the format ChatGPT search expects. The server only reads the public `apps.json`: no keys, accounts or storage. The free Cloudflare plan allows 100,000 requests a day.
 
 Deploying your own copy takes a free Cloudflare account and two commands:
 

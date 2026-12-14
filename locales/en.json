@@ -232,6 +232,8 @@
     "dl.copied": "Copied",
     "dl.check": "Verify the downloaded file: {mac} on macOS and Linux or {win} on Windows.",
     "dl.all": "All files and previous versions on GitHub",
+    "dl.pm": "Install with one command",
+    "dl.pmLead": "With a package manager the app then updates along with everything else. The Homebrew, winget, Scoop and Flathub communities maintain the packages; AppCommons checked that each package is this very app.",
     "dl.web": "{name} runs in the browser, nothing to install.",
     "dl.site": "The project distributes ready-made files on its website, {host}.",
     "dl.repo": "There are no ready-made files in the GitHub releases; installation options are described in the repository.",

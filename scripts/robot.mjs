@@ -19,6 +19,7 @@ import { fetchReleases, pickDownloads } from './downloads.mjs';
 import { gh, ghAll, graphqlRepos, hasToken, requestCount } from './github.mjs';
 import { LANGS, createTranslator } from './translate.mjs';
 import { applyManifest, fetchManifest } from './manifest.mjs';
+import { catalogApps, findPackages } from './packages.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const HOME = process.env.GITHUB_REPOSITORY || 'NickGBar/AppCommons';
@@ -601,8 +602,10 @@ async function main() {
   // 7. Звёзды одним GraphQL-запросом на сотню репозиториев
   const repos = [...new Set([...site.repos, ...catalog.sandbox.map(a => a.repo), ...catalog.picks.map(a => a.repo)])];
   const stars = { ...(catalog.stars || {}) };
-  for (const [slug, repo] of await graphqlRepos(repos, 'stargazerCount', { chunk: 100 })) {
+  const homepages = {};
+  for (const [slug, repo] of await graphqlRepos(repos, 'stargazerCount homepageUrl', { chunk: 100 })) {
     if (Number.isFinite(repo?.stargazerCount)) stars[slug] = repo.stargazerCount;
+    if (repo?.homepageUrl) homepages[slug] = repo.homepageUrl;
   }
   for (const app of [...catalog.sandbox, ...catalog.picks]) if (Number.isFinite(stars[app.repo])) app.stars = stars[app.repo];
 
@@ -627,6 +630,18 @@ async function main() {
     }
   }
 
+  // 8а. Пакетные менеджеры (scripts/packages.mjs): раз в сутки, каталоги Homebrew, winget, Scoop и Flathub меняются не чаще.
+  // Если источник не ответил, по нему остаются прежние данные. APPCOMMONS_PACKAGES=off выключает шаг (так делают тесты).
+  let packages = catalog.packages || {};
+  let packagesChecked = catalog.packagesChecked || null;
+  if (process.env.APPCOMMONS_PACKAGES !== 'off' && !DRY && (!packagesChecked || age(packagesChecked) >= 1)) {
+    const apps = catalogApps(await readFile(`${ROOT}index.html`, 'utf8'), catalog, homepages);
+    packages = await findPackages(apps, { gh, previous: packages, log: text => console.warn(text) });
+    packagesChecked = NOW.toISOString();
+    console.log(`пакетные менеджеры: найдено для ${Object.keys(packages).length} из ${apps.length} приложений`);
+  }
+  packages = Object.fromEntries(Object.entries(packages).filter(([slug]) => repos.includes(slug)).sort(([a], [b]) => a.localeCompare(b)));
+
   // 9. Перенос на главную: проверено временем и звёздами, без жалоб
   for (const app of catalog.sandbox) {
     app.promoted = age(app.addedAt) >= rules.promotion.minDays && app.stars >= rules.promotion.minStars && !hidden.has(app.repo.toLowerCase());
@@ -648,6 +663,8 @@ async function main() {
     },
     stars: Object.fromEntries(Object.entries(stars).sort(([a], [b]) => a.localeCompare(b))),
     downloads: Object.fromEntries(Object.entries(downloads).sort(([a], [b]) => a.localeCompare(b))),
+    packages,
+    packagesChecked,
     sandbox: catalog.sandbox,
     picks: catalog.picks,
     candidates,

@@ -759,6 +759,12 @@ button.pill-link:disabled { opacity: 0.5; cursor: progress; }
 .dl-sha { padding: 0; border: 0; border-radius: 4px; background: none; color: var(--fg-2); font: 11px/16px var(--font-mono); cursor: pointer; }
 .dl-sha:hover { color: var(--fg); }
 .dl-foot { margin: 2px 0 0; max-width: 72ch; color: var(--fg-2); font-size: 13px; line-height: 20px; }
+.dl-pm { display: grid; gap: 8px; margin-top: 18px; }
+.dl-pm-title { margin: 0; font-size: 15px; font-weight: 600; }
+.dl-pm .d-text { margin: 0 0 2px; }
+.dl-pm-row { display: grid; grid-template-columns: 9em minmax(0, 1fr); align-items: center; gap: 12px; }
+.dl-pm-name { color: var(--fg-2); font-size: 13px; line-height: 18px; }
+@media (max-width: 600px) { .dl-pm-row { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 .dl-foot code { padding: 1px 5px; border-radius: 5px; background: var(--surface-2); color: var(--fg); font: 12px/18px var(--font-mono); white-space: nowrap; }
 .dl-foot a, .dl-block .d-text a { color: var(--accent); }
 .dl-foot a:hover, .dl-block .d-text a:hover { text-decoration: underline; }
@@ -1537,6 +1543,8 @@ select.input option { background: var(--surface); color: var(--fg); }
  "dl.copied": "Скопировано",
  "dl.check": "Сверить скачанный файл: {mac} на macOS и Linux или {win} в Windows.",
  "dl.all": "Все файлы и прошлые версии на GitHub",
+ "dl.pm": "Установка одной командой",
+ "dl.pmLead": "Через менеджер пакетов: потом программа обновляется вместе с остальными. Пакеты ведут сообщества Homebrew, winget, Scoop и Flathub, а AppCommons сверил, что пакет — это именно это приложение.",
  "dl.web": "{name} работает в браузере, устанавливать ничего не нужно.",
  "dl.site": "Готовые файлы проект раздаёт на своём сайте {host}.",
  "dl.repo": "Готовых файлов в релизах на GitHub нет, способы установки описаны в репозитории.",
@@ -2202,6 +2210,33 @@ select.input option { background: var(--surface); color: var(--fg); }
   let DOWNLOADS = new Map();
   let downloadsReady = false;
   const releasesOf = app => DOWNLOADS.get(app.repo.toLowerCase());
+
+  // Пакетные менеджеры из catalog.json (scripts/packages.mjs). Идентификатор идёт в команду терминала, поэтому
+  // принимается только из безопасных символов, по тем же правилам, что у робота.
+  const PM_ID = {
+    brew: /^[a-z0-9][a-z0-9+._@-]{0,99}$/,
+    winget: /^[A-Za-z0-9][A-Za-z0-9+._-]{0,99}$/,
+    scoop: /^(extras\/)?[A-Za-z0-9][A-Za-z0-9+._-]{0,99}$/,
+    flatpak: /^[A-Za-z][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+){2,}$/,
+  };
+  let PACKAGES = new Map();
+  const sanitizePackages = raw => {
+    const out = new Map();
+    if (!raw || typeof raw !== 'object') return out;
+    for (const [repo, found] of Object.entries(raw)) {
+      if (!found || typeof found !== 'object') continue;
+      const ok = key => typeof found[key]?.id === 'string' && PM_ID[key].test(found[key].id);
+      const list = [];
+      if (ok('brew') && ['cask', 'formula'].includes(found.brew.kind)) {
+        list.push({ name: 'Homebrew', os: found.brew.kind === 'cask' ? ['mac'] : ['mac', 'linux'], command: `brew install ${found.brew.kind === 'cask' ? '--cask ' : ''}${found.brew.id}` });
+      }
+      if (ok('winget')) list.push({ name: 'winget', os: ['win'], command: `winget install --id ${found.winget.id} --exact` });
+      if (ok('scoop')) list.push({ name: 'Scoop', os: ['win'], command: `${found.scoop.id.includes('/') ? 'scoop bucket add extras; ' : ''}scoop install ${found.scoop.id}` });
+      if (ok('flatpak')) list.push({ name: 'Flathub', os: ['linux'], command: `flatpak install flathub ${found.flatpak.id}` });
+      if (list.length) out.set(repo.toLowerCase(), list);
+    }
+    return out;
+  };
   const pickFile = (rel, os, arch) => {
     for (const tier of tiersFor(os, arch)) {
       const file = rel?.files.find(f => tier.includes(f.arch));
@@ -3107,7 +3142,11 @@ select.input option { background: var(--surface); color: var(--fg); }
       const text = links.web ? t('dl.web', { name: plainName(app) }) : links.site ? t('dl.site', { host: hostOf(links.site) }) : t('dl.repo');
       body = `<p class="d-text">${esc(text)} ${outLink(esc(g.href), (g.kind === 'web' ? hostOf(g.href) : g.kind === 'site' ? t('get.site') : 'GitHub') + arrowOut)}</p>`;
     }
-    return `<section class="d-block wrap dl-block" aria-labelledby="dl-title"><h2 class="shelf-title" id="dl-title">${t('dl.title')}</h2>${body}</section>`;
+    // Команды менеджеров пакетов: сначала для системы посетителя
+    const pm = (PACKAGES.get(app.repo.toLowerCase()) || []).slice().sort((a, b) => b.os.includes(PLATFORM.os) - a.os.includes(PLATFORM.os));
+    const pmHTML = pm.length ? `<div class="dl-pm"><h3 class="dl-pm-title">${t('dl.pm')}</h3><p class="d-text">${esc(t('dl.pmLead'))}</p>
+        ${pm.map(p => `<div class="dl-pm-row"><span class="dl-pm-name">${esc(p.name)} · ${p.os.map(osLabel).join(', ')}</span>${cmdHTML(p.command)}</div>`).join('')}</div>` : '';
+    return `<section class="d-block wrap dl-block" aria-labelledby="dl-title"><h2 class="shelf-title" id="dl-title">${t('dl.title')}</h2>${body}${pmHTML}</section>`;
   };
 
   const warnIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.2 2.6 17.6a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5V14M12 17.2h.01"/></svg>';
@@ -3547,6 +3586,7 @@ select.input option { background: var(--surface); color: var(--fg); }
     }
     hiddenRepos = new Set((Array.isArray(data.hidden) ? data.hidden : []).map(h => String(h?.repo || '').toLowerCase()).filter(Boolean));
     DOWNLOADS = sanitizeDownloads(data.downloads);
+    PACKAGES = sanitizePackages(data.packages);
     downloadsReady = true;
     const picks = (Array.isArray(data.picks) ? data.picks : []).map(p => ({ ...p, picked: true }));
     SANDBOX_APPS = buildSandbox([...SANDBOX, ...(Array.isArray(data.sandbox) ? data.sandbox : []), ...picks]);

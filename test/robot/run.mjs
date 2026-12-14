@@ -12,6 +12,8 @@ const REPO = new URL('../../', import.meta.url).pathname;
 const PORT = Number(process.env.MOCK_PORT || 3141);
 const M = `http://localhost:${PORT}`;
 process.env.T0 ||= '2026-10-22T12:00:00Z';
+// Каталоги Homebrew, winget, Scoop и Flathub — внешние сайты: робот в тестах их не трогает, а packages.mjs проверяется отдельно
+process.env.APPCOMMONS_PACKAGES = 'off';
 const T0 = Date.parse(process.env.T0);
 
 // Копия сайта: робот пишет catalog.json рядом со своим index.html, настоящий каталог не трогаем

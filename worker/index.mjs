@@ -13,7 +13,7 @@
 
 import {
   DEFAULT_SITE, LANGS, OS_NAMES, VERSION, createCatalog, createHandler, createTools,
-  DISCLAIMER, appDisclaimer, failure, installHint, mb, pickFile, readOnly, reply, resolveApp,
+  DISCLAIMER, INSTALL_NOTE, appDisclaimer, failure, installHint, installLines, installOf, mb, pickFile, readOnly, reply, resolveApp,
 } from '../scripts/mcp-core.mjs';
 
 const MAX_BODY = 256 * 1024;
@@ -60,11 +60,14 @@ function linksTool(catalog) {
           sha256: file.sha256 || null, install: installHint(file.kind, file.name),
         }];
       });
+      // Команды менеджеров пакетов для той же системы: агент может предложить их вместо ручной установки
+      const install = installOf(app, args.platform ? OS_NAMES[args.platform] : null);
+      const pm = install.length ? `\n\nOr install with one command:\n${installLines(install).join('\n')}\n${INSTALL_NOTE}` : '';
       if (!links.length) {
         const where = app.links.web ? `It runs in the browser: ${app.links.web}` : app.links.site ? `The project offers downloads on its website: ${app.links.site}`
           : `See the repository: ${app.links.repo}`;
         const target = args.platform ? ` for ${OS_NAMES[args.platform] || args.platform}` : '';
-        return reply(`${app.name} has no ready-made file${target} in its GitHub releases. ${where}`, { app: app.id, links: [] });
+        return reply(`${app.name} has no ready-made file${target} in its GitHub releases. ${where}${pm}`, { app: app.id, links: [], install });
       }
       const text = [
         `${app.name}: direct links from ${app.links.repo}/releases`,
@@ -72,10 +75,11 @@ function linksTool(catalog) {
         ...links.map(l => `- ${l.system} (${l.arch}), ${l.version}: [${l.name}](${l.url}), ${mb(l.size)}\n  SHA-256: ${l.sha256 || 'not published by GitHub for this file'}\n  To install: ${l.install}`),
         '',
         'Tell the user to compare the SHA-256 of the downloaded file with the one above (macOS/Linux: shasum -a 256 FILE; Windows: certutil -hashfile FILE SHA256) and to install it themselves.',
+        pm.trim() ? `\n${pm.trim()}` : null,
         '',
         appDisclaimer(app.name),
-      ].join('\n');
-      return reply(text, { app: app.id, links, disclaimer: appDisclaimer(app.name) });
+      ].filter(line => line !== null).join('\n');
+      return reply(text, { app: app.id, links, install, disclaimer: appDisclaimer(app.name) });
     },
   };
 }

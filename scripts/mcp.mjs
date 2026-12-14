@@ -20,7 +20,7 @@ import { mkdir, readFile, rename, rm } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
-import { DEFAULT_SITE, DISCLAIMER, OS_NAMES, appDisclaimer, createCatalog, createHandler, createTools, failure, fetchOk, installHint, mb, pickFile, reply, resolveApp } from './mcp-core.mjs';
+import { DEFAULT_SITE, DISCLAIMER, INSTALL_NOTE, OS_NAMES, appDisclaimer, createCatalog, createHandler, createTools, failure, fetchOk, installHint, installLines, installOf, mb, pickFile, reply, resolveApp } from './mcp-core.mjs';
 
 const SITE = (process.env.APPCOMMONS_URL || DEFAULT_SITE).replace(/\/?$/, '/');
 const DATA = process.env.APPCOMMONS_DATA || '';
@@ -57,7 +57,10 @@ async function download(args) {
   if (!file) {
     const where = app.links.web ? `It runs in the browser: ${app.links.web}` : app.links.site ? `The project offers downloads on its website: ${app.links.site}`
       : `See the repository: ${app.links.repo}`;
-    return reply(`${app.name} has no ready-made file for ${OS_NAMES[os] || os || 'this system'} in its GitHub releases. ${where}`);
+    // Нет готового файла, но есть пакет: агент может предложить команду
+    const install = installOf(app, OS_NAMES[os]);
+    const pm = install.length ? `\n\nIt can be installed with one command instead:\n${installLines(install).join('\n')}\n${INSTALL_NOTE}` : '';
+    return reply(`${app.name} has no ready-made file for ${OS_NAMES[os] || os || 'this system'} in its GitHub releases. ${where}${pm}`, install.length ? { app: app.id, install } : undefined);
   }
   // Как и на странице: только релизы того же репозитория, даже если apps.json подменили
   const prefix = `${ORIGIN}${app.repo}/releases/download/`.toLowerCase();

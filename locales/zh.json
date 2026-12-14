@@ -223,6 +223,8 @@
     "dl.copied": "已复制",
     "dl.check": "校验下载的文件：macOS 和 Linux 上用 {mac}，Windows 上用 {win}。",
     "dl.all": "GitHub 上的全部文件和历史版本",
+    "dl.pm": "一条命令安装",
+    "dl.pmLead": "通过包管理器安装后，应用会随其他软件一起更新。软件包由 Homebrew、winget、Scoop 和 Flathub 社区维护；AppCommons 已核对每个包正是此应用。",
     "dl.web": "{name} 在浏览器中运行，无需安装。",
     "dl.site": "该项目在官网 {host} 提供现成文件。",
     "dl.repo": "GitHub 发布页中没有现成文件，安装方式见仓库说明。",

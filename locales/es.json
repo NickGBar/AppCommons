@@ -241,6 +241,8 @@
     "dl.copied": "Copiado",
     "dl.check": "Comprueba el archivo descargado: {mac} en macOS y Linux o {win} en Windows.",
     "dl.all": "Todos los archivos y versiones anteriores en GitHub",
+    "dl.pm": "Instalar con un comando",
+    "dl.pmLead": "Con un gestor de paquetes, la app se actualiza luego junto con todo lo demás. Las comunidades de Homebrew, winget, Scoop y Flathub mantienen los paquetes; AppCommons comprobó que cada paquete es esta misma app.",
     "dl.web": "{name} funciona en el navegador, no hay nada que instalar.",
     "dl.site": "El proyecto ofrece los archivos listos en su sitio web, {host}.",
     "dl.repo": "No hay archivos listos en las versiones de GitHub; las formas de instalarlo se describen en el repositorio.",
