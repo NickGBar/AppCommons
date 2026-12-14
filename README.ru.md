@@ -231,6 +231,12 @@ npm run worker:deploy
 
 `npm run worker:dev` запускает сервер локально на http://localhost:8787 в той же среде, что у Cloudflare, а `npm test` проверяет его без сети.
 
+### Попробовать на Glama
+
+[![Коннектор AppCommons в Glama](https://glama.ai/mcp/connectors/io.github.NickGBar/appcommons/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.NickGBar/appcommons)
+
+Удалённый сервер есть в [каталоге MCP Glama](https://glama.ai/mcp/connectors/io.github.NickGBar/appcommons). Там видны его инструменты и их оценки качества, работает ли сервер прямо сейчас, а в [MCP Inspector](https://glama.ai/mcp/inspector) любой инструмент можно попробовать в браузере, ещё ничего никуда не подключая.
+
 ### Без MCP: llms.txt и Markdown-страницы
 
 Агентам, которые только читают веб, сайт отдаёт машинные версии. Их создаёт `scripts/build-site.mjs`:
