@@ -30,7 +30,7 @@ jobs:
       contents: write   # тег и релиз на GitHub
       id-token: write   # OIDC для npm и реестра MCP
     env:
-      MCP_PUBLISHER_VERSION: v1.8.25
+      MCP_PUBLISHER_VERSION: v1.8.31
       HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
