@@ -197,6 +197,7 @@
     "foot.about": "The catalog only lists open-source projects. Everything is free: no ads, banners, pop-ups or trackers. This page doesn't load a single external script, font or pixel.",
     "foot.auth": "Signing in with GitHub is optional. Once signed in, stars update through your account, and all GitHub requests go through the AppCommons server, so your token never reaches the browser.",
     "foot.trademarks": "Adobe, Google, Microsoft and the other product and service names in these collections are trademarks of their owners. The names are used for comparison only: AppCommons and the projects in the collections are not affiliated with these companies.",
+    "foot.privacy": "Privacy Policy",
     "foot.alts": "Free alternatives to paid apps: Photoshop, Notion, 1Password and more",
     "foot.disclaimer": "Every app in the catalog, the collections and the Sandbox is third-party software: its authors make and release it, not AppCommons. The AppCommons catalog, site and MCP server, and the information and download links they provide, are provided “AS IS”, without warranty of any kind. AppCommons is not responsible for the security, operation or content of third-party software, or for the consequences of installing and using it. Check the source code, the author and the license before installing.",
     "foot.starsSnapshot": "Stars come from the GitHub API as of {date}.",

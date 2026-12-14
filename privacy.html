@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · AppCommons</title>
+<meta name="description" content="What data the AppCommons website, MCP servers and Claude Desktop extension collect: none of their own. No accounts, cookies, analytics or trackers.">
+<link rel="canonical" href="https://nickgbar.github.io/AppCommons/privacy/">
+<link rel="icon" href="../icon.png">
+<style>
+  :root { color-scheme: light dark; --fg: #1b1d21; --fg-2: #5b616b; --bg: #fff; --line: #e3e5e8; --link: #1a5fd0; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8eaed; --fg-2: #a3a9b3; --bg: #15171a; --line: #2c3036; --link: #8ab4ff; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .25rem; }
+  h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+  p, li { overflow-wrap: anywhere; }
+  .meta { color: var(--fg-2); margin: 0 0 1.5rem; }
+  .summary { padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 12px; }
+  .summary ul { margin: .25rem 0 0; padding-left: 1.2rem; }
+  a { color: var(--link); }
+  code { font-size: .92em; }
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy Policy</h1>
+<p class="meta">AppCommons · Effective December 15, 2026</p>
+
+<div class="summary">
+  <strong>In short</strong>
+  <ul>
+    <li>AppCommons has no accounts, cookies, analytics, ads or trackers.</li>
+    <li>We don't collect, sell or share personal data, and we don't use anything you send to train AI models.</li>
+    <li>Our services only read a public catalog of open-source apps. They never ask for your name, email, files or any credentials.</li>
+    <li>The companies that host AppCommons, GitHub and Cloudflare, see technical request data the way any host does. Their policies are linked below.</li>
+  </ul>
+</div>
+
+<h2>Who we are</h2>
+<p>AppCommons is a free, open-source catalog of open-source apps, maintained by the GitHub user <a href="https://github.com/NickGBar">NickGBar</a>. Its source code, including everything this policy describes, is public at <a href="https://github.com/NickGBar/AppCommons">github.com/NickGBar/AppCommons</a>, so every statement here can be checked against the code. This policy covers:</p>
+<ul>
+  <li>the website at <a href="https://nickgbar.github.io/AppCommons/">nickgbar.github.io/AppCommons</a>;</li>
+  <li>the remote MCP server at <code>https://appcommons-mcp.nickgbar.workers.dev/mcp</code> and its previous address <code>vibemarket-mcp.nickgbar.workers.dev</code>, used as a connector in Claude, ChatGPT and other AI assistants;</li>
+  <li>the local MCP server: the npm package <code>appcommons-mcp</code> and the Claude Desktop extension <code>appcommons.mcpb</code>.</li>
+</ul>
+
+<h2>The remote MCP server</h2>
+<p>When an AI assistant uses AppCommons, it sends the server the name of a tool and its arguments: for example, the words to search for, an app name, or a platform such as <code>mac</code>. The server looks them up in the public catalog and returns the answer. It needs no sign-in, sets no cookies and keeps no sessions: every request is answered on its own and then forgotten.</p>
+<p>The server does not store requests in a database and does not build profiles. It never receives your conversation with the assistant, only the tool arguments the assistant chooses to send. Please don't put personal information into requests: the tools only need app names and keywords.</p>
+<p>The server runs on <a href="https://www.cloudflare.com/">Cloudflare Workers</a>. Cloudflare processes each request, including your IP address, to deliver it and protect the service. AppCommons keeps Cloudflare's Workers Logs turned on to find errors: they record technical details of requests, such as time, address, response status and error messages, and Cloudflare deletes them automatically after a short period (3 days on the free plan AppCommons uses). An error message may contain the app name from the request. AppCommons only reads these logs to fix problems. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.</p>
+
+<h2>The local MCP server and the Claude Desktop extension</h2>
+<p>The npm package and the Claude Desktop extension run on your own computer. They download the public catalog from the AppCommons website on GitHub Pages and, when you ask for a download, the installer from the app's own GitHub releases. The file is saved on your computer, in the Downloads folder or the folder you name. Nothing is sent to AppCommons, because AppCommons has no server of its own that could receive it. GitHub sees these requests as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+<p>Install commands for Homebrew, winget, Scoop and Flathub are plain text. They are run only if you or your assistant, with your consent, choose to run them, and then those package managers handle the request under their own policies.</p>
+
+<h2>The website</h2>
+<p>The website is a set of static pages hosted on GitHub Pages. It loads no external scripts, fonts, pixels or analytics. It stores a single setting in your browser's local storage: your chosen language (<code>appcommons:lang</code>). It never leaves your device, and you can remove it by clearing site data.</p>
+<p>GitHub, as the host, may log visitors' IP addresses for security, as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. When you type a repository into the "suggest an app" form, your browser asks the GitHub API directly whether that repository exists. Suggestions and reports are sent as GitHub issues from your own GitHub account, so they are public and covered by GitHub's terms.</p>
+<p>Links on the site lead to other sites: app websites, GitHub releases and package managers. Their own privacy policies apply there.</p>
+
+<h2>What we don't do</h2>
+<ul>
+  <li>We don't sell, rent or share data with advertisers or data brokers.</li>
+  <li>We don't use requests or any other data to train AI models.</li>
+  <li>We don't knowingly collect data from children. The services need no personal data from anyone.</li>
+</ul>
+
+<h2>Your rights</h2>
+<p>Because AppCommons keeps no personal data of its own, there is usually nothing to access, correct or delete. If you have a question or a request under GDPR, CCPA or similar laws, open an issue at <a href="https://github.com/NickGBar/AppCommons/issues">github.com/NickGBar/AppCommons/issues</a>. Requests about data held by GitHub or Cloudflare go to those companies.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, the new version is published on this page with a new effective date, and the full history of changes is in the repository's commit history.</p>
+
+<h2>Contact</h2>
+<p>Open an issue at <a href="https://github.com/NickGBar/AppCommons/issues">github.com/NickGBar/AppCommons/issues</a>. For a security problem, don't publish the details: open an issue asking for a private contact.</p>
+
+<p><a href="../">← Back to AppCommons</a></p>
+</main>
+</body>
+</html>

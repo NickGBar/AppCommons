@@ -77,6 +77,7 @@ const manifest = {
   tools_generated: false,
   keywords: ['open source', 'free software', 'alternatives', 'apps', 'download', 'homebrew', 'winget', 'flathub'],
   license: pkg.license,
+  privacy_policies: [new URL('privacy/', pkg.homepage.replace(/\/?$/, '/')).href],
   compatibility: {
     platforms: ['darwin', 'win32', 'linux'],
     runtimes: { node: pkg.engines?.node || '>=22.9.0' },

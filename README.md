@@ -33,6 +33,7 @@ The market runs without a server and without day-to-day moderators. The site is 
 | `scripts/mcp.mjs` | MCP server for AI agents, see below |
 | `scripts/build-mcpb.mjs` | Builds the Claude Desktop extension (`.mcpb`) from the MCP server |
 | `glama.json` | Claims the server's listing in the Glama MCP directory |
+| `privacy.html` | Privacy policy, published at [/privacy/](https://nickgbar.github.io/AppCommons/privacy/) for the AI connector directories and the Claude Desktop extension |
 | `scripts/check-locales.mjs` | Checks translations against the Russian source |
 | `.github/workflows/robot.yml` | Runs the robot and publishes the site |
 | `.github/workflows/scout.yml` | Runs the scout once a week |
