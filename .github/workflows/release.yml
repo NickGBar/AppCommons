@@ -1,0 +1,117 @@
+# Выпуск MCP-сервера AppCommons без ручных шагов: npm, реестр MCP, Cloudflare Workers и релиз на GitHub.
+# Запускается, когда в main меняется package.json (новая версия), и вручную. Каждый шаг сначала проверяет,
+# не сделан ли он уже, поэтому упавший выпуск можно просто перезапустить.
+#
+# Пароли и токены npm и реестра не нужны: оба пускают этот workflow по OIDC (GitHub подтверждает, что
+# публикует именно этот файл из NickGBar/AppCommons). Один раз настроить:
+#   npm         appcommons-mcp → Settings → Trusted publishing → GitHub Actions: NickGBar / AppCommons /
+#               release.yml, в Allowed actions разрешить npm publish
+#   Cloudflare  секрет CLOUDFLARE_API_TOKEN (шаблон «Edit Cloudflare Workers»); без него воркер не обновляется
+name: Выпуск AppCommons
+
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+  workflow_dispatch:
+
+concurrency:
+  group: appcommons-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # тег и релиз на GitHub
+      id-token: write   # OIDC для npm и реестра MCP
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.25
+      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      # Доверенная публикация требует npm 11.5.1 и новее
+      - name: Обновить npm
+        run: npm install -g npm@11
+      - name: Проверки
+        run: npm test
+
+      - name: Что уже выпущено
+        id: state
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          mcp=$(node -p "require('./package.json').mcpName")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if npm view "$name@$version" version >/dev/null 2>&1; then npm=done; else npm=todo; fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.modelcontextprotocol.io/v0/servers/${mcp/\//%2F}/versions/$version")
+          if [ "$code" = 200 ]; then registry=done; else registry=todo; fi
+          if gh release view "v$version" >/dev/null 2>&1; then release=done; else release=todo; fi
+          echo "npm=$npm" >> "$GITHUB_OUTPUT"
+          echo "registry=$registry" >> "$GITHUB_OUTPUT"
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+          echo "$name $version: npm $npm, реестр $registry, релиз $release"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      # Сразу в общий доступ, без ручного одобрения; provenance npm добавляет сам
+      - name: Опубликовать в npm
+        if: steps.state.outputs.npm == 'todo'
+        run: npm publish
+      # Реестр MCP проверяет пакет в npm, а новая версия появляется там не мгновенно
+      - name: Дождаться версии в npm
+        if: steps.state.outputs.registry == 'todo'
+        run: |
+          for i in $(seq 1 30); do
+            npm view "$(node -p "require('./package.json').name")@${{ steps.state.outputs.version }}" version >/dev/null 2>&1 && exit 0
+            sleep 10
+          done
+          echo "::error::Версия ${{ steps.state.outputs.version }} не появилась в npm за 5 минут"; exit 1
+
+      - name: Установить cosign
+        if: steps.state.outputs.registry == 'todo'
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Скачать и проверить mcp-publisher
+        if: steps.state.outputs.registry == 'todo'
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          base=https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION
+          curl -fsSL -o "$archive" "$base/$archive"
+          curl -fsSL -o "$archive.sigstore.json" "$base/$archive.sigstore.json"
+          cosign verify-blob --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER_VERSION" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+      - name: Опубликовать в реестре MCP
+        if: steps.state.outputs.registry == 'todo'
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
+
+      # Новый адрес и прежний vibemarket-mcp (тот же сервер под старым именем)
+      - name: Обновить воркер Cloudflare
+        if: env.HAS_CLOUDFLARE == 'true'
+        run: |
+          npm run worker:deploy
+          npm run worker:deploy:legacy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - name: Воркер не обновлён
+        if: env.HAS_CLOUDFLARE != 'true'
+        run: echo "::warning::Нет секрета CLOUDFLARE_API_TOKEN, воркер Cloudflare остался прежним (npm run worker:deploy вручную)"
+
+      - name: Релиз на GitHub
+        if: steps.state.outputs.release == 'todo'
+        run: gh release create "v${{ steps.state.outputs.version }}" --target "$GITHUB_SHA" --title "v${{ steps.state.outputs.version }}" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

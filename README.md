@@ -33,6 +33,7 @@ The market runs without a server and without day-to-day moderators. The site is 
 | `scripts/check-locales.mjs` | Checks translations against the Russian source |
 | `.github/workflows/robot.yml` | Runs the robot and publishes the site |
 | `.github/workflows/scout.yml` | Runs the scout once a week |
+| `.github/workflows/release.yml` | Releases the MCP server: npm, MCP Registry, Cloudflare and GitHub |
 | `test/robot/` | Robot and scout tests against a fake GitHub API |
 | `test/mcp/` | MCP server tests |
 | `.github/ISSUE_TEMPLATE/` | Submission and report forms in four languages |
@@ -272,6 +273,23 @@ The robot runs every hour, on every Issues event, on every push to `main`, and m
 GitHub disables schedules in public repositories after 60 days without activity. The robot commits `catalog.json` whenever star counts change, so a live catalog always has activity.
 
 The scout runs on Mondays and manually: **Actions → Разведчик AppCommons → Run workflow**.
+
+### Releasing the MCP server
+
+A release is one commit: raise `version` in `package.json`, both versions in `server.json` and `VERSION` in `scripts/mcp-core.mjs` (`npm test` checks they match) and push to `main`. The «Выпуск AppCommons» workflow (`.github/workflows/release.yml`) then runs the tests and:
+
+1. publishes the package to npm with provenance;
+2. waits until npm shows the new version and publishes `server.json` to the MCP Registry;
+3. deploys the remote server to Cloudflare, at the new address and the old `vibemarket-mcp` one;
+4. creates the `v…` tag and a GitHub release with notes.
+
+Every step first checks whether it's already done, so a failed release is fixed by re-running the workflow: **Actions → Выпуск AppCommons → Run workflow**. No passwords or npm and registry tokens are stored: both trust the workflow through GitHub OIDC.
+
+One-time setup:
+
+- **npm**: on npmjs.com open `appcommons-mcp` → **Settings → Trusted publishing → GitHub Actions**, enter `NickGBar`, `AppCommons` and `release.yml`, and allow `npm publish` under Allowed actions. A new trusted publisher expires unless it publishes within two days, so add it shortly before a release.
+- **Cloudflare**: create an API token from the «Edit Cloudflare Workers» template and save it as the `CLOUDFLARE_API_TOKEN` repository secret. Without it the workflow skips the worker with a warning.
+- **MCP Registry**: nothing. GitHub OIDC proves the workflow belongs to `NickGBar`, which owns the `io.github.NickGBar/*` names.
 
 ### Robot security
 

@@ -33,6 +33,7 @@
 | `scripts/check-locales.mjs` | Сверка переводов с русским исходником |
 | `.github/workflows/robot.yml` | Запускает робота и публикует сайт |
 | `.github/workflows/scout.yml` | Запускает разведчика раз в неделю |
+| `.github/workflows/release.yml` | Выпускает MCP-сервер: npm, реестр MCP, Cloudflare и GitHub |
 | `test/robot/` | Тесты робота и разведчика на поддельном GitHub API |
 | `test/mcp/` | Тесты MCP-сервера |
 | `.github/ISSUE_TEMPLATE/` | Формы заявки и жалобы на четырёх языках |
@@ -272,6 +273,23 @@ npm run locales
 GitHub отключает расписание в публичном репозитории после 60 дней без активности. Робот коммитит `catalog.json`, когда меняются звёзды, поэтому в живом каталоге активность есть всегда.
 
 Разведчик запускается по понедельникам и вручную: **Actions → Разведчик AppCommons → Run workflow**.
+
+### Выпуск MCP-сервера
+
+Выпуск — это один коммит: поднять `version` в `package.json`, обе версии в `server.json` и `VERSION` в `scripts/mcp-core.mjs` (`npm test` проверяет, что они совпадают) и отправить в `main`. Дальше workflow «Выпуск AppCommons» (`.github/workflows/release.yml`) прогоняет тесты и:
+
+1. публикует пакет в npm с provenance;
+2. ждёт, пока новая версия появится в npm, и публикует `server.json` в реестре MCP;
+3. выкатывает удалённый сервер в Cloudflare — на новый адрес и на старый `vibemarket-mcp`;
+4. создаёт тег `v…` и релиз на GitHub с описанием изменений.
+
+Каждый шаг сначала проверяет, не сделан ли он уже, поэтому упавший выпуск чинится перезапуском: **Actions → Выпуск AppCommons → Run workflow**. Паролей и токенов npm и реестра нигде нет: оба доверяют workflow через GitHub OIDC.
+
+Один раз настроить:
+
+- **npm**: на npmjs.com откройте `appcommons-mcp` → **Settings → Trusted publishing → GitHub Actions**, укажите `NickGBar`, `AppCommons` и `release.yml` и в Allowed actions разрешите `npm publish`. Новая настройка истекает, если за два дня по ней ничего не опубликовано, поэтому добавляйте её незадолго до выпуска.
+- **Cloudflare**: создайте API-токен по шаблону «Edit Cloudflare Workers» и сохраните его в секрет репозитория `CLOUDFLARE_API_TOKEN`. Без него workflow пропускает воркер с предупреждением.
+- **Реестр MCP**: ничего. GitHub OIDC подтверждает, что workflow принадлежит `NickGBar`, а ему принадлежат имена `io.github.NickGBar/*`.
 
 ### Безопасность робота
 

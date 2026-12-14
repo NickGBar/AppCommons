@@ -3,6 +3,8 @@
 //   npm run worker:deploy   выкатить на https://appcommons-mcp.<ваш-поддомен>.workers.dev
 {
   "name": "appcommons-mcp",
+  // Аккаунт Cloudflare, куда выкатывается воркер (не секрет: без токена доступа к нему ничего не сделать)
+  "account_id": "ae65b4377a39371368b2aa592f4b592f",
   "main": "index.mjs",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
