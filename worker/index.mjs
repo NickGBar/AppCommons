@@ -90,7 +90,7 @@ function chatgptTools(catalog, shared) {
     {
       name: 'search',
       title: 'Search (ChatGPT format)',
-      description: 'Search the AppCommons catalog of free, open-source apps. Returns a list of apps with id, title and URL; use fetch with an id for full details.',
+      description: 'Search the AppCommons catalog of free, open-source apps. Returns a list of apps with id, title and URL.',
       inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Keywords or the name of a paid product to replace.' } }, required: ['query'] },
       annotations: readOnly,
       async run(args) {
@@ -102,8 +102,8 @@ function chatgptTools(catalog, shared) {
     {
       name: 'fetch',
       title: 'Fetch an app (ChatGPT format)',
-      description: 'Full details of one app from the AppCommons catalog by the id that search returned.',
-      inputSchema: { type: 'object', properties: { id: { type: 'string', description: 'App id from search.' } }, required: ['id'] },
+      description: 'Full details of one app from the AppCommons catalog by its id.',
+      inputSchema: { type: 'object', properties: { id: { type: 'string', description: 'App id, e.g. gimp.' } }, required: ['id'] },
       annotations: readOnly,
       async run(args) {
         const data = await catalog();

@@ -276,7 +276,8 @@ export function createHandler({ tools, instructions, log = () => {} }) {
         };
       }
       case 'ping': return {};
-      case 'tools/list': return { tools: tools.map(({ run, ...tool }) => tool) };
+      // Название инструмента ещё и в annotations.title: каталоги коннекторов (Claude) берут его оттуда
+      case 'tools/list': return { tools: tools.map(({ run, ...tool }) => ({ ...tool, annotations: { title: tool.title, ...tool.annotations } })) };
       case 'tools/call': {
         const tool = tools.find(t => t.name === msg.params?.name);
         if (!tool) throw rpcError(-32602, `Unknown tool: ${msg.params?.name}`);
