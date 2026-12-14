@@ -175,7 +175,7 @@ export function createTools({ catalog, here = {}, downloadTool }) {
       name: 'search_apps',
       title: 'Search AppCommons',
       description: 'Search the AppCommons catalog of free, open-source apps with no ads or trackers by keywords, category, platform or collection. Categories: dev, design, work, media, privacy, ai, games. Collections: adobe, google, microsoft, subs, agents. Set agent to true for apps that ship their own MCP server, so an agent can work inside them.',
-      inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Keywords, e.g. "photo editor" or "password manager".' }, category: { type: 'string' }, platform: platformProp, collection: { type: 'string' }, agent: { type: 'boolean', description: 'Only apps with their own MCP server from the authors.' }, lang: langProp, limit: limitProp } },
+      inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Keywords, e.g. "photo editor" or "password manager".' }, category: { type: 'string', description: 'Category id: dev, design, work, media, privacy, ai or games.' }, platform: platformProp, collection: { type: 'string', description: 'Collection id: adobe, google, microsoft, subs (instead of subscriptions) or agents (apps with their own MCP server).' }, agent: { type: 'boolean', description: 'Only apps with their own MCP server from the authors.' }, lang: langProp, limit: limitProp } },
       annotations: readOnly,
       async run(args) {
         const data = await catalog();
