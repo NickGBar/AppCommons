@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-14T01:58:11.767Z",
+  "updated": "2026-12-14T17:34:08.864Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -13,90 +13,90 @@
     "reportsToHide": 3
   },
   "stars": {
-    "00-Evan/shattered-pixel-dungeon": 6964,
-    "ActivityWatch/activitywatch": 20069,
-    "amir1376/ab-download-manager": 19870,
-    "ankitects/anki": 33484,
-    "Anuken/Mindustry": 30126,
-    "AppFlowy-IO/AppFlowy": 80389,
-    "audacity/audacity": 19330,
-    "AUTOMATIC1111/stable-diffusion-webui": 165437,
-    "balena-io/etcher": 34883,
-    "bitwarden/clients": 14439,
-    "blender/blender": 23509,
-    "cjpais/Handy": 42443,
-    "Comfy-Org/ComfyUI": 151197,
-    "dbeaver/dbeaver": 52689,
-    "ente/ente": 31056,
-    "excalidraw/excalidraw": 137374,
-    "flameshot-org/flameshot": 31898,
-    "FreeTubeApp/FreeTube": 22702,
-    "ggml-org/llama.cpp": 139152,
-    "ggml-org/whisper.cpp": 56154,
-    "GNOME/gimp": 6661,
-    "godotengine/godot": 122081,
-    "GopeedLab/gopeed": 29854,
-    "GyulyVGC/sniffnet": 43853,
-    "HandBrake/HandBrake": 25365,
-    "HeliBorg/HeliBoard": 6817,
-    "immich-app/immich": 121367,
-    "ImranR98/Obtainium": 22601,
-    "inkscape/inkscape": 4195,
-    "janhq/jan": 46652,
-    "jellyfin/jellyfin": 60483,
-    "jesseduffield/lazygit": 84489,
-    "jgraph/drawio-desktop": 64414,
+    "00-Evan/shattered-pixel-dungeon": 6970,
+    "ActivityWatch/activitywatch": 20075,
+    "amir1376/ab-download-manager": 19880,
+    "ankitects/anki": 33506,
+    "Anuken/Mindustry": 30131,
+    "AppFlowy-IO/AppFlowy": 80426,
+    "audacity/audacity": 19335,
+    "AUTOMATIC1111/stable-diffusion-webui": 165439,
+    "balena-io/etcher": 34888,
+    "bitwarden/clients": 14442,
+    "blender/blender": 23596,
+    "cjpais/Handy": 42555,
+    "Comfy-Org/ComfyUI": 151315,
+    "dbeaver/dbeaver": 52699,
+    "ente/ente": 31073,
+    "excalidraw/excalidraw": 137414,
+    "flameshot-org/flameshot": 31908,
+    "FreeTubeApp/FreeTube": 22707,
+    "ggml-org/llama.cpp": 139246,
+    "ggml-org/whisper.cpp": 56185,
+    "GNOME/gimp": 6664,
+    "godotengine/godot": 122123,
+    "GopeedLab/gopeed": 29920,
+    "GyulyVGC/sniffnet": 43859,
+    "HandBrake/HandBrake": 25379,
+    "HeliBorg/HeliBoard": 6820,
+    "immich-app/immich": 121432,
+    "ImranR98/Obtainium": 22621,
+    "inkscape/inkscape": 4194,
+    "janhq/jan": 46661,
+    "jellyfin/jellyfin": 60502,
+    "jesseduffield/lazygit": 84504,
+    "jgraph/drawio-desktop": 64427,
     "jitsi/jitsi-meet-electron": 1639,
-    "KDE/krita": 10948,
-    "keepassxreboot/keepassxc": 30568,
-    "Kong/insomnia": 40223,
-    "laurent22/joplin": 57601,
-    "LibreOffice/core": 4779,
-    "localsend/localsend": 103731,
-    "logseq/logseq": 45872,
-    "luanti-org/luanti": 13972,
+    "KDE/krita": 10953,
+    "keepassxreboot/keepassxc": 30593,
+    "Kong/insomnia": 40224,
+    "laurent22/joplin": 57615,
+    "LibreOffice/core": 4787,
+    "localsend/localsend": 103897,
+    "logseq/logseq": 45885,
+    "luanti-org/luanti": 13975,
     "mattermost/desktop": 2294,
-    "micro-editor/micro": 30184,
-    "mltframework/shotcut": 15939,
-    "MonitorControl/MonitorControl": 35013,
-    "moonlight-stream/moonlight-qt": 20190,
-    "mpv-player/mpv": 38578,
-    "mullvad/mullvadvpn-app": 7876,
-    "neovim/neovim": 104347,
-    "nomic-ai/gpt4all": 77325,
-    "notepad-plus-plus/notepad-plus-plus": 30138,
-    "obsproject/obs-studio": 80900,
-    "ollama/ollama": 190128,
-    "OpenTTD/OpenTTD": 8587,
-    "organicmaps/organicmaps": 16324,
-    "pear-devs/pear-desktop": 34233,
-    "penpot/penpot": 63456,
-    "PintaProject/Pinta": 4186,
-    "readest/readest": 27316,
-    "rizinorg/cutter": 20387,
-    "signalapp/Signal-Desktop": 16792,
-    "storytold/designcraft": 5571,
-    "storytold/effectcraft": 9836,
-    "storytold/filmcraft": 19877,
-    "storytold/lightcraft": 16971,
-    "storytold/pdfcraft": 23086,
-    "storytold/photocraft": 84389,
-    "storytold/vectorcraft": 12531,
-    "super-productivity/super-productivity": 24604,
+    "micro-editor/micro": 30187,
+    "mltframework/shotcut": 15947,
+    "MonitorControl/MonitorControl": 35024,
+    "moonlight-stream/moonlight-qt": 20214,
+    "mpv-player/mpv": 38587,
+    "mullvad/mullvadvpn-app": 7881,
+    "neovim/neovim": 104363,
+    "nomic-ai/gpt4all": 77327,
+    "notepad-plus-plus/notepad-plus-plus": 30147,
+    "obsproject/obs-studio": 80944,
+    "ollama/ollama": 190220,
+    "OpenTTD/OpenTTD": 8589,
+    "organicmaps/organicmaps": 16331,
+    "pear-devs/pear-desktop": 34240,
+    "penpot/penpot": 63470,
+    "PintaProject/Pinta": 4189,
+    "readest/readest": 27338,
+    "rizinorg/cutter": 20388,
+    "signalapp/Signal-Desktop": 16794,
+    "storytold/designcraft": 5574,
+    "storytold/effectcraft": 9853,
+    "storytold/filmcraft": 19909,
+    "storytold/lightcraft": 16993,
+    "storytold/pdfcraft": 23233,
+    "storytold/photocraft": 84497,
+    "storytold/vectorcraft": 12545,
+    "super-productivity/super-productivity": 24625,
     "supertuxkart/stk-code": 5527,
-    "sxyazi/yazi": 44121,
-    "syncthing/syncthing": 91679,
-    "t8y2/dbx": 33142,
-    "tauri-apps/tauri": 113594,
-    "TeamNewPipe/NewPipe": 41398,
-    "thunderbird/thunderbird-android": 14382,
-    "TriliumNext/Trilium": 39458,
-    "ungoogled-software/ungoogled-chromium": 28500,
-    "videolan/vlc": 20808,
-    "VSCodium/vscodium": 34494,
-    "wesnoth/wesnoth": 7035,
-    "yorukot/superfile": 24243,
-    "zed-industries/zed": 96761
+    "sxyazi/yazi": 44147,
+    "syncthing/syncthing": 91728,
+    "t8y2/dbx": 33208,
+    "tauri-apps/tauri": 113626,
+    "TeamNewPipe/NewPipe": 41412,
+    "thunderbird/thunderbird-android": 14388,
+    "TriliumNext/Trilium": 39478,
+    "ungoogled-software/ungoogled-chromium": 28502,
+    "videolan/vlc": 20819,
+    "VSCodium/vscodium": 34506,
+    "wesnoth/wesnoth": 7037,
+    "yorukot/superfile": 24248,
+    "zed-industries/zed": 96840
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -2997,151 +2997,151 @@
     },
     "mattermost/desktop": {
       "mac": {
-        "tag": "v6.4.1",
-        "date": "2026-12-03T07:28:45Z",
-        "page": "https://github.com/mattermost/desktop/releases/tag/v6.4.1",
+        "tag": "v6.4.2",
+        "date": "2026-12-14T07:43:18Z",
+        "page": "https://github.com/mattermost/desktop/releases/tag/v6.4.2",
         "files": [
           {
             "arch": "universal",
             "kind": "dmg",
-            "name": "mattermost-desktop-6.4.1-mac-universal.dmg",
-            "size": 231779470,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-mac-universal.dmg",
-            "sha256": "377aa65d5a3f84e2e30f63b7befbf4f996395a68c134f4721ec6a5bc1db999f1"
+            "name": "mattermost-desktop-6.4.2-mac-universal.dmg",
+            "size": 231788259,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-mac-universal.dmg",
+            "sha256": "79b6ee465278156db01d05ebde3e7cce62280267c38d163d6d687815e3e6f963"
           },
           {
             "arch": "x64",
             "kind": "dmg",
-            "name": "mattermost-desktop-6.4.1-mac-x64.dmg",
-            "size": 133823586,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-mac-x64.dmg",
-            "sha256": "ce3b3855cc3607e0342d0216e101f46da434c49ebc9b77df8967279eaa6819f8"
+            "name": "mattermost-desktop-6.4.2-mac-x64.dmg",
+            "size": 133824842,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-mac-x64.dmg",
+            "sha256": "b34b29218c90d8e15b1602502dced5c31da2fb2318caf59f9bda4b9704ed9512"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
-            "name": "mattermost-desktop-6.4.1-mac-arm64.dmg",
-            "size": 127900706,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-mac-arm64.dmg",
-            "sha256": "e463bc949ec9a37a2f97885c32bc6f2c413d3bb87e6fd0b882ec2415220d6ea5"
+            "name": "mattermost-desktop-6.4.2-mac-arm64.dmg",
+            "size": 127903439,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-mac-arm64.dmg",
+            "sha256": "20b7e3c7b4e1b1ec156317191138ca843ebb01cdc12276ead48e8efe71933940"
           },
           {
             "arch": "universal",
             "kind": "zip",
-            "name": "mattermost-desktop-6.4.1-mac-universal.zip",
-            "size": 224030576,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-mac-universal.zip",
-            "sha256": "8199aec3e1361bf6cca1e27fcfe6f15d6f94c292ade64713dafc4e43932179cf"
+            "name": "mattermost-desktop-6.4.2-mac-universal.zip",
+            "size": 224030469,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-mac-universal.zip",
+            "sha256": "fcf57e373552251218e68031f946cac9e3b7874ac9e1544d32a775a8d6d6d4bb"
           },
           {
             "arch": "x64",
             "kind": "zip",
-            "name": "mattermost-desktop-6.4.1-mac-x64.zip",
-            "size": 129161156,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-mac-x64.zip",
-            "sha256": "5ed554e5a7e5644f432139e583f2a49d0c73d26d74fbf8532828802a8b763a61"
+            "name": "mattermost-desktop-6.4.2-mac-x64.zip",
+            "size": 129161167,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-mac-x64.zip",
+            "sha256": "97ec4d5b36ae5a55c9de90e1f8a912b688e4411862dad283b56607e01caeefb1"
           },
           {
             "arch": "arm64",
             "kind": "zip",
-            "name": "mattermost-desktop-6.4.1-mac-arm64.zip",
-            "size": 123243320,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-mac-arm64.zip",
-            "sha256": "afd9e366aa667061f4bf93322d6fc0efdbd9f48cb7b5400612458ae5db46326b"
+            "name": "mattermost-desktop-6.4.2-mac-arm64.zip",
+            "size": 123243362,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-mac-arm64.zip",
+            "sha256": "723cb7a068ccf1a5d5c02bf62fa5e1d79c99bab7ab11ef4cffba682701712f02"
           }
         ]
       },
       "win": {
-        "tag": "v6.4.1",
-        "date": "2026-12-03T07:28:45Z",
-        "page": "https://github.com/mattermost/desktop/releases/tag/v6.4.1",
+        "tag": "v6.4.2",
+        "date": "2026-12-14T07:43:18Z",
+        "page": "https://github.com/mattermost/desktop/releases/tag/v6.4.2",
         "files": [
           {
             "arch": "x64",
             "kind": "msi",
-            "name": "mattermost-desktop-6.4.1-win-x64.msi",
+            "name": "mattermost-desktop-6.4.2-win-x64.msi",
             "size": 132722688,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-win-x64.msi",
-            "sha256": "ead655b5a4968b5aeaeb767576de1fd9db30983b403ab2999623640ba031177f"
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-win-x64.msi",
+            "sha256": "d66ef5713ec09f11f3ec06a83e90c436026eb622353ec190468a28a2f113e786"
           },
           {
             "arch": "arm64",
             "kind": "msi",
-            "name": "mattermost-desktop-6.4.1-win-arm64.msi",
-            "size": 127262720,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-win-arm64.msi",
-            "sha256": "9ea329acf75482c16fd03c9969e790495c6fb751a07c1a6cb35e6c17a58cac58"
+            "name": "mattermost-desktop-6.4.2-win-arm64.msi",
+            "size": 127246336,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-win-arm64.msi",
+            "sha256": "e0a73a9987a3a2b91fea4833f1fe40fa220dfd7d0ed6225617caaecb8e5086ce"
           },
           {
             "arch": "x64",
             "kind": "zip",
-            "name": "mattermost-desktop-6.4.1-win-x64.zip",
-            "size": 159403747,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-win-x64.zip",
-            "sha256": "d109d1cdb0ba6fa4ef6290496590a7e82a4db57ad421daea2d4de5164d1d8c33"
+            "name": "mattermost-desktop-6.4.2-win-x64.zip",
+            "size": 159402958,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-win-x64.zip",
+            "sha256": "1ecf7c4d2ab52645a3799e118b3803da06d2d4dc691f2a92720cef5bbbe5287c"
           },
           {
             "arch": "arm64",
             "kind": "zip",
-            "name": "mattermost-desktop-6.4.1-win-arm64.zip",
-            "size": 157360019,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-win-arm64.zip",
-            "sha256": "d3fcd7712650d0f089ad4c662b5fd09251d73eafcdd43d06ab8cbfd7593955a7"
+            "name": "mattermost-desktop-6.4.2-win-arm64.zip",
+            "size": 157359875,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-win-arm64.zip",
+            "sha256": "ddfbd3b1849c28349963b3e53ef48bc735fc94b2e070cf965013bc32b7acb5c7"
           }
         ]
       },
       "linux": {
-        "tag": "v6.4.1",
-        "date": "2026-12-03T07:28:45Z",
-        "page": "https://github.com/mattermost/desktop/releases/tag/v6.4.1",
+        "tag": "v6.4.2",
+        "date": "2026-12-14T07:43:18Z",
+        "page": "https://github.com/mattermost/desktop/releases/tag/v6.4.2",
         "files": [
           {
             "arch": "arm64",
             "kind": "appimage",
-            "name": "mattermost-desktop-6.4.1-linux-arm64.AppImage",
-            "size": 133978347,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-linux-arm64.AppImage",
-            "sha256": "a1329f2d002e8f5486b5ec674d1b1181e32fb2afbd351956cd2dd2f74cc9b1b7"
+            "name": "mattermost-desktop-6.4.2-linux-arm64.AppImage",
+            "size": 133978656,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-linux-arm64.AppImage",
+            "sha256": "ef10fdfb725df6accea477f7a56a13726eaa3d26dbd24110da465cae66686c27"
           },
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "mattermost-desktop-6.4.1-linux-x86_64.AppImage",
-            "size": 132739416,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-linux-x86_64.AppImage",
-            "sha256": "8b6d3c1be09612ef781b57d6cde604db4eecdbc4767b2404da05676612e647d5"
+            "name": "mattermost-desktop-6.4.2-linux-x86_64.AppImage",
+            "size": 132739476,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-linux-x86_64.AppImage",
+            "sha256": "7a6bf78c66927af522ed0f885cb20d7da224722fd3eb0b18e271459164943e5a"
           },
           {
             "arch": "x64",
             "kind": "deb",
-            "name": "mattermost-desktop_6.4.1-1_amd64.deb",
-            "size": 107154220,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop_6.4.1-1_amd64.deb",
-            "sha256": "8a9e572de5db10f613732babe3fb7974006989f07cea1fb6170b30840fdf35ba"
+            "name": "mattermost-desktop_6.4.2-1_amd64.deb",
+            "size": 107154452,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop_6.4.2-1_amd64.deb",
+            "sha256": "a151ad4a6f12b519077190023de5573b22ff51079e5f93a225cdb91242a7e47b"
           },
           {
             "arch": "arm64",
             "kind": "deb",
-            "name": "mattermost-desktop_6.4.1-1_arm64.deb",
-            "size": 102061292,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop_6.4.1-1_arm64.deb",
-            "sha256": "d84812d6b6d1309a8de5b86a54e04e49dbad362173f64678f3d6f26dedbfb2c1"
+            "name": "mattermost-desktop_6.4.2-1_arm64.deb",
+            "size": 102061412,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop_6.4.2-1_arm64.deb",
+            "sha256": "f9a6e5e5a3e1b948101c2611702e0020ac976722b6eea2b88760a971d4c99c0c"
           },
           {
             "arch": "x64",
             "kind": "rpm",
-            "name": "mattermost-desktop-6.4.1-linux-x86_64.rpm",
-            "size": 94288013,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-linux-x86_64.rpm",
-            "sha256": "24d533a1c2da4fb6080d7983b488e947522720070f6687e7926b89579181b7a5"
+            "name": "mattermost-desktop-6.4.2-linux-x86_64.rpm",
+            "size": 94286153,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-linux-x86_64.rpm",
+            "sha256": "9174854581c127bda894cd2aa356cafca6cb1c38159809fd16399df72a488395"
           },
           {
             "arch": "arm64",
             "kind": "rpm",
-            "name": "mattermost-desktop-6.4.1-linux-aarch64.rpm",
-            "size": 89283101,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.1/mattermost-desktop-6.4.1-linux-aarch64.rpm",
-            "sha256": "767893a0c634a8603716764635bdd52bc335fc11629e85ee96f52b27a8bbb765"
+            "name": "mattermost-desktop-6.4.2-linux-aarch64.rpm",
+            "size": 89289565,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-linux-aarch64.rpm",
+            "sha256": "7da287044d0f63ee31d731546732d8c64486c5284224ad6ddcd2108ef6453eba"
           }
         ]
       }
@@ -4292,117 +4292,6 @@
         ]
       }
     },
-    "storytold/effectcraft": {
-      "mac": {
-        "tag": "v0.26.0",
-        "date": "2026-11-29T09:09:26Z",
-        "page": "https://github.com/storytold/effectcraft/releases/tag/v0.26.0",
-        "files": [
-          {
-            "arch": "universal",
-            "kind": "dmg",
-            "name": "effectcraft-0.26.0-macos-universal.dmg",
-            "size": 102578691,
-            "url": "https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-macos-universal.dmg",
-            "sha256": "0e522f524168be056d575c216f8ff0c94ecf917f3b1f806e352c82af60209179"
-          }
-        ]
-      },
-      "win": {
-        "tag": "v0.26.0",
-        "date": "2026-11-29T09:09:26Z",
-        "page": "https://github.com/storytold/effectcraft/releases/tag/v0.26.0",
-        "files": [
-          {
-            "arch": "x64",
-            "kind": "msi",
-            "name": "effectcraft-0.26.0-windows-x64.msi",
-            "size": 79441920,
-            "url": "https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-windows-x64.msi",
-            "sha256": "719f99df027970209265d625e45229799187b5370bf77e1274bb5bbca911c6b7"
-          },
-          {
-            "arch": "arm64",
-            "kind": "msi",
-            "name": "effectcraft-0.26.0-windows-arm64.msi",
-            "size": 70799360,
-            "url": "https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-windows-arm64.msi",
-            "sha256": "e7556c55d88d97a7b5f1906667d95bc847ca9f9b91f587e6d2cb0cd9bb1742a3"
-          },
-          {
-            "arch": "x64",
-            "kind": "zip",
-            "name": "effectcraft-0.26.0-windows-x64-portable.zip",
-            "size": 105762067,
-            "url": "https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-windows-x64-portable.zip",
-            "sha256": "f644a1b66f91051e338f01370fb05932f6115dbfefb197f82d8fa6afa5bea20d"
-          },
-          {
-            "arch": "arm64",
-            "kind": "zip",
-            "name": "effectcraft-0.26.0-windows-arm64-portable.zip",
-            "size": 97664199,
-            "url": "https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-windows-arm64-portable.zip",
-            "sha256": "16518d05ecd741c55ff09460e1837c660609457135b989b7a4abf98db1e7498c"
-          }
-        ]
-      },
-      "linux": {
-        "tag": "v0.26.0",
-        "date": "2026-11-29T09:09:26Z",
-        "page": "https://github.com/storytold/effectcraft/releases/tag/v0.26.0",
-        "files": [
-          {
-            "arch": "x64",
-            "kind": "appimage",
-            "name": "effectcraft-0.26.0-linux-x86_64.AppImage",
-            "size": 93252088,
-            "url": "https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-linux-x86_64.AppImage",
-            "sha256": "34bb3aa28e07ad910651337b56488d8f231e5e8fc643da6678279e6607b25e8b"
-          },
-          {
-            "arch": "arm64",
-            "kind": "appimage",
-            "name": "effectcraft-0.26.0-linux-aarch64.AppImage",
-            "size": 86702600,
-            "url": "https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-linux-aarch64.AppImage",
-            "sha256": "a48eaf0d46ac5dff4f9d954dc1509a85d5b498c6c488ccc46de400c7c4096afe"
-          },
-          {
-            "arch": "x64",
-            "kind": "deb",
-            "name": "effectcraft-0.26.0-linux-x86_64.deb",
-            "size": 103839392,
-            "url": "https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-linux-x86_64.deb",
-            "sha256": "b14ea7e47d32d7445e0d107373528b619c49bccf3a9715e400b6f5632b5ee0d5"
-          },
-          {
-            "arch": "arm64",
-            "kind": "deb",
-            "name": "effectcraft-0.26.0-linux-aarch64.deb",
-            "size": 98942644,
-            "url": "https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-linux-aarch64.deb",
-            "sha256": "7f4701cc1e2528d001ea802aad08d7709f75fbbe580ada63fce558384e6b4f71"
-          },
-          {
-            "arch": "x64",
-            "kind": "rpm",
-            "name": "effectcraft-0.26.0-linux-x86_64.rpm",
-            "size": 103113023,
-            "url": "https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-linux-x86_64.rpm",
-            "sha256": "17b2ecc9e6ee434b72f30fe4423239dcba561e4a5188a6af6c1c54ae9f638ddb"
-          },
-          {
-            "arch": "arm64",
-            "kind": "rpm",
-            "name": "effectcraft-0.26.0-linux-aarch64.rpm",
-            "size": 97904861,
-            "url": "https://github.com/storytold/effectcraft/releases/download/v0.26.0/effectcraft-0.26.0-linux-aarch64.rpm",
-            "sha256": "490d1eea9a38b57f9d9f8979e8d315b7949cc3ad34c938f331c2d4eccfca3a3c"
-          }
-        ]
-      }
-    },
     "storytold/filmcraft": {
       "mac": {
         "tag": "v0.21.1",
@@ -5402,135 +5291,135 @@
     },
     "t8y2/dbx": {
       "mac": {
-        "tag": "v0.6.80",
-        "date": "2026-12-12T20:19:22Z",
-        "page": "https://github.com/t8y2/dbx/releases/tag/v0.6.80",
+        "tag": "v0.6.81",
+        "date": "2026-12-14T09:25:33Z",
+        "page": "https://github.com/t8y2/dbx/releases/tag/v0.6.81",
         "files": [
           {
             "arch": "x64",
             "kind": "dmg",
-            "name": "DBX_0.6.80-beta.20261212.1_x64.dmg",
-            "size": 56555489,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80-beta.20261212.1_x64.dmg",
-            "sha256": "3904b71effd4f748a315fbd5be593b31b4d07f8e0c1f4beaed2a113784bdd8d3"
+            "name": "DBX_0.6.81-beta.20261214.1_x64.dmg",
+            "size": 56621440,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.81/DBX_0.6.81-beta.20261214.1_x64.dmg",
+            "sha256": "4dd83b541be6b25943e24cfac2dfeeeb6dc175d9becc848d70949234a6e74250"
           },
           {
             "arch": "x64",
             "kind": "dmg",
-            "name": "DBX_0.6.80_x64.dmg",
-            "size": 56555489,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_x64.dmg",
-            "sha256": "3904b71effd4f748a315fbd5be593b31b4d07f8e0c1f4beaed2a113784bdd8d3"
+            "name": "DBX_0.6.81_x64.dmg",
+            "size": 56621440,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.81/DBX_0.6.81_x64.dmg",
+            "sha256": "4dd83b541be6b25943e24cfac2dfeeeb6dc175d9becc848d70949234a6e74250"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
-            "name": "DBX_0.6.80-beta.20261212.1_arm64.dmg",
-            "size": 51140172,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80-beta.20261212.1_arm64.dmg",
-            "sha256": "78e375b87833558ae09e4e62683514545fd35251e9393a225173b2dfc8b7adcb"
+            "name": "DBX_0.6.81-beta.20261214.1_arm64.dmg",
+            "size": 51199684,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.81/DBX_0.6.81-beta.20261214.1_arm64.dmg",
+            "sha256": "776672bd934986cce76a518def27430cce2ddde72f632d2f7268e27e4d7723fb"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
-            "name": "DBX_0.6.80_arm64.dmg",
-            "size": 51140172,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_arm64.dmg",
-            "sha256": "78e375b87833558ae09e4e62683514545fd35251e9393a225173b2dfc8b7adcb"
+            "name": "DBX_0.6.81_arm64.dmg",
+            "size": 51199684,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.81/DBX_0.6.81_arm64.dmg",
+            "sha256": "776672bd934986cce76a518def27430cce2ddde72f632d2f7268e27e4d7723fb"
           }
         ]
       },
       "win": {
-        "tag": "v0.6.80",
-        "date": "2026-12-12T20:19:22Z",
-        "page": "https://github.com/t8y2/dbx/releases/tag/v0.6.80",
+        "tag": "v0.6.81",
+        "date": "2026-12-14T09:25:33Z",
+        "page": "https://github.com/t8y2/dbx/releases/tag/v0.6.81",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "DBX_0.6.80_x64-offline-setup.exe",
-            "size": 338989176,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_x64-offline-setup.exe",
-            "sha256": "3690c526db50310748b33dbb1adc26dadb20489c248ba626f1df8e9ed77a9562"
+            "name": "DBX_0.6.81_x64-offline-setup.exe",
+            "size": 339078232,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.81/DBX_0.6.81_x64-offline-setup.exe",
+            "sha256": "0ebe8baf758f64b207ee958aa29b0143bdb2af92aa01852dcd679b82f4523eca"
           },
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "DBX_0.6.80_x64-win7-server2008r2-offline-setup.exe",
-            "size": 193310704,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_x64-win7-server2008r2-offline-setup.exe",
-            "sha256": "8e0f779275eed1948dd607a47106c79664f43c859eeedb99cbc5cc343e5c031a"
+            "name": "DBX_0.6.81_x64-win7-server2008r2-offline-setup.exe",
+            "size": 193440448,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.81/DBX_0.6.81_x64-win7-server2008r2-offline-setup.exe",
+            "sha256": "9538d74f5a443b7943378a4d1b0ab7efbac08650598e13af0558fe81b3aeaead"
           },
           {
             "arch": "arm64",
             "kind": "exe",
-            "name": "DBX_0.6.80-beta.20261212.1_arm64-setup.exe",
-            "size": 36771584,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80-beta.20261212.1_arm64-setup.exe",
-            "sha256": "99fc7509fabb29092af8e5fd08480d3802f35cf7de67f3098ea21776255b5782"
+            "name": "DBX_0.6.81-beta.20261214.1_arm64-setup.exe",
+            "size": 36856608,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.81/DBX_0.6.81-beta.20261214.1_arm64-setup.exe",
+            "sha256": "1bd2bcdd9a147dfa7292b88f54c1c9ed07debbd59fbefbaa0b3077237cee8a88"
           },
           {
             "arch": "arm64",
             "kind": "exe",
-            "name": "DBX_0.6.80_arm64-setup.exe",
-            "size": 36771584,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_arm64-setup.exe",
-            "sha256": "99fc7509fabb29092af8e5fd08480d3802f35cf7de67f3098ea21776255b5782"
+            "name": "DBX_0.6.81_arm64-setup.exe",
+            "size": 36856608,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.81/DBX_0.6.81_arm64-setup.exe",
+            "sha256": "1bd2bcdd9a147dfa7292b88f54c1c9ed07debbd59fbefbaa0b3077237cee8a88"
           }
         ]
       },
       "linux": {
-        "tag": "v0.6.80",
-        "date": "2026-12-12T20:19:22Z",
-        "page": "https://github.com/t8y2/dbx/releases/tag/v0.6.80",
+        "tag": "v0.6.81",
+        "date": "2026-12-14T09:25:33Z",
+        "page": "https://github.com/t8y2/dbx/releases/tag/v0.6.81",
         "files": [
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "DBX_0.6.80-beta.20261212.1_amd64.AppImage",
-            "size": 129608184,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80-beta.20261212.1_amd64.AppImage",
-            "sha256": "fe7d3d985ee5c92071ea053de16d01a97cc5aaa839a54fab54e7cd24e1657312"
+            "name": "DBX_0.6.81-beta.20261214.1_amd64.AppImage",
+            "size": 129722872,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.81/DBX_0.6.81-beta.20261214.1_amd64.AppImage",
+            "sha256": "996cf4853270acc3ec21fa72b82be5b597fae3ccc85ee55902d4a226e03b85bf"
           },
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "DBX_0.6.80_amd64.AppImage",
-            "size": 129608184,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_amd64.AppImage",
-            "sha256": "fe7d3d985ee5c92071ea053de16d01a97cc5aaa839a54fab54e7cd24e1657312"
+            "name": "DBX_0.6.81_amd64.AppImage",
+            "size": 129722872,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.81/DBX_0.6.81_amd64.AppImage",
+            "sha256": "996cf4853270acc3ec21fa72b82be5b597fae3ccc85ee55902d4a226e03b85bf"
           },
           {
             "arch": "arm64",
             "kind": "appimage",
-            "name": "DBX_0.6.80-beta.20261212.1_arm64.AppImage",
-            "size": 126159368,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80-beta.20261212.1_arm64.AppImage",
-            "sha256": "f298481743667c13e5b267bdd2b71f807789854625e6a538aa0d3478ecc54e8f"
+            "name": "DBX_0.6.81-beta.20261214.1_arm64.AppImage",
+            "size": 126249480,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.81/DBX_0.6.81-beta.20261214.1_arm64.AppImage",
+            "sha256": "e332d3dd1710165fff38a6f6d89c69823ba6a1a556b43a2fbc988ad1094238db"
           },
           {
             "arch": "arm64",
             "kind": "appimage",
-            "name": "DBX_0.6.80_arm64.AppImage",
-            "size": 126159368,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80_arm64.AppImage",
-            "sha256": "f298481743667c13e5b267bdd2b71f807789854625e6a538aa0d3478ecc54e8f"
+            "name": "DBX_0.6.81_arm64.AppImage",
+            "size": 126249480,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.81/DBX_0.6.81_arm64.AppImage",
+            "sha256": "e332d3dd1710165fff38a6f6d89c69823ba6a1a556b43a2fbc988ad1094238db"
           },
           {
             "arch": "x64",
             "kind": "deb",
-            "name": "DBX_0.6.80-beta.20261212.1_amd64.deb",
-            "size": 55581942,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80-beta.20261212.1_amd64.deb",
-            "sha256": "9e4cf17143d062dd59749837de03a6bb4dd321b7b12324bace5dd77e1f04f3d9"
+            "name": "DBX_0.6.81-beta.20261214.1_amd64.deb",
+            "size": 55670366,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.81/DBX_0.6.81-beta.20261214.1_amd64.deb",
+            "sha256": "597b28d3b4fbc8f923cead1251d8e5d295ce2633046b9bb38eac0ea3740f479b"
           },
           {
             "arch": "arm64",
             "kind": "deb",
-            "name": "DBX_0.6.80-beta.20261212.1_arm64.deb",
-            "size": 53805952,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.80/DBX_0.6.80-beta.20261212.1_arm64.deb",
-            "sha256": "df6106ab3580803a674b87fd714ae0067b319bb555f1300eece97b97a508a08f"
+            "name": "DBX_0.6.81-beta.20261214.1_arm64.deb",
+            "size": 53893486,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.81/DBX_0.6.81-beta.20261214.1_arm64.deb",
+            "sha256": "bae69d6cd6aaf4c23851f869c9e1fd0d03202030cad09b57d1d8433b5cf671f5"
           }
         ]
       }
@@ -5562,17 +5451,17 @@
     },
     "thunderbird/thunderbird-android": {
       "android": {
-        "tag": "THUNDERBIRD_26_0",
-        "date": "2026-12-01T02:48:51Z",
-        "page": "https://github.com/thunderbird/thunderbird-android/releases/tag/THUNDERBIRD_26_0",
+        "tag": "THUNDERBIRD_26_1",
+        "date": "2026-12-14T16:41:15Z",
+        "page": "https://github.com/thunderbird/thunderbird-android/releases/tag/THUNDERBIRD_26_1",
         "files": [
           {
             "arch": "any",
             "kind": "apk",
-            "name": "thunderbird-26.0.apk",
-            "size": 11754664,
-            "url": "https://github.com/thunderbird/thunderbird-android/releases/download/THUNDERBIRD_26_0/thunderbird-26.0.apk",
-            "sha256": "149a0c796d9c7eacb0d12d6536c1661be4f81d191fac51767aabb7f503b6ac44"
+            "name": "thunderbird-26.1.apk",
+            "size": 11754721,
+            "url": "https://github.com/thunderbird/thunderbird-android/releases/download/THUNDERBIRD_26_1/thunderbird-26.1.apk",
+            "sha256": "d1c5e82481cfb1b3506c64da61c8788a94d2549ab6af5e007b8409322743d866"
           }
         ]
       }
@@ -6013,7 +5902,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52689,
+      "stars": 52699,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6024,7 +5913,7 @@
       "os": "mwl",
       "issue": 5,
       "addedAt": "2026-10-26T15:15:07.055Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     },
     {
       "id": "ab-download-manager",
@@ -6032,7 +5921,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 19870,
+      "stars": 19880,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6043,7 +5932,7 @@
       "os": "mwla",
       "issue": 41,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     },
     {
       "id": "activitywatch",
@@ -6051,7 +5940,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20069,
+      "stars": 20075,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6062,7 +5951,7 @@
       "os": "mwl",
       "issue": 40,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     },
     {
       "id": "readest",
@@ -6070,7 +5959,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27316,
+      "stars": 27338,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6081,7 +5970,7 @@
       "os": "mwla",
       "issue": 32,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     },
     {
       "id": "gopeed",
@@ -6089,7 +5978,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 29854,
+      "stars": 29920,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6100,7 +5989,7 @@
       "os": "mwla",
       "issue": 29,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     },
     {
       "id": "flameshot",
@@ -6108,7 +5997,7 @@
       "cat": "work",
       "repo": "flameshot-org/flameshot",
       "lic": "GPL-3.0",
-      "stars": 31898,
+      "stars": 31908,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6119,7 +6008,7 @@
       "os": "mwl",
       "issue": 22,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     },
     {
       "id": "monitorcontrol",
@@ -6127,7 +6016,7 @@
       "cat": "work",
       "repo": "MonitorControl/MonitorControl",
       "lic": "MIT",
-      "stars": 35013,
+      "stars": 35024,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6138,7 +6027,7 @@
       "os": "m",
       "issue": 20,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     },
     {
       "id": "etcher",
@@ -6146,7 +6035,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 34883,
+      "stars": 34888,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6157,7 +6046,7 @@
       "os": "mwl",
       "issue": 19,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     },
     {
       "id": "trilium",
@@ -6165,7 +6054,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39458,
+      "stars": 39478,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6176,7 +6065,7 @@
       "os": "mwl",
       "issue": 17,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     },
     {
       "id": "insomnia",
@@ -6184,7 +6073,7 @@
       "cat": "dev",
       "repo": "Kong/insomnia",
       "lic": "Apache-2.0",
-      "stars": 40223,
+      "stars": 40224,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6195,7 +6084,7 @@
       "os": "mwl",
       "issue": 16,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     },
     {
       "id": "sniffnet",
@@ -6203,7 +6092,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 43853,
+      "stars": 43859,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -6214,7 +6103,7 @@
       "os": "mwl",
       "issue": 14,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     },
     {
       "id": "moonlight-qt",
@@ -6222,7 +6111,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20190,
+      "stars": 20214,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6233,7 +6122,7 @@
       "os": "mwl",
       "issue": 39,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     },
     {
       "id": "cutter",
@@ -6241,7 +6130,7 @@
       "cat": "dev",
       "repo": "rizinorg/cutter",
       "lic": "GPL-3.0",
-      "stars": 20387,
+      "stars": 20388,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -6252,7 +6141,7 @@
       "os": "mwl",
       "issue": 38,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     },
     {
       "id": "superfile",
@@ -6260,7 +6149,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24243,
+      "stars": 24248,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6271,7 +6160,7 @@
       "os": "mwl",
       "issue": 35,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     },
     {
       "id": "micro",
@@ -6279,7 +6168,7 @@
       "cat": "dev",
       "repo": "micro-editor/micro",
       "lic": "MIT",
-      "stars": 30184,
+      "stars": 30187,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6290,7 +6179,7 @@
       "os": "mwl",
       "issue": 24,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     },
     {
       "id": "dbx",
@@ -6298,7 +6187,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 33142,
+      "stars": 33208,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6309,7 +6198,7 @@
       "os": "mwl",
       "issue": 23,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     },
     {
       "id": "pear",
@@ -6317,7 +6206,7 @@
       "cat": "media",
       "repo": "pear-devs/pear-desktop",
       "lic": "MIT",
-      "stars": 34233,
+      "stars": 34240,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -6328,7 +6217,7 @@
       "os": "mwl",
       "issue": 21,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     },
     {
       "id": "handy",
@@ -6336,7 +6225,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 42443,
+      "stars": 42555,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -6347,7 +6236,7 @@
       "os": "mwl",
       "issue": 18,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     },
     {
       "id": "yazi",
@@ -6355,7 +6244,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44121,
+      "stars": 44147,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -6366,7 +6255,7 @@
       "os": "mwl",
       "issue": 13,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-13T10:00:49.238Z"
+      "checkedAt": "2026-12-14T17:34:08.864Z"
     }
   ],
   "candidates": [],
