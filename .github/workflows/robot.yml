@@ -71,6 +71,7 @@ jobs:
     permissions:
       pages: write
       id-token: write
+      actions: read
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -99,6 +100,18 @@ jobs:
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
+      # GitHub бывает показывает только что загруженный артефакт не сразу, и deploy-pages его не находит.
+      # Ждём, пока он появится в списке артефактов запуска (до двух минут).
+      - name: Дождаться артефакта
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 24); do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq '.total_count' || echo 0)
+            if [ "$count" -ge 1 ]; then sleep 5; exit 0; fi
+            sleep 5
+          done
+          echo "::warning::Артефакт github-pages не появился в списке за две минуты"
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       # Сайт уже вышел: ошибка уведомления не роняет публикацию, поисковики всё равно найдут страницы по sitemap.xml
