@@ -70,8 +70,10 @@ try {
   const names = listed.map(t => t.name);
   check('tools/list: у каждого инструмента annotations.title и readOnlyHint', listed.every(t => t.title && t.annotations?.title === t.title && t.annotations.readOnlyHint === true));
   check('tools/list: описания не ссылаются на другие инструменты', listed.every(t => !listed.some(o => o !== t && new RegExp(`\\b${o.name}\\b`).test(t.description))), listed.map(t => t.name).join(','));
-  check('tools/list: общие инструменты, ссылки, search и fetch', ['search_apps', 'find_alternative', 'get_app', 'recent_updates', 'list_collections', 'get_download_links', 'search', 'fetch'].every(n => names.includes(n)), names.join(','));
+  check('tools/list: общие инструменты, ссылки, search и fetch', ['search_apps', 'find_alternative', 'get_app', 'recent_updates', 'list_collections', 'get_download_links', 'search', 'fetch', 'voting_now', 'check_submission'].every(n => names.includes(n)), names.join(','));
   check('tools/list: download_app нет', !names.includes('download_app'));
+  const voting = await tool('voting_now', {});
+  check('voting_now: правила голосования из rules.json', voting.structuredContent?.rules?.voterMinAgeDays === 90 && /equal terms/.test(voting.structuredContent.howToVote), JSON.stringify(voting).slice(0, 300));
 
   const alt = await tool('find_alternative', { product: 'Photoshop' });
   check('find_alternative: замена Photoshop', alt.structuredContent.apps.length > 0 && alt.structuredContent.apps.every(a => a.replaces.some(r => /photoshop/i.test(r))), alt.content[0].text.slice(0, 200));

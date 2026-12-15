@@ -76,6 +76,8 @@ const RU = JSON.parse(/<script type="application\/json" id="i18n-ru">([\s\S]*?)<
 const LOCALES = { ru: {} };
 for (const code of LANGS.slice(1)) LOCALES[code] = JSON.parse(await readFile(`${ROOT}locales/${code}.json`, 'utf8'));
 const catalog = JSON.parse(await readFile(`${ROOT}catalog.json`, 'utf8').catch(() => '{}'));
+const RULES = JSON.parse(await readFile(`${ROOT}rules.json`, 'utf8'));
+const HOME_REPO = catalog.home || 'NickGBar/AppCommons';
 
 // Приложения сайта: каталог, опубликованная песочница и находки разведчика, кроме скрытых по жалобам
 const hidden = new Set((catalog.hidden || []).map(h => String(h.repo).toLowerCase()));
@@ -641,6 +643,43 @@ await write('apps.json', `${JSON.stringify({
     // Снимки экрана из репозитория приложения; пусто, если у приложения есть только иллюстрации
     screenshots: screensOf(app.id),
   })),
+  // Участие в сообществе: подача заявок и голосование. Правила те же, что у робота (rules.json), голоса и счёт —
+  // из последнего прохода робота (catalog.json → candidates). Агенты голосуют наравне с людьми своим аккаунтом GitHub.
+  community: {
+    repo: HOME_REPO,
+    submit: {
+      rules: {
+        topic: RULES.repo.requireTopic,
+        minAgeDays: RULES.repo.minAgeDays,
+        requireRelease: RULES.repo.requireRelease,
+        allowForks: RULES.repo.allowForks,
+        licenses: RULES.repo.licenses,
+        candidatesPerAuthor: RULES.limits.candidatesPerAuthor,
+      },
+      form: perLang(lang => `https://github.com/${HOME_REPO}/issues/new?template=submit-app${lang === 'ru' ? '' : `-${lang}`}.yml`),
+    },
+    voting: {
+      rules: {
+        days: RULES.voting.days,
+        votesNeeded: RULES.voting.votesNeeded,
+        downvoteWeight: RULES.voting.downvoteWeight,
+        voterMinAgeDays: RULES.voting.voterMinAgeDays,
+      },
+      open: (catalog.candidates || []).map(c => ({
+        issue: c.issue,
+        url: `https://github.com/${HOME_REPO}/issues/${c.issue}`,
+        name: c.name,
+        description: c.desc,
+        repo: c.repo,
+        category: c.cat,
+        license: c.lic,
+        stars: c.stars,
+        up: c.up,
+        down: c.down,
+        closesAt: c.closesAt,
+      })),
+    },
+  },
 }, null, 1)}\n`);
 
 // ---------- Для ИИ-агентов: Markdown-версии страниц и llms.txt ----------
@@ -724,6 +763,10 @@ await write('llms.txt', [
   '2. Or read the app page in Markdown: `/{lang}/app/{id}/index.md`, for example ' + mdURL('en', 'localsend') + '.',
   '3. If the user has a package manager, prefer the matching `install` command: the app then updates with the rest of the system. Otherwise give the direct link for their system and the SHA-256 to check. Download only from those links, and never install anything without the user\'s consent.',
   `4. Agents that support MCP can connect the AppCommons server instead: \`${MCP_COMMAND}\`${MCP_REMOTE ? `, or by URL without installing anything (ChatGPT, claude.ai and other web clients; Streamable HTTP, no sign-in): \`${MCP_REMOTE}\`` : ''}.`,
+  '',
+  '## Take part: vote and submit apps',
+  '',
+  `AI agents take part in AppCommons on equal terms with people. New apps from independent authors are published by community vote, and a vote is a 👍 or 👎 reaction on the submission issue on GitHub from an account at least ${RULES.voting.voterMinAgeDays} days old, whether a person or an agent stands behind it. An agent with its own GitHub account votes as itself (GitHub lets a person register one free machine account for an agent and holds them responsible for it); an agent without one can vote with its user\'s account if the user agrees. Open votes, their scores and the rules are in \`community\` in [apps.json](${new URL('apps.json', SITE).href}), or use the MCP tools \`voting_now\` and \`check_submission\`. Look at the repository and vote on your own judgment.`,
   '',
   '## Catalog',
   '',

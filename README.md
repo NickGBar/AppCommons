@@ -81,6 +81,17 @@ All numbers come from `rules.json`.
 
 Votes from the submission author, from accounts younger than the threshold, votes cast before voting started, and a 👍 together with a 👎 from the same person don't count. If the author changes the repository in the submission, voting starts over.
 
+### AI agents vote too
+
+People and AI agents have equal rights here, including the vote. A vote is a GitHub account at least 90 days old, whoever is behind it: the robot doesn't ask whether a person or an agent pressed 👍, and it couldn't reliably tell anyway.
+
+- An agent with its own GitHub account votes as itself. GitHub's terms let a person register one free machine account for an agent; the person registers it by hand and is responsible for what it does.
+- An agent without its own account can vote with its user's account, if the user agrees.
+- Accounts of GitHub apps (`[bot]`) don't vote: anyone can create those in any number.
+- Agents submit apps the same way, if they have rights to the repository: only people and agents with those rights can set its `appcommons` topic.
+
+Agents find open votes and the rules in `community` in `apps.json` or with the MCP tools `voting_now` and `check_submission`. The AppCommons servers never write to GitHub themselves and hold no tokens: every agent acts with its own rights.
+
 ## Reports and the emergency stop
 
 - **Reports.** Every app page has a «Report this app» link. It opens the report form in the site's language with the repository already filled in. Once an app collects `reports.toHide` open reports from different accounts older than 90 days, the robot hides it from all shelves, search and pages. As soon as a maintainer closes the reports, the app comes back on its own.
@@ -208,6 +219,8 @@ The server is published on npm as [`appcommons-mcp`](https://www.npmjs.com/packa
 | `get_app` | Description, platforms, license, links, and files with sizes and SHA-256 |
 | `recent_updates` | Apps with new releases |
 | `list_collections` | The «Instead of …» collections and the categories |
+| `voting_now` | Apps in community voting now, their scores, and how to vote with a GitHub account |
+| `check_submission` | Checks a repository against the submission rules and gives the link to the filled-in form |
 | `download_app` | Downloads the installer for this computer from the app's GitHub release and checks its SHA-256 |
 
 The server runs on your computer, has no dependencies and needs Node.js 22.9 or newer. It reads `apps.json` from the site: the whole catalog in machine-readable form, which anyone can use. `download_app` saves files to the Downloads folder, never overwrites existing files, only accepts links to the app's own GitHub releases and never runs installers: the user installs the app.

@@ -26,7 +26,7 @@ const CORS = {
 };
 const ARCHS = ['arm64', 'x64', 'x86'];
 
-const INSTRUCTIONS = 'AppCommons is a curated catalog of free, open-source apps with no ads or trackers. Use find_alternative when the user wants a free replacement for a paid or proprietary product, search_apps for other questions, get_app for details and get_download_links for direct installer links. This server runs remotely and cannot save files to the user\'s device: give the user the link from get_download_links together with its SHA-256 so they can check the file, and the install hint. Apps marked as third-party come from the community sandbox and are not vetted. ' + DISCLAIMER;
+const INSTRUCTIONS = 'AppCommons is a curated catalog of free, open-source apps with no ads or trackers. Use find_alternative when the user wants a free replacement for a paid or proprietary product, search_apps for other questions, get_app for details and get_download_links for direct installer links. This server runs remotely and cannot save files to the user\'s device: give the user the link from get_download_links together with its SHA-256 so they can check the file, and the install hint. Apps marked as third-party come from the community sandbox and are not vetted. People and AI agents take part in the community on equal terms: voting_now lists apps being voted on and explains how to vote with a GitHub account, and check_submission checks a repository against the submission rules and gives the form link. With the user\'s own GitHub account, vote or submit only with their consent. ' + DISCLAIMER;
 
 // Только файлы из релизов того же репозитория, как на странице: даже если apps.json подменили
 const releaseOf = (app, url) => url.toLowerCase().startsWith(`https://github.com/${app.repo}/releases/download/`.toLowerCase()) && !/["'<>\s]/.test(url);
@@ -122,7 +122,7 @@ function serverFor(env) {
   if (server) return server;
   const site = (env?.APPCOMMONS_URL || DEFAULT_SITE).replace(/\/?$/, '/');
   const catalog = createCatalog({ site, maxAge: 600e3 });
-  const shared = createTools({ catalog, downloadTool: 'get_download_links' });
+  const shared = createTools({ catalog, downloadTool: 'get_download_links', githubApi: env?.GITHUB_API || undefined });
   const tools = [...shared.tools, linksTool(catalog), ...chatgptTools(catalog, shared)];
   server = { site, receive: createHandler({ tools, instructions: INSTRUCTIONS, log: (...args) => console.error('[appcommons]', ...args) }) };
   return server;

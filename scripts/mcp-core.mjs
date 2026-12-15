@@ -129,7 +129,22 @@ export const readOnly = { readOnlyHint: true, openWorldHint: true };
 // here: система и процессор компьютера, на котором работает сервер. У удалённого сервера их нет,
 // и фраза «скачать для этого компьютера» в ответах не появляется.
 // downloadTool: имя инструмента, который выдаёт файл: download_app локально, get_download_links удалённо.
-export function createTools({ catalog, here = {}, downloadTool }) {
+// Голосование и подача заявок: одни правила для людей и агентов. Голос — аккаунт GitHub, а не запрос к серверу,
+// поэтому сервер ничего не пишет в GitHub и не хранит ни токенов, ни голосов.
+export const VOTE_HOW = (repo, rules) => [
+  `How to vote: add a 👍 (+1) or 👎 (-1) reaction to the submission issue with your own GitHub account, for example \`gh api -X POST repos/${repo}/issues/NUMBER/reactions -f content=+1\` or the GitHub API (POST /repos/${repo}/issues/NUMBER/reactions).`,
+  `A vote counts if the account is a regular GitHub user account at least ${rules.voterMinAgeDays} days old, isn't the submission's author and gives only one of 👍 and 👎. AI agents vote on equal terms with people: an agent with its own GitHub account votes as itself, an agent without one can vote with its user's account if the user agrees. GitHub's terms let a person register one free machine account for an agent and make them responsible for it; never create accounts automatically. GitHub app accounts ([bot]) don't count.`,
+  `An app passes with at least ${rules.votesNeeded} 👍 and when 👍 minus ${rules.downvoteWeight}×👎 is at least ${rules.votesNeeded}. Vote on your own judgment after looking at the repository, never on request of the app's author.`,
+].join('\n');
+
+const parseSlug = text => {
+  const m = String(text || '').trim().replace(/\.git$/, '').match(/^(?:https?:\/\/github\.com\/)?([A-Za-z0-9-]+)\/([A-Za-z0-9._-]+)\/?$/);
+  return m ? `${m[1]}/${m[2]}` : null;
+};
+const days = ms => Math.floor(ms / 864e5);
+
+// githubApi: адрес API GitHub (в тестах — локальный). Без токена у GitHub лимит 60 запросов в час на адрес.
+export function createTools({ catalog, here = {}, downloadTool, githubApi = 'https://api.github.com' }) {
   const downloadableHere = app => Boolean(here.os && pickFile(app.downloads?.[here.os], here.os, here.arch));
   const brief = (app, lang, data) => ({
     id: app.id,
@@ -257,6 +272,74 @@ export function createTools({ catalog, here = {}, downloadTool }) {
           `Catalog updated ${data.updated || 'unknown'}, ${data.apps.length} apps. Site: ${data.site}`,
         ].join('\n');
         return reply(text, { collections: data.collections, categories: data.categories });
+      },
+    },
+    {
+      name: 'voting_now',
+      title: 'Apps in community voting',
+      description: 'Apps submitted by independent authors that the AppCommons community is voting on now, with the current score and closing date, and how to vote. People and AI agents vote on equal terms with their own GitHub accounts.',
+      inputSchema: { type: 'object', properties: {} },
+      annotations: readOnly,
+      async run() {
+        const data = await catalog();
+        const voting = data.community?.voting;
+        if (!voting) return failure('This catalog has no voting data.');
+        const how = VOTE_HOW(data.community.repo, voting.rules);
+        const open = voting.open.map(c => `- **${c.name}** (${c.repo}, ${c.license || 'license unknown'}, ★ ${Number(c.stars || 0).toLocaleString('en-US')}): ${c.description}\n  Score 👍 ${c.up} · 👎 ${c.down}, closes ${String(c.closesAt).slice(0, 10)}. Vote: ${c.url}`);
+        const text = [
+          open.length ? `Apps in community voting now (${open.length}):\n\n${open.join('\n')}` : 'No apps are in community voting right now.',
+          '', how,
+          `Voting lasts ${voting.rules.days} days. Scores are refreshed about once an hour.`,
+        ].join('\n');
+        return reply(text, { open: voting.open, rules: voting.rules, howToVote: how });
+      },
+    },
+    {
+      name: 'check_submission',
+      title: 'Check an app before submitting',
+      description: 'Check whether a GitHub repository meets the AppCommons rules for submitting an app (open license, release, age, the appcommons topic) and get the link to the submission form. Anyone with rights to the repository, a person or an AI agent, can submit; the community then votes.',
+      inputSchema: { type: 'object', properties: { repo: { type: 'string', description: 'GitHub repository, owner/name or its URL.' }, lang: langProp }, required: ['repo'] },
+      annotations: readOnly,
+      async run(args) {
+        const data = await catalog();
+        const submit = data.community?.submit;
+        if (!submit) return failure('This catalog has no submission rules.');
+        const rules = submit.rules;
+        const slug = parseSlug(args.repo);
+        if (!slug) return failure(`Not a GitHub repository: "${args.repo}". Use owner/name or https://github.com/owner/name.`);
+        const form = `${submit.form[langOf(args.lang)]}&repo=${encodeURIComponent(`https://github.com/${slug}`)}`;
+        const ruleText = `Rules: an open license (${rules.licenses.join(', ')}), ${rules.requireRelease ? 'at least one release, ' : ''}the repository at least ${rules.minAgeDays} days old, ${rules.allowForks ? '' : 'not a fork, '}and the topic "${rules.topic}" on the repository: only people with rights to it can set topics, so nobody can submit someone else's project. An author can have ${rules.candidatesPerAuthor} submissions in voting at once.`;
+        const key = slug.toLowerCase();
+        const listed = data.apps.find(a => a.repo.toLowerCase() === key);
+        if (listed) return reply(`${slug} is already in AppCommons as ${listed.name}: ${listed.page[langOf(args.lang)]}`, { repo: slug, ready: false, problems: ['already listed'] });
+        const voting = data.community.voting?.open.find(c => c.repo.toLowerCase() === key);
+        if (voting) return reply(`${slug} is already in community voting: ${voting.url}`, { repo: slug, ready: false, problems: ['already in voting'] });
+
+        const api = path => fetch(`${githubApi}${path}`, { headers: { Accept: 'application/vnd.github+json', 'User-Agent': `appcommons-mcp/${VERSION}` } });
+        const res = await api(`/repos/${slug}`);
+        if (res.status === 404) return reply(`GitHub has no public repository ${slug}.`, { repo: slug, ready: false, problems: ['not found'] });
+        if (!res.ok) {
+          return reply(`GitHub didn't answer (HTTP ${res.status}${res.status === 403 || res.status === 429 ? ', rate limit for requests without a token' : ''}), so check the repository yourself.\n${ruleText}\nSubmission form: ${form}`, { repo: slug, ready: null, rules, form });
+        }
+        const repo = await res.json();
+        const problems = [];
+        const license = repo.license?.spdx_id && repo.license.spdx_id !== 'NOASSERTION' ? repo.license.spdx_id : '';
+        if (repo.private) problems.push('the repository is private');
+        if (repo.archived) problems.push('the repository is archived');
+        if (!rules.licenses.includes(license)) problems.push(license ? `license ${license} is not on the list of open licenses` : 'no license GitHub can recognize');
+        if (repo.fork && !rules.allowForks) problems.push('forks are not accepted');
+        if (rules.topic && !(repo.topics || []).includes(rules.topic)) problems.push(`no "${rules.topic}" topic: add it in the repository settings (About → Topics)`);
+        const age = days(Date.now() - new Date(repo.created_at).getTime());
+        if (age < rules.minAgeDays) problems.push(`the repository is ${age} days old, submissions open at ${rules.minAgeDays} days`);
+        if (rules.requireRelease) {
+          const release = await api(`/repos/${repo.full_name}/releases/latest`);
+          if (release.status === 404) problems.push('no published release');
+          else if (!release.ok) problems.push(`couldn't check releases (HTTP ${release.status}): make sure there is at least one`);
+        }
+        const text = problems.length
+          ? `${repo.full_name} isn't ready to submit yet:\n${problems.map(p => `- ${p}`).join('\n')}\n\n${ruleText}`
+          : `${repo.full_name} meets the rules (${license}, ${age} days old). Submit it with this form; the repository is already filled in: ${form}\nThe robot re-checks the submission within minutes, then the community votes for ${data.community.voting.rules.days} days.`;
+        return reply(text, { repo: repo.full_name, ready: !problems.length, problems, license, form, rules });
       },
     },
   ];

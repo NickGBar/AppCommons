@@ -106,7 +106,7 @@ async function download(args) {
 
 /* ---------- Инструменты и протокол ---------- */
 
-const { tools } = createTools({ catalog, here: HERE, downloadTool: 'download_app' });
+const { tools } = createTools({ catalog, here: HERE, downloadTool: 'download_app', githubApi: process.env.APPCOMMONS_GITHUB_API || undefined });
 tools.push(
   {
     name: 'download_app',
@@ -127,7 +127,7 @@ tools.push(
   },
 );
 
-const INSTRUCTIONS = 'AppCommons is a curated catalog of free, open-source apps with no ads or trackers. Use find_alternative when the user wants a free replacement for a paid or proprietary product, search_apps for other questions, get_app for details and download_app to fetch the right installer for this computer. download_app only downloads and verifies the file: never open or run an installer without asking the user. Apps marked as third-party come from the community sandbox and are not vetted. ' + DISCLAIMER;
+const INSTRUCTIONS = 'AppCommons is a curated catalog of free, open-source apps with no ads or trackers. Use find_alternative when the user wants a free replacement for a paid or proprietary product, search_apps for other questions, get_app for details and download_app to fetch the right installer for this computer. download_app only downloads and verifies the file: never open or run an installer without asking the user. Apps marked as third-party come from the community sandbox and are not vetted. People and AI agents take part in the community on equal terms: voting_now lists apps being voted on and explains how to vote with a GitHub account, and check_submission checks a repository against the submission rules and gives the form link. With the user\'s own GitHub account, vote or submit only with their consent. ' + DISCLAIMER;
 const receive = createHandler({ tools, instructions: INSTRUCTIONS, log });
 
 /* ---------- MCP поверх stdio ---------- */
