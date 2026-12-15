@@ -93,15 +93,15 @@ jobs:
       - name: Опубликовать в npm
         if: steps.state.outputs.npm == 'todo'
         run: npm publish
-      # Реестр MCP проверяет пакет в npm, а новая версия появляется там не мгновенно
+      # Реестр MCP проверяет пакет в npm, а новая версия появляется там не мгновенно: у 0.5.0 это заняло больше 5 минут
       - name: Дождаться версии в npm
         if: steps.state.outputs.registry == 'todo'
         run: |
-          for i in $(seq 1 30); do
+          for i in $(seq 1 60); do
             npm view "$(node -p "require('./package.json').name")@${{ steps.state.outputs.version }}" version >/dev/null 2>&1 && exit 0
             sleep 10
           done
-          echo "::error::Версия ${{ steps.state.outputs.version }} не появилась в npm за 5 минут"; exit 1
+          echo "::error::Версия ${{ steps.state.outputs.version }} не появилась в npm за 10 минут"; exit 1
 
       # Расширение для Claude Desktop (.mcpb) прикладывается к релизу: реестр MCP и Claude Desktop берут его оттуда.
       # Архив собирается одинаково из одного кода, поэтому повторный запуск даёт тот же SHA-256.
