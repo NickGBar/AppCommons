@@ -1,6 +1,6 @@
 {
   "name": "appcommons-mcp",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "MCP server for AppCommons: find free open-source replacements for paid apps and download verified installers",
   "keywords": [
     "mcp",
