@@ -9,7 +9,10 @@
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
   "vars": {
-    "APPCOMMONS_URL": "https://nickgbar.github.io/AppCommons/"
+    "APPCOMMONS_URL": "https://nickgbar.github.io/AppCommons/",
+    // Код подтверждения домена для каталога плагинов ChatGPT (platform.openai.com/plugins → MCPs → Domain verification).
+    // Не секрет: OpenAI читает его по открытому адресу /.well-known/openai-apps-challenge
+    "OPENAI_APPS_CHALLENGE": "ONwTnN0O2v3L5KLH5XjgWGEc7J2kwE94lFHL-0IsKw0"
   },
   "observability": { "enabled": true },
   // Секрет GITHUB_TOKEN (необязательный): токен GitHub без прав, только чтение публичных репозиториев.
