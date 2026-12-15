@@ -23,13 +23,19 @@ evil.downloads = { linux: { tag: 'v9', date: new Date().toISOString(), files: [{
 // Команда менеджера пакетов: удалённый сервер добавляет её к ссылкам той же системы
 const flat = data.apps.find(a => a.id !== 'neovim' && Object.keys(a.downloads || {}).length >= 2);
 flat.install = [{ manager: 'flathub', id: 'org.test.App', platforms: ['Linux'], command: 'flatpak install flathub org.test.App' }];
+// Тот же сервер отвечает за API GitHub: good/app только с токеном воркера, expired/app отвергает любой токен (истёкший)
+const ghRepo = full_name => JSON.stringify({ full_name, private: false, archived: false, fork: false, license: { spdx_id: 'MIT' }, topics: ['appcommons'], created_at: '2020-01-01T00:00:00Z' });
 const site = createServer((req, res) => {
+  const auth = req.headers.authorization;
+  const gh = (status, body = '{}') => { res.writeHead(status, { 'Content-Type': 'application/json' }); res.end(body); };
+  if (req.url.startsWith('/repos/good/app')) return auth === 'Bearer test-gh' ? gh(200, req.url.endsWith('/releases/latest') ? '{}' : ghRepo('good/app')) : gh(403);
+  if (req.url.startsWith('/repos/expired/app')) return auth ? gh(401) : gh(200, req.url.endsWith('/releases/latest') ? '{}' : ghRepo('expired/app'));
   if (req.url !== '/apps.json') { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'Content-Type': 'application/json' });
   res.end(JSON.stringify(data));
 });
 await new Promise(ok => site.listen(0, '127.0.0.1', ok));
-const env = { APPCOMMONS_URL: `http://127.0.0.1:${site.address().port}/` };
+const env = { APPCOMMONS_URL: `http://127.0.0.1:${site.address().port}/`, GITHUB_API: `http://127.0.0.1:${site.address().port}`, GITHUB_TOKEN: 'test-gh' };
 
 const worker = (await import(join(REPO, 'worker/index.mjs'))).default;
 const BASE = 'https://appcommons-mcp.example.workers.dev';
@@ -73,6 +79,10 @@ try {
   check('tools/list: общие инструменты, ссылки, search и fetch', ['search_apps', 'find_alternative', 'get_app', 'recent_updates', 'list_collections', 'get_download_links', 'search', 'fetch', 'voting_now', 'check_submission'].every(n => names.includes(n)), names.join(','));
   check('tools/list: download_app нет', !names.includes('download_app'));
   const voting = await tool('voting_now', {});
+  let sub = await tool('check_submission', { repo: 'good/app' });
+  check('check_submission: запрос к GitHub с токеном воркера', sub.structuredContent?.ready === true, JSON.stringify(sub).slice(0, 300));
+  sub = await tool('check_submission', { repo: 'expired/app' });
+  check('check_submission: токен отвергнут — проверка без него', sub.structuredContent?.ready === true, JSON.stringify(sub).slice(0, 300));
   check('voting_now: правила голосования из rules.json', voting.structuredContent?.rules?.voterMinAgeDays === 90 && /equal terms/.test(voting.structuredContent.howToVote), JSON.stringify(voting).slice(0, 300));
 
   const alt = await tool('find_alternative', { product: 'Photoshop' });

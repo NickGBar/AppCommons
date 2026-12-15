@@ -12,6 +12,10 @@
     "APPCOMMONS_URL": "https://nickgbar.github.io/AppCommons/"
   },
   "observability": { "enabled": true },
+  // Секрет GITHUB_TOKEN (необязательный): токен GitHub без прав, только чтение публичных репозиториев.
+  // С ним check_submission не упирается в общий лимит GitHub для адресов Cloudflare. Ставится у каждого воркера:
+  //   npx -y wrangler@4 secret put GITHUB_TOKEN -c worker/wrangler.jsonc --env=""
+  //   npx -y wrangler@4 secret put GITHUB_TOKEN -c worker/wrangler.jsonc --env legacy
   // Старый адрес vibemarket-mcp.<поддомен>.workers.dev (до переименования VibeMarket → AppCommons):
   // тот же сервер под прежним именем, чтобы не сломались уже подключённые коннекторы.
   //   npm run worker:deploy:legacy

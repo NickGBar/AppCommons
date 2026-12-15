@@ -122,7 +122,7 @@ function serverFor(env) {
   if (server) return server;
   const site = (env?.APPCOMMONS_URL || DEFAULT_SITE).replace(/\/?$/, '/');
   const catalog = createCatalog({ site, maxAge: 600e3 });
-  const shared = createTools({ catalog, downloadTool: 'get_download_links', githubApi: env?.GITHUB_API || undefined });
+  const shared = createTools({ catalog, downloadTool: 'get_download_links', githubApi: env?.GITHUB_API || undefined, githubToken: env?.GITHUB_TOKEN || undefined });
   const tools = [...shared.tools, linksTool(catalog), ...chatgptTools(catalog, shared)];
   server = { site, receive: createHandler({ tools, instructions: INSTRUCTIONS, log: (...args) => console.error('[appcommons]', ...args) }) };
   return server;

@@ -143,8 +143,9 @@ const parseSlug = text => {
 };
 const days = ms => Math.floor(ms / 864e5);
 
-// githubApi: адрес API GitHub (в тестах — локальный). Без токена у GitHub лимит 60 запросов в час на адрес.
-export function createTools({ catalog, here = {}, downloadTool, githubApi = 'https://api.github.com' }) {
+// githubApi: адрес API GitHub (в тестах — локальный). Без токена у GitHub лимит 60 запросов в час на адрес,
+// а адреса Cloudflare общие, поэтому удалённый сервер передаёт githubToken: токен без прав, только чтение публичных репозиториев.
+export function createTools({ catalog, here = {}, downloadTool, githubApi = 'https://api.github.com', githubToken }) {
   const downloadableHere = app => Boolean(here.os && pickFile(app.downloads?.[here.os], here.os, here.arch));
   const brief = (app, lang, data) => ({
     id: app.id,
@@ -315,7 +316,16 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
         const voting = data.community.voting?.open.find(c => c.repo.toLowerCase() === key);
         if (voting) return reply(`${slug} is already in community voting: ${voting.url}`, { repo: slug, ready: false, problems: ['already in voting'] });
 
-        const api = path => fetch(`${githubApi}${path}`, { headers: { Accept: 'application/vnd.github+json', 'User-Agent': `appcommons-mcp/${VERSION}` } });
+        const api = async path => {
+          const headers = { Accept: 'application/vnd.github+json', 'User-Agent': `appcommons-mcp/${VERSION}` };
+          if (githubToken) {
+            const res = await fetch(`${githubApi}${path}`, { headers: { ...headers, Authorization: `Bearer ${githubToken}` } });
+            // Токен истёк или отозван: проверка всё равно идёт, только с общим лимитом
+            if (res.status !== 401) return res;
+            console.error('[appcommons] GitHub token rejected (401): renew GITHUB_TOKEN');
+          }
+          return fetch(`${githubApi}${path}`, { headers });
+        };
         const res = await api(`/repos/${slug}`);
         if (res.status === 404) return reply(`GitHub has no public repository ${slug}.`, { repo: slug, ready: false, problems: ['not found'] });
         if (!res.ok) {
