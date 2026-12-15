@@ -124,7 +124,8 @@ function agentLines(app) {
 export const langProp = { type: 'string', enum: LANGS, description: 'Language of app descriptions: ru, en, es or zh. Default en.' };
 const platformProp = { type: 'string', enum: Object.keys(PLATFORMS), description: 'Only apps for this platform.' };
 const limitProp = { type: 'integer', minimum: 1, maximum: 50, description: 'How many apps to return. Default 10.' };
-export const readOnly = { readOnlyHint: true, openWorldHint: true };
+// Все три подсказки явно: каталог плагинов ChatGPT требует readOnlyHint, destructiveHint и openWorldHint у каждого инструмента
+export const readOnly = { readOnlyHint: true, destructiveHint: false, openWorldHint: true };
 
 // here: система и процессор компьютера, на котором работает сервер. У удалённого сервера их нет,
 // и фраза «скачать для этого компьютера» в ответах не появляется.

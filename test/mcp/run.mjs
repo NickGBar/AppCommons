@@ -89,7 +89,7 @@ mcp.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initi
 const tools = await rpc('tools/list');
 check('восемь инструментов, у скачивания нет пометки «только чтение»', tools.result.tools.length === 8 && tools.result.tools.find(t => t.name === 'download_app').annotations.readOnlyHint === false,
   tools.result.tools.map(t => t.name).join(','));
-check('у каждого инструмента название и в annotations.title', tools.result.tools.every(t => t.title && t.annotations?.title === t.title),
+check('у каждого инструмента название в annotations.title и три подсказки явно', tools.result.tools.every(t => t.title && t.annotations?.title === t.title && ['readOnlyHint', 'destructiveHint', 'openWorldHint'].every(k => typeof t.annotations[k] === 'boolean')),
   tools.result.tools.filter(t => t.annotations?.title !== t.title).map(t => t.name).join(','));
 check('ping', JSON.stringify((await rpc('ping')).result) === '{}');
 check('неизвестный метод — ошибка -32601', (await rpc('resources/list')).error?.code === -32601);
