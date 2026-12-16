@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-16T06:59:30.049Z",
+  "updated": "2026-12-16T18:02:26.929Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -13,90 +13,90 @@
     "reportsToHide": 3
   },
   "stars": {
-    "00-Evan/shattered-pixel-dungeon": 6973,
-    "ActivityWatch/activitywatch": 20100,
-    "amir1376/ab-download-manager": 19904,
-    "ankitects/anki": 33537,
-    "Anuken/Mindustry": 30145,
-    "AppFlowy-IO/AppFlowy": 80505,
-    "audacity/audacity": 19350,
-    "AUTOMATIC1111/stable-diffusion-webui": 165431,
-    "balena-io/etcher": 34907,
-    "bitwarden/clients": 14447,
-    "blender/blender": 23741,
-    "cjpais/Handy": 42781,
-    "Comfy-Org/ComfyUI": 151526,
-    "dbeaver/dbeaver": 52716,
-    "ente/ente": 31100,
-    "excalidraw/excalidraw": 137513,
-    "flameshot-org/flameshot": 31919,
-    "FreeTubeApp/FreeTube": 22714,
-    "ggml-org/llama.cpp": 139350,
-    "ggml-org/whisper.cpp": 56148,
+    "00-Evan/shattered-pixel-dungeon": 6976,
+    "ActivityWatch/activitywatch": 20107,
+    "amir1376/ab-download-manager": 19915,
+    "ankitects/anki": 33547,
+    "Anuken/Mindustry": 30150,
+    "AppFlowy-IO/AppFlowy": 80543,
+    "audacity/audacity": 19353,
+    "AUTOMATIC1111/stable-diffusion-webui": 165429,
+    "balena-io/etcher": 34914,
+    "bitwarden/clients": 14449,
+    "blender/blender": 23777,
+    "cjpais/Handy": 42839,
+    "Comfy-Org/ComfyUI": 151594,
+    "dbeaver/dbeaver": 52717,
+    "ente/ente": 31111,
+    "excalidraw/excalidraw": 137543,
+    "flameshot-org/flameshot": 31921,
+    "FreeTubeApp/FreeTube": 22723,
+    "ggml-org/llama.cpp": 139420,
+    "ggml-org/whisper.cpp": 56169,
     "GNOME/gimp": 6666,
-    "godotengine/godot": 122240,
-    "GopeedLab/gopeed": 30013,
-    "GyulyVGC/sniffnet": 43901,
-    "HandBrake/HandBrake": 25404,
-    "HeliBorg/HeliBoard": 6829,
-    "immich-app/immich": 121578,
-    "ImranR98/Obtainium": 22668,
-    "inkscape/inkscape": 4194,
-    "janhq/jan": 46681,
-    "jellyfin/jellyfin": 60570,
-    "jesseduffield/lazygit": 84463,
-    "jgraph/drawio-desktop": 64456,
+    "godotengine/godot": 122271,
+    "GopeedLab/gopeed": 30039,
+    "GyulyVGC/sniffnet": 43909,
+    "HandBrake/HandBrake": 25409,
+    "HeliBorg/HeliBoard": 6833,
+    "immich-app/immich": 121608,
+    "ImranR98/Obtainium": 22685,
+    "inkscape/inkscape": 4197,
+    "janhq/jan": 46689,
+    "jellyfin/jellyfin": 60581,
+    "jesseduffield/lazygit": 84469,
+    "jgraph/drawio-desktop": 64466,
     "jitsi/jitsi-meet-electron": 1640,
-    "KDE/krita": 10959,
-    "keepassxreboot/keepassxc": 30637,
-    "Kong/insomnia": 40227,
-    "laurent22/joplin": 57640,
-    "LibreOffice/core": 4793,
-    "localsend/localsend": 104209,
-    "logseq/logseq": 45902,
-    "luanti-org/luanti": 13987,
+    "KDE/krita": 10964,
+    "keepassxreboot/keepassxc": 30651,
+    "Kong/insomnia": 40228,
+    "laurent22/joplin": 57646,
+    "LibreOffice/core": 4799,
+    "localsend/localsend": 104313,
+    "logseq/logseq": 45910,
+    "luanti-org/luanti": 13988,
     "mattermost/desktop": 2294,
-    "micro-editor/micro": 30121,
-    "mltframework/shotcut": 15958,
-    "MonitorControl/MonitorControl": 35035,
-    "moonlight-stream/moonlight-qt": 20255,
-    "mpv-player/mpv": 38611,
-    "mullvad/mullvadvpn-app": 7881,
-    "neovim/neovim": 104339,
-    "nomic-ai/gpt4all": 77327,
-    "notepad-plus-plus/notepad-plus-plus": 30164,
-    "obsproject/obs-studio": 81031,
-    "ollama/ollama": 190331,
+    "micro-editor/micro": 30122,
+    "mltframework/shotcut": 15960,
+    "MonitorControl/MonitorControl": 35042,
+    "moonlight-stream/moonlight-qt": 20269,
+    "mpv-player/mpv": 38629,
+    "mullvad/mullvadvpn-app": 7883,
+    "neovim/neovim": 104340,
+    "nomic-ai/gpt4all": 77328,
+    "notepad-plus-plus/notepad-plus-plus": 30169,
+    "obsproject/obs-studio": 81057,
+    "ollama/ollama": 190383,
     "OpenTTD/OpenTTD": 8598,
-    "organicmaps/organicmaps": 16343,
-    "pear-devs/pear-desktop": 34246,
-    "penpot/penpot": 63525,
+    "organicmaps/organicmaps": 16348,
+    "pear-devs/pear-desktop": 34252,
+    "penpot/penpot": 63545,
     "PintaProject/Pinta": 4191,
-    "readest/readest": 27383,
-    "rizinorg/cutter": 20394,
-    "signalapp/Signal-Desktop": 16797,
-    "storytold/designcraft": 5585,
-    "storytold/effectcraft": 9893,
-    "storytold/filmcraft": 19973,
-    "storytold/lightcraft": 17030,
-    "storytold/pdfcraft": 23488,
-    "storytold/photocraft": 84709,
-    "storytold/vectorcraft": 12579,
-    "super-productivity/super-productivity": 24666,
-    "supertuxkart/stk-code": 5532,
-    "sxyazi/yazi": 44106,
-    "syncthing/syncthing": 91746,
-    "t8y2/dbx": 33460,
-    "tauri-apps/tauri": 113693,
-    "TeamNewPipe/NewPipe": 41458,
-    "thunderbird/thunderbird-android": 14400,
-    "TriliumNext/Trilium": 39504,
-    "ungoogled-software/ungoogled-chromium": 28514,
-    "videolan/vlc": 20853,
-    "VSCodium/vscodium": 34530,
-    "wesnoth/wesnoth": 7037,
-    "yorukot/superfile": 24252,
-    "zed-industries/zed": 96997
+    "readest/readest": 27401,
+    "rizinorg/cutter": 20393,
+    "signalapp/Signal-Desktop": 16798,
+    "storytold/designcraft": 5588,
+    "storytold/effectcraft": 9900,
+    "storytold/filmcraft": 19990,
+    "storytold/lightcraft": 17034,
+    "storytold/pdfcraft": 23624,
+    "storytold/photocraft": 84766,
+    "storytold/vectorcraft": 12588,
+    "super-productivity/super-productivity": 24688,
+    "supertuxkart/stk-code": 5534,
+    "sxyazi/yazi": 44114,
+    "syncthing/syncthing": 91759,
+    "t8y2/dbx": 33561,
+    "tauri-apps/tauri": 113714,
+    "TeamNewPipe/NewPipe": 41460,
+    "thunderbird/thunderbird-android": 14406,
+    "TriliumNext/Trilium": 39511,
+    "ungoogled-software/ungoogled-chromium": 28518,
+    "videolan/vlc": 20854,
+    "VSCodium/vscodium": 34533,
+    "wesnoth/wesnoth": 7036,
+    "yorukot/superfile": 24255,
+    "zed-industries/zed": 97038
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -1266,6 +1266,14 @@
         "files": [
           {
             "arch": "x64",
+            "kind": "appimage",
+            "name": "Flameshot-15.0.0.x86_64.AppImage",
+            "size": 58296824,
+            "url": "https://github.com/flameshot-org/flameshot/releases/download/v15.0.0/Flameshot-15.0.0.x86_64.AppImage",
+            "sha256": "d84d44e5394ca3949d067b11bb2d94fafb6df51120e020598418ca1cc3ec3de2"
+          },
+          {
+            "arch": "x64",
             "kind": "zip",
             "name": "flameshot-v15.0.0+git0.f4f2e4e-artifact-debian-13-amd64.zip",
             "size": 869860,
@@ -1279,14 +1287,6 @@
             "size": 836056,
             "url": "https://github.com/flameshot-org/flameshot/releases/download/v15.0.0/flameshot-v15.0.0%2Bgit0.f4f2e4e-artifact-fedora-44-x86_64.zip",
             "sha256": "e256a1469b0c61bfd3a56d62efddfe15ac9b304585a66577edc8ad907e1f90c2"
-          },
-          {
-            "arch": "x64",
-            "kind": "zip",
-            "name": "flameshot-v15.0.0+git0.f4f2e4e-artifact-fedora-43-x86_64.zip",
-            "size": 829991,
-            "url": "https://github.com/flameshot-org/flameshot/releases/download/v15.0.0/flameshot-v15.0.0%2Bgit0.f4f2e4e-artifact-fedora-43-x86_64.zip",
-            "sha256": "91521ed92efd6ae257fd1521fc10fc61a3dbd0444098563b7ca60bc751164387"
           },
           {
             "arch": "arm64",
@@ -1959,33 +1959,33 @@
     },
     "immich-app/immich": {
       "android": {
-        "tag": "v3.4.2",
-        "date": "2026-11-18T20:14:51Z",
-        "page": "https://github.com/immich-app/immich/releases/tag/v3.4.2",
+        "tag": "v3.4.3",
+        "date": "2026-12-16T17:30:38Z",
+        "page": "https://github.com/immich-app/immich/releases/tag/v3.4.3",
         "files": [
           {
             "arch": "any",
             "kind": "apk",
             "name": "app-release.apk",
             "size": 187294981,
-            "url": "https://github.com/immich-app/immich/releases/download/v3.4.2/app-release.apk",
-            "sha256": "bd1078a1c92339f693bf0afc19669bc572bb96f646d9107e806c9d34f2df7017"
+            "url": "https://github.com/immich-app/immich/releases/download/v3.4.3/app-release.apk",
+            "sha256": "5115e464cf4e79540cd8bcc61d1df03f590c8666b5458ce77550d16cc0db6532"
           },
           {
             "arch": "x64",
             "kind": "apk",
             "name": "app-x86_64-release.apk",
-            "size": 74997435,
-            "url": "https://github.com/immich-app/immich/releases/download/v3.4.2/app-x86_64-release.apk",
-            "sha256": "43618725bfe4a3c75baf8efc9bbbd2cf16c8c3a7bd605f01d9cfce6e4eba5212"
+            "size": 74997431,
+            "url": "https://github.com/immich-app/immich/releases/download/v3.4.3/app-x86_64-release.apk",
+            "sha256": "e464d29228af9a458ac50bf8dc9d35b5bf46f74cec3436c4bb73d6e8b49a9aca"
           },
           {
             "arch": "arm64",
             "kind": "apk",
             "name": "app-arm64-v8a-release.apk",
-            "size": 71851873,
-            "url": "https://github.com/immich-app/immich/releases/download/v3.4.2/app-arm64-v8a-release.apk",
-            "sha256": "bf8e9dd7248ffbdd3e063a9825720dccac6b2ed2a0fe34aeae2d019ba37d7667"
+            "size": 71851869,
+            "url": "https://github.com/immich-app/immich/releases/download/v3.4.3/app-arm64-v8a-release.apk",
+            "sha256": "41c8666be7f9f2afdfa21d834b443ad0b1081d9af0bf3987c7118d9ad44cfc01"
           }
         ]
       }
@@ -2997,151 +2997,151 @@
     },
     "mattermost/desktop": {
       "mac": {
-        "tag": "v6.4.2",
-        "date": "2026-12-14T07:43:18Z",
-        "page": "https://github.com/mattermost/desktop/releases/tag/v6.4.2",
+        "tag": "v6.4.3",
+        "date": "2026-12-16T10:25:49Z",
+        "page": "https://github.com/mattermost/desktop/releases/tag/v6.4.3",
         "files": [
           {
             "arch": "universal",
             "kind": "dmg",
-            "name": "mattermost-desktop-6.4.2-mac-universal.dmg",
-            "size": 231788259,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-mac-universal.dmg",
-            "sha256": "79b6ee465278156db01d05ebde3e7cce62280267c38d163d6d687815e3e6f963"
+            "name": "mattermost-desktop-6.4.3-mac-universal.dmg",
+            "size": 231793351,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.3/mattermost-desktop-6.4.3-mac-universal.dmg",
+            "sha256": "4d6d7d8651072c70277b9efd7424fd03805cd003094893edef04dbe7d3193598"
           },
           {
             "arch": "x64",
             "kind": "dmg",
-            "name": "mattermost-desktop-6.4.2-mac-x64.dmg",
-            "size": 133824842,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-mac-x64.dmg",
-            "sha256": "b34b29218c90d8e15b1602502dced5c31da2fb2318caf59f9bda4b9704ed9512"
+            "name": "mattermost-desktop-6.4.3-mac-x64.dmg",
+            "size": 133817080,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.3/mattermost-desktop-6.4.3-mac-x64.dmg",
+            "sha256": "c4e1f530cf30caf536361126cb44a606e64b2947717d3a18c41e18029bd8d6df"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
-            "name": "mattermost-desktop-6.4.2-mac-arm64.dmg",
-            "size": 127903439,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-mac-arm64.dmg",
-            "sha256": "20b7e3c7b4e1b1ec156317191138ca843ebb01cdc12276ead48e8efe71933940"
+            "name": "mattermost-desktop-6.4.3-mac-arm64.dmg",
+            "size": 127902340,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.3/mattermost-desktop-6.4.3-mac-arm64.dmg",
+            "sha256": "d72b05a758da0c65be57f3db1d01960a56ad55f51e853a494bb75ee99b92dca1"
           },
           {
             "arch": "universal",
             "kind": "zip",
-            "name": "mattermost-desktop-6.4.2-mac-universal.zip",
-            "size": 224030469,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-mac-universal.zip",
-            "sha256": "fcf57e373552251218e68031f946cac9e3b7874ac9e1544d32a775a8d6d6d4bb"
+            "name": "mattermost-desktop-6.4.3-mac-universal.zip",
+            "size": 224030416,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.3/mattermost-desktop-6.4.3-mac-universal.zip",
+            "sha256": "ad4c40268721fe7daeb9b4d73a8efe1127a9bf00bc1bcaff498e990f32892452"
           },
           {
             "arch": "x64",
             "kind": "zip",
-            "name": "mattermost-desktop-6.4.2-mac-x64.zip",
-            "size": 129161167,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-mac-x64.zip",
-            "sha256": "97ec4d5b36ae5a55c9de90e1f8a912b688e4411862dad283b56607e01caeefb1"
+            "name": "mattermost-desktop-6.4.3-mac-x64.zip",
+            "size": 129161155,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.3/mattermost-desktop-6.4.3-mac-x64.zip",
+            "sha256": "16c9a60e8403beac3ef5d657dc9c46be332eb45998643a2cf5cdbc07634b1566"
           },
           {
             "arch": "arm64",
             "kind": "zip",
-            "name": "mattermost-desktop-6.4.2-mac-arm64.zip",
-            "size": 123243362,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-mac-arm64.zip",
-            "sha256": "723cb7a068ccf1a5d5c02bf62fa5e1d79c99bab7ab11ef4cffba682701712f02"
+            "name": "mattermost-desktop-6.4.3-mac-arm64.zip",
+            "size": 123243325,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.3/mattermost-desktop-6.4.3-mac-arm64.zip",
+            "sha256": "1b105e576438a5c04bc12579ef02e9ca56942be9cd67d2c95377f98eae26f4d3"
           }
         ]
       },
       "win": {
-        "tag": "v6.4.2",
-        "date": "2026-12-14T07:43:18Z",
-        "page": "https://github.com/mattermost/desktop/releases/tag/v6.4.2",
+        "tag": "v6.4.3",
+        "date": "2026-12-16T10:25:49Z",
+        "page": "https://github.com/mattermost/desktop/releases/tag/v6.4.3",
         "files": [
           {
             "arch": "x64",
             "kind": "msi",
-            "name": "mattermost-desktop-6.4.2-win-x64.msi",
-            "size": 132722688,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-win-x64.msi",
-            "sha256": "d66ef5713ec09f11f3ec06a83e90c436026eb622353ec190468a28a2f113e786"
+            "name": "mattermost-desktop-6.4.3-win-x64.msi",
+            "size": 132718592,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.3/mattermost-desktop-6.4.3-win-x64.msi",
+            "sha256": "58071accbfcd0a504f269b34e9adfc05243122570b4d9b44b03308010a53af1a"
           },
           {
             "arch": "arm64",
             "kind": "msi",
-            "name": "mattermost-desktop-6.4.2-win-arm64.msi",
-            "size": 127246336,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-win-arm64.msi",
-            "sha256": "e0a73a9987a3a2b91fea4833f1fe40fa220dfd7d0ed6225617caaecb8e5086ce"
+            "name": "mattermost-desktop-6.4.3-win-arm64.msi",
+            "size": 127254528,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.3/mattermost-desktop-6.4.3-win-arm64.msi",
+            "sha256": "638b9c5c241cc32e0c4c82f8b2dc3502991be226920c8912872da858584b7d09"
           },
           {
             "arch": "x64",
             "kind": "zip",
-            "name": "mattermost-desktop-6.4.2-win-x64.zip",
-            "size": 159402958,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-win-x64.zip",
-            "sha256": "1ecf7c4d2ab52645a3799e118b3803da06d2d4dc691f2a92720cef5bbbe5287c"
+            "name": "mattermost-desktop-6.4.3-win-x64.zip",
+            "size": 159402871,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.3/mattermost-desktop-6.4.3-win-x64.zip",
+            "sha256": "fd0fdda703c70723d9e209ca26c05ac75573e19984e3c8b91d08f7a6eea7930d"
           },
           {
             "arch": "arm64",
             "kind": "zip",
-            "name": "mattermost-desktop-6.4.2-win-arm64.zip",
-            "size": 157359875,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-win-arm64.zip",
-            "sha256": "ddfbd3b1849c28349963b3e53ef48bc735fc94b2e070cf965013bc32b7acb5c7"
+            "name": "mattermost-desktop-6.4.3-win-arm64.zip",
+            "size": 157359733,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.3/mattermost-desktop-6.4.3-win-arm64.zip",
+            "sha256": "d7a7a7608125db9049aa64940e50b73fb98ac473f9324c277445269fe16133ce"
           }
         ]
       },
       "linux": {
-        "tag": "v6.4.2",
-        "date": "2026-12-14T07:43:18Z",
-        "page": "https://github.com/mattermost/desktop/releases/tag/v6.4.2",
+        "tag": "v6.4.3",
+        "date": "2026-12-16T10:25:49Z",
+        "page": "https://github.com/mattermost/desktop/releases/tag/v6.4.3",
         "files": [
           {
             "arch": "arm64",
             "kind": "appimage",
-            "name": "mattermost-desktop-6.4.2-linux-arm64.AppImage",
-            "size": 133978656,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-linux-arm64.AppImage",
-            "sha256": "ef10fdfb725df6accea477f7a56a13726eaa3d26dbd24110da465cae66686c27"
+            "name": "mattermost-desktop-6.4.3-linux-arm64.AppImage",
+            "size": 133978693,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.3/mattermost-desktop-6.4.3-linux-arm64.AppImage",
+            "sha256": "3f31886720a8c13c5a4478f862aaef3676eaef14d16cc84d424706d74d1cb30d"
           },
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "mattermost-desktop-6.4.2-linux-x86_64.AppImage",
-            "size": 132739476,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-linux-x86_64.AppImage",
-            "sha256": "7a6bf78c66927af522ed0f885cb20d7da224722fd3eb0b18e271459164943e5a"
+            "name": "mattermost-desktop-6.4.3-linux-x86_64.AppImage",
+            "size": 132739474,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.3/mattermost-desktop-6.4.3-linux-x86_64.AppImage",
+            "sha256": "0e1b481c1fd4a444bbd0da8f221d8fb195971402aab1497355ade40fa3034076"
           },
           {
             "arch": "x64",
             "kind": "deb",
-            "name": "mattermost-desktop_6.4.2-1_amd64.deb",
-            "size": 107154452,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop_6.4.2-1_amd64.deb",
-            "sha256": "a151ad4a6f12b519077190023de5573b22ff51079e5f93a225cdb91242a7e47b"
+            "name": "mattermost-desktop_6.4.3-1_amd64.deb",
+            "size": 107154392,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.3/mattermost-desktop_6.4.3-1_amd64.deb",
+            "sha256": "99d29665837a879df8de26017dabf5e0c35e9087bf559fb6a234272945614bc5"
           },
           {
             "arch": "arm64",
             "kind": "deb",
-            "name": "mattermost-desktop_6.4.2-1_arm64.deb",
-            "size": 102061412,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop_6.4.2-1_arm64.deb",
-            "sha256": "f9a6e5e5a3e1b948101c2611702e0020ac976722b6eea2b88760a971d4c99c0c"
+            "name": "mattermost-desktop_6.4.3-1_arm64.deb",
+            "size": 102061304,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.3/mattermost-desktop_6.4.3-1_arm64.deb",
+            "sha256": "50f395dab25542b11f7ddbe95d475dc859bf725ba071de068cacf3bd4323a099"
           },
           {
             "arch": "x64",
             "kind": "rpm",
-            "name": "mattermost-desktop-6.4.2-linux-x86_64.rpm",
-            "size": 94286153,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-linux-x86_64.rpm",
-            "sha256": "9174854581c127bda894cd2aa356cafca6cb1c38159809fd16399df72a488395"
+            "name": "mattermost-desktop-6.4.3-linux-x86_64.rpm",
+            "size": 94300209,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.3/mattermost-desktop-6.4.3-linux-x86_64.rpm",
+            "sha256": "79580c064de7d1588612a66636e10cd0374d10fd9a8dc102bb0f55ffca6e3e22"
           },
           {
             "arch": "arm64",
             "kind": "rpm",
-            "name": "mattermost-desktop-6.4.2-linux-aarch64.rpm",
-            "size": 89289565,
-            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.2/mattermost-desktop-6.4.2-linux-aarch64.rpm",
-            "sha256": "7da287044d0f63ee31d731546732d8c64486c5284224ad6ddcd2108ef6453eba"
+            "name": "mattermost-desktop-6.4.3-linux-aarch64.rpm",
+            "size": 89297861,
+            "url": "https://github.com/mattermost/desktop/releases/download/v6.4.3/mattermost-desktop-6.4.3-linux-aarch64.rpm",
+            "sha256": "696b7aa8df2990ebd4bebf9cce604768f34642a7cb9d89645bedb6fa9270051a"
           }
         ]
       }
@@ -3426,17 +3426,17 @@
     },
     "mullvad/mullvadvpn-app": {
       "android": {
-        "tag": "android/2026.13",
-        "date": "2026-12-03T14:22:02Z",
-        "page": "https://github.com/mullvad/mullvadvpn-app/releases/tag/android/2026.13",
+        "tag": "android/2026.14",
+        "date": "2026-12-16T13:59:33Z",
+        "page": "https://github.com/mullvad/mullvadvpn-app/releases/tag/android/2026.14",
         "files": [
           {
             "arch": "any",
             "kind": "apk",
-            "name": "MullvadVPN-2026.13.apk",
-            "size": 40915294,
-            "url": "https://github.com/mullvad/mullvadvpn-app/releases/download/android/2026.13/MullvadVPN-2026.13.apk",
-            "sha256": "f951c950c4b71f0c95521528a8389f11c2b38c1cff7719fd1ef6bc718ca052a3"
+            "name": "MullvadVPN-2026.14.apk",
+            "size": 40923486,
+            "url": "https://github.com/mullvad/mullvadvpn-app/releases/download/android/2026.14/MullvadVPN-2026.14.apk",
+            "sha256": "af64644eb2562df1377c9242c56e5debe55393862b89f6aa0ab2bf95ffe658ab"
           }
         ]
       },
@@ -4738,111 +4738,111 @@
     },
     "storytold/vectorcraft": {
       "mac": {
-        "tag": "v0.25.3",
-        "date": "2026-12-07T13:53:05Z",
-        "page": "https://github.com/storytold/vectorcraft/releases/tag/v0.25.3",
+        "tag": "v0.26.0",
+        "date": "2026-12-16T16:51:40Z",
+        "page": "https://github.com/storytold/vectorcraft/releases/tag/v0.26.0",
         "files": [
           {
             "arch": "universal",
             "kind": "dmg",
-            "name": "vectorcraft-0.25.3-macos-universal.dmg",
-            "size": 493534741,
-            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.25.3/vectorcraft-0.25.3-macos-universal.dmg",
-            "sha256": "140024ce2f21ad467207f4d87aa7e815024cfc1e49c3e4ab26d19a942135c6f1"
+            "name": "vectorcraft-0.26.0-macos-universal.dmg",
+            "size": 581198050,
+            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-0.26.0-macos-universal.dmg",
+            "sha256": "45f16c11365922be0c412cbf7203aec4b8730dd5a0d0d83664ed3ad3bd7e44fb"
           }
         ]
       },
       "win": {
-        "tag": "v0.25.3",
-        "date": "2026-12-07T13:53:05Z",
-        "page": "https://github.com/storytold/vectorcraft/releases/tag/v0.25.3",
+        "tag": "v0.26.0",
+        "date": "2026-12-16T16:51:40Z",
+        "page": "https://github.com/storytold/vectorcraft/releases/tag/v0.26.0",
         "files": [
           {
             "arch": "x64",
             "kind": "msi",
-            "name": "vectorcraft-0.25.3-windows-x64.msi",
-            "size": 204034048,
-            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.25.3/vectorcraft-0.25.3-windows-x64.msi",
-            "sha256": "bcc7c222e5cefaeca646ef45b885528e53926fc6247ac27fa47c4dad016b0268"
+            "name": "vectorcraft-0.26.0-windows-x64.msi",
+            "size": 224047104,
+            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-0.26.0-windows-x64.msi",
+            "sha256": "dccad1c102d39ef39214bfb2064b92c4888c574a2c7cbd42023f0a43421dd55e"
           },
           {
             "arch": "arm64",
             "kind": "msi",
-            "name": "vectorcraft-0.25.3-windows-arm64.msi",
-            "size": 187899904,
-            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.25.3/vectorcraft-0.25.3-windows-arm64.msi",
-            "sha256": "b8ddee07024a471290884e5db085a1a7132cd21fec43dda5604139106b285b4c"
+            "name": "vectorcraft-0.26.0-windows-arm64.msi",
+            "size": 206970880,
+            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-0.26.0-windows-arm64.msi",
+            "sha256": "8472cfae78bf0b62cf59c4700c067e8e325419d9dad73c9e17bf055004a190dc"
           },
           {
             "arch": "x64",
             "kind": "zip",
-            "name": "vectorcraft-0.25.3-windows-x64-portable.zip",
-            "size": 260146508,
-            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.25.3/vectorcraft-0.25.3-windows-x64-portable.zip",
-            "sha256": "50eb9d6138d41836ed98fd36b428a51e3784a0ff9c4e25ef96089d14064eb8f2"
+            "name": "vectorcraft-0.26.0-windows-x64-portable.zip",
+            "size": 292261378,
+            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-0.26.0-windows-x64-portable.zip",
+            "sha256": "ec1311ff6348cc181fab9789f03f8b9efcce1495ff723554d8baf63d7285d764"
           },
           {
             "arch": "arm64",
             "kind": "zip",
-            "name": "vectorcraft-0.25.3-windows-arm64-portable.zip",
-            "size": 245151980,
-            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.25.3/vectorcraft-0.25.3-windows-arm64-portable.zip",
-            "sha256": "7357a0157b207eb2c805c8ab8096e3c60b9f6fa99b3dd960f1de620bc1ada34c"
+            "name": "vectorcraft-0.26.0-windows-arm64-portable.zip",
+            "size": 274170363,
+            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-0.26.0-windows-arm64-portable.zip",
+            "sha256": "a2cbd6f18760bc447e7f05bdb9f90a28220973051c54a731999ee9c685150a01"
           }
         ]
       },
       "linux": {
-        "tag": "v0.25.3",
-        "date": "2026-12-07T13:53:05Z",
-        "page": "https://github.com/storytold/vectorcraft/releases/tag/v0.25.3",
+        "tag": "v0.26.0",
+        "date": "2026-12-16T16:51:40Z",
+        "page": "https://github.com/storytold/vectorcraft/releases/tag/v0.26.0",
         "files": [
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "vectorcraft-0.25.3-linux-x86_64.AppImage",
-            "size": 231315960,
-            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.25.3/vectorcraft-0.25.3-linux-x86_64.AppImage",
-            "sha256": "de07b088d5645b5c79b7473f15841377c81ade4ae0186dc6c364a47cd9271744"
+            "name": "vectorcraft-0.26.0-linux-x86_64.AppImage",
+            "size": 261708280,
+            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-0.26.0-linux-x86_64.AppImage",
+            "sha256": "91aafaa78d57a5bf69d249981e6bb2ab3c0e4796fe278945694ab2cdf649c558"
           },
           {
             "arch": "arm64",
             "kind": "appimage",
-            "name": "vectorcraft-0.25.3-linux-aarch64.AppImage",
-            "size": 220486152,
-            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.25.3/vectorcraft-0.25.3-linux-aarch64.AppImage",
-            "sha256": "2a4804d1ecc8787fb7db39aa232037b07c193e5db0b43a5219bb7b0599602a45"
+            "name": "vectorcraft-0.26.0-linux-aarch64.AppImage",
+            "size": 248977928,
+            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-0.26.0-linux-aarch64.AppImage",
+            "sha256": "9829352f1dec617d99e179c55bb21d657f7b0cebead2c5f8c5aaeb0d4c0e711e"
           },
           {
             "arch": "x64",
             "kind": "deb",
-            "name": "vectorcraft-0.25.3-linux-x86_64.deb",
-            "size": 253279860,
-            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.25.3/vectorcraft-0.25.3-linux-x86_64.deb",
-            "sha256": "5f6833ad9c996fb77666905ea4dc7ac757a5915ad7a0992646601720d63e4ec4"
+            "name": "vectorcraft-0.26.0-linux-x86_64.deb",
+            "size": 289289546,
+            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-0.26.0-linux-x86_64.deb",
+            "sha256": "abcbbea108874d4fc34b8d4523bde3cdced0f2d8215ea50a824e70455da66513"
           },
           {
             "arch": "arm64",
             "kind": "deb",
-            "name": "vectorcraft-0.25.3-linux-aarch64.deb",
-            "size": 245050908,
-            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.25.3/vectorcraft-0.25.3-linux-aarch64.deb",
-            "sha256": "78b5df36bbf457bf6fec6c1fda35f6e4dd3d883ec8b21221e0875f738bc3fde1"
+            "name": "vectorcraft-0.26.0-linux-aarch64.deb",
+            "size": 279561422,
+            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-0.26.0-linux-aarch64.deb",
+            "sha256": "18615a3be6f9a4945340ccd2719285d3cf562deb22aac3a00d937a71d88b97d1"
           },
           {
             "arch": "x64",
             "kind": "rpm",
-            "name": "vectorcraft-0.25.3-linux-x86_64.rpm",
-            "size": 251442978,
-            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.25.3/vectorcraft-0.25.3-linux-x86_64.rpm",
-            "sha256": "eeb798e825bb8b595373448437c3a86101f04289b9efbc1e71c94d7d2eccd826"
+            "name": "vectorcraft-0.26.0-linux-x86_64.rpm",
+            "size": 287413769,
+            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-0.26.0-linux-x86_64.rpm",
+            "sha256": "16dc2399490aeda61c4f20068fe3d62f536d7b769327d95bbcd866c4a1e62fba"
           },
           {
             "arch": "arm64",
             "kind": "rpm",
-            "name": "vectorcraft-0.25.3-linux-aarch64.rpm",
-            "size": 242527141,
-            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.25.3/vectorcraft-0.25.3-linux-aarch64.rpm",
-            "sha256": "ee52e06bdc6fd637977d4526aa6c210cb7e0bbcc82d1130541115d048d5874c0"
+            "name": "vectorcraft-0.26.0-linux-aarch64.rpm",
+            "size": 276993847,
+            "url": "https://github.com/storytold/vectorcraft/releases/download/v0.26.0/vectorcraft-0.26.0-linux-aarch64.rpm",
+            "sha256": "9f197eae782fe89babc2c39a3c8caa07035f73f45c0d37450bea87ce774954a4"
           }
         ]
       }
@@ -5824,71 +5824,71 @@
     },
     "zed-industries/zed": {
       "mac": {
-        "tag": "v1.32.0",
-        "date": "2026-12-09T16:06:59Z",
-        "page": "https://github.com/zed-industries/zed/releases/tag/v1.32.0",
+        "tag": "v1.33.0",
+        "date": "2026-12-16T17:49:42Z",
+        "page": "https://github.com/zed-industries/zed/releases/tag/v1.33.0",
         "files": [
           {
             "arch": "x64",
             "kind": "dmg",
             "name": "Zed-x86_64.dmg",
-            "size": 100008260,
-            "url": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-x86_64.dmg",
-            "sha256": "5cd5b054c87d5610102c1a2c62e509c6314a590feb9a3c4b660dd33c132d3f8a"
+            "size": 105911144,
+            "url": "https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-x86_64.dmg",
+            "sha256": "41f993a702f64ade9d17f717faa7ea9888b9586d5d35f493834937c889017695"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
             "name": "Zed-aarch64.dmg",
-            "size": 90961234,
-            "url": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-aarch64.dmg",
-            "sha256": "93c3534a5947ad3064ea676ffeb36750e98397b0724c9819c8abb07dbb7ceaae"
+            "size": 96082832,
+            "url": "https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-aarch64.dmg",
+            "sha256": "5d80497d046a802b9b9f418a35a3ff6ff31ccb691bcbba4328a8f0168e626938"
           }
         ]
       },
       "win": {
-        "tag": "v1.32.0",
-        "date": "2026-12-09T16:06:59Z",
-        "page": "https://github.com/zed-industries/zed/releases/tag/v1.32.0",
+        "tag": "v1.33.0",
+        "date": "2026-12-16T17:49:42Z",
+        "page": "https://github.com/zed-industries/zed/releases/tag/v1.33.0",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
             "name": "Zed-x86_64.exe",
-            "size": 67214936,
-            "url": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-x86_64.exe",
-            "sha256": "d42f86ec6ee91b26a33cceaea2a2ded8c04dd78fa164cc03e1a4ba40c4d3aa51"
+            "size": 71222488,
+            "url": "https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-x86_64.exe",
+            "sha256": "24dc5959b4b39de3e547176bd09c0fb8a2705e0cc66625f56eff54d775f395d5"
           },
           {
             "arch": "arm64",
             "kind": "exe",
             "name": "Zed-aarch64.exe",
-            "size": 59502304,
-            "url": "https://github.com/zed-industries/zed/releases/download/v1.32.0/Zed-aarch64.exe",
-            "sha256": "c2a1fa62d3bd8628017808f07109485a20f7af1bd7aec210951af59ec43c5e37"
+            "size": 62748832,
+            "url": "https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-aarch64.exe",
+            "sha256": "915776739206037ecffbf46d1c4c12dc570a8543dabb4392381035897e7578bc"
           }
         ]
       },
       "linux": {
-        "tag": "v1.32.0",
-        "date": "2026-12-09T16:06:59Z",
-        "page": "https://github.com/zed-industries/zed/releases/tag/v1.32.0",
+        "tag": "v1.33.0",
+        "date": "2026-12-16T17:49:42Z",
+        "page": "https://github.com/zed-industries/zed/releases/tag/v1.33.0",
         "files": [
           {
             "arch": "x64",
             "kind": "tar",
             "name": "zed-linux-x86_64.tar.gz",
-            "size": 93778525,
-            "url": "https://github.com/zed-industries/zed/releases/download/v1.32.0/zed-linux-x86_64.tar.gz",
-            "sha256": "ce164b3f1f92cc947379c6c1dad359d0d7ac05fe1439a5ef387f4ddbc2a8221c"
+            "size": 99311926,
+            "url": "https://github.com/zed-industries/zed/releases/download/v1.33.0/zed-linux-x86_64.tar.gz",
+            "sha256": "6faf1458d6b77315b9db8d1e5d2ce8d38bf0b0ed31b70d546abc040760da3eba"
           },
           {
             "arch": "arm64",
             "kind": "tar",
             "name": "zed-linux-aarch64.tar.gz",
-            "size": 88330565,
-            "url": "https://github.com/zed-industries/zed/releases/download/v1.32.0/zed-linux-aarch64.tar.gz",
-            "sha256": "5d173bfe96b879093257d32e0aaa0d4c80911cb9ac553626a10f151d1eae1372"
+            "size": 93221672,
+            "url": "https://github.com/zed-industries/zed/releases/download/v1.33.0/zed-linux-aarch64.tar.gz",
+            "sha256": "c5070589df922cdad12f247d2da66229a79baf648961171fcf6bd4e5b463158f"
           }
         ]
       }
@@ -7079,7 +7079,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52716,
+      "stars": 52717,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7098,7 +7098,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 19904,
+      "stars": 19915,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7117,7 +7117,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20100,
+      "stars": 20107,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7136,7 +7136,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27383,
+      "stars": 27401,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7155,7 +7155,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 30013,
+      "stars": 30039,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7174,7 +7174,7 @@
       "cat": "work",
       "repo": "flameshot-org/flameshot",
       "lic": "GPL-3.0",
-      "stars": 31919,
+      "stars": 31921,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7193,7 +7193,7 @@
       "cat": "work",
       "repo": "MonitorControl/MonitorControl",
       "lic": "MIT",
-      "stars": 35035,
+      "stars": 35042,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7212,7 +7212,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 34907,
+      "stars": 34914,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7231,7 +7231,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39504,
+      "stars": 39511,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7250,7 +7250,7 @@
       "cat": "dev",
       "repo": "Kong/insomnia",
       "lic": "Apache-2.0",
-      "stars": 40227,
+      "stars": 40228,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7269,7 +7269,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 43901,
+      "stars": 43909,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7288,7 +7288,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20255,
+      "stars": 20269,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7307,7 +7307,7 @@
       "cat": "dev",
       "repo": "rizinorg/cutter",
       "lic": "GPL-3.0",
-      "stars": 20394,
+      "stars": 20393,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7326,7 +7326,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24252,
+      "stars": 24255,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7345,7 +7345,7 @@
       "cat": "dev",
       "repo": "micro-editor/micro",
       "lic": "MIT",
-      "stars": 30121,
+      "stars": 30122,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7364,7 +7364,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 33460,
+      "stars": 33561,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7383,7 +7383,7 @@
       "cat": "media",
       "repo": "pear-devs/pear-desktop",
       "lic": "MIT",
-      "stars": 34246,
+      "stars": 34252,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -7402,7 +7402,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 42781,
+      "stars": 42839,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7421,7 +7421,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44106,
+      "stars": 44114,
       "glyph": "code",
       "c": [
         "#4AA8FF",
