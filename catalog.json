@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-17T19:04:22.931Z",
+  "updated": "2026-12-17T22:51:35.910Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -13,90 +13,90 @@
     "reportsToHide": 3
   },
   "stars": {
-    "00-Evan/shattered-pixel-dungeon": 6977,
-    "ActivityWatch/activitywatch": 20115,
-    "amir1376/ab-download-manager": 19931,
+    "00-Evan/shattered-pixel-dungeon": 6978,
+    "ActivityWatch/activitywatch": 20117,
+    "amir1376/ab-download-manager": 19932,
     "ankitects/anki": 33567,
     "Anuken/Mindustry": 30156,
-    "AppFlowy-IO/AppFlowy": 80601,
-    "audacity/audacity": 19364,
-    "AUTOMATIC1111/stable-diffusion-webui": 165432,
-    "balena-io/etcher": 34923,
-    "bitwarden/clients": 14456,
-    "blender/blender": 23854,
-    "cjpais/Handy": 42974,
-    "Comfy-Org/ComfyUI": 151756,
+    "AppFlowy-IO/AppFlowy": 80604,
+    "audacity/audacity": 19362,
+    "AUTOMATIC1111/stable-diffusion-webui": 165433,
+    "balena-io/etcher": 34925,
+    "bitwarden/clients": 14457,
+    "blender/blender": 23866,
+    "cjpais/Handy": 42993,
+    "Comfy-Org/ComfyUI": 151769,
     "dbeaver/dbeaver": 52728,
-    "ente/ente": 31139,
-    "excalidraw/excalidraw": 137589,
-    "flameshot-org/flameshot": 31925,
+    "ente/ente": 31142,
+    "excalidraw/excalidraw": 137593,
+    "flameshot-org/flameshot": 31924,
     "FreeTubeApp/FreeTube": 22742,
-    "ggml-org/llama.cpp": 139572,
-    "ggml-org/whisper.cpp": 56203,
-    "GNOME/gimp": 6669,
-    "godotengine/godot": 122344,
-    "GopeedLab/gopeed": 30088,
-    "GyulyVGC/sniffnet": 43959,
-    "HandBrake/HandBrake": 25423,
-    "HeliBorg/HeliBoard": 6839,
-    "immich-app/immich": 121705,
-    "ImranR98/Obtainium": 22727,
+    "ggml-org/llama.cpp": 139593,
+    "ggml-org/whisper.cpp": 56209,
+    "GNOME/gimp": 6667,
+    "godotengine/godot": 122356,
+    "GopeedLab/gopeed": 30091,
+    "GyulyVGC/sniffnet": 43966,
+    "HandBrake/HandBrake": 25426,
+    "HeliBorg/HeliBoard": 6840,
+    "immich-app/immich": 121722,
+    "ImranR98/Obtainium": 22731,
     "inkscape/inkscape": 4200,
-    "janhq/jan": 46709,
-    "jellyfin/jellyfin": 60616,
-    "jesseduffield/lazygit": 84499,
-    "jgraph/drawio-desktop": 64491,
+    "janhq/jan": 46711,
+    "jellyfin/jellyfin": 60623,
+    "jesseduffield/lazygit": 84506,
+    "jgraph/drawio-desktop": 64492,
     "jitsi/jitsi-meet-electron": 1639,
-    "KDE/krita": 10979,
-    "keepassxreboot/keepassxc": 30676,
-    "Kong/insomnia": 40223,
-    "laurent22/joplin": 57672,
-    "LibreOffice/core": 4805,
-    "localsend/localsend": 104532,
-    "logseq/logseq": 45926,
-    "luanti-org/luanti": 13993,
+    "KDE/krita": 10980,
+    "keepassxreboot/keepassxc": 30677,
+    "Kong/insomnia": 40225,
+    "laurent22/joplin": 57674,
+    "LibreOffice/core": 4802,
+    "localsend/localsend": 104543,
+    "logseq/logseq": 45930,
+    "luanti-org/luanti": 13995,
     "mattermost/desktop": 2294,
-    "micro-editor/micro": 30124,
+    "micro-editor/micro": 30126,
     "mltframework/shotcut": 15968,
-    "MonitorControl/MonitorControl": 35048,
+    "MonitorControl/MonitorControl": 35050,
     "moonlight-stream/moonlight-qt": 20287,
-    "mpv-player/mpv": 38646,
+    "mpv-player/mpv": 38648,
     "mullvad/mullvadvpn-app": 7883,
-    "neovim/neovim": 104383,
+    "neovim/neovim": 104401,
     "nomic-ai/gpt4all": 77327,
     "notepad-plus-plus/notepad-plus-plus": 30180,
-    "obsproject/obs-studio": 81113,
-    "ollama/ollama": 190506,
+    "obsproject/obs-studio": 81120,
+    "ollama/ollama": 190524,
     "OpenTTD/OpenTTD": 8603,
     "organicmaps/organicmaps": 16364,
-    "pear-devs/pear-desktop": 34259,
-    "penpot/penpot": 63579,
+    "pear-devs/pear-desktop": 34260,
+    "penpot/penpot": 63584,
     "PintaProject/Pinta": 4193,
-    "readest/readest": 27436,
-    "rizinorg/cutter": 20402,
+    "readest/readest": 27438,
+    "rizinorg/cutter": 20401,
     "signalapp/Signal-Desktop": 16802,
-    "storytold/designcraft": 5598,
-    "storytold/effectcraft": 9927,
-    "storytold/filmcraft": 20032,
-    "storytold/lightcraft": 17057,
-    "storytold/pdfcraft": 23761,
-    "storytold/photocraft": 84923,
-    "storytold/vectorcraft": 12610,
-    "super-productivity/super-productivity": 24727,
+    "storytold/designcraft": 5602,
+    "storytold/effectcraft": 9929,
+    "storytold/filmcraft": 20038,
+    "storytold/lightcraft": 17060,
+    "storytold/pdfcraft": 23773,
+    "storytold/photocraft": 84936,
+    "storytold/vectorcraft": 12613,
+    "super-productivity/super-productivity": 24730,
     "supertuxkart/stk-code": 5536,
-    "sxyazi/yazi": 44140,
-    "syncthing/syncthing": 91798,
-    "t8y2/dbx": 33771,
-    "tauri-apps/tauri": 113764,
-    "TeamNewPipe/NewPipe": 41473,
-    "thunderbird/thunderbird-android": 14410,
-    "TriliumNext/Trilium": 39530,
+    "sxyazi/yazi": 44145,
+    "syncthing/syncthing": 91801,
+    "t8y2/dbx": 33773,
+    "tauri-apps/tauri": 113779,
+    "TeamNewPipe/NewPipe": 41476,
+    "thunderbird/thunderbird-android": 14409,
+    "TriliumNext/Trilium": 39533,
     "ungoogled-software/ungoogled-chromium": 28524,
-    "videolan/vlc": 20861,
+    "videolan/vlc": 20859,
     "VSCodium/vscodium": 34544,
-    "wesnoth/wesnoth": 7039,
+    "wesnoth/wesnoth": 7038,
     "yorukot/superfile": 24257,
-    "zed-industries/zed": 97106
+    "zed-industries/zed": 97119
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -163,135 +163,135 @@
     },
     "ActivityWatch/activitywatch": {
       "mac": {
-        "tag": "v0.14.3",
-        "date": "2026-11-15T18:37:58Z",
-        "page": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.3",
+        "tag": "v0.14.4",
+        "date": "2026-12-17T19:21:40Z",
+        "page": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.4",
         "files": [
           {
             "arch": "x64",
             "kind": "dmg",
-            "name": "activitywatch-v0.14.3-macos-x86_64.dmg",
-            "size": 73139758,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-v0.14.3-macos-x86_64.dmg",
-            "sha256": "6560ab224e21f004cc8b1b9cf0db523810cf00477a04aab9d5baf831076d18fe"
+            "name": "activitywatch-v0.14.4-macos-x86_64.dmg",
+            "size": 74913453,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-v0.14.4-macos-x86_64.dmg",
+            "sha256": "45864bb326398e1f8c544c9279c48c2923927458cf3b196cadc06c31b0588980"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
-            "name": "activitywatch-v0.14.3-macos-arm64.dmg",
-            "size": 67250584,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-v0.14.3-macos-arm64.dmg",
-            "sha256": "5462f3b90f9e1c0352061888d5f041029abb2ccfbe05e42c6dc63d91ff26bd4a"
+            "name": "activitywatch-v0.14.4-macos-arm64.dmg",
+            "size": 68865545,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-v0.14.4-macos-arm64.dmg",
+            "sha256": "a155559a68db6d696f3f0c0969802d276713413959d445985e383ffabe923f4e"
           },
           {
             "arch": "x64",
             "kind": "dmg",
-            "name": "activitywatch-tauri-v0.14.3-macos-x86_64.dmg",
-            "size": 57384881,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-tauri-v0.14.3-macos-x86_64.dmg",
-            "sha256": "ea30a60f30391d7bcb78af2ab76f660b0270e1816c3d0f1bdd7a1288439e909d"
+            "name": "activitywatch-tauri-v0.14.4-macos-x86_64.dmg",
+            "size": 57655533,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-tauri-v0.14.4-macos-x86_64.dmg",
+            "sha256": "d7b8f5214625d9190fae6a609b94ec503cf791517301a72b14c56de499aa2bea"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
-            "name": "activitywatch-tauri-v0.14.3-macos-arm64.dmg",
-            "size": 53640218,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-tauri-v0.14.3-macos-arm64.dmg",
-            "sha256": "2e505f987be6ba8f5accd82c4c8c6f0e65cc8b128038613b8fd50c504b370a87"
+            "name": "activitywatch-tauri-v0.14.4-macos-arm64.dmg",
+            "size": 53892861,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-tauri-v0.14.4-macos-arm64.dmg",
+            "sha256": "3de2f94d7cdd936454c6797cb6aa88eaa5e085c0a4b7d8ff4ef3e8c4e2987542"
           }
         ]
       },
       "win": {
-        "tag": "v0.14.3",
-        "date": "2026-11-15T18:37:58Z",
-        "page": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.3",
+        "tag": "v0.14.4",
+        "date": "2026-12-17T19:21:40Z",
+        "page": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.4",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "activitywatch-v0.14.3-windows-x86_64-setup.exe",
-            "size": 84463590,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-v0.14.3-windows-x86_64-setup.exe",
-            "sha256": "6ce8b3d3b0e5a143047d56489c56423d234b90a41681f3a42724902a7e9653c1"
+            "name": "activitywatch-v0.14.4-windows-x86_64-setup.exe",
+            "size": 84437360,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-v0.14.4-windows-x86_64-setup.exe",
+            "sha256": "eb1437b1876fbb72907eec74abc4383c22ba64127a1f9cef422e0c0ec3a77cfa"
           },
           {
             "arch": "arm64",
             "kind": "exe",
-            "name": "activitywatch-tauri-v0.14.3-windows-aarch64-setup.exe",
-            "size": 49998720,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-tauri-v0.14.3-windows-aarch64-setup.exe",
-            "sha256": "8da7f6427969fca5db8a00ae2d51e2f78628af33db6b969c60e857786397bbc1"
+            "name": "activitywatch-tauri-v0.14.4-windows-aarch64-setup.exe",
+            "size": 50166457,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-tauri-v0.14.4-windows-aarch64-setup.exe",
+            "sha256": "90310195560c2fc7bd3da33dbd814ad35395c6c108d33fc62f8a897d3fa6e2f8"
           },
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "activitywatch-tauri-v0.14.3-windows-x86_64-setup.exe",
-            "size": 44261204,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-tauri-v0.14.3-windows-x86_64-setup.exe",
-            "sha256": "8b805abf933f1a57b8944f8af8515667cee61ffb82daac8f19e1740a363a5e88"
+            "name": "activitywatch-tauri-v0.14.4-windows-x86_64-setup.exe",
+            "size": 44435985,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-tauri-v0.14.4-windows-x86_64-setup.exe",
+            "sha256": "cd43924f0fdb86be90be696a99983bc6501699688951962f17d53561e0e3f74f"
           },
           {
             "arch": "arm64",
             "kind": "zip",
-            "name": "activitywatch-tauri-v0.14.3-windows-aarch64.zip",
-            "size": 63283802,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-tauri-v0.14.3-windows-aarch64.zip",
-            "sha256": "97c5203ec27026a3d80743ef19d393f846f3b6ce3c9906dca2598c263e989e12"
+            "name": "activitywatch-tauri-v0.14.4-windows-aarch64.zip",
+            "size": 63636468,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-tauri-v0.14.4-windows-aarch64.zip",
+            "sha256": "d1e31b77242944ff855a8c42e20cc24c9296511b4607e3acabc3d0bc565f10b5"
           }
         ]
       },
       "linux": {
-        "tag": "v0.14.3",
-        "date": "2026-11-15T18:37:58Z",
-        "page": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.3",
+        "tag": "v0.14.4",
+        "date": "2026-12-17T19:21:40Z",
+        "page": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.4",
         "files": [
           {
             "arch": "x64",
             "kind": "appimage",
             "name": "activitywatch-linux-x86_64.AppImage",
-            "size": 110492152,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-linux-x86_64.AppImage",
-            "sha256": "875aa539e81006e26695675dc55a14496d5a14fa7730495bda6a2e08ea92e59d"
+            "size": 110893560,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-linux-x86_64.AppImage",
+            "sha256": "357118c0f594c5e5ee8ebe5c35b4a60e808ea095a4685510ca80c2d4640aecc1"
           },
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "activitywatch-tauri-v0.14.3-linux-x86_64.AppImage",
-            "size": 104843768,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-tauri-v0.14.3-linux-x86_64.AppImage",
-            "sha256": "471d79933bf6573941e43484f9778a72c2ba895a41ca56543de9f7e300db3734"
+            "name": "activitywatch-tauri-0.14.4-linux-x86_64.AppImage",
+            "size": 105138680,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-tauri-0.14.4-linux-x86_64.AppImage",
+            "sha256": "ea401b57bec870e1a7dba80addef5f11839916636c440722517ec1baa6f31668"
           },
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "activitywatch-tauri-0.14.3-linux-x86_64.AppImage",
-            "size": 104843768,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-tauri-0.14.3-linux-x86_64.AppImage",
-            "sha256": "471d79933bf6573941e43484f9778a72c2ba895a41ca56543de9f7e300db3734"
+            "name": "activitywatch-tauri-v0.14.4-linux-x86_64.AppImage",
+            "size": 105138680,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-tauri-v0.14.4-linux-x86_64.AppImage",
+            "sha256": "ea401b57bec870e1a7dba80addef5f11839916636c440722517ec1baa6f31668"
           },
           {
             "arch": "arm64",
             "kind": "appimage",
-            "name": "activitywatch-tauri-v0.14.3-linux-aarch64.AppImage",
-            "size": 103930376,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-tauri-v0.14.3-linux-aarch64.AppImage",
-            "sha256": "532906796cce1a84a6dcc6bfa1ba8e34b08445e00f6ee9f1fe048bb064a99ee8"
+            "name": "activitywatch-tauri-v0.14.4-linux-aarch64.AppImage",
+            "size": 104237576,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-tauri-v0.14.4-linux-aarch64.AppImage",
+            "sha256": "dabda059a2ea291d59c8777257d96be6783cc980153c677b2b63d925aff5a2d5"
           },
           {
             "arch": "arm64",
             "kind": "appimage",
-            "name": "activitywatch-tauri-0.14.3-linux-aarch64.AppImage",
-            "size": 103930376,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-tauri-0.14.3-linux-aarch64.AppImage",
-            "sha256": "532906796cce1a84a6dcc6bfa1ba8e34b08445e00f6ee9f1fe048bb064a99ee8"
+            "name": "activitywatch-tauri-0.14.4-linux-aarch64.AppImage",
+            "size": 104237576,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-tauri-0.14.4-linux-aarch64.AppImage",
+            "sha256": "dabda059a2ea291d59c8777257d96be6783cc980153c677b2b63d925aff5a2d5"
           },
           {
             "arch": "arm64",
             "kind": "deb",
-            "name": "activitywatch-tauri-v0.14.3-linux-aarch64.deb",
-            "size": 33635838,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.3/activitywatch-tauri-v0.14.3-linux-aarch64.deb",
-            "sha256": "8cd13cfaa8f17180b56f8497356eeaa19046260cceebaa0fe3cf428d997d37e0"
+            "name": "activitywatch-tauri-v0.14.4-linux-aarch64.deb",
+            "size": 33969948,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.4/activitywatch-tauri-v0.14.4-linux-aarch64.deb",
+            "sha256": "361ddaeee33a44675328a4068fbabe503ba2895342c04249e6f083f9cd0c16d7"
           }
         ]
       }
@@ -795,95 +795,95 @@
     },
     "bitwarden/clients": {
       "mac": {
-        "tag": "desktop-v2026.11.1",
-        "date": "2026-12-10T22:52:09Z",
-        "page": "https://github.com/bitwarden/clients/releases/tag/desktop-v2026.11.1",
+        "tag": "desktop-v2026.11.2",
+        "date": "2026-12-17T21:42:55Z",
+        "page": "https://github.com/bitwarden/clients/releases/tag/desktop-v2026.11.2",
         "files": [
           {
             "arch": "universal",
             "kind": "dmg",
-            "name": "bit-Bitwarden-2026.11.1-universal.dmg",
-            "size": 311500882,
-            "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/bit-Bitwarden-2026.11.1-universal.dmg",
-            "sha256": "102234b4408734c88aa42a2e9b7eb32f90ea02c3384b1a449a5c34872218b731"
+            "name": "bit-Bitwarden-2026.11.2-universal.dmg",
+            "size": 311507943,
+            "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.2/bit-Bitwarden-2026.11.2-universal.dmg",
+            "sha256": "80cef91d20762d4454a90f576b3b176b92429d6b580b6f8816899689f6dea1c5"
           },
           {
             "arch": "universal",
             "kind": "dmg",
-            "name": "oss-Bitwarden-2026.11.1-universal.dmg",
-            "size": 310401916,
-            "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/oss-Bitwarden-2026.11.1-universal.dmg",
-            "sha256": "4013b1d61d132b308fd465c87a049f243c761f54971656e8df2976a7b9288d61"
+            "name": "oss-Bitwarden-2026.11.2-universal.dmg",
+            "size": 310404749,
+            "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.2/oss-Bitwarden-2026.11.2-universal.dmg",
+            "sha256": "b82682c2b7a922d35eb67660dfbaf3792e828011e013296de868ca13a11c1aad"
           }
         ]
       },
       "win": {
-        "tag": "desktop-v2026.11.1",
-        "date": "2026-12-10T22:52:09Z",
-        "page": "https://github.com/bitwarden/clients/releases/tag/desktop-v2026.11.1",
+        "tag": "desktop-v2026.11.2",
+        "date": "2026-12-17T21:42:55Z",
+        "page": "https://github.com/bitwarden/clients/releases/tag/desktop-v2026.11.2",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "oss-Bitwarden-Installer-2026.11.1.exe",
-            "size": 733792,
-            "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/oss-Bitwarden-Installer-2026.11.1.exe",
-            "sha256": "69d832faaf44b8205b3d91c02e8edd9e719be1c97faf328be6b3f4c91824e72d"
+            "name": "oss-Bitwarden-Installer-2026.11.2.exe",
+            "size": 733800,
+            "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.2/oss-Bitwarden-Installer-2026.11.2.exe",
+            "sha256": "87528aa0b64ab570b319a3339ad95e6509b2e25758dcb4af2fe55d898ea0af8b"
           },
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "bit-Bitwarden-Installer-2026.11.1.exe",
-            "size": 733768,
-            "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/bit-Bitwarden-Installer-2026.11.1.exe",
-            "sha256": "371b83d99a8351b1ff3ab017b464c822947b39f2d49e6518734cd37d2c85953b"
+            "name": "bit-Bitwarden-Installer-2026.11.2.exe",
+            "size": 733776,
+            "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.2/bit-Bitwarden-Installer-2026.11.2.exe",
+            "sha256": "65157dea2e151991def58700d8ccd0728d10873c84867c9d4a54319403cb81ca"
           },
           {
             "arch": "arm64",
             "kind": "msix",
-            "name": "bit-Bitwarden-2026.11.1-arm64.appx",
-            "size": 208466754,
-            "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/bit-Bitwarden-2026.11.1-arm64.appx",
-            "sha256": "f3cb7310db7da8b0d6862773ab4cbd7e72354ad5fc524657f251a1ae777f0f1b"
+            "name": "bit-Bitwarden-2026.11.2-arm64.appx",
+            "size": 208481968,
+            "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.2/bit-Bitwarden-2026.11.2-arm64.appx",
+            "sha256": "f03f668154cc148538c9699ef10663298ace8c7aa83412f2b114c2558ab46716"
           },
           {
             "arch": "arm64",
             "kind": "msix",
-            "name": "oss-Bitwarden-2026.11.1-arm64.appx",
-            "size": 207809118,
-            "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/oss-Bitwarden-2026.11.1-arm64.appx",
-            "sha256": "d164b57e30538ce78019d68208cd477df2f4cd97294fb3632bf75a008ac134dc"
+            "name": "oss-Bitwarden-2026.11.2-arm64.appx",
+            "size": 207807938,
+            "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.2/oss-Bitwarden-2026.11.2-arm64.appx",
+            "sha256": "a3b2c630d01c74501e75638dd56a5c41fffe178bc132e31e03b80acc86b04b9c"
           }
         ]
       },
       "linux": {
-        "tag": "desktop-v2026.11.1",
-        "date": "2026-12-10T22:52:09Z",
-        "page": "https://github.com/bitwarden/clients/releases/tag/desktop-v2026.11.1",
+        "tag": "desktop-v2026.11.2",
+        "date": "2026-12-17T21:42:55Z",
+        "page": "https://github.com/bitwarden/clients/releases/tag/desktop-v2026.11.2",
         "files": [
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "bit-Bitwarden-2026.11.1-x86_64.AppImage",
-            "size": 164796927,
-            "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/bit-Bitwarden-2026.11.1-x86_64.AppImage",
-            "sha256": "169bd1fc8467ed5ca2a04784beca06b04d1e7b413dd36a21c56c84b6ebf51edc"
+            "name": "bit-Bitwarden-2026.11.2-x86_64.AppImage",
+            "size": 164800909,
+            "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.2/bit-Bitwarden-2026.11.2-x86_64.AppImage",
+            "sha256": "55cca1ae2de34e50037fecb7baf94de43e7aaf7409fb715cc944b7850fb43e78"
           },
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "oss-Bitwarden-2026.11.1-x86_64.AppImage",
-            "size": 164144187,
-            "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/oss-Bitwarden-2026.11.1-x86_64.AppImage",
-            "sha256": "14092682b55cea6deddcf1b6fe5809d1e6c106aca90134aa236537bea2135bb0"
+            "name": "oss-Bitwarden-2026.11.2-x86_64.AppImage",
+            "size": 164139740,
+            "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.2/oss-Bitwarden-2026.11.2-x86_64.AppImage",
+            "sha256": "888d714bf05ce838e731cc22cdf90c0c68023a6e5617a0fcb75fe566a3aecf24"
           },
           {
             "arch": "x64",
             "kind": "deb",
-            "name": "bit-Bitwarden-2026.11.1-amd64.deb",
-            "size": 130656288,
-            "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.1/bit-Bitwarden-2026.11.1-amd64.deb",
-            "sha256": "a77faef16477aa9b8cb50df774ee5ac88db9139d02ef4d75eb09a410903bdce5"
+            "name": "bit-Bitwarden-2026.11.2-amd64.deb",
+            "size": 130621432,
+            "url": "https://github.com/bitwarden/clients/releases/download/desktop-v2026.11.2/bit-Bitwarden-2026.11.2-amd64.deb",
+            "sha256": "8b74ca4a30f2e2c0def160140484bd674179e9fcaca59c4c1bd6e36d9bce814d"
           }
         ]
       }
@@ -7098,7 +7098,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 19931,
+      "stars": 19932,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7117,7 +7117,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20115,
+      "stars": 20117,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7136,7 +7136,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27436,
+      "stars": 27438,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7155,7 +7155,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 30088,
+      "stars": 30091,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7174,7 +7174,7 @@
       "cat": "work",
       "repo": "flameshot-org/flameshot",
       "lic": "GPL-3.0",
-      "stars": 31925,
+      "stars": 31924,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7193,7 +7193,7 @@
       "cat": "work",
       "repo": "MonitorControl/MonitorControl",
       "lic": "MIT",
-      "stars": 35048,
+      "stars": 35050,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7212,7 +7212,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 34923,
+      "stars": 34925,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7231,7 +7231,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39530,
+      "stars": 39533,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7250,7 +7250,7 @@
       "cat": "dev",
       "repo": "Kong/insomnia",
       "lic": "Apache-2.0",
-      "stars": 40223,
+      "stars": 40225,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7269,7 +7269,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 43959,
+      "stars": 43966,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7307,7 +7307,7 @@
       "cat": "dev",
       "repo": "rizinorg/cutter",
       "lic": "GPL-3.0",
-      "stars": 20402,
+      "stars": 20401,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7345,7 +7345,7 @@
       "cat": "dev",
       "repo": "micro-editor/micro",
       "lic": "MIT",
-      "stars": 30124,
+      "stars": 30126,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7364,7 +7364,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 33771,
+      "stars": 33773,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7383,7 +7383,7 @@
       "cat": "media",
       "repo": "pear-devs/pear-desktop",
       "lic": "MIT",
-      "stars": 34259,
+      "stars": 34260,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -7402,7 +7402,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 42974,
+      "stars": 42993,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7421,7 +7421,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44140,
+      "stars": 44145,
       "glyph": "code",
       "c": [
         "#4AA8FF",
