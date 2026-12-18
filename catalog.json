@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-18T02:26:31.675Z",
+  "updated": "2026-12-18T09:45:30.952Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -13,90 +13,90 @@
     "reportsToHide": 3
   },
   "stars": {
-    "00-Evan/shattered-pixel-dungeon": 6978,
-    "ActivityWatch/activitywatch": 20121,
-    "amir1376/ab-download-manager": 19935,
-    "ankitects/anki": 33569,
-    "Anuken/Mindustry": 30157,
-    "AppFlowy-IO/AppFlowy": 80609,
-    "audacity/audacity": 19365,
-    "AUTOMATIC1111/stable-diffusion-webui": 165435,
-    "balena-io/etcher": 34926,
-    "bitwarden/clients": 14456,
-    "blender/blender": 23879,
-    "cjpais/Handy": 43006,
-    "Comfy-Org/ComfyUI": 151783,
-    "dbeaver/dbeaver": 52728,
-    "ente/ente": 31144,
-    "excalidraw/excalidraw": 137596,
-    "flameshot-org/flameshot": 31928,
-    "FreeTubeApp/FreeTube": 22745,
-    "ggml-org/llama.cpp": 139622,
-    "ggml-org/whisper.cpp": 56214,
-    "GNOME/gimp": 6667,
-    "godotengine/godot": 122373,
-    "GopeedLab/gopeed": 30094,
-    "GyulyVGC/sniffnet": 43972,
-    "HandBrake/HandBrake": 25426,
-    "HeliBorg/HeliBoard": 6841,
-    "immich-app/immich": 121730,
-    "ImranR98/Obtainium": 22738,
-    "inkscape/inkscape": 4199,
-    "janhq/jan": 46716,
-    "jellyfin/jellyfin": 60624,
-    "jesseduffield/lazygit": 84507,
-    "jgraph/drawio-desktop": 64493,
-    "jitsi/jitsi-meet-electron": 1639,
-    "KDE/krita": 10979,
-    "keepassxreboot/keepassxc": 30681,
-    "Kong/insomnia": 40224,
-    "laurent22/joplin": 57677,
-    "LibreOffice/core": 4802,
-    "localsend/localsend": 104575,
-    "logseq/logseq": 45933,
+    "00-Evan/shattered-pixel-dungeon": 6979,
+    "ActivityWatch/activitywatch": 20125,
+    "amir1376/ab-download-manager": 19941,
+    "ankitects/anki": 33577,
+    "Anuken/Mindustry": 30162,
+    "AppFlowy-IO/AppFlowy": 80613,
+    "audacity/audacity": 19363,
+    "AUTOMATIC1111/stable-diffusion-webui": 165434,
+    "balena-io/etcher": 34930,
+    "bitwarden/clients": 14458,
+    "blender/blender": 23917,
+    "cjpais/Handy": 43036,
+    "Comfy-Org/ComfyUI": 151846,
+    "dbeaver/dbeaver": 52727,
+    "ente/ente": 31147,
+    "excalidraw/excalidraw": 137610,
+    "flameshot-org/flameshot": 31937,
+    "FreeTubeApp/FreeTube": 22747,
+    "ggml-org/llama.cpp": 139687,
+    "ggml-org/whisper.cpp": 56224,
+    "GNOME/gimp": 6670,
+    "godotengine/godot": 122397,
+    "GopeedLab/gopeed": 30120,
+    "GyulyVGC/sniffnet": 43987,
+    "HandBrake/HandBrake": 25429,
+    "HeliBorg/HeliBoard": 6842,
+    "immich-app/immich": 121765,
+    "ImranR98/Obtainium": 22747,
+    "inkscape/inkscape": 4200,
+    "janhq/jan": 46721,
+    "jellyfin/jellyfin": 60634,
+    "jesseduffield/lazygit": 84514,
+    "jgraph/drawio-desktop": 64501,
+    "jitsi/jitsi-meet-electron": 1640,
+    "KDE/krita": 10982,
+    "keepassxreboot/keepassxc": 30686,
+    "Kong/insomnia": 40223,
+    "laurent22/joplin": 57682,
+    "LibreOffice/core": 4803,
+    "localsend/localsend": 104638,
+    "logseq/logseq": 45931,
     "luanti-org/luanti": 13994,
     "mattermost/desktop": 2294,
     "micro-editor/micro": 30127,
-    "mltframework/shotcut": 15970,
-    "MonitorControl/MonitorControl": 35051,
-    "moonlight-stream/moonlight-qt": 20290,
-    "mpv-player/mpv": 38653,
-    "mullvad/mullvadvpn-app": 7883,
-    "neovim/neovim": 104407,
+    "mltframework/shotcut": 15973,
+    "MonitorControl/MonitorControl": 35054,
+    "moonlight-stream/moonlight-qt": 20303,
+    "mpv-player/mpv": 38656,
+    "mullvad/mullvadvpn-app": 7885,
+    "neovim/neovim": 104418,
     "nomic-ai/gpt4all": 77327,
-    "notepad-plus-plus/notepad-plus-plus": 30179,
-    "obsproject/obs-studio": 81123,
-    "ollama/ollama": 190536,
+    "notepad-plus-plus/notepad-plus-plus": 30184,
+    "obsproject/obs-studio": 81147,
+    "ollama/ollama": 190575,
     "OpenTTD/OpenTTD": 8603,
-    "organicmaps/organicmaps": 16365,
-    "pear-devs/pear-desktop": 34260,
-    "penpot/penpot": 63589,
-    "PintaProject/Pinta": 4194,
-    "readest/readest": 27444,
-    "rizinorg/cutter": 20401,
+    "organicmaps/organicmaps": 16368,
+    "pear-devs/pear-desktop": 34264,
+    "penpot/penpot": 63593,
+    "PintaProject/Pinta": 4197,
+    "readest/readest": 27455,
+    "rizinorg/cutter": 20403,
     "signalapp/Signal-Desktop": 16803,
-    "storytold/designcraft": 5602,
-    "storytold/effectcraft": 9935,
-    "storytold/filmcraft": 20044,
-    "storytold/lightcraft": 17061,
-    "storytold/pdfcraft": 23791,
-    "storytold/photocraft": 84951,
-    "storytold/vectorcraft": 12614,
-    "super-productivity/super-productivity": 24730,
+    "storytold/designcraft": 5604,
+    "storytold/effectcraft": 9941,
+    "storytold/filmcraft": 20056,
+    "storytold/lightcraft": 17069,
+    "storytold/pdfcraft": 23850,
+    "storytold/photocraft": 84996,
+    "storytold/vectorcraft": 12620,
+    "super-productivity/super-productivity": 24739,
     "supertuxkart/stk-code": 5536,
-    "sxyazi/yazi": 44151,
-    "syncthing/syncthing": 91802,
-    "t8y2/dbx": 33801,
-    "tauri-apps/tauri": 113787,
-    "TeamNewPipe/NewPipe": 41478,
-    "thunderbird/thunderbird-android": 14412,
-    "TriliumNext/Trilium": 39533,
-    "ungoogled-software/ungoogled-chromium": 28524,
-    "videolan/vlc": 20860,
-    "VSCodium/vscodium": 34544,
+    "sxyazi/yazi": 44161,
+    "syncthing/syncthing": 91815,
+    "t8y2/dbx": 33877,
+    "tauri-apps/tauri": 113809,
+    "TeamNewPipe/NewPipe": 41482,
+    "thunderbird/thunderbird-android": 14417,
+    "TriliumNext/Trilium": 39538,
+    "ungoogled-software/ungoogled-chromium": 28527,
+    "videolan/vlc": 20858,
+    "VSCodium/vscodium": 34549,
     "wesnoth/wesnoth": 7038,
-    "yorukot/superfile": 24257,
-    "zed-industries/zed": 97133
+    "yorukot/superfile": 24258,
+    "zed-industries/zed": 97158
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -1992,57 +1992,57 @@
     },
     "ImranR98/Obtainium": {
       "android": {
-        "tag": "v1.7.5",
-        "date": "2026-11-23T19:41:54Z",
-        "page": "https://github.com/ImranR98/Obtainium/releases/tag/v1.7.5",
+        "tag": "v1.7.6",
+        "date": "2026-12-18T05:01:20Z",
+        "page": "https://github.com/ImranR98/Obtainium/releases/tag/v1.7.6",
         "files": [
           {
             "arch": "any",
             "kind": "apk",
             "name": "app-release.apk",
-            "size": 92933557,
-            "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.5/app-release.apk",
-            "sha256": "36a7e1020c27157df61606e8459fbdc6cafba147c045a1110f58d3c8b78678ef"
+            "size": 93769141,
+            "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.6/app-release.apk",
+            "sha256": "9f8be917849198960fd39b27de45a57db254dc40387b3a82ce1d2807ec6e647b"
           },
           {
             "arch": "x64",
             "kind": "apk",
             "name": "app-x86_64-release.apk",
-            "size": 36223647,
-            "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.5/app-x86_64-release.apk",
-            "sha256": "0a50495e1797067dd1a84b1aaf2aae5bf369d35f16f9301d8820b6667da79525"
+            "size": 36555423,
+            "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.6/app-x86_64-release.apk",
+            "sha256": "64f5db22149130d6455c3fe9111d95d13cf412c248818f6870e4ee2d987ec50c"
           },
           {
             "arch": "arm64",
             "kind": "apk",
             "name": "app-arm64-v8a-release.apk",
-            "size": 34089646,
-            "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.5/app-arm64-v8a-release.apk",
-            "sha256": "dd80da62348d5ad57a8d53ef4247f90d4f58c396a4ab797218ca3eb6d3b96918"
+            "size": 34351790,
+            "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.6/app-arm64-v8a-release.apk",
+            "sha256": "0e15ab30650e7b6ef9166e2b81cc09251009fb2430b8544c9d78fdd4819c9010"
           },
           {
             "arch": "any",
             "kind": "apk",
             "name": "app-fdroid-release.apk",
-            "size": 92933557,
-            "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.5/app-fdroid-release.apk",
-            "sha256": "fd676badcb09fec8f5d81b0059d4d1a8d8147155ac919df87387636d79669226"
+            "size": 93769141,
+            "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.6/app-fdroid-release.apk",
+            "sha256": "39129aa70a7f39b3256924c0e3f58aa0b0310a6ed7b36fdb567c1065da4bc4c3"
           },
           {
             "arch": "x64",
             "kind": "apk",
             "name": "app-x86_64-fdroid-release.apk",
-            "size": 36223647,
-            "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.5/app-x86_64-fdroid-release.apk",
-            "sha256": "7c62550e17b63adb9614d661fc1d0b5066166bc039a19812fcefa7b0bfa9d1d6"
+            "size": 36555423,
+            "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.6/app-x86_64-fdroid-release.apk",
+            "sha256": "4ec95615cb7472e5212ae2fdc098f78521b8d727023dc92d0601daac34ca529d"
           },
           {
             "arch": "arm64",
             "kind": "apk",
             "name": "app-arm64-v8a-fdroid-release.apk",
-            "size": 34089646,
-            "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.5/app-arm64-v8a-fdroid-release.apk",
-            "sha256": "908750298d14ad3a3c5b026f6a6c058ad96b28cf597b29adc983cf1e08d397f9"
+            "size": 34351790,
+            "url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.6/app-arm64-v8a-fdroid-release.apk",
+            "sha256": "a4259bc2b4c105e925e3d7104efea77f07e68a714fd601baecfc511644be7e26"
           }
         ]
       }
@@ -3858,79 +3858,79 @@
     },
     "ollama/ollama": {
       "mac": {
-        "tag": "v0.40.23",
-        "date": "2026-12-14T20:48:44Z",
-        "page": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
+        "tag": "v0.40.24",
+        "date": "2026-12-17T22:05:01Z",
+        "page": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
         "files": [
           {
             "arch": "any",
             "kind": "dmg",
             "name": "Ollama.dmg",
-            "size": 238368416,
-            "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/Ollama.dmg",
-            "sha256": "14f2130f50067e4789205522d2d11eca02855d9438b2dc1fa1aa099cbb6cde06"
+            "size": 239024632,
+            "url": "https://github.com/ollama/ollama/releases/download/v0.40.24/Ollama.dmg",
+            "sha256": "8906ccba5ba5f57ba15d49c9490704d0b3212b05ddf28c150e2e8077c10c3950"
           },
           {
             "arch": "any",
             "kind": "zip",
             "name": "Ollama-darwin.zip",
-            "size": 237542370,
-            "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/Ollama-darwin.zip",
-            "sha256": "71f42a24f409284e9ed0e5c6820e61177e63249884bb15a53abacb701a5b4338"
+            "size": 238246178,
+            "url": "https://github.com/ollama/ollama/releases/download/v0.40.24/Ollama-darwin.zip",
+            "sha256": "7f807c95fc0cbe77c72addc94354777c87bb7db5490073bd7bb8eef344239e69"
           }
         ]
       },
       "win": {
-        "tag": "v0.40.23",
-        "date": "2026-12-14T20:48:44Z",
-        "page": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
+        "tag": "v0.40.24",
+        "date": "2026-12-17T22:05:01Z",
+        "page": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
             "name": "OllamaSetup.exe",
-            "size": 2111474664,
-            "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/OllamaSetup.exe",
-            "sha256": "ab11abbbec528719564035320b059156dce1b5b7812c36c0c5ca7c581ca35e99"
+            "size": 2080988552,
+            "url": "https://github.com/ollama/ollama/releases/download/v0.40.24/OllamaSetup.exe",
+            "sha256": "6de987ad5e448e57c198ced2e08bdbae612c622689590c9211cdae5ce350e3bb"
           },
           {
             "arch": "x64",
             "kind": "zip",
             "name": "ollama-windows-amd64.zip",
-            "size": 1819531063,
-            "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/ollama-windows-amd64.zip",
-            "sha256": "c43626a8ce01eb4c7b87cc2feca472871ce4acf040c8a3ddccde176e02af8358"
+            "size": 1784363396,
+            "url": "https://github.com/ollama/ollama/releases/download/v0.40.24/ollama-windows-amd64.zip",
+            "sha256": "facd06d85ff7375a14e8f32a0b32295357a8325500090b7768ab3d3b05dbda7d"
           },
           {
             "arch": "arm64",
             "kind": "zip",
             "name": "ollama-windows-arm64.zip",
-            "size": 475326605,
-            "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/ollama-windows-arm64.zip",
-            "sha256": "274c63f91e61f598dd20fd5f406e2e7ffccc02359315f4148b95fa736f57effd"
+            "size": 461115271,
+            "url": "https://github.com/ollama/ollama/releases/download/v0.40.24/ollama-windows-arm64.zip",
+            "sha256": "e10e01b07c6d50cd744e3e4c8d0cd9e03ffc0b5e4c3c0ef810d82c6f072b7e6e"
           }
         ]
       },
       "linux": {
-        "tag": "v0.40.23",
-        "date": "2026-12-14T20:48:44Z",
-        "page": "https://github.com/ollama/ollama/releases/tag/v0.40.23",
+        "tag": "v0.40.24",
+        "date": "2026-12-17T22:05:01Z",
+        "page": "https://github.com/ollama/ollama/releases/tag/v0.40.24",
         "files": [
           {
             "arch": "arm64",
             "kind": "tar",
             "name": "ollama-linux-arm64.tar.zst",
-            "size": 1825956403,
-            "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/ollama-linux-arm64.tar.zst",
-            "sha256": "8e390d3bc05f75e48eedc23f26d169de84f820c121c05e63f33ce34e296502a9"
+            "size": 1795222095,
+            "url": "https://github.com/ollama/ollama/releases/download/v0.40.24/ollama-linux-arm64.tar.zst",
+            "sha256": "d80d0c87e7b4a279982629c5df4e77f7b2c472ce95a587711e62218c915e375b"
           },
           {
             "arch": "x64",
             "kind": "tar",
             "name": "ollama-linux-amd64.tar.zst",
-            "size": 1761554062,
-            "url": "https://github.com/ollama/ollama/releases/download/v0.40.23/ollama-linux-amd64.tar.zst",
-            "sha256": "fbf188459b018a528cfac8b6b0c084bf090999a4d68e7508d74cc714b30b5963"
+            "size": 1727167319,
+            "url": "https://github.com/ollama/ollama/releases/download/v0.40.24/ollama-linux-amd64.tar.zst",
+            "sha256": "0c19ca9dd31b1c942442ddbe2eb901a9961ee55d127e3d0828f34cb4beef2245"
           }
         ]
       }
@@ -7079,7 +7079,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52728,
+      "stars": 52727,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7098,7 +7098,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 19935,
+      "stars": 19941,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7117,7 +7117,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20121,
+      "stars": 20125,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7136,7 +7136,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27444,
+      "stars": 27455,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7155,7 +7155,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 30094,
+      "stars": 30120,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7174,7 +7174,7 @@
       "cat": "work",
       "repo": "flameshot-org/flameshot",
       "lic": "GPL-3.0",
-      "stars": 31928,
+      "stars": 31937,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7193,7 +7193,7 @@
       "cat": "work",
       "repo": "MonitorControl/MonitorControl",
       "lic": "MIT",
-      "stars": 35051,
+      "stars": 35054,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7212,7 +7212,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 34926,
+      "stars": 34930,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7231,7 +7231,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39533,
+      "stars": 39538,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7250,7 +7250,7 @@
       "cat": "dev",
       "repo": "Kong/insomnia",
       "lic": "Apache-2.0",
-      "stars": 40224,
+      "stars": 40223,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7269,7 +7269,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 43972,
+      "stars": 43987,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7288,7 +7288,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20290,
+      "stars": 20303,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7307,7 +7307,7 @@
       "cat": "dev",
       "repo": "rizinorg/cutter",
       "lic": "GPL-3.0",
-      "stars": 20401,
+      "stars": 20403,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7326,7 +7326,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24257,
+      "stars": 24258,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7364,7 +7364,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 33801,
+      "stars": 33877,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7383,7 +7383,7 @@
       "cat": "media",
       "repo": "pear-devs/pear-desktop",
       "lic": "MIT",
-      "stars": 34260,
+      "stars": 34264,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -7402,7 +7402,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 43006,
+      "stars": 43036,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7421,7 +7421,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44151,
+      "stars": 44161,
       "glyph": "code",
       "c": [
         "#4AA8FF",
