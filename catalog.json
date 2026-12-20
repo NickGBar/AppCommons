@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T13:27:54.911Z",
+  "updated": "2026-12-20T18:31:07.044Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -14,89 +14,89 @@
   },
   "stars": {
     "00-Evan/shattered-pixel-dungeon": 6989,
-    "ActivityWatch/activitywatch": 20145,
-    "amir1376/ab-download-manager": 19976,
-    "ankitects/anki": 33611,
-    "Anuken/Mindustry": 30185,
-    "AppFlowy-IO/AppFlowy": 80692,
-    "audacity/audacity": 19392,
-    "AUTOMATIC1111/stable-diffusion-webui": 165432,
-    "balena-io/etcher": 34949,
-    "bitwarden/clients": 14477,
-    "blender/blender": 24031,
-    "cjpais/Handy": 43281,
-    "Comfy-Org/ComfyUI": 152161,
-    "dbeaver/dbeaver": 52736,
-    "ente/ente": 31199,
-    "excalidraw/excalidraw": 137716,
+    "ActivityWatch/activitywatch": 20149,
+    "amir1376/ab-download-manager": 19979,
+    "ankitects/anki": 33613,
+    "Anuken/Mindustry": 30191,
+    "AppFlowy-IO/AppFlowy": 80706,
+    "audacity/audacity": 19396,
+    "AUTOMATIC1111/stable-diffusion-webui": 165429,
+    "balena-io/etcher": 34950,
+    "bitwarden/clients": 14481,
+    "blender/blender": 24043,
+    "cjpais/Handy": 43304,
+    "Comfy-Org/ComfyUI": 152191,
+    "dbeaver/dbeaver": 52741,
+    "ente/ente": 31205,
+    "excalidraw/excalidraw": 137725,
     "flameshot-org/flameshot": 31953,
-    "FreeTubeApp/FreeTube": 22764,
-    "ggml-org/llama.cpp": 139942,
-    "ggml-org/whisper.cpp": 56284,
-    "GNOME/gimp": 6675,
-    "godotengine/godot": 122530,
-    "GopeedLab/gopeed": 30222,
-    "GyulyVGC/sniffnet": 44086,
-    "HandBrake/HandBrake": 25450,
-    "HeliBorg/HeliBoard": 6865,
-    "immich-app/immich": 122642,
-    "ImranR98/Obtainium": 22864,
-    "inkscape/inkscape": 4208,
-    "janhq/jan": 46767,
-    "jellyfin/jellyfin": 60718,
-    "jesseduffield/lazygit": 84556,
-    "jgraph/drawio-desktop": 64531,
+    "FreeTubeApp/FreeTube": 22765,
+    "ggml-org/llama.cpp": 139986,
+    "ggml-org/whisper.cpp": 56293,
+    "GNOME/gimp": 6676,
+    "godotengine/godot": 122546,
+    "GopeedLab/gopeed": 30233,
+    "GyulyVGC/sniffnet": 44097,
+    "HandBrake/HandBrake": 25455,
+    "HeliBorg/HeliBoard": 6866,
+    "immich-app/immich": 122811,
+    "ImranR98/Obtainium": 22874,
+    "inkscape/inkscape": 4209,
+    "janhq/jan": 46774,
+    "jellyfin/jellyfin": 60728,
+    "jesseduffield/lazygit": 84569,
+    "jgraph/drawio-desktop": 64533,
     "jitsi/jitsi-meet-electron": 1640,
-    "KDE/krita": 11003,
-    "keepassxreboot/keepassxc": 30741,
-    "Kong/insomnia": 40220,
-    "laurent22/joplin": 57720,
-    "LibreOffice/core": 4820,
-    "localsend/localsend": 105062,
-    "logseq/logseq": 45955,
-    "luanti-org/luanti": 14007,
+    "KDE/krita": 11010,
+    "keepassxreboot/keepassxc": 30748,
+    "Kong/insomnia": 40221,
+    "laurent22/joplin": 57725,
+    "LibreOffice/core": 4821,
+    "localsend/localsend": 105115,
+    "logseq/logseq": 45960,
+    "luanti-org/luanti": 14009,
     "mattermost/desktop": 2294,
-    "micro-editor/micro": 30132,
-    "mltframework/shotcut": 15999,
-    "MonitorControl/MonitorControl": 35060,
-    "moonlight-stream/moonlight-qt": 20347,
-    "mpv-player/mpv": 38691,
-    "mullvad/mullvadvpn-app": 7891,
-    "neovim/neovim": 104489,
-    "nomic-ai/gpt4all": 77337,
-    "notepad-plus-plus/notepad-plus-plus": 30210,
-    "obsproject/obs-studio": 81322,
-    "ollama/ollama": 190824,
+    "micro-editor/micro": 30135,
+    "mltframework/shotcut": 16001,
+    "MonitorControl/MonitorControl": 35061,
+    "moonlight-stream/moonlight-qt": 20350,
+    "mpv-player/mpv": 38693,
+    "mullvad/mullvadvpn-app": 7901,
+    "neovim/neovim": 104496,
+    "nomic-ai/gpt4all": 77334,
+    "notepad-plus-plus/notepad-plus-plus": 30211,
+    "obsproject/obs-studio": 81332,
+    "ollama/ollama": 190854,
     "OpenTTD/OpenTTD": 8613,
-    "organicmaps/organicmaps": 16382,
-    "pear-devs/pear-desktop": 34276,
-    "penpot/penpot": 63644,
-    "PintaProject/Pinta": 4198,
-    "readest/readest": 27530,
+    "organicmaps/organicmaps": 16387,
+    "pear-devs/pear-desktop": 34277,
+    "penpot/penpot": 63648,
+    "PintaProject/Pinta": 4200,
+    "readest/readest": 27537,
     "rizinorg/cutter": 20411,
-    "signalapp/Signal-Desktop": 16813,
-    "storytold/designcraft": 5621,
-    "storytold/effectcraft": 9996,
-    "storytold/filmcraft": 20140,
-    "storytold/lightcraft": 17115,
-    "storytold/pdfcraft": 24037,
-    "storytold/photocraft": 85262,
-    "storytold/vectorcraft": 12658,
-    "super-productivity/super-productivity": 24799,
+    "signalapp/Signal-Desktop": 16816,
+    "storytold/designcraft": 5623,
+    "storytold/effectcraft": 10008,
+    "storytold/filmcraft": 20153,
+    "storytold/lightcraft": 17118,
+    "storytold/pdfcraft": 24058,
+    "storytold/photocraft": 85283,
+    "storytold/vectorcraft": 12660,
+    "super-productivity/super-productivity": 24808,
     "supertuxkart/stk-code": 5541,
-    "sxyazi/yazi": 44207,
-    "syncthing/syncthing": 91894,
-    "t8y2/dbx": 34021,
-    "tauri-apps/tauri": 113900,
-    "TeamNewPipe/NewPipe": 41512,
-    "thunderbird/thunderbird-android": 14425,
-    "TriliumNext/Trilium": 39564,
-    "ungoogled-software/ungoogled-chromium": 28531,
-    "videolan/vlc": 20878,
-    "VSCodium/vscodium": 34566,
+    "sxyazi/yazi": 44211,
+    "syncthing/syncthing": 91905,
+    "t8y2/dbx": 34036,
+    "tauri-apps/tauri": 113907,
+    "TeamNewPipe/NewPipe": 41516,
+    "thunderbird/thunderbird-android": 14426,
+    "TriliumNext/Trilium": 39570,
+    "ungoogled-software/ungoogled-chromium": 28535,
+    "videolan/vlc": 20882,
+    "VSCodium/vscodium": 34571,
     "wesnoth/wesnoth": 7040,
-    "yorukot/superfile": 24268,
-    "zed-industries/zed": 97291
+    "yorukot/superfile": 24267,
+    "zed-industries/zed": 97309
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -4419,6 +4419,133 @@
         ]
       }
     },
+    "storytold/effectcraft": {
+      "mac": {
+        "tag": "v0.27.0",
+        "date": "2026-12-20T14:17:33Z",
+        "page": "https://github.com/storytold/effectcraft/releases/tag/v0.27.0",
+        "files": [
+          {
+            "arch": "universal",
+            "kind": "dmg",
+            "name": "effectcraft-0.27.0-macos-universal.dmg",
+            "size": 230952645,
+            "url": "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-macos-universal.dmg",
+            "sha256": "1ff04409250ba20bdab792b2c903bf5bb1d34f97554950980e000dd1f54ed40c"
+          },
+          {
+            "arch": "x64",
+            "kind": "dmg",
+            "name": "effectcraft-0.27.0-macos-x86_64.dmg",
+            "size": 121875237,
+            "url": "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-macos-x86_64.dmg",
+            "sha256": "44f23d1425195fae489e7b32d67ada8f72a49b13398836f645bc294a36db96c8"
+          },
+          {
+            "arch": "arm64",
+            "kind": "dmg",
+            "name": "effectcraft-0.27.0-macos-aarch64.dmg",
+            "size": 112809079,
+            "url": "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-macos-aarch64.dmg",
+            "sha256": "f98f17eb4160ff58b2e3ecc21e3736514ff38a2c38d356c52eddc5689aa0ca02"
+          }
+        ]
+      },
+      "win": {
+        "tag": "v0.27.0",
+        "date": "2026-12-20T14:17:33Z",
+        "page": "https://github.com/storytold/effectcraft/releases/tag/v0.27.0",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "msi",
+            "name": "effectcraft-0.27.0-windows-x64.msi",
+            "size": 92237824,
+            "url": "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-windows-x64.msi",
+            "sha256": "c2da3e6471d160174b0fde68d3b9418d72fd255c386f9811e08c91f696912ccc"
+          },
+          {
+            "arch": "arm64",
+            "kind": "msi",
+            "name": "effectcraft-0.27.0-windows-arm64.msi",
+            "size": 82530304,
+            "url": "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-windows-arm64.msi",
+            "sha256": "5c917a8b618fe06d6ab53d4bb077b8f85a40cd9d1b9576720f7c891b481a0ad9"
+          },
+          {
+            "arch": "x64",
+            "kind": "zip",
+            "name": "effectcraft-0.27.0-windows-x64-portable.zip",
+            "size": 121495344,
+            "url": "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-windows-x64-portable.zip",
+            "sha256": "304bb6a717a4776baaa6aebe8356d669fae64ba3e029f831bec70584c08bcb23"
+          },
+          {
+            "arch": "arm64",
+            "kind": "zip",
+            "name": "effectcraft-0.27.0-windows-arm64-portable.zip",
+            "size": 112663556,
+            "url": "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-windows-arm64-portable.zip",
+            "sha256": "888bed2ac19c6301531060c3c8d4c932f97a7f34e7bfb7b5f90729a723397a8b"
+          }
+        ]
+      },
+      "linux": {
+        "tag": "v0.27.0",
+        "date": "2026-12-20T14:17:33Z",
+        "page": "https://github.com/storytold/effectcraft/releases/tag/v0.27.0",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "appimage",
+            "name": "effectcraft-0.27.0-linux-x86_64.AppImage",
+            "size": 107383288,
+            "url": "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-linux-x86_64.AppImage",
+            "sha256": "6a33f392fc74c7f7fe9c6c9436f6773c602bfcfd1f9d97411da2a594a61eb017"
+          },
+          {
+            "arch": "arm64",
+            "kind": "appimage",
+            "name": "effectcraft-0.27.0-linux-aarch64.AppImage",
+            "size": 100407816,
+            "url": "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-linux-aarch64.AppImage",
+            "sha256": "7006f8ba368ee18ff4b9831d8fed34c04c027096b87dc62151d19ce7f6ed36ec"
+          },
+          {
+            "arch": "x64",
+            "kind": "deb",
+            "name": "effectcraft-0.27.0-linux-x86_64.deb",
+            "size": 119358140,
+            "url": "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-linux-x86_64.deb",
+            "sha256": "b7a3384797d7a171d6c743e4ca3ea17191b3c0589163faa3d277b69c812a2897"
+          },
+          {
+            "arch": "arm64",
+            "kind": "deb",
+            "name": "effectcraft-0.27.0-linux-aarch64.deb",
+            "size": 114109282,
+            "url": "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-linux-aarch64.deb",
+            "sha256": "33e9023f6de8a64b43cd897b849ae9b5bdec19e798e9bb5dd1fcd8e0273dbe24"
+          },
+          {
+            "arch": "x64",
+            "kind": "rpm",
+            "name": "effectcraft-0.27.0-linux-x86_64.rpm",
+            "size": 118500483,
+            "url": "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-linux-x86_64.rpm",
+            "sha256": "5ed4469e485ec8a7e343d7a912add4bbfbc396de51879d13582711f4b7d8f98f"
+          },
+          {
+            "arch": "arm64",
+            "kind": "rpm",
+            "name": "effectcraft-0.27.0-linux-aarch64.rpm",
+            "size": 112886122,
+            "url": "https://github.com/storytold/effectcraft/releases/download/v0.27.0/effectcraft-0.27.0-linux-aarch64.rpm",
+            "sha256": "5e3481703503ca93574a6b5c7ee280908d2c644c94ed48981404b9ce6f9cf048"
+          }
+        ]
+      }
+    },
     "storytold/filmcraft": {
       "mac": {
         "tag": "v0.21.1",
@@ -7197,7 +7324,7 @@
       }
     }
   },
-  "packagesChecked": "2026-12-19T18:29:59.157Z",
+  "packagesChecked": "2026-12-20T18:31:07.044Z",
   "sandbox": [],
   "picks": [
     {
@@ -7206,7 +7333,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52736,
+      "stars": 52741,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7217,7 +7344,7 @@
       "os": "mwl",
       "issue": 5,
       "addedAt": "2026-10-26T15:15:07.055Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     },
     {
       "id": "ab-download-manager",
@@ -7225,7 +7352,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 19976,
+      "stars": 19979,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7236,7 +7363,7 @@
       "os": "mwla",
       "issue": 41,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     },
     {
       "id": "activitywatch",
@@ -7244,7 +7371,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20145,
+      "stars": 20149,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7255,7 +7382,7 @@
       "os": "mwl",
       "issue": 40,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     },
     {
       "id": "readest",
@@ -7263,7 +7390,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27530,
+      "stars": 27537,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7274,7 +7401,7 @@
       "os": "mwla",
       "issue": 32,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     },
     {
       "id": "gopeed",
@@ -7282,7 +7409,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 30222,
+      "stars": 30233,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7293,7 +7420,7 @@
       "os": "mwla",
       "issue": 29,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     },
     {
       "id": "flameshot",
@@ -7312,7 +7439,7 @@
       "os": "mwl",
       "issue": 22,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     },
     {
       "id": "monitorcontrol",
@@ -7320,7 +7447,7 @@
       "cat": "work",
       "repo": "MonitorControl/MonitorControl",
       "lic": "MIT",
-      "stars": 35060,
+      "stars": 35061,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7331,7 +7458,7 @@
       "os": "m",
       "issue": 20,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     },
     {
       "id": "etcher",
@@ -7339,7 +7466,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 34949,
+      "stars": 34950,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7350,7 +7477,7 @@
       "os": "mwl",
       "issue": 19,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     },
     {
       "id": "trilium",
@@ -7358,7 +7485,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39564,
+      "stars": 39570,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7369,7 +7496,7 @@
       "os": "mwl",
       "issue": 17,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     },
     {
       "id": "insomnia",
@@ -7377,7 +7504,7 @@
       "cat": "dev",
       "repo": "Kong/insomnia",
       "lic": "Apache-2.0",
-      "stars": 40220,
+      "stars": 40221,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7388,7 +7515,7 @@
       "os": "mwl",
       "issue": 16,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     },
     {
       "id": "sniffnet",
@@ -7396,7 +7523,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 44086,
+      "stars": 44097,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7407,7 +7534,7 @@
       "os": "mwl",
       "issue": 14,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     },
     {
       "id": "moonlight-qt",
@@ -7415,7 +7542,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20347,
+      "stars": 20350,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7426,7 +7553,7 @@
       "os": "mwl",
       "issue": 39,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     },
     {
       "id": "cutter",
@@ -7445,7 +7572,7 @@
       "os": "mwl",
       "issue": 38,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     },
     {
       "id": "superfile",
@@ -7453,7 +7580,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24268,
+      "stars": 24267,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7464,7 +7591,7 @@
       "os": "mwl",
       "issue": 35,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     },
     {
       "id": "micro",
@@ -7472,7 +7599,7 @@
       "cat": "dev",
       "repo": "micro-editor/micro",
       "lic": "MIT",
-      "stars": 30132,
+      "stars": 30135,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7483,7 +7610,7 @@
       "os": "mwl",
       "issue": 24,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     },
     {
       "id": "dbx",
@@ -7491,7 +7618,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 34021,
+      "stars": 34036,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7502,7 +7629,7 @@
       "os": "mwl",
       "issue": 23,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     },
     {
       "id": "pear",
@@ -7510,7 +7637,7 @@
       "cat": "media",
       "repo": "pear-devs/pear-desktop",
       "lic": "MIT",
-      "stars": 34276,
+      "stars": 34277,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -7521,7 +7648,7 @@
       "os": "mwl",
       "issue": 21,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     },
     {
       "id": "handy",
@@ -7529,7 +7656,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 43281,
+      "stars": 43304,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7540,7 +7667,7 @@
       "os": "mwl",
       "issue": 18,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     },
     {
       "id": "yazi",
@@ -7548,7 +7675,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44207,
+      "stars": 44211,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7559,7 +7686,7 @@
       "os": "mwl",
       "issue": 13,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-19T18:29:59.157Z"
+      "checkedAt": "2026-12-20T18:31:07.044Z"
     }
   ],
   "candidates": [],
