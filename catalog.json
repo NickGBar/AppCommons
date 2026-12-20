@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-20T18:31:07.044Z",
+  "updated": "2026-12-20T22:30:04.254Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -14,89 +14,89 @@
   },
   "stars": {
     "00-Evan/shattered-pixel-dungeon": 6989,
-    "ActivityWatch/activitywatch": 20149,
+    "ActivityWatch/activitywatch": 20151,
     "amir1376/ab-download-manager": 19979,
-    "ankitects/anki": 33613,
-    "Anuken/Mindustry": 30191,
-    "AppFlowy-IO/AppFlowy": 80706,
-    "audacity/audacity": 19396,
+    "ankitects/anki": 33618,
+    "Anuken/Mindustry": 30192,
+    "AppFlowy-IO/AppFlowy": 80712,
+    "audacity/audacity": 19399,
     "AUTOMATIC1111/stable-diffusion-webui": 165429,
-    "balena-io/etcher": 34950,
-    "bitwarden/clients": 14481,
-    "blender/blender": 24043,
-    "cjpais/Handy": 43304,
-    "Comfy-Org/ComfyUI": 152191,
-    "dbeaver/dbeaver": 52741,
+    "balena-io/etcher": 34952,
+    "bitwarden/clients": 14483,
+    "blender/blender": 24052,
+    "cjpais/Handy": 43320,
+    "Comfy-Org/ComfyUI": 152205,
+    "dbeaver/dbeaver": 52751,
     "ente/ente": 31205,
-    "excalidraw/excalidraw": 137725,
+    "excalidraw/excalidraw": 137730,
     "flameshot-org/flameshot": 31953,
-    "FreeTubeApp/FreeTube": 22765,
-    "ggml-org/llama.cpp": 139986,
-    "ggml-org/whisper.cpp": 56293,
-    "GNOME/gimp": 6676,
-    "godotengine/godot": 122546,
-    "GopeedLab/gopeed": 30233,
-    "GyulyVGC/sniffnet": 44097,
-    "HandBrake/HandBrake": 25455,
-    "HeliBorg/HeliBoard": 6866,
-    "immich-app/immich": 122811,
-    "ImranR98/Obtainium": 22874,
+    "FreeTubeApp/FreeTube": 22766,
+    "ggml-org/llama.cpp": 140000,
+    "ggml-org/whisper.cpp": 56296,
+    "GNOME/gimp": 6677,
+    "godotengine/godot": 122557,
+    "GopeedLab/gopeed": 30236,
+    "GyulyVGC/sniffnet": 44103,
+    "HandBrake/HandBrake": 25454,
+    "HeliBorg/HeliBoard": 6871,
+    "immich-app/immich": 122915,
+    "ImranR98/Obtainium": 22876,
     "inkscape/inkscape": 4209,
-    "janhq/jan": 46774,
-    "jellyfin/jellyfin": 60728,
-    "jesseduffield/lazygit": 84569,
-    "jgraph/drawio-desktop": 64533,
+    "janhq/jan": 46777,
+    "jellyfin/jellyfin": 60736,
+    "jesseduffield/lazygit": 84571,
+    "jgraph/drawio-desktop": 64535,
     "jitsi/jitsi-meet-electron": 1640,
-    "KDE/krita": 11010,
-    "keepassxreboot/keepassxc": 30748,
-    "Kong/insomnia": 40221,
-    "laurent22/joplin": 57725,
-    "LibreOffice/core": 4821,
-    "localsend/localsend": 105115,
-    "logseq/logseq": 45960,
+    "KDE/krita": 11014,
+    "keepassxreboot/keepassxc": 30751,
+    "Kong/insomnia": 40222,
+    "laurent22/joplin": 57728,
+    "LibreOffice/core": 4822,
+    "localsend/localsend": 105135,
+    "logseq/logseq": 45959,
     "luanti-org/luanti": 14009,
     "mattermost/desktop": 2294,
-    "micro-editor/micro": 30135,
-    "mltframework/shotcut": 16001,
+    "micro-editor/micro": 30136,
+    "mltframework/shotcut": 16002,
     "MonitorControl/MonitorControl": 35061,
     "moonlight-stream/moonlight-qt": 20350,
-    "mpv-player/mpv": 38693,
-    "mullvad/mullvadvpn-app": 7901,
-    "neovim/neovim": 104496,
+    "mpv-player/mpv": 38700,
+    "mullvad/mullvadvpn-app": 7905,
+    "neovim/neovim": 104502,
     "nomic-ai/gpt4all": 77334,
-    "notepad-plus-plus/notepad-plus-plus": 30211,
-    "obsproject/obs-studio": 81332,
-    "ollama/ollama": 190854,
+    "notepad-plus-plus/notepad-plus-plus": 30213,
+    "obsproject/obs-studio": 81338,
+    "ollama/ollama": 190867,
     "OpenTTD/OpenTTD": 8613,
-    "organicmaps/organicmaps": 16387,
-    "pear-devs/pear-desktop": 34277,
-    "penpot/penpot": 63648,
+    "organicmaps/organicmaps": 16389,
+    "pear-devs/pear-desktop": 34276,
+    "penpot/penpot": 63650,
     "PintaProject/Pinta": 4200,
-    "readest/readest": 27537,
+    "readest/readest": 27539,
     "rizinorg/cutter": 20411,
     "signalapp/Signal-Desktop": 16816,
     "storytold/designcraft": 5623,
-    "storytold/effectcraft": 10008,
-    "storytold/filmcraft": 20153,
-    "storytold/lightcraft": 17118,
-    "storytold/pdfcraft": 24058,
-    "storytold/photocraft": 85283,
+    "storytold/effectcraft": 10010,
+    "storytold/filmcraft": 20157,
+    "storytold/lightcraft": 17119,
+    "storytold/pdfcraft": 24073,
+    "storytold/photocraft": 85290,
     "storytold/vectorcraft": 12660,
-    "super-productivity/super-productivity": 24808,
-    "supertuxkart/stk-code": 5541,
-    "sxyazi/yazi": 44211,
-    "syncthing/syncthing": 91905,
-    "t8y2/dbx": 34036,
-    "tauri-apps/tauri": 113907,
-    "TeamNewPipe/NewPipe": 41516,
+    "super-productivity/super-productivity": 24811,
+    "supertuxkart/stk-code": 5540,
+    "sxyazi/yazi": 44215,
+    "syncthing/syncthing": 91913,
+    "t8y2/dbx": 34039,
+    "tauri-apps/tauri": 113911,
+    "TeamNewPipe/NewPipe": 41520,
     "thunderbird/thunderbird-android": 14426,
-    "TriliumNext/Trilium": 39570,
-    "ungoogled-software/ungoogled-chromium": 28535,
+    "TriliumNext/Trilium": 39573,
+    "ungoogled-software/ungoogled-chromium": 28539,
     "videolan/vlc": 20882,
-    "VSCodium/vscodium": 34571,
+    "VSCodium/vscodium": 34574,
     "wesnoth/wesnoth": 7040,
-    "yorukot/superfile": 24267,
-    "zed-industries/zed": 97309
+    "yorukot/superfile": 24269,
+    "zed-industries/zed": 97317
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -1009,119 +1009,119 @@
     },
     "dbeaver/dbeaver": {
       "mac": {
-        "tag": "26.3.0",
-        "date": "2026-11-30T09:46:10Z",
-        "page": "https://github.com/dbeaver/dbeaver/releases/tag/26.3.0",
+        "tag": "26.3.1",
+        "date": "2026-12-20T18:45:41Z",
+        "page": "https://github.com/dbeaver/dbeaver/releases/tag/26.3.1",
         "files": [
           {
             "arch": "x64",
             "kind": "dmg",
-            "name": "dbeaver-ce-26.3.0-macos-x86_64.dmg",
-            "size": 127240822,
-            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-macos-x86_64.dmg",
-            "sha256": "50482819bc13f917c248f415d63c0a9731e85bff05c5e10b48803ff9149dc5dc"
+            "name": "dbeaver-ce-26.3.1-macos-x86_64.dmg",
+            "size": 133468744,
+            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.1/dbeaver-ce-26.3.1-macos-x86_64.dmg",
+            "sha256": "8f0b31d62b63ab481957ee129463b922e45e817effad256722a4a26aec0c24eb"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
-            "name": "dbeaver-ce-26.3.0-macos-aarch64.dmg",
-            "size": 125913020,
-            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-macos-aarch64.dmg",
-            "sha256": "039e17ab96283211c8a649da4612036f305fe51978c84e4f7bf171cc95ec7eda"
+            "name": "dbeaver-ce-26.3.1-macos-aarch64.dmg",
+            "size": 132136544,
+            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.1/dbeaver-ce-26.3.1-macos-aarch64.dmg",
+            "sha256": "e05a8c547893919976edf3b0db167d7d977befbf9af9a352cdb24ba4721e5552"
           }
         ]
       },
       "win": {
-        "tag": "26.3.0",
-        "date": "2026-11-30T09:46:10Z",
-        "page": "https://github.com/dbeaver/dbeaver/releases/tag/26.3.0",
+        "tag": "26.3.1",
+        "date": "2026-12-20T18:45:41Z",
+        "page": "https://github.com/dbeaver/dbeaver/releases/tag/26.3.1",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "dbeaver-ce-26.3.0-windows-x86_64.exe",
-            "size": 116368768,
-            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-windows-x86_64.exe",
-            "sha256": "f424af7d2b86857f7ad5b10c070ca5260f8f6ef0d53196ed6433b1104630868d"
+            "name": "dbeaver-ce-26.3.1-windows-x86_64.exe",
+            "size": 119845168,
+            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.1/dbeaver-ce-26.3.1-windows-x86_64.exe",
+            "sha256": "2a637e912596569340cacdc53d03bb1812e4b1265f4f33a5119d733fa204d4d2"
           },
           {
             "arch": "arm64",
             "kind": "exe",
-            "name": "dbeaver-ce-26.3.0-windows-aarch64.exe",
-            "size": 113909136,
-            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-windows-aarch64.exe",
-            "sha256": "b387b616f80f48b234f2b97169bd81d469b7a96d1c198da85aeb947dda58a905"
+            "name": "dbeaver-ce-26.3.1-windows-aarch64.exe",
+            "size": 115123112,
+            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.1/dbeaver-ce-26.3.1-windows-aarch64.exe",
+            "sha256": "10047b6fc574385afc1df647cea7fc8ee45936f994a99133d370dd0cea235bd0"
           },
           {
             "arch": "x64",
             "kind": "zip",
-            "name": "dbeaver-ce-26.3.0-windows-x86_64.zip",
-            "size": 127710595,
-            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-windows-x86_64.zip",
-            "sha256": "ae9001ee2fc8a7caf37a505289b39c38d0603c5563376acc366c4d723a293797"
+            "name": "dbeaver-ce-26.3.1-windows-x86_64.zip",
+            "size": 133875569,
+            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.1/dbeaver-ce-26.3.1-windows-x86_64.zip",
+            "sha256": "e1042b54580d055ebfa45e838583f1ad7c93cb53dbb03a7ee482dbb5bf72ea12"
           },
           {
             "arch": "arm64",
             "kind": "zip",
-            "name": "dbeaver-ce-26.3.0-windows-aarch64.zip",
-            "size": 125171770,
-            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-windows-aarch64.zip",
-            "sha256": "03796f0337c90a8b42e6b71ca56d3dee7dd7d620bbb69577adff0467cdfcaff8"
+            "name": "dbeaver-ce-26.3.1-windows-aarch64.zip",
+            "size": 126414642,
+            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.1/dbeaver-ce-26.3.1-windows-aarch64.zip",
+            "sha256": "decd2c2fc764a2ad23e0c0ff4e54220433fcd45a1d56a0e249963abf60c0883d"
           }
         ]
       },
       "linux": {
-        "tag": "26.3.0",
-        "date": "2026-11-30T09:46:10Z",
-        "page": "https://github.com/dbeaver/dbeaver/releases/tag/26.3.0",
+        "tag": "26.3.1",
+        "date": "2026-12-20T18:45:41Z",
+        "page": "https://github.com/dbeaver/dbeaver/releases/tag/26.3.1",
         "files": [
           {
             "arch": "x64",
             "kind": "deb",
-            "name": "dbeaver-ce-26.3.0-linux-x86_64.deb",
-            "size": 130474918,
-            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-linux-x86_64.deb",
-            "sha256": "cfc1a3b7d62ecf98c1d5e270c7d0d7c68bded7576eeb3ad11a8aad23bf242189"
+            "name": "dbeaver-ce-26.3.1-linux-x86_64.deb",
+            "size": 136678792,
+            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.1/dbeaver-ce-26.3.1-linux-x86_64.deb",
+            "sha256": "42f27e20e6adcb8652e5177a46a2cee10e7693e7d74894b5b6043da07ffb2a88"
           },
           {
             "arch": "arm64",
             "kind": "deb",
-            "name": "dbeaver-ce-26.3.0-linux-aarch64.deb",
-            "size": 129529580,
-            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-linux-aarch64.deb",
-            "sha256": "a0e218b688d643574bbc399e5544e3810b1f79b3d8109baa85245a60f2615e0c"
+            "name": "dbeaver-ce-26.3.1-linux-aarch64.deb",
+            "size": 135727904,
+            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.1/dbeaver-ce-26.3.1-linux-aarch64.deb",
+            "sha256": "4366439037b2fe1f98db4f8f61ba92ca29cb421fa8bfb06038c1d3a515129ae8"
           },
           {
             "arch": "x64",
             "kind": "rpm",
-            "name": "dbeaver-ce-26.3.0-linux-x86_64.rpm",
-            "size": 130565373,
-            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-linux-x86_64.rpm",
-            "sha256": "ce1a04b5a424b5eb67686f7876ea1cb0a85b6e7badc6ad5d10f1544afc96d894"
+            "name": "dbeaver-ce-26.3.1-linux-x86_64.rpm",
+            "size": 136769883,
+            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.1/dbeaver-ce-26.3.1-linux-x86_64.rpm",
+            "sha256": "d364f080218a4b53b5224f7dcb0da8d48f61903e9dc831998ad453d117cacfd8"
           },
           {
             "arch": "arm64",
             "kind": "rpm",
-            "name": "dbeaver-ce-26.3.0-linux-aarch64.rpm",
-            "size": 129612716,
-            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-linux-aarch64.rpm",
-            "sha256": "116c697f4095fb6866724544d7453bb8cc08152930fb2b25fa1634c90486e9c5"
+            "name": "dbeaver-ce-26.3.1-linux-aarch64.rpm",
+            "size": 135822826,
+            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.1/dbeaver-ce-26.3.1-linux-aarch64.rpm",
+            "sha256": "5b1b4f579ca991e8e2a3dbadf4421db32d67255d10b236424f5d788d1136ec89"
           },
           {
             "arch": "x64",
             "kind": "tar",
-            "name": "dbeaver-ce-26.3.0-linux-x86_64.tar.gz",
-            "size": 130438285,
-            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-linux-x86_64.tar.gz",
-            "sha256": "3d0653a4afbf0ffc7e7927ea793f1a59afb245c48702b5db757b83fd963a02d5"
+            "name": "dbeaver-ce-26.3.1-linux-x86_64.tar.gz",
+            "size": 136645610,
+            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.1/dbeaver-ce-26.3.1-linux-x86_64.tar.gz",
+            "sha256": "3de6a4d26b847809701ba2c78bffb2691716b4ae73e8b59d9ad401462e465899"
           },
           {
             "arch": "arm64",
             "kind": "tar",
-            "name": "dbeaver-ce-26.3.0-linux-aarch64.tar.gz",
-            "size": 129492575,
-            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.0/dbeaver-ce-26.3.0-linux-aarch64.tar.gz",
-            "sha256": "2141c907f7d43f402370ef7ac07fea8e88c7d05f8e533cb3e508a90d956c083f"
+            "name": "dbeaver-ce-26.3.1-linux-aarch64.tar.gz",
+            "size": 135691816,
+            "url": "https://github.com/dbeaver/dbeaver/releases/download/26.3.1/dbeaver-ce-26.3.1-linux-aarch64.tar.gz",
+            "sha256": "245634213d6278d4acd2f39a46b713a82171d42393cbbc35bc9a6ebc52f612ca"
           }
         ]
       }
@@ -1863,71 +1863,71 @@
     },
     "HandBrake/HandBrake": {
       "mac": {
-        "tag": "1.11.2",
-        "date": "2026-06-07T19:08:25Z",
-        "page": "https://github.com/HandBrake/HandBrake/releases/tag/1.11.2",
+        "tag": "1.12.0",
+        "date": "2026-12-20T19:02:19Z",
+        "page": "https://github.com/HandBrake/HandBrake/releases/tag/1.12.0",
         "files": [
           {
             "arch": "any",
             "kind": "dmg",
-            "name": "HandBrake-1.11.2.dmg",
-            "size": 47978117,
-            "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2.dmg",
-            "sha256": "4afe27aaa77a7bbb0dcda1a335d96a5f53649f2649fb84de6982ffecc35de9d7"
+            "name": "HandBrake-1.12.0.dmg",
+            "size": 51164193,
+            "url": "https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0.dmg",
+            "sha256": "8d3de56b9a72146bb1804e53af56a97816509f98f478a520e8ea15499ed31309"
           }
         ]
       },
       "win": {
-        "tag": "1.11.2",
-        "date": "2026-06-07T19:08:25Z",
-        "page": "https://github.com/HandBrake/HandBrake/releases/tag/1.11.2",
+        "tag": "1.12.0",
+        "date": "2026-12-20T19:02:19Z",
+        "page": "https://github.com/HandBrake/HandBrake/releases/tag/1.12.0",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "HandBrake-1.11.2-x86_64-Win_GUI.exe",
-            "size": 25331264,
-            "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-x86_64-Win_GUI.exe",
-            "sha256": "6becb8e5a041941d5f2fd6fe83c66fc15b2b16190e2e79f5ad47eb4cd18df8cd"
+            "name": "HandBrake-1.12.0-x86_64-Win_GUI.exe",
+            "size": 26790128,
+            "url": "https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0-x86_64-Win_GUI.exe",
+            "sha256": "11935f48c0b8414c8ff944e3e24e19783980493522a0853f70e44f2e8bfdca67"
           },
           {
             "arch": "arm64",
             "kind": "exe",
-            "name": "HandBrake-1.11.2-arm64-Win_GUI.exe",
-            "size": 18595792,
-            "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-arm64-Win_GUI.exe",
-            "sha256": "fb69bafceb4e0ec208e3a7ea08eb1d119c49eb42e9954ad665cc75aa94d020b8"
+            "name": "HandBrake-1.12.0-arm64-Win_GUI.exe",
+            "size": 19820264,
+            "url": "https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0-arm64-Win_GUI.exe",
+            "sha256": "9debfe988de1818d2053079007e9c13f8875379f07b5abf27942d11195b8de73"
           },
           {
             "arch": "x64",
             "kind": "zip",
-            "name": "HandBrake-1.11.2-x86_64-Win_GUI.zip",
-            "size": 34937681,
-            "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-x86_64-Win_GUI.zip",
-            "sha256": "a8b9e38b085da2ed7309868bdf8b49a900453946d25d58612071957f21eebd27"
+            "name": "HandBrake-1.12.0-x86_64-Win_GUI.zip",
+            "size": 36891345,
+            "url": "https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0-x86_64-Win_GUI.zip",
+            "sha256": "435b2ade519e2229fc1cc2268c8440578b4324d7d1a9ab3caf29749719a95c9f"
           },
           {
             "arch": "arm64",
             "kind": "zip",
-            "name": "HandBrake-1.11.2-arm64-Win_GUI.zip",
-            "size": 27418450,
-            "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-arm64-Win_GUI.zip",
-            "sha256": "b5a9618de5c38b95a4e9161e8f5a20a06fbc1d1fefff6d65cc47438ba6d6a36a"
+            "name": "HandBrake-1.12.0-arm64-Win_GUI.zip",
+            "size": 28963737,
+            "url": "https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0-arm64-Win_GUI.zip",
+            "sha256": "8fe6040bb48d8da5deba1fa6dff1a5d34cec6164c60201c069bad6ab96784826"
           }
         ]
       },
       "linux": {
-        "tag": "1.11.2",
-        "date": "2026-06-07T19:08:25Z",
-        "page": "https://github.com/HandBrake/HandBrake/releases/tag/1.11.2",
+        "tag": "1.12.0",
+        "date": "2026-12-20T19:02:19Z",
+        "page": "https://github.com/HandBrake/HandBrake/releases/tag/1.12.0",
         "files": [
           {
             "arch": "x64",
             "kind": "flatpak",
-            "name": "HandBrake-1.11.2-x86_64.flatpak",
-            "size": 29772536,
-            "url": "https://github.com/HandBrake/HandBrake/releases/download/1.11.2/HandBrake-1.11.2-x86_64.flatpak",
-            "sha256": "8383defa3a845b77e6589bebe9c346921747a5c33b4de7b90eddd2ba863a52e5"
+            "name": "HandBrake-1.12.0-x86_64.flatpak",
+            "size": 33169880,
+            "url": "https://github.com/HandBrake/HandBrake/releases/download/1.12.0/HandBrake-1.12.0-x86_64.flatpak",
+            "sha256": "8d3e562526c93a5cecb099a6cde0afacc74ce36264cb4b0ac9365842adcd691b"
           }
         ]
       }
@@ -2207,127 +2207,127 @@
     },
     "jgraph/drawio-desktop": {
       "mac": {
-        "tag": "v32.8.8",
-        "date": "2026-12-15T08:25:32Z",
-        "page": "https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.8",
+        "tag": "v33.0.6",
+        "date": "2026-12-20T22:00:56Z",
+        "page": "https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.6",
         "files": [
           {
             "arch": "universal",
             "kind": "dmg",
-            "name": "draw.io-universal-32.8.8.dmg",
-            "size": 259801453,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/draw.io-universal-32.8.8.dmg",
-            "sha256": "42f7a97de6e1c2f1619e09a08fb00782958861b6645e9a6a81a47c60e4695538"
+            "name": "draw.io-universal-33.0.6.dmg",
+            "size": 260243258,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-universal-33.0.6.dmg",
+            "sha256": "84aaa02fa43ffa48edef5b27c729116041c0adb4ff78bb5da3257944fd298803"
           },
           {
             "arch": "x64",
             "kind": "dmg",
-            "name": "draw.io-x64-32.8.8.dmg",
-            "size": 162852716,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/draw.io-x64-32.8.8.dmg",
-            "sha256": "05269713bed9ab2c813e235a81e6dd5f1355fa537b44bf59f9f29f4493d43d7a"
+            "name": "draw.io-x64-33.0.6.dmg",
+            "size": 163183064,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-x64-33.0.6.dmg",
+            "sha256": "e4a53aa86fc1aa8b8dbfd16f47a69b8012cb8b0703affa45903bac6633d8f406"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
-            "name": "draw.io-arm64-32.8.8.dmg",
-            "size": 155607509,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/draw.io-arm64-32.8.8.dmg",
-            "sha256": "a805769fcf5bf8a219dc2b042b960f12c7beef1f5c0f8ff9ed28c67d28698260"
+            "name": "draw.io-arm64-33.0.6.dmg",
+            "size": 155859474,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-arm64-33.0.6.dmg",
+            "sha256": "b709f8fd700e6d921dc0cb396921d4f927172f0c84f97d5dcafd7b909e63fdd4"
           }
         ]
       },
       "win": {
-        "tag": "v32.8.8",
-        "date": "2026-12-15T08:25:32Z",
-        "page": "https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.8",
+        "tag": "v33.0.6",
+        "date": "2026-12-20T22:00:56Z",
+        "page": "https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.6",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "draw.io-32.8.8-windows-installer.exe",
-            "size": 146921584,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/draw.io-32.8.8-windows-installer.exe",
-            "sha256": "e9406e20236830d4b5b25599203bc169c7ba661a5d3b31b5d4cb42e35b4af506"
+            "name": "draw.io-33.0.6-windows-installer.exe",
+            "size": 147110184,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-33.0.6-windows-installer.exe",
+            "sha256": "49bd1b98f9f0770863799569aa981e9f20e7905b697c68e21f21732b126293d7"
           },
           {
             "arch": "arm64",
             "kind": "exe",
-            "name": "draw.io-arm64-32.8.8-windows-arm64-installer.exe",
-            "size": 140938104,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/draw.io-arm64-32.8.8-windows-arm64-installer.exe",
-            "sha256": "d2eec4c39d35f312f2f9205ac801dd8f1d461d53ba8e281ec7b029ca881700a6"
+            "name": "draw.io-arm64-33.0.6-windows-arm64-installer.exe",
+            "size": 141132040,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-arm64-33.0.6-windows-arm64-installer.exe",
+            "sha256": "e03b25be86cd1e3dafc46d564f0564ca8a3e6024a59786b0357c04a7ef88f6b0"
           },
           {
             "arch": "arm64",
             "kind": "exe",
-            "name": "draw.io-arm64-32.8.8-windows-arm64-no-installer.exe",
-            "size": 129420816,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/draw.io-arm64-32.8.8-windows-arm64-no-installer.exe",
-            "sha256": "429a0dce4d8d8cc26285d56aa286d38f2920f6ab87441492744b31cbc478d146"
+            "name": "draw.io-arm64-33.0.6-windows-arm64-no-installer.exe",
+            "size": 129597824,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-arm64-33.0.6-windows-arm64-no-installer.exe",
+            "sha256": "7037d6e4c37e84c673f8f49bef54355b6cc850586a162876e9f5659585aaf2d0"
           },
           {
             "arch": "x64",
             "kind": "msi",
-            "name": "draw.io-32.8.8.msi",
-            "size": 153120768,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/draw.io-32.8.8.msi",
-            "sha256": "247d38de01a18f8af0e01ab90562449c59d6a2fe587dafad179a9744a6b4c4b0"
+            "name": "draw.io-33.0.6.msi",
+            "size": 153305088,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-33.0.6.msi",
+            "sha256": "c1de5f1071b5d603e31cd55dc0afc08f4f8b9782a82e0c0cbfbb16febf4ea24e"
           }
         ]
       },
       "linux": {
-        "tag": "v32.8.8",
-        "date": "2026-12-15T08:25:32Z",
-        "page": "https://github.com/jgraph/drawio-desktop/releases/tag/v32.8.8",
+        "tag": "v33.0.6",
+        "date": "2026-12-20T22:00:56Z",
+        "page": "https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.6",
         "files": [
           {
             "arch": "arm64",
             "kind": "appimage",
-            "name": "drawio-arm64-32.8.8.AppImage",
-            "size": 158388135,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/drawio-arm64-32.8.8.AppImage",
-            "sha256": "f5ec58157fbce19e33bf51cca45e9caf9287e18cc4ae3dc005f93a82e5e69253"
+            "name": "drawio-arm64-33.0.6.AppImage",
+            "size": 158864665,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/drawio-arm64-33.0.6.AppImage",
+            "sha256": "8bc90d49bb228c7deaf8400f8ee67b711b7593fecacd379ed58fe88c7f014250"
           },
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "drawio-x86_64-32.8.8.AppImage",
-            "size": 157219750,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/drawio-x86_64-32.8.8.AppImage",
-            "sha256": "a67314709218cbafe2e78d9afe778e3f55f66b1f88914ea18f9033d8cc24985b"
+            "name": "drawio-x86_64-33.0.6.AppImage",
+            "size": 157638694,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/drawio-x86_64-33.0.6.AppImage",
+            "sha256": "5c138863bc25f03a7e98b3b80e581ed6fcc8e7521c87e62846204cd6607b44d6"
           },
           {
             "arch": "x64",
             "kind": "deb",
-            "name": "drawio-amd64-32.8.8.deb",
-            "size": 128629812,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/drawio-amd64-32.8.8.deb",
-            "sha256": "7860ada2c05ae432295a837f361876e16a54c674ecef9d089aa55825b3093ab5"
+            "name": "drawio-amd64-33.0.6.deb",
+            "size": 128939824,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/drawio-amd64-33.0.6.deb",
+            "sha256": "16810174f9ec5d567b021b13e048e4bea95bc663d0253ff12d803ab8e2eaef82"
           },
           {
             "arch": "arm64",
             "kind": "deb",
-            "name": "drawio-arm64-32.8.8.deb",
-            "size": 123678100,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/drawio-arm64-32.8.8.deb",
-            "sha256": "cfdb4ec21d81444d02182075a558d570f712f583a0bda753c9b30f666aa94149"
+            "name": "drawio-arm64-33.0.6.deb",
+            "size": 123743568,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/drawio-arm64-33.0.6.deb",
+            "sha256": "182e6cd6336dc71b4aeda8ea303937eeb5a5c3eb11f2832adb13b6feb9f7c9de"
           },
           {
             "arch": "x64",
             "kind": "rpm",
-            "name": "drawio-x86_64-32.8.8.rpm",
-            "size": 114347404,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/drawio-x86_64-32.8.8.rpm",
-            "sha256": "576b58bc5c549d1dd8091f57d8659303d17e84aab321ffaf734cf894fe9b2d8e"
+            "name": "drawio-x86_64-33.0.6.rpm",
+            "size": 114568052,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/drawio-x86_64-33.0.6.rpm",
+            "sha256": "722a45c1d821983965169fcd5a5856f5f64e8609140848548cc9cc180db4c1f7"
           },
           {
             "arch": "arm64",
             "kind": "rpm",
-            "name": "drawio-aarch64-32.8.8.rpm",
-            "size": 109180748,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v32.8.8/drawio-aarch64-32.8.8.rpm",
-            "sha256": "53c8c5727a9d2432de47200ace56dc63d2f41cbcf7949eb4b1799ecf3d19be7d"
+            "name": "drawio-aarch64-33.0.6.rpm",
+            "size": 109477524,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/drawio-aarch64-33.0.6.rpm",
+            "sha256": "301359f4feec69872125f576ad68a861bc44f2f400dffae9f2bf4ab5146f658e"
           }
         ]
       }
@@ -2587,95 +2587,95 @@
     },
     "laurent22/joplin": {
       "mac": {
-        "tag": "v3.7.24",
-        "date": "2026-11-19T17:20:16Z",
-        "page": "https://github.com/laurent22/joplin/releases/tag/v3.7.24",
+        "tag": "v3.7.27",
+        "date": "2026-12-20T20:51:45Z",
+        "page": "https://github.com/laurent22/joplin/releases/tag/v3.7.27",
         "files": [
           {
             "arch": "arm64",
             "kind": "dmg",
-            "name": "Joplin-3.7.24-arm64.DMG",
-            "size": 212067439,
-            "url": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24-arm64.DMG",
-            "sha256": "d95c2376035c7630dfb94f6eecca2f6edb3a27531626553a344f2b2308a5830e"
+            "name": "Joplin-3.7.27-arm64.DMG",
+            "size": 212073622,
+            "url": "https://github.com/laurent22/joplin/releases/download/v3.7.27/Joplin-3.7.27-arm64.DMG",
+            "sha256": "0691a898fe0e4642121136a147d58ac3269acc493cf332968726a88dc4cf16ee"
           },
           {
             "arch": "x64",
             "kind": "dmg",
-            "name": "Joplin-3.7.24.dmg",
-            "size": 209105237,
-            "url": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24.dmg",
-            "sha256": "62a567c1101d0dc9db64625987265026f36217ae163e851bfe7b687dca314d02"
+            "name": "Joplin-3.7.27.dmg",
+            "size": 209112357,
+            "url": "https://github.com/laurent22/joplin/releases/download/v3.7.27/Joplin-3.7.27.dmg",
+            "sha256": "fe03293923fbb1bac883e5977ce5103cf55af549fa33b1acdb6de0e4dc59f8d0"
           },
           {
             "arch": "arm64",
             "kind": "pkg",
-            "name": "Joplin-3.7.24-arm64.pkg",
-            "size": 211736094,
-            "url": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24-arm64.pkg",
-            "sha256": "97ec8638dcca903688623bf8919499c1543b5ba6b033a2827bc46b9a3d7d456e"
+            "name": "Joplin-3.7.27-arm64.pkg",
+            "size": 211735629,
+            "url": "https://github.com/laurent22/joplin/releases/download/v3.7.27/Joplin-3.7.27-arm64.pkg",
+            "sha256": "07c72b9d34787f8b80160d265a1a80aeb2055c9dff9e58f9f69eecaa78b82f15"
           },
           {
             "arch": "x64",
             "kind": "pkg",
-            "name": "Joplin-3.7.24.pkg",
-            "size": 208920001,
-            "url": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24.pkg",
-            "sha256": "7424f311c05bd2d7958871223475ac1c56816396d3b3bc18ec287cc26965c0bc"
+            "name": "Joplin-3.7.27.pkg",
+            "size": 208926355,
+            "url": "https://github.com/laurent22/joplin/releases/download/v3.7.27/Joplin-3.7.27.pkg",
+            "sha256": "d101fec3195211f8b29fa9f55da71b68c796bf093f5ec35b6857486737f33e3a"
           },
           {
             "arch": "any",
             "kind": "zip",
-            "name": "Joplin-3.7.24-mac.zip",
-            "size": 200831136,
-            "url": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24-mac.zip",
-            "sha256": "41438e7aec5e8e1f0d9f2e8f18b3766491c90af4223173460bef934ca4a94692"
+            "name": "Joplin-3.7.27-mac.zip",
+            "size": 200832003,
+            "url": "https://github.com/laurent22/joplin/releases/download/v3.7.27/Joplin-3.7.27-mac.zip",
+            "sha256": "5719a9f925f5ff4b1af3d4172adc2b96c4ca4604b16de2ca8053df0adca50c32"
           }
         ]
       },
       "win": {
-        "tag": "v3.7.24",
-        "date": "2026-11-19T17:20:16Z",
-        "page": "https://github.com/laurent22/joplin/releases/tag/v3.7.24",
+        "tag": "v3.7.27",
+        "date": "2026-12-20T20:51:45Z",
+        "page": "https://github.com/laurent22/joplin/releases/tag/v3.7.27",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "Joplin-Setup-3.7.24.exe",
-            "size": 368947560,
-            "url": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-Setup-3.7.24.exe",
-            "sha256": "9b528527bf24c4657c35052309437d2798c2ab38f80e32b66f0dedb8daeb3ec9"
+            "name": "Joplin-Setup-3.7.27.exe",
+            "size": 368936880,
+            "url": "https://github.com/laurent22/joplin/releases/download/v3.7.27/Joplin-Setup-3.7.27.exe",
+            "sha256": "b05fc4b5655ff0710163901b6753ab2dff85afbbfa95462b447afe0ac995f947"
           },
           {
             "arch": "x64",
             "kind": "exe",
             "name": "JoplinPortable.exe",
-            "size": 368718896,
-            "url": "https://github.com/laurent22/joplin/releases/download/v3.7.24/JoplinPortable.exe",
-            "sha256": "e0c4e11a0c5ae00ff93dfa0ca6172bde49c739ed85fdd19a6cfbaad0fa247057"
+            "size": 368708224,
+            "url": "https://github.com/laurent22/joplin/releases/download/v3.7.27/JoplinPortable.exe",
+            "sha256": "33e12c66d728849d61d2d5a240db824bb8d3a9b61b646d6440b7e80fd81b6596"
           }
         ]
       },
       "linux": {
-        "tag": "v3.7.24",
-        "date": "2026-11-19T17:20:16Z",
-        "page": "https://github.com/laurent22/joplin/releases/tag/v3.7.24",
+        "tag": "v3.7.27",
+        "date": "2026-12-20T20:51:45Z",
+        "page": "https://github.com/laurent22/joplin/releases/tag/v3.7.27",
         "files": [
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "Joplin-3.7.24.AppImage",
-            "size": 207407075,
-            "url": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24.AppImage",
-            "sha256": "64d544b8c865b53d975d1cc9438300465be860dfd9b6c7d4bb6f66a9f3777584"
+            "name": "Joplin-3.7.27.AppImage",
+            "size": 207403448,
+            "url": "https://github.com/laurent22/joplin/releases/download/v3.7.27/Joplin-3.7.27.AppImage",
+            "sha256": "c015ff90600864ce4498b2a56166a86fbfef1afc5b4e7f0e294f1c9cefc89b57"
           },
           {
             "arch": "x64",
             "kind": "deb",
-            "name": "Joplin-3.7.24.deb",
-            "size": 168720160,
-            "url": "https://github.com/laurent22/joplin/releases/download/v3.7.24/Joplin-3.7.24.deb",
-            "sha256": "af9cfd13bff5fbec8f9d50482a0b03e461f8ac20f9a9ee846fe10a722bc35705"
+            "name": "Joplin-3.7.27.deb",
+            "size": 167774980,
+            "url": "https://github.com/laurent22/joplin/releases/download/v3.7.27/Joplin-3.7.27.deb",
+            "sha256": "10738ea27c45ab2fb5d5ddb9ce7bfbc548f95b735dfa85476f6c3a4bd6419a8b"
           }
         ]
       }
@@ -7333,7 +7333,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52741,
+      "stars": 52751,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7371,7 +7371,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20149,
+      "stars": 20151,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7390,7 +7390,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27537,
+      "stars": 27539,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7409,7 +7409,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 30233,
+      "stars": 30236,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7466,7 +7466,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 34950,
+      "stars": 34952,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7485,7 +7485,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39570,
+      "stars": 39573,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7504,7 +7504,7 @@
       "cat": "dev",
       "repo": "Kong/insomnia",
       "lic": "Apache-2.0",
-      "stars": 40221,
+      "stars": 40222,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7523,7 +7523,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 44097,
+      "stars": 44103,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7580,7 +7580,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24267,
+      "stars": 24269,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7599,7 +7599,7 @@
       "cat": "dev",
       "repo": "micro-editor/micro",
       "lic": "MIT",
-      "stars": 30135,
+      "stars": 30136,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7618,7 +7618,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 34036,
+      "stars": 34039,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7637,7 +7637,7 @@
       "cat": "media",
       "repo": "pear-devs/pear-desktop",
       "lic": "MIT",
-      "stars": 34277,
+      "stars": 34276,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -7656,7 +7656,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 43304,
+      "stars": 43320,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7675,7 +7675,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44211,
+      "stars": 44215,
       "glyph": "code",
       "c": [
         "#4AA8FF",
