@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T01:31:36.588Z",
+  "updated": "2026-12-22T09:02:36.094Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -13,90 +13,95 @@
     "reportsToHide": 3
   },
   "stars": {
-    "00-Evan/shattered-pixel-dungeon": 6996,
-    "ActivityWatch/activitywatch": 20164,
-    "amir1376/ab-download-manager": 19995,
-    "ankitects/anki": 33648,
-    "Anuken/Mindustry": 30204,
-    "AppFlowy-IO/AppFlowy": 80760,
-    "audacity/audacity": 19412,
-    "AUTOMATIC1111/stable-diffusion-webui": 165440,
-    "balena-io/etcher": 34959,
-    "bitwarden/clients": 14498,
-    "blender/blender": 24086,
-    "cjpais/Handy": 43435,
-    "Comfy-Org/ComfyUI": 152377,
-    "dbeaver/dbeaver": 52776,
-    "ente/ente": 31231,
-    "excalidraw/excalidraw": 137805,
-    "flameshot-org/flameshot": 31981,
+    "00-Evan/shattered-pixel-dungeon": 6997,
+    "ActivityWatch/activitywatch": 20168,
+    "amir1376/ab-download-manager": 20001,
+    "ankitects/anki": 33655,
+    "Anuken/Mindustry": 30203,
+    "AppFlowy-IO/AppFlowy": 80766,
+    "audacity/audacity": 19420,
+    "AUTOMATIC1111/stable-diffusion-webui": 165465,
+    "balena-io/etcher": 34961,
+    "bitwarden/clients": 14502,
+    "blender/blender": 24118,
+    "cjpais/Handy": 43460,
+    "Comfy-Org/ComfyUI": 152446,
+    "dbeaver/dbeaver": 52781,
+    "ente/ente": 31235,
+    "excalidraw/excalidraw": 137848,
+    "eythaann/Seelen-UI": 19100,
+    "flameshot-org/flameshot": 31989,
+    "flet-dev/flet": 17642,
+    "Foundry376/Mailspring": 18135,
     "FreeTubeApp/FreeTube": 22775,
-    "ggml-org/llama.cpp": 140138,
-    "ggml-org/whisper.cpp": 56327,
-    "GNOME/gimp": 6681,
-    "godotengine/godot": 122626,
-    "GopeedLab/gopeed": 30281,
-    "GyulyVGC/sniffnet": 44138,
-    "HandBrake/HandBrake": 25477,
-    "HeliBorg/HeliBoard": 6882,
-    "immich-app/immich": 123444,
-    "ImranR98/Obtainium": 22931,
+    "ggml-org/llama.cpp": 140190,
+    "ggml-org/whisper.cpp": 56350,
+    "GNOME/gimp": 6679,
+    "godotengine/godot": 122661,
+    "GopeedLab/gopeed": 30305,
+    "GyulyVGC/sniffnet": 44145,
+    "HandBrake/HandBrake": 25484,
+    "HeliBorg/HeliBoard": 6884,
+    "immich-app/immich": 123508,
+    "ImranR98/Obtainium": 22945,
     "inkscape/inkscape": 4213,
-    "janhq/jan": 46803,
-    "jellyfin/jellyfin": 60781,
-    "jesseduffield/lazygit": 84591,
-    "jgraph/drawio-desktop": 64556,
+    "janhq/jan": 46808,
+    "jellyfin/jellyfin": 60791,
+    "jesseduffield/lazygit": 84599,
+    "jgraph/drawio-desktop": 64564,
     "jitsi/jitsi-meet-electron": 1640,
-    "KDE/krita": 11023,
-    "keepassxreboot/keepassxc": 30780,
-    "Kong/insomnia": 40223,
-    "laurent22/joplin": 57749,
+    "KDE/krita": 11024,
+    "keepassxreboot/keepassxc": 30788,
+    "Kong/insomnia": 40225,
+    "laurent22/joplin": 57776,
     "LibreOffice/core": 4825,
-    "localsend/localsend": 105396,
-    "logseq/logseq": 45984,
-    "luanti-org/luanti": 14012,
+    "localsend/localsend": 105500,
+    "logseq/logseq": 46006,
+    "luanti-org/luanti": 14011,
     "mattermost/desktop": 2294,
-    "micro-editor/micro": 30140,
-    "mltframework/shotcut": 16019,
-    "MonitorControl/MonitorControl": 35069,
-    "moonlight-stream/moonlight-qt": 20375,
-    "mpv-player/mpv": 38714,
-    "mullvad/mullvadvpn-app": 7929,
-    "neovim/neovim": 104506,
-    "nomic-ai/gpt4all": 77330,
-    "notepad-plus-plus/notepad-plus-plus": 30210,
-    "obsproject/obs-studio": 81400,
-    "ollama/ollama": 190976,
-    "OpenTTD/OpenTTD": 8617,
-    "organicmaps/organicmaps": 16403,
+    "MetrolistGroup/Metrolist": 16504,
+    "micro-editor/micro": 30139,
+    "mltframework/shotcut": 16020,
+    "MonitorControl/MonitorControl": 35073,
+    "moonlight-stream/moonlight-qt": 20381,
+    "mpv-player/mpv": 38719,
+    "mullvad/mullvadvpn-app": 7935,
+    "neovim/neovim": 104524,
+    "nomic-ai/gpt4all": 77335,
+    "notepad-plus-plus/notepad-plus-plus": 30214,
+    "nukeop/nuclear": 19207,
+    "obsproject/obs-studio": 81438,
+    "ollama/ollama": 191019,
+    "OpenTTD/OpenTTD": 8618,
+    "organicmaps/organicmaps": 16412,
     "pear-devs/pear-desktop": 34286,
-    "penpot/penpot": 63676,
+    "penpot/penpot": 63686,
     "PintaProject/Pinta": 4200,
-    "readest/readest": 27588,
-    "rizinorg/cutter": 20413,
-    "signalapp/Signal-Desktop": 16821,
-    "storytold/designcraft": 5635,
-    "storytold/effectcraft": 10053,
-    "storytold/filmcraft": 20192,
-    "storytold/lightcraft": 17136,
-    "storytold/pdfcraft": 24167,
-    "storytold/photocraft": 85427,
-    "storytold/vectorcraft": 12687,
-    "super-productivity/super-productivity": 24839,
+    "readest/readest": 27605,
+    "rizinorg/cutter": 20415,
+    "signalapp/Signal-Desktop": 16838,
+    "storytold/designcraft": 5636,
+    "storytold/effectcraft": 10059,
+    "storytold/filmcraft": 20204,
+    "storytold/lightcraft": 17148,
+    "storytold/pdfcraft": 24199,
+    "storytold/photocraft": 85484,
+    "storytold/vectorcraft": 12694,
+    "super-productivity/super-productivity": 24843,
     "supertuxkart/stk-code": 5543,
-    "sxyazi/yazi": 44240,
-    "syncthing/syncthing": 91970,
-    "t8y2/dbx": 34199,
-    "tauri-apps/tauri": 113947,
-    "TeamNewPipe/NewPipe": 41545,
-    "thunderbird/thunderbird-android": 14438,
-    "TriliumNext/Trilium": 39589,
-    "ungoogled-software/ungoogled-chromium": 28544,
-    "videolan/vlc": 20896,
-    "VSCodium/vscodium": 34583,
-    "wesnoth/wesnoth": 7042,
-    "yorukot/superfile": 24271,
-    "zed-industries/zed": 97372
+    "sxyazi/yazi": 44247,
+    "syncthing/syncthing": 91993,
+    "t8y2/dbx": 34272,
+    "tauri-apps/tauri": 113962,
+    "TeamNewPipe/NewPipe": 41551,
+    "thunderbird/thunderbird-android": 14440,
+    "TriliumNext/Trilium": 39613,
+    "ungoogled-software/ungoogled-chromium": 28546,
+    "videolan/vlc": 20903,
+    "VSCodium/vscodium": 34585,
+    "wesnoth/wesnoth": 7045,
+    "yorukot/superfile": 24273,
+    "zed-industries/zed": 97390
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -1212,6 +1217,47 @@
         ]
       }
     },
+    "eythaann/Seelen-UI": {
+      "win": {
+        "tag": "v2.8.13",
+        "date": "2026-12-14T22:42:14Z",
+        "page": "https://github.com/eythaann/Seelen-UI/releases/tag/v2.8.13",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "exe",
+            "name": "Seelen.UI_2.8.13_x64-setup-fixed.exe",
+            "size": 256184616,
+            "url": "https://github.com/eythaann/Seelen-UI/releases/download/v2.8.13/Seelen.UI_2.8.13_x64-setup-fixed.exe",
+            "sha256": "b9be3de2dffd8332c7945b5c8370dc364ec38f314d5738ebd577fc6ddedb2f3a"
+          },
+          {
+            "arch": "arm64",
+            "kind": "exe",
+            "name": "Seelen.UI_2.8.13_arm64-setup-fixed.exe",
+            "size": 236855816,
+            "url": "https://github.com/eythaann/Seelen-UI/releases/download/v2.8.13/Seelen.UI_2.8.13_arm64-setup-fixed.exe",
+            "sha256": "bef21b0dd13e39f67b9178bb0d04a86ca3f56960289e5b0d83074b6518ac31df"
+          },
+          {
+            "arch": "x64",
+            "kind": "exe",
+            "name": "Seelen.UI_2.8.13_x64-setup.exe",
+            "size": 47320960,
+            "url": "https://github.com/eythaann/Seelen-UI/releases/download/v2.8.13/Seelen.UI_2.8.13_x64-setup.exe",
+            "sha256": "a76d3bc5003d12e2df51b2ca859db940803fba676415736e44e848fde2df37bb"
+          },
+          {
+            "arch": "arm64",
+            "kind": "exe",
+            "name": "Seelen.UI_2.8.13_arm64-setup.exe",
+            "size": 45023048,
+            "url": "https://github.com/eythaann/Seelen-UI/releases/download/v2.8.13/Seelen.UI_2.8.13_arm64-setup.exe",
+            "sha256": "f1c3e3a0593c0fde61d19fdca43f57c6a3967993066f2bb991005c2814d07bfc"
+          }
+        ]
+      }
+    },
     "flameshot-org/flameshot": {
       "mac": {
         "tag": "v15.0.0",
@@ -1311,6 +1357,164 @@
             "size": 765041,
             "url": "https://github.com/flameshot-org/flameshot/releases/download/v15.0.0/flameshot-v15.0.0%2Bgit0.f4f2e4e-artifact-ubuntu-24.04-arm64.zip",
             "sha256": "d60ec36840a9cb31614ae18c340041e48df0914e6aa60ea61fa9f008de3bcd52"
+          }
+        ]
+      }
+    },
+    "flet-dev/flet": {
+      "mac": {
+        "tag": "v1.1.4",
+        "date": "2026-11-26T20:42:32Z",
+        "page": "https://github.com/flet-dev/flet/releases/tag/v1.1.4",
+        "files": [
+          {
+            "arch": "any",
+            "kind": "tar",
+            "name": "flet-macos.tar.gz",
+            "size": 56541467,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.1.4/flet-macos.tar.gz",
+            "sha256": "02b5bc03b0bc7d4437847bc3199c250e6a926e006367ed8f44109244d476716d"
+          }
+        ]
+      },
+      "win": {
+        "tag": "v1.1.4",
+        "date": "2026-11-26T20:42:32Z",
+        "page": "https://github.com/flet-dev/flet/releases/tag/v1.1.4",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "zip",
+            "name": "flet-windows.zip",
+            "size": 43300846,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.1.4/flet-windows.zip",
+            "sha256": "f0bfde08366ba8995b3a5048a29c7af5703bb17e0ef99ee8537be799adc62448"
+          }
+        ]
+      },
+      "linux": {
+        "tag": "v1.1.4",
+        "date": "2026-11-26T20:42:32Z",
+        "page": "https://github.com/flet-dev/flet/releases/tag/v1.1.4",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "tar",
+            "name": "flet-linux-ubuntu24.04-amd64.tar.gz",
+            "size": 22459216,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.1.4/flet-linux-ubuntu24.04-amd64.tar.gz",
+            "sha256": "c0e7f397e2123b0c308f8f5001d699d904f035511fd083bdf5f8d55a546f4caa"
+          },
+          {
+            "arch": "x64",
+            "kind": "tar",
+            "name": "flet-linux-debian12-amd64.tar.gz",
+            "size": 19382422,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.1.4/flet-linux-debian12-amd64.tar.gz",
+            "sha256": "814eaf17593ea7bf41236d3bce026302f12811b7d848f61f48a8246fb94003fa"
+          },
+          {
+            "arch": "x64",
+            "kind": "tar",
+            "name": "flet-linux-debian10-amd64.tar.gz",
+            "size": 19381863,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.1.4/flet-linux-debian10-amd64.tar.gz",
+            "sha256": "9e9a02beb9289f7e6d207154d75b8fd172d7c918b5af76dd5f70db803202c7bd"
+          },
+          {
+            "arch": "arm64",
+            "kind": "tar",
+            "name": "flet-linux-debian12-arm64.tar.gz",
+            "size": 18920282,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.1.4/flet-linux-debian12-arm64.tar.gz",
+            "sha256": "d7e7cdab8a3be9f4c987a33a9863ef9ace09af01f0bacd756b58ad57d02079ab"
+          },
+          {
+            "arch": "arm64",
+            "kind": "tar",
+            "name": "flet-linux-ubuntu24.04-arm64.tar.gz",
+            "size": 18917924,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.1.4/flet-linux-ubuntu24.04-arm64.tar.gz",
+            "sha256": "7989b859ae5671032ae1d5ae9df7289b6d081392025c516f79f781af830aa7e9"
+          },
+          {
+            "arch": "arm64",
+            "kind": "tar",
+            "name": "flet-linux-ubuntu22.04-arm64.tar.gz",
+            "size": 18906802,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.1.4/flet-linux-ubuntu22.04-arm64.tar.gz",
+            "sha256": "6c3f22db76bad122f0892b1f31bcd4295cd17cd8814c408771a08044010ed43f"
+          }
+        ]
+      }
+    },
+    "Foundry376/Mailspring": {
+      "mac": {
+        "tag": "2.0.2",
+        "date": "2026-12-15T17:20:18Z",
+        "page": "https://github.com/Foundry376/Mailspring/releases/tag/2.0.2",
+        "files": [
+          {
+            "arch": "any",
+            "kind": "zip",
+            "name": "Mailspring-AppleSilicon.zip",
+            "size": 214936538,
+            "url": "https://github.com/Foundry376/Mailspring/releases/download/2.0.2/Mailspring-AppleSilicon.zip",
+            "sha256": "a3be125e6ee16fc11d2d6438ee5c8a5f05e1f214d6782a5b9db908a56258aa02"
+          }
+        ]
+      },
+      "win": {
+        "tag": "2.0.2",
+        "date": "2026-12-15T17:20:18Z",
+        "page": "https://github.com/Foundry376/Mailspring/releases/tag/2.0.2",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "exe",
+            "name": "MailspringSetup.exe",
+            "size": 304725320,
+            "url": "https://github.com/Foundry376/Mailspring/releases/download/2.0.2/MailspringSetup.exe",
+            "sha256": "1e8aaeec7886f6d402f72d3f228fa4e9e031a301068bffa79cf10b3c6e644324"
+          }
+        ]
+      },
+      "linux": {
+        "tag": "2.0.2",
+        "date": "2026-12-15T17:20:18Z",
+        "page": "https://github.com/Foundry376/Mailspring/releases/tag/2.0.2",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "deb",
+            "name": "mailspring-2.0.2-amd64.deb",
+            "size": 201151566,
+            "url": "https://github.com/Foundry376/Mailspring/releases/download/2.0.2/mailspring-2.0.2-amd64.deb",
+            "sha256": "111fc5437de76f9abb9dd92530152294285a9917b50ba2ad72b06ab36ba32a36"
+          },
+          {
+            "arch": "arm64",
+            "kind": "deb",
+            "name": "mailspring-2.0.2-arm64.deb",
+            "size": 187884416,
+            "url": "https://github.com/Foundry376/Mailspring/releases/download/2.0.2/mailspring-2.0.2-arm64.deb",
+            "sha256": "50500ba39dc3239c24e82cd4f78f427fa6591d8419d1df5660f84def46c48874"
+          },
+          {
+            "arch": "x64",
+            "kind": "rpm",
+            "name": "mailspring-2.0.2-0.1.x86_64.rpm",
+            "size": 259744405,
+            "url": "https://github.com/Foundry376/Mailspring/releases/download/2.0.2/mailspring-2.0.2-0.1.x86_64.rpm",
+            "sha256": "ce9ba87a9c1a2ffdf26c476506dfdfd010d25381955fee3be30e86ea386a7f33"
+          },
+          {
+            "arch": "arm64",
+            "kind": "rpm",
+            "name": "mailspring-2.0.2-0.1.aarch64.rpm",
+            "size": 233678591,
+            "url": "https://github.com/Foundry376/Mailspring/releases/download/2.0.2/mailspring-2.0.2-0.1.aarch64.rpm",
+            "sha256": "4735ac42d6a78e9d8fd9fc94cfa3235a95e37f87751f6528d2d34b8da9c77625"
           }
         ]
       }
@@ -3146,6 +3350,116 @@
         ]
       }
     },
+    "MetrolistGroup/Metrolist": {
+      "mac": {
+        "tag": "v14.2.0",
+        "date": "2026-12-18T02:03:20Z",
+        "page": "https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.2.0",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "dmg",
+            "name": "metrolist-desktop-macos-x64-14.2.0.dmg",
+            "size": 115258753,
+            "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.0/metrolist-desktop-macos-x64-14.2.0.dmg",
+            "sha256": "b2cecf5de856604d70c8d563570058955a8918b90730424d7bf9125cda13ef26"
+          },
+          {
+            "arch": "arm64",
+            "kind": "dmg",
+            "name": "metrolist-desktop-macos-arm64-14.2.0.dmg",
+            "size": 112180676,
+            "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.0/metrolist-desktop-macos-arm64-14.2.0.dmg",
+            "sha256": "ac68590bf52ebdcab1b1d961eff6a63397be4455767206de3a08de17c0a348ce"
+          }
+        ]
+      },
+      "win": {
+        "tag": "v14.2.0",
+        "date": "2026-12-18T02:03:20Z",
+        "page": "https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.2.0",
+        "files": [
+          {
+            "arch": "arm64",
+            "kind": "exe",
+            "name": "metrolist-installer-windows-arm64-14.2.0.exe",
+            "size": 36872199,
+            "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.0/metrolist-installer-windows-arm64-14.2.0.exe",
+            "sha256": "8d380ca5e4e5bfcc344ea4d8a7f96812016f76196cbdaa35c4d26603bb262e7b"
+          },
+          {
+            "arch": "x64",
+            "kind": "exe",
+            "name": "metrolist-installer-windows-x64-14.2.0.exe",
+            "size": 36363556,
+            "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.0/metrolist-installer-windows-x64-14.2.0.exe",
+            "sha256": "c4d630dd5454cb9865e74169aa4951763d1cf4bd3cdce97f8da7654dab1cbf3d"
+          },
+          {
+            "arch": "arm64",
+            "kind": "zip",
+            "name": "metrolist-desktop-windows-arm64-14.2.0.zip",
+            "size": 171598580,
+            "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.0/metrolist-desktop-windows-arm64-14.2.0.zip",
+            "sha256": "537695d507c28b0a80e0b04d5d6d4b142407c492e20cc36413ada7eb7f991f6f"
+          },
+          {
+            "arch": "x64",
+            "kind": "zip",
+            "name": "Metrolist-Desktop-windows.zip",
+            "size": 156737078,
+            "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.0/Metrolist-Desktop-windows.zip",
+            "sha256": "8a8f1b69315d203291f344b6f903c60e4fcd59e601244ebe5f0ed78b4d1a6f68"
+          }
+        ]
+      },
+      "linux": {
+        "tag": "v14.2.0",
+        "date": "2026-12-18T02:03:20Z",
+        "page": "https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.2.0",
+        "files": [
+          {
+            "arch": "arm64",
+            "kind": "appimage",
+            "name": "metrolist-desktop-linux-arm64-14.2.0.AppImage",
+            "size": 156989960,
+            "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.0/metrolist-desktop-linux-arm64-14.2.0.AppImage",
+            "sha256": "2ea3cec35e5434cfb6dc6b99aea40c027d70775da284ad06bef3928afaf7b115"
+          },
+          {
+            "arch": "x64",
+            "kind": "appimage",
+            "name": "metrolist-desktop-linux-x64-14.2.0.AppImage",
+            "size": 100284920,
+            "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.0/metrolist-desktop-linux-x64-14.2.0.AppImage",
+            "sha256": "3287edf373718abcc14c3bbe97b5a8cdfc10a7a0281971508b486f0dbbf1b2ff"
+          }
+        ]
+      },
+      "android": {
+        "tag": "v14.2.0",
+        "date": "2026-12-18T02:03:20Z",
+        "page": "https://github.com/MetrolistGroup/Metrolist/releases/tag/v14.2.0",
+        "files": [
+          {
+            "arch": "any",
+            "kind": "apk",
+            "name": "Metrolist.apk",
+            "size": 18480785,
+            "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.0/Metrolist.apk",
+            "sha256": "8d51dd7ee5bcb2328b2c8aa14620c3cf94fd40a8573cd26aa6476d841e2b2977"
+          },
+          {
+            "arch": "any",
+            "kind": "apk",
+            "name": "Metrolist-foss.apk",
+            "size": 17420527,
+            "url": "https://github.com/MetrolistGroup/Metrolist/releases/download/v14.2.0/Metrolist-foss.apk",
+            "sha256": "a6441aa41b2be4b6b3aa55eb396533006c6d10a094abf971a0046ab1160d7a30"
+          }
+        ]
+      }
+    },
     "micro-editor/micro": {
       "mac": {
         "tag": "v2.0.15",
@@ -3781,6 +4095,85 @@
             "size": 7933952,
             "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.x64.msi",
             "sha256": "e3b0607a092ce2604fbdac027db2c94915995e8e568ebd226f8c5493c2f61a80"
+          }
+        ]
+      }
+    },
+    "nukeop/nuclear": {
+      "mac": {
+        "tag": "player@1.59.0",
+        "date": "2026-12-13T01:33:30Z",
+        "page": "https://github.com/nukeop/nuclear/releases/tag/player%401.59.0",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "dmg",
+            "name": "Nuclear_1.59.0_x64.dmg",
+            "size": 25290258,
+            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.0/Nuclear_1.59.0_x64.dmg",
+            "sha256": "d7f9f841423cf24107231221fd6eb525e724f1c7ad8a20ee7808969d8b898aa7"
+          },
+          {
+            "arch": "arm64",
+            "kind": "dmg",
+            "name": "Nuclear_1.59.0_aarch64.dmg",
+            "size": 24083448,
+            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.0/Nuclear_1.59.0_aarch64.dmg",
+            "sha256": "2b51a57401538faa648d8a1efc061f919e03a1436d2f1573dd56c07e874e38c8"
+          }
+        ]
+      },
+      "win": {
+        "tag": "player@1.59.0",
+        "date": "2026-12-13T01:33:30Z",
+        "page": "https://github.com/nukeop/nuclear/releases/tag/player%401.59.0",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "exe",
+            "name": "Nuclear_1.59.0_x64-setup.exe",
+            "size": 16355824,
+            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.0/Nuclear_1.59.0_x64-setup.exe",
+            "sha256": "c08190b9b8d80dc0fe1ad93b8a9251d99b4d033cd52dcd3b6300e26201c75f39"
+          },
+          {
+            "arch": "x64",
+            "kind": "msi",
+            "name": "Nuclear_1.59.0_x64_en-US.msi",
+            "size": 21692416,
+            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.0/Nuclear_1.59.0_x64_en-US.msi",
+            "sha256": "0c241f311849831c584a4e12c2ad39733c7b4da5ff0ada74cb7edc5e72f7a37c"
+          }
+        ]
+      },
+      "linux": {
+        "tag": "player@1.59.0",
+        "date": "2026-12-13T01:33:30Z",
+        "page": "https://github.com/nukeop/nuclear/releases/tag/player%401.59.0",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "appimage",
+            "name": "Nuclear_1.59.0_amd64.AppImage",
+            "size": 158005752,
+            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.0/Nuclear_1.59.0_amd64.AppImage",
+            "sha256": "f8e8af562a1fa48e38f5448bc1eaf3d5fe327fba33088c35aca624a726a0570f"
+          },
+          {
+            "arch": "x64",
+            "kind": "deb",
+            "name": "Nuclear_1.59.0_amd64.deb",
+            "size": 25157432,
+            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.0/Nuclear_1.59.0_amd64.deb",
+            "sha256": "4a784bfff80b3e37a76c33f4b1205271e1830a83b3dba6ff6d2e567a326e8532"
+          },
+          {
+            "arch": "x64",
+            "kind": "rpm",
+            "name": "Nuclear-1.59.0-1.x86_64.rpm",
+            "size": 25162801,
+            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.0/Nuclear-1.59.0-1.x86_64.rpm",
+            "sha256": "0789fa718b11afd9671dc6f6f4ace276c303ad1182c5d41c94f5b7e111ee080b"
           }
         ]
       }
@@ -7333,7 +7726,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52776,
+      "stars": 52781,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7352,7 +7745,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 19995,
+      "stars": 20001,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7371,7 +7764,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20164,
+      "stars": 20168,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7390,7 +7783,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27588,
+      "stars": 27605,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7409,7 +7802,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 30281,
+      "stars": 30305,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7428,7 +7821,7 @@
       "cat": "work",
       "repo": "flameshot-org/flameshot",
       "lic": "GPL-3.0",
-      "stars": 31981,
+      "stars": 31989,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7447,7 +7840,7 @@
       "cat": "work",
       "repo": "MonitorControl/MonitorControl",
       "lic": "MIT",
-      "stars": 35069,
+      "stars": 35073,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7466,7 +7859,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 34959,
+      "stars": 34961,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7485,7 +7878,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39589,
+      "stars": 39613,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7504,7 +7897,7 @@
       "cat": "dev",
       "repo": "Kong/insomnia",
       "lic": "Apache-2.0",
-      "stars": 40223,
+      "stars": 40225,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7523,7 +7916,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 44138,
+      "stars": 44145,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7542,7 +7935,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20375,
+      "stars": 20381,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7561,7 +7954,7 @@
       "cat": "dev",
       "repo": "rizinorg/cutter",
       "lic": "GPL-3.0",
-      "stars": 20413,
+      "stars": 20415,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7580,7 +7973,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24271,
+      "stars": 24273,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7599,7 +7992,7 @@
       "cat": "dev",
       "repo": "micro-editor/micro",
       "lic": "MIT",
-      "stars": 30140,
+      "stars": 30139,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7618,7 +8011,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 34199,
+      "stars": 34272,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7656,7 +8049,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 43435,
+      "stars": 43460,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7675,7 +8068,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44240,
+      "stars": 44247,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7687,6 +8080,101 @@
       "issue": 13,
       "addedAt": "2026-12-12T09:22:33.898Z",
       "checkedAt": "2026-12-21T19:07:03.303Z"
+    },
+    {
+      "id": "metrolist",
+      "name": "Metrolist",
+      "cat": "media",
+      "repo": "MetrolistGroup/Metrolist",
+      "lic": "GPL-3.0",
+      "stars": 16504,
+      "glyph": "play",
+      "c": [
+        "#4AA8FF",
+        "#0A5BD6"
+      ],
+      "desc": "Material Design YouTube Music client for Android, iOS and desktop",
+      "about": "Material Design YouTube Music client for Android, iOS and desktop",
+      "os": "mwla",
+      "issue": 46,
+      "addedAt": "2026-12-22T09:02:36.094Z",
+      "checkedAt": "2026-12-22T09:02:36.094Z"
+    },
+    {
+      "id": "flet",
+      "name": "Flet",
+      "cat": "work",
+      "repo": "flet-dev/flet",
+      "lic": "Apache-2.0",
+      "stars": 17642,
+      "glyph": "note",
+      "c": [
+        "#4AA8FF",
+        "#0A5BD6"
+      ],
+      "desc": "Build realtime web, mobile and desktop apps in Python only. No frontend experience…",
+      "about": "Build realtime web, mobile and desktop apps in Python only. No frontend experience required.",
+      "os": "mwl",
+      "issue": 45,
+      "addedAt": "2026-12-22T09:02:36.094Z",
+      "checkedAt": "2026-12-22T09:02:36.094Z"
+    },
+    {
+      "id": "mailspring",
+      "name": "Mailspring",
+      "cat": "work",
+      "repo": "Foundry376/Mailspring",
+      "lic": "GPL-3.0",
+      "stars": 18135,
+      "glyph": "note",
+      "c": [
+        "#4AA8FF",
+        "#0A5BD6"
+      ],
+      "desc": ":love_letter: A beautiful, fast and fully open source mail client for Mac, Windows and…",
+      "about": ":love_letter: A beautiful, fast and fully open source mail client for Mac, Windows and Linux.",
+      "os": "mwl",
+      "issue": 44,
+      "addedAt": "2026-12-22T09:02:36.094Z",
+      "checkedAt": "2026-12-22T09:02:36.094Z"
+    },
+    {
+      "id": "seelen-ui",
+      "name": "Seelen UI",
+      "cat": "work",
+      "repo": "eythaann/Seelen-UI",
+      "lic": "AGPL-3.0",
+      "stars": 19100,
+      "glyph": "note",
+      "c": [
+        "#4AA8FF",
+        "#0A5BD6"
+      ],
+      "desc": "The Fully Customizable Desktop Environment for Windows 10/11.",
+      "about": "The Fully Customizable Desktop Environment for Windows 10/11.",
+      "os": "w",
+      "issue": 43,
+      "addedAt": "2026-12-22T09:02:36.094Z",
+      "checkedAt": "2026-12-22T09:02:36.094Z"
+    },
+    {
+      "id": "nuclear",
+      "name": "Nuclear",
+      "cat": "media",
+      "repo": "nukeop/nuclear",
+      "lic": "AGPL-3.0",
+      "stars": 19207,
+      "glyph": "play",
+      "c": [
+        "#4AA8FF",
+        "#0A5BD6"
+      ],
+      "desc": "Streaming music player that finds free music for you",
+      "about": "Streaming music player that finds free music for you",
+      "os": "mwl",
+      "issue": 42,
+      "addedAt": "2026-12-22T09:02:36.094Z",
+      "checkedAt": "2026-12-22T09:02:36.094Z"
     }
   ],
   "candidates": [],
