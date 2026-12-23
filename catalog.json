@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-22T22:04:55.809Z",
+  "updated": "2026-12-23T02:29:57.762Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -13,95 +13,95 @@
     "reportsToHide": 3
   },
   "stars": {
-    "00-Evan/shattered-pixel-dungeon": 7001,
+    "00-Evan/shattered-pixel-dungeon": 7002,
     "ActivityWatch/activitywatch": 20176,
-    "amir1376/ab-download-manager": 20010,
-    "ankitects/anki": 33663,
-    "Anuken/Mindustry": 30207,
-    "AppFlowy-IO/AppFlowy": 80788,
-    "audacity/audacity": 19425,
-    "AUTOMATIC1111/stable-diffusion-webui": 165482,
-    "balena-io/etcher": 34964,
+    "amir1376/ab-download-manager": 20012,
+    "ankitects/anki": 33666,
+    "Anuken/Mindustry": 30209,
+    "AppFlowy-IO/AppFlowy": 80803,
+    "audacity/audacity": 19427,
+    "AUTOMATIC1111/stable-diffusion-webui": 165483,
+    "balena-io/etcher": 34965,
     "bitwarden/clients": 14505,
-    "blender/blender": 24157,
-    "cjpais/Handy": 43531,
-    "Comfy-Org/ComfyUI": 152549,
+    "blender/blender": 24181,
+    "cjpais/Handy": 43549,
+    "Comfy-Org/ComfyUI": 152568,
     "dbeaver/dbeaver": 52784,
-    "ente/ente": 31261,
-    "excalidraw/excalidraw": 137883,
-    "eythaann/Seelen-UI": 19119,
+    "ente/ente": 31268,
+    "excalidraw/excalidraw": 137890,
+    "eythaann/Seelen-UI": 19125,
     "flameshot-org/flameshot": 31994,
-    "flet-dev/flet": 17643,
-    "Foundry376/Mailspring": 18137,
+    "flet-dev/flet": 17644,
+    "Foundry376/Mailspring": 18138,
     "FreeTubeApp/FreeTube": 22779,
-    "ggml-org/llama.cpp": 140262,
-    "ggml-org/whisper.cpp": 56373,
+    "ggml-org/llama.cpp": 140282,
+    "ggml-org/whisper.cpp": 56384,
     "GNOME/gimp": 6680,
-    "godotengine/godot": 122717,
-    "GopeedLab/gopeed": 30333,
-    "GyulyVGC/sniffnet": 44157,
-    "HandBrake/HandBrake": 25497,
-    "HeliBorg/HeliBoard": 6892,
-    "immich-app/immich": 123598,
-    "ImranR98/Obtainium": 22959,
-    "inkscape/inkscape": 4218,
-    "janhq/jan": 46822,
-    "jellyfin/jellyfin": 60807,
-    "jesseduffield/lazygit": 84614,
-    "jgraph/drawio-desktop": 64572,
+    "godotengine/godot": 122731,
+    "GopeedLab/gopeed": 30343,
+    "GyulyVGC/sniffnet": 44158,
+    "HandBrake/HandBrake": 25504,
+    "HeliBorg/HeliBoard": 6894,
+    "immich-app/immich": 123632,
+    "ImranR98/Obtainium": 22962,
+    "inkscape/inkscape": 4219,
+    "janhq/jan": 46823,
+    "jellyfin/jellyfin": 60808,
+    "jesseduffield/lazygit": 84617,
+    "jgraph/drawio-desktop": 64575,
     "jitsi/jitsi-meet-electron": 1640,
-    "KDE/krita": 11029,
+    "KDE/krita": 11032,
     "keepassxreboot/keepassxc": 30797,
     "Kong/insomnia": 40226,
-    "laurent22/joplin": 57782,
-    "LibreOffice/core": 4825,
-    "localsend/localsend": 105622,
-    "logseq/logseq": 46026,
-    "luanti-org/luanti": 14011,
+    "laurent22/joplin": 57784,
+    "LibreOffice/core": 4826,
+    "localsend/localsend": 105648,
+    "logseq/logseq": 46030,
+    "luanti-org/luanti": 14012,
     "mattermost/desktop": 2294,
-    "MetrolistGroup/Metrolist": 16536,
+    "MetrolistGroup/Metrolist": 16537,
     "micro-editor/micro": 30139,
-    "mltframework/shotcut": 16022,
-    "MonitorControl/MonitorControl": 35081,
-    "moonlight-stream/moonlight-qt": 20393,
-    "mpv-player/mpv": 38728,
-    "mullvad/mullvadvpn-app": 7939,
-    "neovim/neovim": 104539,
-    "nomic-ai/gpt4all": 77336,
-    "notepad-plus-plus/notepad-plus-plus": 30225,
-    "nukeop/nuclear": 19205,
-    "obsproject/obs-studio": 81473,
-    "ollama/ollama": 191083,
-    "OpenTTD/OpenTTD": 8623,
-    "organicmaps/organicmaps": 16414,
+    "mltframework/shotcut": 16023,
+    "MonitorControl/MonitorControl": 35082,
+    "moonlight-stream/moonlight-qt": 20399,
+    "mpv-player/mpv": 38730,
+    "mullvad/mullvadvpn-app": 7941,
+    "neovim/neovim": 104542,
+    "nomic-ai/gpt4all": 77335,
+    "notepad-plus-plus/notepad-plus-plus": 30228,
+    "nukeop/nuclear": 19206,
+    "obsproject/obs-studio": 81480,
+    "ollama/ollama": 191096,
+    "OpenTTD/OpenTTD": 8624,
+    "organicmaps/organicmaps": 16417,
     "pear-devs/pear-desktop": 34290,
-    "penpot/penpot": 63692,
+    "penpot/penpot": 63696,
     "PintaProject/Pinta": 4202,
-    "readest/readest": 27627,
+    "readest/readest": 27633,
     "rizinorg/cutter": 20416,
     "signalapp/Signal-Desktop": 16852,
-    "storytold/designcraft": 5640,
-    "storytold/effectcraft": 10093,
-    "storytold/filmcraft": 20227,
-    "storytold/lightcraft": 17160,
-    "storytold/pdfcraft": 24243,
-    "storytold/photocraft": 85562,
-    "storytold/vectorcraft": 12705,
-    "super-productivity/super-productivity": 24860,
+    "storytold/designcraft": 5643,
+    "storytold/effectcraft": 10103,
+    "storytold/filmcraft": 20234,
+    "storytold/lightcraft": 17168,
+    "storytold/pdfcraft": 24258,
+    "storytold/photocraft": 85595,
+    "storytold/vectorcraft": 12711,
+    "super-productivity/super-productivity": 24863,
     "supertuxkart/stk-code": 5546,
-    "sxyazi/yazi": 44254,
-    "syncthing/syncthing": 92025,
-    "t8y2/dbx": 34305,
-    "tauri-apps/tauri": 113983,
+    "sxyazi/yazi": 44256,
+    "syncthing/syncthing": 92026,
+    "t8y2/dbx": 34322,
+    "tauri-apps/tauri": 113988,
     "TeamNewPipe/NewPipe": 41561,
     "thunderbird/thunderbird-android": 14439,
-    "TriliumNext/Trilium": 39631,
-    "ungoogled-software/ungoogled-chromium": 28551,
-    "videolan/vlc": 20910,
-    "VSCodium/vscodium": 34594,
+    "TriliumNext/Trilium": 39632,
+    "ungoogled-software/ungoogled-chromium": 28553,
+    "videolan/vlc": 20912,
+    "VSCodium/vscodium": 34595,
     "wesnoth/wesnoth": 7047,
-    "yorukot/superfile": 24275,
-    "zed-industries/zed": 97414
+    "yorukot/superfile": 24274,
+    "zed-industries/zed": 97418
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -492,118 +492,150 @@
     },
     "AppFlowy-IO/AppFlowy": {
       "mac": {
-        "tag": "0.15.3",
-        "date": "2026-12-11T08:25:23Z",
-        "page": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.3",
+        "tag": "0.16.0",
+        "date": "2026-12-23T00:41:54Z",
+        "page": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.16.0",
         "files": [
           {
             "arch": "universal",
             "kind": "dmg",
-            "name": "AppFlowy-0.15.3-macos-universal.dmg",
-            "size": 235098433,
-            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.3/AppFlowy-0.15.3-macos-universal.dmg",
-            "sha256": "a7557c853a468d3e3cc1ee4338afd3fe459eb67ed8671c0b3d917ebb2c0c3b75"
+            "name": "AppFlowy-0.16.0-macos-universal.dmg",
+            "size": 249141349,
+            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-macos-universal.dmg",
+            "sha256": "53b148ea0d9546b5b6086cf2ad406777ddcb4c916bc13dc91477e7aec4d7f499"
           },
           {
             "arch": "x64",
             "kind": "dmg",
-            "name": "AppFlowy-0.15.3-macos-x86_64.dmg",
-            "size": 130007362,
-            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.3/AppFlowy-0.15.3-macos-x86_64.dmg",
-            "sha256": "3715de60ae890d39ab2d357a487f6be2742ffcffd1949e5bd897be789c872d77"
+            "name": "AppFlowy-0.16.0-macos-x86_64.dmg",
+            "size": 137435300,
+            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-macos-x86_64.dmg",
+            "sha256": "a049d5827dbf57651c321b355d49d58370b3f872ac2f37df9bee73240320c3aa"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
-            "name": "AppFlowy-0.15.3-macos-arm64.dmg",
-            "size": 120954511,
-            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.3/AppFlowy-0.15.3-macos-arm64.dmg",
-            "sha256": "6ee6f472ba5947fd6d54c2ba0097b8a7d6e9681f0a14e4f54af6ed02567f5bff"
+            "name": "AppFlowy-0.16.0-macos-arm64.dmg",
+            "size": 128319023,
+            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-macos-arm64.dmg",
+            "sha256": "b4acdba7ac8d5b51907846fd84d269b69a954f027ddaf0dc8ac9a59ac2218692"
           },
           {
             "arch": "universal",
             "kind": "zip",
-            "name": "AppFlowy-0.15.3-macos-universal.zip",
-            "size": 236979909,
-            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.3/AppFlowy-0.15.3-macos-universal.zip",
-            "sha256": "e32e9feba36996154f5fe257b7b699e32636a0a914d872a95ae5c7f3c8e8a439"
+            "name": "AppFlowy-0.16.0-macos-universal.zip",
+            "size": 251114465,
+            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-macos-universal.zip",
+            "sha256": "6625ae8094f6c9bf63c2022de6005a8f89b890db868af806e28199e7b383c8d7"
+          },
+          {
+            "arch": "x64",
+            "kind": "zip",
+            "name": "AppFlowy-0.16.0-macos-x86_64.zip",
+            "size": 139076257,
+            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-macos-x86_64.zip",
+            "sha256": "ce9233860c770276816c248182ef8a36f64b4aa69110024fb26e47b268a166f7"
           },
           {
             "arch": "arm64",
             "kind": "zip",
-            "name": "AppFlowy-0.15.3-macos-arm64.zip",
-            "size": 122252344,
-            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.3/AppFlowy-0.15.3-macos-arm64.zip",
-            "sha256": "b77a8b9b5027e8755ce18fffc4af6fe9427aa146a81fffb6d99c7477aea375f7"
+            "name": "AppFlowy-0.16.0-macos-arm64.zip",
+            "size": 129597972,
+            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-macos-arm64.zip",
+            "sha256": "322eac6d171091697e8cd2f153e66de1a4c6638e2247fc1a017601c1a650cd14"
           }
         ]
       },
       "win": {
-        "tag": "0.15.3",
-        "date": "2026-12-11T08:25:23Z",
-        "page": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.3",
+        "tag": "0.16.0",
+        "date": "2026-12-23T00:41:54Z",
+        "page": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.16.0",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "AppFlowy-0.15.3-windows-x86_64.exe",
-            "size": 98118096,
-            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.3/AppFlowy-0.15.3-windows-x86_64.exe",
-            "sha256": "f85e4313a6c34f5f58d31e4c4701943378eb69a323eb670261787014da957d63"
+            "name": "AppFlowy-0.16.0-windows-x86_64.exe",
+            "size": 105683736,
+            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-windows-x86_64.exe",
+            "sha256": "43aaedb53b960533d7d800472aa904fece5fb027296f7e41d70ae882508fed01"
           },
           {
             "arch": "x64",
             "kind": "zip",
-            "name": "AppFlowy-0.15.3-windows-x86_64.zip",
-            "size": 139272932,
-            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.3/AppFlowy-0.15.3-windows-x86_64.zip",
-            "sha256": "e4f309ac4496fd5c41fc9d458263b0edfa3fd7f712d0fb905eaf50cfcde3e44f"
+            "name": "AppFlowy-0.16.0-windows-x86_64.zip",
+            "size": 150350469,
+            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-windows-x86_64.zip",
+            "sha256": "4ff52bcd20b8b74a1978cf8201094c10299022ed5ecdf5ecc4bb689a07798f15"
           }
         ]
       },
       "linux": {
-        "tag": "0.15.3",
-        "date": "2026-12-11T08:25:23Z",
-        "page": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.3",
+        "tag": "0.16.0",
+        "date": "2026-12-23T00:41:54Z",
+        "page": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.16.0",
         "files": [
+          {
+            "arch": "arm64",
+            "kind": "appimage",
+            "name": "AppFlowy-0.16.0-linux-arm64.AppImage",
+            "size": 209279496,
+            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-linux-arm64.AppImage",
+            "sha256": "e501020b0dd84cd7ad27fbf38d0e2431ba6d2f098a8a0677e8ac50a27f0355ed"
+          },
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "AppFlowy-0.15.3-linux-x86_64.AppImage",
-            "size": 192805368,
-            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.3/AppFlowy-0.15.3-linux-x86_64.AppImage",
-            "sha256": "ac0124c4ea59544bd292d1ec2ad306506d9ca40b2bfc72d63e7b570cce615e1f"
+            "name": "AppFlowy-0.16.0-linux-x86_64.AppImage",
+            "size": 191490552,
+            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-linux-x86_64.AppImage",
+            "sha256": "ba020332c4848212ba9295a89fe53af1343f1fd9d6d0040b7792878ecbe8eb16"
+          },
+          {
+            "arch": "arm64",
+            "kind": "deb",
+            "name": "AppFlowy-0.16.0-linux-arm64.deb",
+            "size": 153461588,
+            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-linux-arm64.deb",
+            "sha256": "d3c8d6d61e6e532c69b7e9a3a0143f52799b665570dcbc447afcf30bf9cc07c3"
           },
           {
             "arch": "x64",
             "kind": "deb",
-            "name": "AppFlowy-0.15.3-linux-x86_64.deb",
-            "size": 152047476,
-            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.3/AppFlowy-0.15.3-linux-x86_64.deb",
-            "sha256": "c0507d8d5d9c3000a2095fc5118a836959fba8fb67ae7c108c1afb685a5c864e"
+            "name": "AppFlowy-0.16.0-linux-x86_64.deb",
+            "size": 150426220,
+            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-linux-x86_64.deb",
+            "sha256": "763caf557d417de57e4bae73dc85b074affc2ee87ae91dac06042ecc26307fc2"
+          },
+          {
+            "arch": "arm64",
+            "kind": "rpm",
+            "name": "AppFlowy-0.16.0-linux-arm64.rpm",
+            "size": 225706584,
+            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-linux-arm64.rpm",
+            "sha256": "499dbaede44121abb6afb9f7597aaacdf4190a00f9e4003ff83a920ae92370f4"
           },
           {
             "arch": "x64",
             "kind": "rpm",
-            "name": "AppFlowy-0.15.3-linux-x86_64.rpm",
-            "size": 207151066,
-            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.3/AppFlowy-0.15.3-linux-x86_64.rpm",
-            "sha256": "af7cf589a3ccd12fee117a6bb7db28c342442b5309afbc31104e423eb6400118"
+            "name": "AppFlowy-0.16.0-linux-x86_64.rpm",
+            "size": 205202304,
+            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-linux-x86_64.rpm",
+            "sha256": "6610b2efcd98c7f0bc4523ac73db0c226a7c5d08495a8049d9e7dc20bae6e06d"
           }
         ]
       },
       "android": {
-        "tag": "0.15.3",
-        "date": "2026-12-11T08:25:23Z",
-        "page": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.15.3",
+        "tag": "0.16.0",
+        "date": "2026-12-23T00:41:54Z",
+        "page": "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.16.0",
         "files": [
           {
             "arch": "any",
             "kind": "apk",
-            "name": "AppFlowy-0.15.3-android.apk",
-            "size": 253537754,
-            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.15.3/AppFlowy-0.15.3-android.apk",
-            "sha256": "df52ef64ccc25cece27d4066af1832c293f051c6cd7490a19fa55ca1b2f702c6"
+            "name": "AppFlowy-0.16.0-android.apk",
+            "size": 246851828,
+            "url": "https://github.com/AppFlowy-IO/AppFlowy/releases/download/0.16.0/AppFlowy-0.16.0-android.apk",
+            "sha256": "a1a5e8d41d7aa0c895d56e8270b583f2cb3577c21487ce47869ed946e15d6062"
           }
         ]
       }
@@ -4330,17 +4362,17 @@
     },
     "organicmaps/organicmaps": {
       "android": {
-        "tag": "2026.12.02-5-android",
-        "date": "2026-12-02T23:48:55Z",
-        "page": "https://github.com/organicmaps/organicmaps/releases/tag/2026.12.02-5-android",
+        "tag": "2026.12.23-1-android",
+        "date": "2026-12-23T00:54:29Z",
+        "page": "https://github.com/organicmaps/organicmaps/releases/tag/2026.12.23-1-android",
         "files": [
           {
             "arch": "any",
             "kind": "apk",
-            "name": "OrganicMaps-26120205-web-release.apk",
-            "size": 66071726,
-            "url": "https://github.com/organicmaps/organicmaps/releases/download/2026.12.02-5-android/OrganicMaps-26120205-web-release.apk",
-            "sha256": "d2cf20e0d4b8b092f7a9fbc693359e41cf4eae48da2b62ee3fdc0d1d38a1f010"
+            "name": "OrganicMaps-26122301-web-release.apk",
+            "size": 66138937,
+            "url": "https://github.com/organicmaps/organicmaps/releases/download/2026.12.23-1-android/OrganicMaps-26122301-web-release.apk",
+            "sha256": "716cc28bc92280e435220d2fd2f29346950e9d29dbd34c5c4afce7a4193534b0"
           }
         ]
       }
@@ -7677,7 +7709,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 20010,
+      "stars": 20012,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7715,7 +7747,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27627,
+      "stars": 27633,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7734,7 +7766,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 30333,
+      "stars": 30343,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7772,7 +7804,7 @@
       "cat": "work",
       "repo": "MonitorControl/MonitorControl",
       "lic": "MIT",
-      "stars": 35081,
+      "stars": 35082,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7791,7 +7823,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 34964,
+      "stars": 34965,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7810,7 +7842,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39631,
+      "stars": 39632,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7848,7 +7880,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 44157,
+      "stars": 44158,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7867,7 +7899,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20393,
+      "stars": 20399,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7905,7 +7937,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24275,
+      "stars": 24274,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7943,7 +7975,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 34305,
+      "stars": 34322,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7981,7 +8013,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 43531,
+      "stars": 43549,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8000,7 +8032,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44254,
+      "stars": 44256,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8019,7 +8051,7 @@
       "cat": "media",
       "repo": "MetrolistGroup/Metrolist",
       "lic": "GPL-3.0",
-      "stars": 16536,
+      "stars": 16537,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8038,7 +8070,7 @@
       "cat": "work",
       "repo": "flet-dev/flet",
       "lic": "Apache-2.0",
-      "stars": 17643,
+      "stars": 17644,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8057,7 +8089,7 @@
       "cat": "work",
       "repo": "Foundry376/Mailspring",
       "lic": "GPL-3.0",
-      "stars": 18137,
+      "stars": 18138,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8076,7 +8108,7 @@
       "cat": "work",
       "repo": "eythaann/Seelen-UI",
       "lic": "AGPL-3.0",
-      "stars": 19119,
+      "stars": 19125,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8095,7 +8127,7 @@
       "cat": "media",
       "repo": "nukeop/nuclear",
       "lic": "AGPL-3.0",
-      "stars": 19205,
+      "stars": 19206,
       "glyph": "play",
       "c": [
         "#4AA8FF",
