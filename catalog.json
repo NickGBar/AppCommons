@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-24T03:23:04.561Z",
+  "updated": "2026-12-24T11:37:02.130Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -14,94 +14,94 @@
   },
   "stars": {
     "00-Evan/shattered-pixel-dungeon": 7006,
-    "ActivityWatch/activitywatch": 20184,
-    "amir1376/ab-download-manager": 20031,
-    "ankitects/anki": 33693,
-    "Anuken/Mindustry": 30218,
-    "AppFlowy-IO/AppFlowy": 80838,
-    "audacity/audacity": 19435,
-    "AUTOMATIC1111/stable-diffusion-webui": 165492,
-    "balena-io/etcher": 34972,
-    "bitwarden/clients": 14514,
-    "blender/blender": 24166,
-    "cjpais/Handy": 43703,
-    "Comfy-Org/ComfyUI": 152734,
-    "dbeaver/dbeaver": 52801,
-    "ente/ente": 31304,
-    "excalidraw/excalidraw": 137962,
-    "eythaann/Seelen-UI": 19149,
-    "flameshot-org/flameshot": 31999,
-    "flet-dev/flet": 17648,
-    "Foundry376/Mailspring": 18142,
-    "FreeTubeApp/FreeTube": 22785,
-    "ggml-org/llama.cpp": 140436,
-    "ggml-org/whisper.cpp": 56413,
-    "GNOME/gimp": 6683,
-    "godotengine/godot": 122660,
-    "GopeedLab/gopeed": 30393,
-    "GyulyVGC/sniffnet": 44178,
-    "HandBrake/HandBrake": 25527,
-    "HeliBorg/HeliBoard": 6903,
-    "immich-app/immich": 123763,
-    "ImranR98/Obtainium": 23008,
-    "inkscape/inkscape": 4227,
-    "janhq/jan": 46847,
-    "jellyfin/jellyfin": 60848,
-    "jesseduffield/lazygit": 84654,
-    "jgraph/drawio-desktop": 64589,
+    "ActivityWatch/activitywatch": 20188,
+    "amir1376/ab-download-manager": 20039,
+    "ankitects/anki": 33702,
+    "Anuken/Mindustry": 30223,
+    "AppFlowy-IO/AppFlowy": 80857,
+    "audacity/audacity": 19439,
+    "AUTOMATIC1111/stable-diffusion-webui": 165496,
+    "balena-io/etcher": 34976,
+    "bitwarden/clients": 14517,
+    "blender/blender": 24200,
+    "cjpais/Handy": 43729,
+    "Comfy-Org/ComfyUI": 152803,
+    "dbeaver/dbeaver": 52804,
+    "ente/ente": 31316,
+    "excalidraw/excalidraw": 137994,
+    "eythaann/Seelen-UI": 19161,
+    "flameshot-org/flameshot": 32003,
+    "flet-dev/flet": 17649,
+    "Foundry376/Mailspring": 18144,
+    "FreeTubeApp/FreeTube": 22788,
+    "ggml-org/llama.cpp": 140479,
+    "ggml-org/whisper.cpp": 56418,
+    "GNOME/gimp": 6685,
+    "godotengine/godot": 122697,
+    "GopeedLab/gopeed": 30428,
+    "GyulyVGC/sniffnet": 44188,
+    "HandBrake/HandBrake": 25534,
+    "HeliBorg/HeliBoard": 6906,
+    "immich-app/immich": 123802,
+    "ImranR98/Obtainium": 23017,
+    "inkscape/inkscape": 4229,
+    "janhq/jan": 46852,
+    "jellyfin/jellyfin": 60870,
+    "jesseduffield/lazygit": 84665,
+    "jgraph/drawio-desktop": 64600,
     "jitsi/jitsi-meet-electron": 1641,
-    "KDE/krita": 11042,
-    "keepassxreboot/keepassxc": 30812,
-    "Kong/insomnia": 40230,
-    "laurent22/joplin": 57797,
-    "LibreOffice/core": 4835,
-    "localsend/localsend": 105862,
-    "logseq/logseq": 46042,
-    "luanti-org/luanti": 14018,
+    "KDE/krita": 11044,
+    "keepassxreboot/keepassxc": 30827,
+    "Kong/insomnia": 40232,
+    "laurent22/joplin": 57802,
+    "LibreOffice/core": 4836,
+    "localsend/localsend": 105975,
+    "logseq/logseq": 46045,
+    "luanti-org/luanti": 14019,
     "mattermost/desktop": 2294,
-    "MetrolistGroup/Metrolist": 16578,
-    "micro-editor/micro": 30141,
-    "mltframework/shotcut": 16035,
-    "MonitorControl/MonitorControl": 35091,
-    "moonlight-stream/moonlight-qt": 20454,
-    "mpv-player/mpv": 38743,
-    "mullvad/mullvadvpn-app": 7951,
-    "neovim/neovim": 104454,
-    "nomic-ai/gpt4all": 77339,
-    "notepad-plus-plus/notepad-plus-plus": 30234,
-    "nukeop/nuclear": 19211,
-    "obsproject/obs-studio": 81547,
-    "ollama/ollama": 191225,
-    "OpenTTD/OpenTTD": 8627,
-    "organicmaps/organicmaps": 16426,
-    "pear-devs/pear-desktop": 34292,
-    "penpot/penpot": 63712,
-    "PintaProject/Pinta": 4206,
-    "readest/readest": 27686,
-    "rizinorg/cutter": 20422,
-    "signalapp/Signal-Desktop": 16854,
-    "storytold/designcraft": 5647,
-    "storytold/effectcraft": 10138,
-    "storytold/filmcraft": 20268,
-    "storytold/lightcraft": 17198,
-    "storytold/pdfcraft": 24335,
-    "storytold/photocraft": 85742,
-    "storytold/vectorcraft": 12725,
-    "super-productivity/super-productivity": 24889,
-    "supertuxkart/stk-code": 5548,
-    "sxyazi/yazi": 44281,
-    "syncthing/syncthing": 92064,
-    "t8y2/dbx": 34430,
-    "tauri-apps/tauri": 114044,
-    "TeamNewPipe/NewPipe": 41586,
-    "thunderbird/thunderbird-android": 14448,
-    "TriliumNext/Trilium": 39648,
-    "ungoogled-software/ungoogled-chromium": 28565,
-    "videolan/vlc": 20922,
-    "VSCodium/vscodium": 34609,
+    "MetrolistGroup/Metrolist": 16588,
+    "micro-editor/micro": 30143,
+    "mltframework/shotcut": 16041,
+    "MonitorControl/MonitorControl": 35092,
+    "moonlight-stream/moonlight-qt": 20464,
+    "mpv-player/mpv": 38747,
+    "mullvad/mullvadvpn-app": 7953,
+    "neovim/neovim": 104462,
+    "nomic-ai/gpt4all": 77336,
+    "notepad-plus-plus/notepad-plus-plus": 30239,
+    "nukeop/nuclear": 19212,
+    "obsproject/obs-studio": 81586,
+    "ollama/ollama": 191255,
+    "OpenTTD/OpenTTD": 8629,
+    "organicmaps/organicmaps": 16428,
+    "pear-devs/pear-desktop": 34293,
+    "penpot/penpot": 63721,
+    "PintaProject/Pinta": 4207,
+    "readest/readest": 27700,
+    "rizinorg/cutter": 20427,
+    "signalapp/Signal-Desktop": 16855,
+    "storytold/designcraft": 5648,
+    "storytold/effectcraft": 10144,
+    "storytold/filmcraft": 20281,
+    "storytold/lightcraft": 17206,
+    "storytold/pdfcraft": 24359,
+    "storytold/photocraft": 85794,
+    "storytold/vectorcraft": 12735,
+    "super-productivity/super-productivity": 24900,
+    "supertuxkart/stk-code": 5547,
+    "sxyazi/yazi": 44289,
+    "syncthing/syncthing": 92084,
+    "t8y2/dbx": 34499,
+    "tauri-apps/tauri": 114073,
+    "TeamNewPipe/NewPipe": 41595,
+    "thunderbird/thunderbird-android": 14451,
+    "TriliumNext/Trilium": 39652,
+    "ungoogled-software/ungoogled-chromium": 28567,
+    "videolan/vlc": 20928,
+    "VSCodium/vscodium": 34611,
     "wesnoth/wesnoth": 7047,
-    "yorukot/superfile": 24272,
-    "zed-industries/zed": 97517
+    "yorukot/superfile": 24277,
+    "zed-industries/zed": 97536
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -2443,127 +2443,127 @@
     },
     "jgraph/drawio-desktop": {
       "mac": {
-        "tag": "v33.0.6",
-        "date": "2026-12-20T22:00:56Z",
-        "page": "https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.6",
+        "tag": "v33.0.9",
+        "date": "2026-12-24T08:37:45Z",
+        "page": "https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.9",
         "files": [
           {
             "arch": "universal",
             "kind": "dmg",
-            "name": "draw.io-universal-33.0.6.dmg",
-            "size": 260243258,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-universal-33.0.6.dmg",
-            "sha256": "84aaa02fa43ffa48edef5b27c729116041c0adb4ff78bb5da3257944fd298803"
+            "name": "draw.io-universal-33.0.9.dmg",
+            "size": 259514890,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/draw.io-universal-33.0.9.dmg",
+            "sha256": "d237c37b027efe2102d8a7100f8d8004bffd8c150c3e9d08cd87564e43affc70"
           },
           {
             "arch": "x64",
             "kind": "dmg",
-            "name": "draw.io-x64-33.0.6.dmg",
-            "size": 163183064,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-x64-33.0.6.dmg",
-            "sha256": "e4a53aa86fc1aa8b8dbfd16f47a69b8012cb8b0703affa45903bac6633d8f406"
+            "name": "draw.io-x64-33.0.9.dmg",
+            "size": 162422249,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/draw.io-x64-33.0.9.dmg",
+            "sha256": "805f385f6a06b3165dc31752012f5ecb1b520cf93b9b469e715672434efcbe4d"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
-            "name": "draw.io-arm64-33.0.6.dmg",
-            "size": 155859474,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-arm64-33.0.6.dmg",
-            "sha256": "b709f8fd700e6d921dc0cb396921d4f927172f0c84f97d5dcafd7b909e63fdd4"
+            "name": "draw.io-arm64-33.0.9.dmg",
+            "size": 155134111,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/draw.io-arm64-33.0.9.dmg",
+            "sha256": "a9d2937b97506c23ca395a2741a4c7e809980396cf0eef0dbb692bb9f53e45c5"
           }
         ]
       },
       "win": {
-        "tag": "v33.0.6",
-        "date": "2026-12-20T22:00:56Z",
-        "page": "https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.6",
+        "tag": "v33.0.9",
+        "date": "2026-12-24T08:37:45Z",
+        "page": "https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.9",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "draw.io-33.0.6-windows-installer.exe",
-            "size": 147110184,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-33.0.6-windows-installer.exe",
-            "sha256": "49bd1b98f9f0770863799569aa981e9f20e7905b697c68e21f21732b126293d7"
+            "name": "draw.io-33.0.9-windows-installer.exe",
+            "size": 146514816,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/draw.io-33.0.9-windows-installer.exe",
+            "sha256": "6f5ade6338226f7d53cf57875b2324db7d603475f069b7529afb08f97267a3fb"
           },
           {
             "arch": "arm64",
             "kind": "exe",
-            "name": "draw.io-arm64-33.0.6-windows-arm64-installer.exe",
-            "size": 141132040,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-arm64-33.0.6-windows-arm64-installer.exe",
-            "sha256": "e03b25be86cd1e3dafc46d564f0564ca8a3e6024a59786b0357c04a7ef88f6b0"
+            "name": "draw.io-arm64-33.0.9-windows-arm64-installer.exe",
+            "size": 140541736,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/draw.io-arm64-33.0.9-windows-arm64-installer.exe",
+            "sha256": "0c2f7cf73af3d46bc8541dc8f91af1cc6069355cb79a9690abba7a662f7ce692"
           },
           {
             "arch": "arm64",
             "kind": "exe",
-            "name": "draw.io-arm64-33.0.6-windows-arm64-no-installer.exe",
-            "size": 129597824,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-arm64-33.0.6-windows-arm64-no-installer.exe",
-            "sha256": "7037d6e4c37e84c673f8f49bef54355b6cc850586a162876e9f5659585aaf2d0"
+            "name": "draw.io-arm64-33.0.9-windows-arm64-no-installer.exe",
+            "size": 129021344,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/draw.io-arm64-33.0.9-windows-arm64-no-installer.exe",
+            "sha256": "438e136feb31d549ef2ec0201f6e475387f823302a871fa64f05500f7c9e73be"
           },
           {
             "arch": "x64",
             "kind": "msi",
-            "name": "draw.io-33.0.6.msi",
-            "size": 153305088,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/draw.io-33.0.6.msi",
-            "sha256": "c1de5f1071b5d603e31cd55dc0afc08f4f8b9782a82e0c0cbfbb16febf4ea24e"
+            "name": "draw.io-33.0.9.msi",
+            "size": 152702976,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/draw.io-33.0.9.msi",
+            "sha256": "2b805cfbec694d152b936cc7c24ec593d10232a555488b658d67355a208704ae"
           }
         ]
       },
       "linux": {
-        "tag": "v33.0.6",
-        "date": "2026-12-20T22:00:56Z",
-        "page": "https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.6",
+        "tag": "v33.0.9",
+        "date": "2026-12-24T08:37:45Z",
+        "page": "https://github.com/jgraph/drawio-desktop/releases/tag/v33.0.9",
         "files": [
           {
             "arch": "arm64",
             "kind": "appimage",
-            "name": "drawio-arm64-33.0.6.AppImage",
-            "size": 158864665,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/drawio-arm64-33.0.6.AppImage",
-            "sha256": "8bc90d49bb228c7deaf8400f8ee67b711b7593fecacd379ed58fe88c7f014250"
+            "name": "drawio-arm64-33.0.9.AppImage",
+            "size": 158077498,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/drawio-arm64-33.0.9.AppImage",
+            "sha256": "41b2a0a40b1a09e6bc5a8858ec81f23511c500990a6b182e9fc260f708f05f9d"
           },
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "drawio-x86_64-33.0.6.AppImage",
-            "size": 157638694,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/drawio-x86_64-33.0.6.AppImage",
-            "sha256": "5c138863bc25f03a7e98b3b80e581ed6fcc8e7521c87e62846204cd6607b44d6"
+            "name": "drawio-x86_64-33.0.9.AppImage",
+            "size": 156847378,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/drawio-x86_64-33.0.9.AppImage",
+            "sha256": "3e7e6ccd3a4b7af622bb32850cfe87a01548194f0c966cb7aea6b69cf43294bc"
           },
           {
             "arch": "x64",
             "kind": "deb",
-            "name": "drawio-amd64-33.0.6.deb",
-            "size": 128939824,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/drawio-amd64-33.0.6.deb",
-            "sha256": "16810174f9ec5d567b021b13e048e4bea95bc663d0253ff12d803ab8e2eaef82"
+            "name": "drawio-amd64-33.0.9.deb",
+            "size": 127888256,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/drawio-amd64-33.0.9.deb",
+            "sha256": "906389db3214e431909eff8b882f06cbd28df363fecc77def066b6ce0f4ca8de"
           },
           {
             "arch": "arm64",
             "kind": "deb",
-            "name": "drawio-arm64-33.0.6.deb",
-            "size": 123743568,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/drawio-arm64-33.0.6.deb",
-            "sha256": "182e6cd6336dc71b4aeda8ea303937eeb5a5c3eb11f2832adb13b6feb9f7c9de"
+            "name": "drawio-arm64-33.0.9.deb",
+            "size": 122750100,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/drawio-arm64-33.0.9.deb",
+            "sha256": "c0643be40f757f560ad0445c8be56629edbf3103d1d281a9d6505a55cb77eb64"
           },
           {
             "arch": "x64",
             "kind": "rpm",
-            "name": "drawio-x86_64-33.0.6.rpm",
-            "size": 114568052,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/drawio-x86_64-33.0.6.rpm",
-            "sha256": "722a45c1d821983965169fcd5a5856f5f64e8609140848548cc9cc180db4c1f7"
+            "name": "drawio-x86_64-33.0.9.rpm",
+            "size": 114004268,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/drawio-x86_64-33.0.9.rpm",
+            "sha256": "c67f68992d54d3b49c8915db97f39f476d15f5c921cc0a9581ee0b95e5647501"
           },
           {
             "arch": "arm64",
             "kind": "rpm",
-            "name": "drawio-aarch64-33.0.6.rpm",
-            "size": 109477524,
-            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.6/drawio-aarch64-33.0.6.rpm",
-            "sha256": "301359f4feec69872125f576ad68a861bc44f2f400dffae9f2bf4ab5146f658e"
+            "name": "drawio-aarch64-33.0.9.rpm",
+            "size": 108913528,
+            "url": "https://github.com/jgraph/drawio-desktop/releases/download/v33.0.9/drawio-aarch64-33.0.9.rpm",
+            "sha256": "ce35ee4f10768eb0171ef5863827682e3f6deb5c7be89fa423e1a7a5eb8c5e63"
           }
         ]
       }
@@ -5082,117 +5082,6 @@
         ]
       }
     },
-    "storytold/pdfcraft": {
-      "mac": {
-        "tag": "v0.23.2",
-        "date": "2026-12-02T11:09:44Z",
-        "page": "https://github.com/storytold/pdfcraft/releases/tag/v0.23.2",
-        "files": [
-          {
-            "arch": "universal",
-            "kind": "dmg",
-            "name": "pdfcraft-0.23.2-macos-universal.dmg",
-            "size": 207670216,
-            "url": "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-macos-universal.dmg",
-            "sha256": "26aefff5acf556411ba715586a4e299290466a6e45c9950c98b2806b977ac564"
-          }
-        ]
-      },
-      "win": {
-        "tag": "v0.23.2",
-        "date": "2026-12-02T11:09:44Z",
-        "page": "https://github.com/storytold/pdfcraft/releases/tag/v0.23.2",
-        "files": [
-          {
-            "arch": "x64",
-            "kind": "msi",
-            "name": "pdfcraft-0.23.2-windows-x64.msi",
-            "size": 129761280,
-            "url": "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-windows-x64.msi",
-            "sha256": "3cef8bbf778e67c9f923d23ab8d63ca394c1fc2314bdb51a83d9248154b62512"
-          },
-          {
-            "arch": "arm64",
-            "kind": "msi",
-            "name": "pdfcraft-0.23.2-windows-arm64.msi",
-            "size": 121577472,
-            "url": "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-windows-arm64.msi",
-            "sha256": "dca09a0b0ca78c82acdc255d02cc3bace404f39f4f006c96829cb8b174e5b37e"
-          },
-          {
-            "arch": "x64",
-            "kind": "zip",
-            "name": "pdfcraft-0.23.2-windows-x64-portable.zip",
-            "size": 165738879,
-            "url": "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-windows-x64-portable.zip",
-            "sha256": "8ff837be2c27953da6e22eea943915e491352eb0c7e70440850d88712ab17f4d"
-          },
-          {
-            "arch": "arm64",
-            "kind": "zip",
-            "name": "pdfcraft-0.23.2-windows-arm64-portable.zip",
-            "size": 157487363,
-            "url": "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-windows-arm64-portable.zip",
-            "sha256": "2f9ee816657e644263559555e1b60e68d211f1792ff44b9733aadda7d9430162"
-          }
-        ]
-      },
-      "linux": {
-        "tag": "v0.23.2",
-        "date": "2026-12-02T11:09:44Z",
-        "page": "https://github.com/storytold/pdfcraft/releases/tag/v0.23.2",
-        "files": [
-          {
-            "arch": "x64",
-            "kind": "appimage",
-            "name": "pdfcraft-0.23.2-linux-x86_64.AppImage",
-            "size": 151304696,
-            "url": "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-linux-x86_64.AppImage",
-            "sha256": "8d92fda7d2f6d0c61cb753f025454197a5f4b6d0fe90fa6ce887fd2a0a7a5459"
-          },
-          {
-            "arch": "arm64",
-            "kind": "appimage",
-            "name": "pdfcraft-0.23.2-linux-aarch64.AppImage",
-            "size": 144837128,
-            "url": "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-linux-aarch64.AppImage",
-            "sha256": "65cd30ba0e635cbeffb3a212e2012aa53e76d6a35bc71bbddd7dfc134a45d1e6"
-          },
-          {
-            "arch": "x64",
-            "kind": "deb",
-            "name": "pdfcraft-0.23.2-linux-x86_64.deb",
-            "size": 164427498,
-            "url": "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-linux-x86_64.deb",
-            "sha256": "a3bb94c645d0fa77fc948dacf21199bdd3fd9812f0d506268a97507635e344f8"
-          },
-          {
-            "arch": "arm64",
-            "kind": "deb",
-            "name": "pdfcraft-0.23.2-linux-aarch64.deb",
-            "size": 159680126,
-            "url": "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-linux-aarch64.deb",
-            "sha256": "c517611dc792d00a3def4e4947e02758b741494972a1722a4e49d4520d1d66fc"
-          },
-          {
-            "arch": "x64",
-            "kind": "rpm",
-            "name": "pdfcraft-0.23.2-linux-x86_64.rpm",
-            "size": 163540182,
-            "url": "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-linux-x86_64.rpm",
-            "sha256": "611db62e7d96ebac579042dbe99f8649eacab15f7784daa26710d28b1fb6d325"
-          },
-          {
-            "arch": "arm64",
-            "kind": "rpm",
-            "name": "pdfcraft-0.23.2-linux-aarch64.rpm",
-            "size": 158455785,
-            "url": "https://github.com/storytold/pdfcraft/releases/download/v0.23.2/pdfcraft-0.23.2-linux-aarch64.rpm",
-            "sha256": "616f7cdf49efb65de44e93a1cf3d0d2d1de09d89995fbaf5da76b46a7c34515d"
-          }
-        ]
-      }
-    },
     "storytold/photocraft": {
       "mac": {
         "tag": "v0.24.6",
@@ -7690,7 +7579,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52801,
+      "stars": 52804,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7709,7 +7598,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 20031,
+      "stars": 20039,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7728,7 +7617,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20184,
+      "stars": 20188,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7747,7 +7636,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27686,
+      "stars": 27700,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7766,7 +7655,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 30393,
+      "stars": 30428,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7785,7 +7674,7 @@
       "cat": "work",
       "repo": "flameshot-org/flameshot",
       "lic": "GPL-3.0",
-      "stars": 31999,
+      "stars": 32003,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7804,7 +7693,7 @@
       "cat": "work",
       "repo": "MonitorControl/MonitorControl",
       "lic": "MIT",
-      "stars": 35091,
+      "stars": 35092,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7823,7 +7712,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 34972,
+      "stars": 34976,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7842,7 +7731,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39648,
+      "stars": 39652,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7861,7 +7750,7 @@
       "cat": "dev",
       "repo": "Kong/insomnia",
       "lic": "Apache-2.0",
-      "stars": 40230,
+      "stars": 40232,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7880,7 +7769,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 44178,
+      "stars": 44188,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7899,7 +7788,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20454,
+      "stars": 20464,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7918,7 +7807,7 @@
       "cat": "dev",
       "repo": "rizinorg/cutter",
       "lic": "GPL-3.0",
-      "stars": 20422,
+      "stars": 20427,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7937,7 +7826,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24272,
+      "stars": 24277,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7956,7 +7845,7 @@
       "cat": "dev",
       "repo": "micro-editor/micro",
       "lic": "MIT",
-      "stars": 30141,
+      "stars": 30143,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7975,7 +7864,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 34430,
+      "stars": 34499,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7994,7 +7883,7 @@
       "cat": "media",
       "repo": "pear-devs/pear-desktop",
       "lic": "MIT",
-      "stars": 34292,
+      "stars": 34293,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8013,7 +7902,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 43703,
+      "stars": 43729,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8032,7 +7921,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44281,
+      "stars": 44289,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8051,7 +7940,7 @@
       "cat": "media",
       "repo": "MetrolistGroup/Metrolist",
       "lic": "GPL-3.0",
-      "stars": 16578,
+      "stars": 16588,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8062,7 +7951,7 @@
       "os": "mwla",
       "issue": 46,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-23T10:16:58.220Z"
+      "checkedAt": "2026-12-24T11:37:02.130Z"
     },
     {
       "id": "flet",
@@ -8070,7 +7959,7 @@
       "cat": "work",
       "repo": "flet-dev/flet",
       "lic": "Apache-2.0",
-      "stars": 17648,
+      "stars": 17649,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8081,7 +7970,7 @@
       "os": "mwl",
       "issue": 45,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-23T10:16:58.220Z"
+      "checkedAt": "2026-12-24T11:37:02.130Z"
     },
     {
       "id": "mailspring",
@@ -8089,7 +7978,7 @@
       "cat": "work",
       "repo": "Foundry376/Mailspring",
       "lic": "GPL-3.0",
-      "stars": 18142,
+      "stars": 18144,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8100,7 +7989,7 @@
       "os": "mwl",
       "issue": 44,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-23T10:16:58.220Z"
+      "checkedAt": "2026-12-24T11:37:02.130Z"
     },
     {
       "id": "seelen-ui",
@@ -8108,7 +7997,7 @@
       "cat": "work",
       "repo": "eythaann/Seelen-UI",
       "lic": "AGPL-3.0",
-      "stars": 19149,
+      "stars": 19161,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8119,7 +8008,7 @@
       "os": "w",
       "issue": 43,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-23T10:16:58.220Z"
+      "checkedAt": "2026-12-24T11:37:02.130Z"
     },
     {
       "id": "nuclear",
@@ -8127,7 +8016,7 @@
       "cat": "media",
       "repo": "nukeop/nuclear",
       "lic": "AGPL-3.0",
-      "stars": 19211,
+      "stars": 19212,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8138,7 +8027,7 @@
       "os": "mwl",
       "issue": 42,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-23T10:16:58.220Z"
+      "checkedAt": "2026-12-24T11:37:02.130Z"
     }
   ],
   "candidates": [],
