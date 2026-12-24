@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-24T18:50:58.028Z",
+  "updated": "2026-12-24T23:31:31.118Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -13,95 +13,95 @@
     "reportsToHide": 3
   },
   "stars": {
-    "00-Evan/shattered-pixel-dungeon": 7006,
-    "ActivityWatch/activitywatch": 20190,
-    "amir1376/ab-download-manager": 20047,
-    "ankitects/anki": 33710,
-    "Anuken/Mindustry": 30228,
-    "AppFlowy-IO/AppFlowy": 80869,
-    "audacity/audacity": 19441,
-    "AUTOMATIC1111/stable-diffusion-webui": 165496,
+    "00-Evan/shattered-pixel-dungeon": 7005,
+    "ActivityWatch/activitywatch": 20192,
+    "amir1376/ab-download-manager": 20050,
+    "ankitects/anki": 33711,
+    "Anuken/Mindustry": 30231,
+    "AppFlowy-IO/AppFlowy": 80873,
+    "audacity/audacity": 19442,
+    "AUTOMATIC1111/stable-diffusion-webui": 165497,
     "balena-io/etcher": 34978,
-    "bitwarden/clients": 14516,
-    "blender/blender": 24236,
-    "cjpais/Handy": 43761,
-    "Comfy-Org/ComfyUI": 152873,
-    "dbeaver/dbeaver": 52808,
-    "ente/ente": 31318,
-    "excalidraw/excalidraw": 138011,
-    "eythaann/Seelen-UI": 19170,
-    "flameshot-org/flameshot": 32002,
-    "flet-dev/flet": 17649,
+    "bitwarden/clients": 14520,
+    "blender/blender": 24249,
+    "cjpais/Handy": 43783,
+    "Comfy-Org/ComfyUI": 152882,
+    "dbeaver/dbeaver": 52807,
+    "ente/ente": 31321,
+    "excalidraw/excalidraw": 138018,
+    "eythaann/Seelen-UI": 19174,
+    "flameshot-org/flameshot": 32005,
+    "flet-dev/flet": 17647,
     "Foundry376/Mailspring": 18145,
-    "FreeTubeApp/FreeTube": 22789,
-    "ggml-org/llama.cpp": 140529,
-    "ggml-org/whisper.cpp": 56423,
+    "FreeTubeApp/FreeTube": 22792,
+    "ggml-org/llama.cpp": 140563,
+    "ggml-org/whisper.cpp": 56425,
     "GNOME/gimp": 6685,
-    "godotengine/godot": 122720,
-    "GopeedLab/gopeed": 30447,
-    "GyulyVGC/sniffnet": 44203,
-    "HandBrake/HandBrake": 25537,
-    "HeliBorg/HeliBoard": 6907,
-    "immich-app/immich": 123860,
-    "ImranR98/Obtainium": 23025,
+    "godotengine/godot": 122740,
+    "GopeedLab/gopeed": 30452,
+    "GyulyVGC/sniffnet": 44204,
+    "HandBrake/HandBrake": 25539,
+    "HeliBorg/HeliBoard": 6908,
+    "immich-app/immich": 123887,
+    "ImranR98/Obtainium": 23033,
     "inkscape/inkscape": 4229,
-    "janhq/jan": 46859,
-    "jellyfin/jellyfin": 60880,
-    "jesseduffield/lazygit": 84673,
-    "jgraph/drawio-desktop": 64602,
+    "janhq/jan": 46863,
+    "jellyfin/jellyfin": 60889,
+    "jesseduffield/lazygit": 84678,
+    "jgraph/drawio-desktop": 64601,
     "jitsi/jitsi-meet-electron": 1641,
     "KDE/krita": 11046,
-    "keepassxreboot/keepassxc": 30839,
+    "keepassxreboot/keepassxc": 30842,
     "Kong/insomnia": 40233,
-    "laurent22/joplin": 57809,
-    "LibreOffice/core": 4836,
-    "localsend/localsend": 106054,
-    "logseq/logseq": 46050,
-    "luanti-org/luanti": 14019,
+    "laurent22/joplin": 57808,
+    "LibreOffice/core": 4837,
+    "localsend/localsend": 106082,
+    "logseq/logseq": 46054,
+    "luanti-org/luanti": 14018,
     "mattermost/desktop": 2295,
-    "MetrolistGroup/Metrolist": 16613,
-    "micro-editor/micro": 30145,
-    "mltframework/shotcut": 16042,
-    "MonitorControl/MonitorControl": 35096,
-    "moonlight-stream/moonlight-qt": 20476,
-    "mpv-player/mpv": 38748,
-    "mullvad/mullvadvpn-app": 7955,
-    "neovim/neovim": 104478,
-    "nomic-ai/gpt4all": 77336,
+    "MetrolistGroup/Metrolist": 16624,
+    "micro-editor/micro": 30144,
+    "mltframework/shotcut": 16044,
+    "MonitorControl/MonitorControl": 35095,
+    "moonlight-stream/moonlight-qt": 20479,
+    "mpv-player/mpv": 38750,
+    "mullvad/mullvadvpn-app": 7959,
+    "neovim/neovim": 104490,
+    "nomic-ai/gpt4all": 77335,
     "notepad-plus-plus/notepad-plus-plus": 30247,
-    "nukeop/nuclear": 19216,
-    "obsproject/obs-studio": 81614,
-    "ollama/ollama": 191286,
+    "nukeop/nuclear": 19215,
+    "obsproject/obs-studio": 81628,
+    "ollama/ollama": 191294,
     "OpenTTD/OpenTTD": 8629,
     "organicmaps/organicmaps": 16429,
-    "pear-devs/pear-desktop": 34298,
-    "penpot/penpot": 63739,
+    "pear-devs/pear-desktop": 34299,
+    "penpot/penpot": 63746,
     "PintaProject/Pinta": 4208,
-    "readest/readest": 27713,
-    "rizinorg/cutter": 20427,
-    "signalapp/Signal-Desktop": 16858,
-    "storytold/designcraft": 5649,
-    "storytold/effectcraft": 10154,
-    "storytold/filmcraft": 20291,
-    "storytold/lightcraft": 17213,
-    "storytold/pdfcraft": 24378,
-    "storytold/photocraft": 85830,
-    "storytold/vectorcraft": 12738,
-    "super-productivity/super-productivity": 24907,
-    "supertuxkart/stk-code": 5548,
-    "sxyazi/yazi": 44293,
-    "syncthing/syncthing": 92093,
-    "t8y2/dbx": 34514,
-    "tauri-apps/tauri": 114107,
+    "readest/readest": 27720,
+    "rizinorg/cutter": 20428,
+    "signalapp/Signal-Desktop": 16860,
+    "storytold/designcraft": 5650,
+    "storytold/effectcraft": 10160,
+    "storytold/filmcraft": 20296,
+    "storytold/lightcraft": 17216,
+    "storytold/pdfcraft": 24387,
+    "storytold/photocraft": 85838,
+    "storytold/vectorcraft": 12739,
+    "super-productivity/super-productivity": 24911,
+    "supertuxkart/stk-code": 5549,
+    "sxyazi/yazi": 44296,
+    "syncthing/syncthing": 92095,
+    "t8y2/dbx": 34518,
+    "tauri-apps/tauri": 114117,
     "TeamNewPipe/NewPipe": 41601,
     "thunderbird/thunderbird-android": 14455,
-    "TriliumNext/Trilium": 39653,
-    "ungoogled-software/ungoogled-chromium": 28569,
-    "videolan/vlc": 20935,
-    "VSCodium/vscodium": 34610,
+    "TriliumNext/Trilium": 39656,
+    "ungoogled-software/ungoogled-chromium": 28570,
+    "videolan/vlc": 20936,
+    "VSCodium/vscodium": 34611,
     "wesnoth/wesnoth": 7046,
-    "yorukot/superfile": 24280,
-    "zed-industries/zed": 97555
+    "yorukot/superfile": 24282,
+    "zed-industries/zed": 97570
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -1395,87 +1395,87 @@
     },
     "flet-dev/flet": {
       "mac": {
-        "tag": "v1.1.4",
-        "date": "2026-11-26T20:42:32Z",
-        "page": "https://github.com/flet-dev/flet/releases/tag/v1.1.4",
+        "tag": "v1.2.0",
+        "date": "2026-12-24T22:31:32Z",
+        "page": "https://github.com/flet-dev/flet/releases/tag/v1.2.0",
         "files": [
           {
             "arch": "any",
             "kind": "tar",
             "name": "flet-macos.tar.gz",
-            "size": 56541467,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.1.4/flet-macos.tar.gz",
-            "sha256": "02b5bc03b0bc7d4437847bc3199c250e6a926e006367ed8f44109244d476716d"
+            "size": 59458515,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.0/flet-macos.tar.gz",
+            "sha256": "13d67612ebd0bf674f91146364fcb4379ffae31de208dc861c05d4a2bce22755"
           }
         ]
       },
       "win": {
-        "tag": "v1.1.4",
-        "date": "2026-11-26T20:42:32Z",
-        "page": "https://github.com/flet-dev/flet/releases/tag/v1.1.4",
+        "tag": "v1.2.0",
+        "date": "2026-12-24T22:31:32Z",
+        "page": "https://github.com/flet-dev/flet/releases/tag/v1.2.0",
         "files": [
           {
             "arch": "x64",
             "kind": "zip",
             "name": "flet-windows.zip",
-            "size": 43300846,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.1.4/flet-windows.zip",
-            "sha256": "f0bfde08366ba8995b3a5048a29c7af5703bb17e0ef99ee8537be799adc62448"
+            "size": 45079112,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.0/flet-windows.zip",
+            "sha256": "813c2c88170a94df3b042caa6ce9f3dd11ab06abdc8354edef3a078a250ef8b4"
           }
         ]
       },
       "linux": {
-        "tag": "v1.1.4",
-        "date": "2026-11-26T20:42:32Z",
-        "page": "https://github.com/flet-dev/flet/releases/tag/v1.1.4",
+        "tag": "v1.2.0",
+        "date": "2026-12-24T22:31:32Z",
+        "page": "https://github.com/flet-dev/flet/releases/tag/v1.2.0",
         "files": [
           {
             "arch": "x64",
             "kind": "tar",
             "name": "flet-linux-ubuntu24.04-amd64.tar.gz",
-            "size": 22459216,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.1.4/flet-linux-ubuntu24.04-amd64.tar.gz",
-            "sha256": "c0e7f397e2123b0c308f8f5001d699d904f035511fd083bdf5f8d55a546f4caa"
+            "size": 24059517,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.0/flet-linux-ubuntu24.04-amd64.tar.gz",
+            "sha256": "40df830a16e1581e2d71501ccc942eab11fb2d7e20a841b33e133042109bcbd8"
           },
           {
             "arch": "x64",
             "kind": "tar",
             "name": "flet-linux-debian12-amd64.tar.gz",
-            "size": 19382422,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.1.4/flet-linux-debian12-amd64.tar.gz",
-            "sha256": "814eaf17593ea7bf41236d3bce026302f12811b7d848f61f48a8246fb94003fa"
+            "size": 20973955,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.0/flet-linux-debian12-amd64.tar.gz",
+            "sha256": "2c9d5f5103c74e4186f6d94c45ad5be53371adb64ac0dc3df153ff98c7510c9d"
           },
           {
             "arch": "x64",
             "kind": "tar",
-            "name": "flet-linux-debian10-amd64.tar.gz",
-            "size": 19381863,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.1.4/flet-linux-debian10-amd64.tar.gz",
-            "sha256": "9e9a02beb9289f7e6d207154d75b8fd172d7c918b5af76dd5f70db803202c7bd"
-          },
-          {
-            "arch": "arm64",
-            "kind": "tar",
-            "name": "flet-linux-debian12-arm64.tar.gz",
-            "size": 18920282,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.1.4/flet-linux-debian12-arm64.tar.gz",
-            "sha256": "d7e7cdab8a3be9f4c987a33a9863ef9ace09af01f0bacd756b58ad57d02079ab"
+            "name": "flet-linux-ubuntu22.04-amd64.tar.gz",
+            "size": 20962309,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.0/flet-linux-ubuntu22.04-amd64.tar.gz",
+            "sha256": "1969ffdb5401c9a2c585efe188b810d578bfee3915a3ed031c45b9e663609e02"
           },
           {
             "arch": "arm64",
             "kind": "tar",
             "name": "flet-linux-ubuntu24.04-arm64.tar.gz",
-            "size": 18917924,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.1.4/flet-linux-ubuntu24.04-arm64.tar.gz",
-            "sha256": "7989b859ae5671032ae1d5ae9df7289b6d081392025c516f79f781af830aa7e9"
+            "size": 20504230,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.0/flet-linux-ubuntu24.04-arm64.tar.gz",
+            "sha256": "e28af45ac1ab2a890ced9dc82ed1d44ab43865895071f0d736eb9093631576ac"
+          },
+          {
+            "arch": "arm64",
+            "kind": "tar",
+            "name": "flet-linux-debian12-arm64.tar.gz",
+            "size": 20503459,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.0/flet-linux-debian12-arm64.tar.gz",
+            "sha256": "aca09ab855def6e9a41c4dbf959a75b7b4b254043870dc05e4577babf6a799b1"
           },
           {
             "arch": "arm64",
             "kind": "tar",
             "name": "flet-linux-ubuntu22.04-arm64.tar.gz",
-            "size": 18906802,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.1.4/flet-linux-ubuntu22.04-arm64.tar.gz",
-            "sha256": "6c3f22db76bad122f0892b1f31bcd4295cd17cd8814c408771a08044010ed43f"
+            "size": 20486789,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.0/flet-linux-ubuntu22.04-arm64.tar.gz",
+            "sha256": "05ce64c3ab1664370ce0c5515e19bd2951d914c1c3dad27975d65a0339fd8574"
           }
         ]
       }
@@ -4283,79 +4283,79 @@
     },
     "ollama/ollama": {
       "mac": {
-        "tag": "v0.40.25",
-        "date": "2026-12-19T09:09:59Z",
-        "page": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+        "tag": "v0.40.26",
+        "date": "2026-12-24T04:43:37Z",
+        "page": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
         "files": [
           {
             "arch": "any",
             "kind": "dmg",
             "name": "Ollama.dmg",
-            "size": 239326175,
-            "url": "https://github.com/ollama/ollama/releases/download/v0.40.25/Ollama.dmg",
-            "sha256": "7c21d02ccd19b472df08842f5d16995244352ba9a6b7d0d4c8c815e82acbdc9d"
+            "size": 243099469,
+            "url": "https://github.com/ollama/ollama/releases/download/v0.40.26/Ollama.dmg",
+            "sha256": "41e75b01adc3a8623fd3005867eb8226158d2bcbdbe1312f90b99bfcb222b763"
           },
           {
             "arch": "any",
             "kind": "zip",
             "name": "Ollama-darwin.zip",
-            "size": 238525777,
-            "url": "https://github.com/ollama/ollama/releases/download/v0.40.25/Ollama-darwin.zip",
-            "sha256": "f5aef5fd69ab8da5d075bff558caaae58f663cc10894e7ca1f5ce854aa765c2d"
+            "size": 242325423,
+            "url": "https://github.com/ollama/ollama/releases/download/v0.40.26/Ollama-darwin.zip",
+            "sha256": "307d687c55c9272cf3e67ed1cd5b66c8f567c10524e88bbcedccb5bd0fe0e2d6"
           }
         ]
       },
       "win": {
-        "tag": "v0.40.25",
-        "date": "2026-12-19T09:09:59Z",
-        "page": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+        "tag": "v0.40.26",
+        "date": "2026-12-24T04:43:37Z",
+        "page": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
             "name": "OllamaSetup.exe",
-            "size": 2108669680,
-            "url": "https://github.com/ollama/ollama/releases/download/v0.40.25/OllamaSetup.exe",
-            "sha256": "60604424688d1f4faf091db6fc83b7c995124f2f5880ef49385108cd8fad2489"
+            "size": 2109369192,
+            "url": "https://github.com/ollama/ollama/releases/download/v0.40.26/OllamaSetup.exe",
+            "sha256": "c9863bd8abebee1edc956b10513ee80e553e8a9e23c23b3b2ba342e9d4ffcd66"
           },
           {
             "arch": "x64",
             "kind": "zip",
             "name": "ollama-windows-amd64.zip",
-            "size": 1808745969,
-            "url": "https://github.com/ollama/ollama/releases/download/v0.40.25/ollama-windows-amd64.zip",
-            "sha256": "200af8fb0c11526e1f35fff6302edd18908e571da77d30a228eeed49a73b0ec1"
+            "size": 1812044673,
+            "url": "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-windows-amd64.zip",
+            "sha256": "29af00634c3e9122d0c48bc4973b96b5a1fd62ce359b0a25043c36c522bfc891"
           },
           {
             "arch": "arm64",
             "kind": "zip",
             "name": "ollama-windows-arm64.zip",
-            "size": 466513638,
-            "url": "https://github.com/ollama/ollama/releases/download/v0.40.25/ollama-windows-arm64.zip",
-            "sha256": "52b7b14809a96b14f982600a73dac4d23b9d53bdda49ead6018ea0fdb8570d3a"
+            "size": 467698014,
+            "url": "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-windows-arm64.zip",
+            "sha256": "fe1fd4d173883f2f4cc2dee2b33df05412afdc7ca4635690a3048aaa67687984"
           }
         ]
       },
       "linux": {
-        "tag": "v0.40.25",
-        "date": "2026-12-19T09:09:59Z",
-        "page": "https://github.com/ollama/ollama/releases/tag/v0.40.25",
+        "tag": "v0.40.26",
+        "date": "2026-12-24T04:43:37Z",
+        "page": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
         "files": [
           {
             "arch": "arm64",
             "kind": "tar",
             "name": "ollama-linux-arm64.tar.zst",
-            "size": 1822796688,
-            "url": "https://github.com/ollama/ollama/releases/download/v0.40.25/ollama-linux-arm64.tar.zst",
-            "sha256": "cdc2e8b70f6550fc42979eafc2dc1b8d1d2ed9343f430660696bb0a81027c373"
+            "size": 1822722683,
+            "url": "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-linux-arm64.tar.zst",
+            "sha256": "9be76f2e6c315b9d60b4a4bdcf6620e91bb742ab238f0daffb71a4c8e110aaaa"
           },
           {
             "arch": "x64",
             "kind": "tar",
             "name": "ollama-linux-amd64.tar.zst",
-            "size": 1756992961,
-            "url": "https://github.com/ollama/ollama/releases/download/v0.40.25/ollama-linux-amd64.tar.zst",
-            "sha256": "48dae470e2cf4a5d42d36dcf8a9364facef4bd277bf2a7a5e7518a9991d4ef99"
+            "size": 1757318934,
+            "url": "https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-linux-amd64.tar.zst",
+            "sha256": "af4d3fd9162092b20626fcf1c28903d45fffe4b32a58a10343121467122a802d"
           }
         ]
       }
@@ -5748,135 +5748,119 @@
     },
     "t8y2/dbx": {
       "mac": {
-        "tag": "v0.6.84",
-        "date": "2026-12-21T13:03:36Z",
-        "page": "https://github.com/t8y2/dbx/releases/tag/v0.6.84",
+        "tag": "agents-v0.2.177",
+        "date": "2026-12-24T19:24:58Z",
+        "page": "https://github.com/t8y2/dbx/releases/tag/agents-v0.2.177",
         "files": [
           {
             "arch": "x64",
-            "kind": "dmg",
-            "name": "DBX_0.6.84-beta.20261221.2_x64.dmg",
-            "size": 54047200,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84-beta.20261221.2_x64.dmg",
-            "sha256": "847f8553d2b2a548d4e5fd5935800a39100cab5a9c8fcafbdff8d3d8d525e3f3"
+            "kind": "zip",
+            "name": "dbx-agents-offline-macos-x64.zip",
+            "size": 734999430,
+            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.177/dbx-agents-offline-macos-x64.zip",
+            "sha256": "a423eb6208bbd4042dcb06224f935353f8eb1d95788a3ef28ce90f7c29189bee"
+          },
+          {
+            "arch": "arm64",
+            "kind": "zip",
+            "name": "dbx-agents-offline-macos-aarch64.zip",
+            "size": 727150624,
+            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.177/dbx-agents-offline-macos-aarch64.zip",
+            "sha256": "03ff1df63255dd15567b01bb48bad36725cb03fac33c386f24b81471daa47f8e"
           },
           {
             "arch": "x64",
-            "kind": "dmg",
-            "name": "DBX_0.6.84_x64.dmg",
-            "size": 54047200,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84_x64.dmg",
-            "sha256": "847f8553d2b2a548d4e5fd5935800a39100cab5a9c8fcafbdff8d3d8d525e3f3"
+            "kind": "tar",
+            "name": "dbx-jre-21-macos-x64.tar.zst",
+            "size": 34297451,
+            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.177/dbx-jre-21-macos-x64.tar.zst",
+            "sha256": "bc08c20d66d8845a80fea86c01054bb0d5d856e60d8b5c6d6402e5fc48cf8471"
           },
           {
             "arch": "arm64",
-            "kind": "dmg",
-            "name": "DBX_0.6.84-beta.20261221.2_arm64.dmg",
-            "size": 48649717,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84-beta.20261221.2_arm64.dmg",
-            "sha256": "1c9242b0a2c9f98c34933b1c57216f9efb44a56c5da5e0424f564b0c1774ff62"
-          },
-          {
-            "arch": "arm64",
-            "kind": "dmg",
-            "name": "DBX_0.6.84_arm64.dmg",
-            "size": 48649717,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84_arm64.dmg",
-            "sha256": "1c9242b0a2c9f98c34933b1c57216f9efb44a56c5da5e0424f564b0c1774ff62"
+            "kind": "tar",
+            "name": "dbx-jre-21-macos-aarch64.tar.zst",
+            "size": 33257472,
+            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.177/dbx-jre-21-macos-aarch64.tar.zst",
+            "sha256": "3c947433733c0058e3a0821f4a47f38253d219314ee52eee59765f27274034d8"
           }
         ]
       },
       "win": {
-        "tag": "v0.6.84",
-        "date": "2026-12-21T13:03:36Z",
-        "page": "https://github.com/t8y2/dbx/releases/tag/v0.6.84",
+        "tag": "agents-v0.2.177",
+        "date": "2026-12-24T19:24:58Z",
+        "page": "https://github.com/t8y2/dbx/releases/tag/agents-v0.2.177",
         "files": [
           {
             "arch": "x64",
-            "kind": "exe",
-            "name": "DBX_0.6.84_x64-offline-setup.exe",
-            "size": 336107776,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84_x64-offline-setup.exe",
-            "sha256": "b1d6942174cde95eac75482a1e341c270a2723708f37de2b32388d624fac64bb"
-          },
-          {
-            "arch": "x64",
-            "kind": "exe",
-            "name": "DBX_0.6.84_x64-win7-server2008r2-offline-setup.exe",
-            "size": 190709720,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84_x64-win7-server2008r2-offline-setup.exe",
-            "sha256": "a93f5604c974dafd8ef35f1c72e64d68bcb564a9716025b0de567a4866260d07"
+            "kind": "zip",
+            "name": "dbx-agents-offline-windows-x64.zip",
+            "size": 737643383,
+            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.177/dbx-agents-offline-windows-x64.zip",
+            "sha256": "1411514b75d83cb5531c363392f5d49cdcbef3ecfcbbcc6277d3d2e991dba86c"
           },
           {
             "arch": "arm64",
-            "kind": "exe",
-            "name": "DBX_0.6.84-beta.20261221.2_arm64-setup.exe",
-            "size": 34080144,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84-beta.20261221.2_arm64-setup.exe",
-            "sha256": "23bde791bc86f724fc1aee5c39b8874c88a85c77a1882cc2e76846792aaf31a1"
-          },
-          {
-            "arch": "arm64",
-            "kind": "exe",
-            "name": "DBX_0.6.84_arm64-setup.exe",
-            "size": 34080144,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84_arm64-setup.exe",
-            "sha256": "23bde791bc86f724fc1aee5c39b8874c88a85c77a1882cc2e76846792aaf31a1"
+            "kind": "zip",
+            "name": "dbx-agents-offline-windows-aarch64.zip",
+            "size": 723463514,
+            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.177/dbx-agents-offline-windows-aarch64.zip",
+            "sha256": "c26b50be1880b193455a5136f6f40ca84eb47bffe546e5a266335c8f7fe576e6"
           }
         ]
       },
       "linux": {
-        "tag": "v0.6.84",
-        "date": "2026-12-21T13:03:36Z",
-        "page": "https://github.com/t8y2/dbx/releases/tag/v0.6.84",
+        "tag": "agents-v0.2.177",
+        "date": "2026-12-24T19:24:58Z",
+        "page": "https://github.com/t8y2/dbx/releases/tag/agents-v0.2.177",
         "files": [
           {
             "arch": "x64",
-            "kind": "appimage",
-            "name": "DBX_0.6.84-beta.20261221.2_amd64.AppImage",
-            "size": 127220216,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84-beta.20261221.2_amd64.AppImage",
-            "sha256": "5d279329ed3a8637fb091d098e6099706b06dfe8adec39f318a7ce1bfb413842"
+            "kind": "tar",
+            "name": "dbx-jre-21-linux-x64.tar.zst",
+            "size": 36575022,
+            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.177/dbx-jre-21-linux-x64.tar.zst",
+            "sha256": "e6c47ee89ac8a0472673208616e1d12939f0c1af1ec4ae8eea543fd95329305e"
+          },
+          {
+            "arch": "arm64",
+            "kind": "tar",
+            "name": "dbx-jre-21-linux-aarch64.tar.zst",
+            "size": 36196710,
+            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.177/dbx-jre-21-linux-aarch64.tar.zst",
+            "sha256": "b0880fa5864e99cea1252cd1cde683d28d436a6d7be7c22d19d038110bf91679"
           },
           {
             "arch": "x64",
-            "kind": "appimage",
-            "name": "DBX_0.6.84_amd64.AppImage",
-            "size": 127220216,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84_amd64.AppImage",
-            "sha256": "5d279329ed3a8637fb091d098e6099706b06dfe8adec39f318a7ce1bfb413842"
+            "kind": "tar",
+            "name": "dbx-agent-duckdb-2-0.1.2-linux-x64.tar.zst",
+            "size": 9967017,
+            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.177/dbx-agent-duckdb-2-0.1.2-linux-x64.tar.zst",
+            "sha256": "7cc628a0c37cfbb5bea59764947c4e6d625b83a9d540efc0c6b09b5629d7a4ed"
           },
           {
             "arch": "arm64",
-            "kind": "appimage",
-            "name": "DBX_0.6.84-beta.20261221.2_arm64.AppImage",
-            "size": 123660808,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84-beta.20261221.2_arm64.AppImage",
-            "sha256": "2296caefda981f29e33146c0df4dadae4c00e987255d898d39ddb320fdfed248"
-          },
-          {
-            "arch": "arm64",
-            "kind": "appimage",
-            "name": "DBX_0.6.84_arm64.AppImage",
-            "size": 123660808,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84_arm64.AppImage",
-            "sha256": "2296caefda981f29e33146c0df4dadae4c00e987255d898d39ddb320fdfed248"
+            "kind": "tar",
+            "name": "dbx-agent-duckdb-2-0.1.2-linux-aarch64.tar.zst",
+            "size": 9333443,
+            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.177/dbx-agent-duckdb-2-0.1.2-linux-aarch64.tar.zst",
+            "sha256": "e32c040c9d5694538f6ca38e6681a0b73b52a33c025c4a37ab87515420d2a0a9"
           },
           {
             "arch": "x64",
-            "kind": "deb",
-            "name": "DBX_0.6.84-beta.20261221.2_amd64.deb",
-            "size": 53192390,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84-beta.20261221.2_amd64.deb",
-            "sha256": "cd56a6e3bce7034d3d2684e535c964ee5e3faad382026d129b1d8fde4e63a877"
+            "kind": "tar",
+            "name": "dbx-agent-duckdb-0.1.49-linux-x64.tar.zst",
+            "size": 6983860,
+            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.177/dbx-agent-duckdb-0.1.49-linux-x64.tar.zst",
+            "sha256": "ab916c7b27e33c3ed416271f5c22dd3eb5f6bc035e8ee6a61b828ff6c96e70a6"
           },
           {
             "arch": "arm64",
-            "kind": "deb",
-            "name": "DBX_0.6.84-beta.20261221.2_arm64.deb",
-            "size": 51374876,
-            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.84/DBX_0.6.84-beta.20261221.2_arm64.deb",
-            "sha256": "d66af280565fbe67f1f575a5e031248a09d3e9139d0138007851686da58243c3"
+            "kind": "tar",
+            "name": "dbx-agent-duckdb-0.1.49-linux-aarch64.tar.zst",
+            "size": 6509563,
+            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.177/dbx-agent-duckdb-0.1.49-linux-aarch64.tar.zst",
+            "sha256": "cd4678aa5c48074e775a42fd791beba6b52a13cd02d4dde4cc1763b0b20936bc"
           }
         ]
       }
@@ -7570,7 +7554,7 @@
       }
     }
   },
-  "packagesChecked": "2026-12-23T23:07:07.872Z",
+  "packagesChecked": "2026-12-24T23:31:31.118Z",
   "sandbox": [],
   "picks": [
     {
@@ -7579,7 +7563,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52808,
+      "stars": 52807,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7590,7 +7574,7 @@
       "os": "mwl",
       "issue": 5,
       "addedAt": "2026-10-26T15:15:07.055Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "ab-download-manager",
@@ -7598,7 +7582,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 20047,
+      "stars": 20050,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7609,7 +7593,7 @@
       "os": "mwla",
       "issue": 41,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "activitywatch",
@@ -7617,7 +7601,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20190,
+      "stars": 20192,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7628,7 +7612,7 @@
       "os": "mwl",
       "issue": 40,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "readest",
@@ -7636,7 +7620,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27713,
+      "stars": 27720,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7647,7 +7631,7 @@
       "os": "mwla",
       "issue": 32,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "gopeed",
@@ -7655,7 +7639,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 30447,
+      "stars": 30452,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7666,7 +7650,7 @@
       "os": "mwla",
       "issue": 29,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "flameshot",
@@ -7674,7 +7658,7 @@
       "cat": "work",
       "repo": "flameshot-org/flameshot",
       "lic": "GPL-3.0",
-      "stars": 32002,
+      "stars": 32005,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7685,7 +7669,7 @@
       "os": "mwl",
       "issue": 22,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "monitorcontrol",
@@ -7693,7 +7677,7 @@
       "cat": "work",
       "repo": "MonitorControl/MonitorControl",
       "lic": "MIT",
-      "stars": 35096,
+      "stars": 35095,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7704,7 +7688,7 @@
       "os": "m",
       "issue": 20,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "etcher",
@@ -7723,7 +7707,7 @@
       "os": "mwl",
       "issue": 19,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "trilium",
@@ -7731,7 +7715,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39653,
+      "stars": 39656,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7742,7 +7726,7 @@
       "os": "mwl",
       "issue": 17,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "insomnia",
@@ -7761,7 +7745,7 @@
       "os": "mwl",
       "issue": 16,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "sniffnet",
@@ -7769,7 +7753,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 44203,
+      "stars": 44204,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7780,7 +7764,7 @@
       "os": "mwl",
       "issue": 14,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "moonlight-qt",
@@ -7788,7 +7772,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20476,
+      "stars": 20479,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7799,7 +7783,7 @@
       "os": "mwl",
       "issue": 39,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "cutter",
@@ -7807,7 +7791,7 @@
       "cat": "dev",
       "repo": "rizinorg/cutter",
       "lic": "GPL-3.0",
-      "stars": 20427,
+      "stars": 20428,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7818,7 +7802,7 @@
       "os": "mwl",
       "issue": 38,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "superfile",
@@ -7826,7 +7810,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24280,
+      "stars": 24282,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7837,7 +7821,7 @@
       "os": "mwl",
       "issue": 35,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "micro",
@@ -7845,7 +7829,7 @@
       "cat": "dev",
       "repo": "micro-editor/micro",
       "lic": "MIT",
-      "stars": 30145,
+      "stars": 30144,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7856,7 +7840,7 @@
       "os": "mwl",
       "issue": 24,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "dbx",
@@ -7864,7 +7848,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 34514,
+      "stars": 34518,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7875,7 +7859,7 @@
       "os": "mwl",
       "issue": 23,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "pear",
@@ -7883,7 +7867,7 @@
       "cat": "media",
       "repo": "pear-devs/pear-desktop",
       "lic": "MIT",
-      "stars": 34298,
+      "stars": 34299,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -7894,7 +7878,7 @@
       "os": "mwl",
       "issue": 21,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "handy",
@@ -7902,7 +7886,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 43761,
+      "stars": 43783,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7913,7 +7897,7 @@
       "os": "mwl",
       "issue": 18,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "yazi",
@@ -7921,7 +7905,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44293,
+      "stars": 44296,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7932,7 +7916,7 @@
       "os": "mwl",
       "issue": 13,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-23T23:07:07.872Z"
+      "checkedAt": "2026-12-24T23:31:31.118Z"
     },
     {
       "id": "metrolist",
@@ -7940,7 +7924,7 @@
       "cat": "media",
       "repo": "MetrolistGroup/Metrolist",
       "lic": "GPL-3.0",
-      "stars": 16613,
+      "stars": 16624,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -7959,7 +7943,7 @@
       "cat": "work",
       "repo": "flet-dev/flet",
       "lic": "Apache-2.0",
-      "stars": 17649,
+      "stars": 17647,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7997,7 +7981,7 @@
       "cat": "work",
       "repo": "eythaann/Seelen-UI",
       "lic": "AGPL-3.0",
-      "stars": 19170,
+      "stars": 19174,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8016,7 +8000,7 @@
       "cat": "media",
       "repo": "nukeop/nuclear",
       "lic": "AGPL-3.0",
-      "stars": 19216,
+      "stars": 19215,
       "glyph": "play",
       "c": [
         "#4AA8FF",
