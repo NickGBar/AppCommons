@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-25T06:16:26.934Z",
+  "updated": "2026-12-25T14:04:19.183Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -13,95 +13,95 @@
     "reportsToHide": 3
   },
   "stars": {
-    "00-Evan/shattered-pixel-dungeon": 7006,
-    "ActivityWatch/activitywatch": 20194,
-    "amir1376/ab-download-manager": 20058,
-    "ankitects/anki": 33717,
-    "Anuken/Mindustry": 30230,
-    "AppFlowy-IO/AppFlowy": 80881,
-    "audacity/audacity": 19449,
-    "AUTOMATIC1111/stable-diffusion-webui": 165501,
-    "balena-io/etcher": 34980,
-    "bitwarden/clients": 14526,
-    "blender/blender": 24278,
-    "cjpais/Handy": 43805,
-    "Comfy-Org/ComfyUI": 152920,
-    "dbeaver/dbeaver": 52809,
-    "ente/ente": 31324,
-    "excalidraw/excalidraw": 138031,
-    "eythaann/Seelen-UI": 19179,
-    "flameshot-org/flameshot": 32006,
-    "flet-dev/flet": 17648,
+    "00-Evan/shattered-pixel-dungeon": 7008,
+    "ActivityWatch/activitywatch": 20201,
+    "amir1376/ab-download-manager": 20067,
+    "ankitects/anki": 33726,
+    "Anuken/Mindustry": 30234,
+    "AppFlowy-IO/AppFlowy": 80893,
+    "audacity/audacity": 19458,
+    "AUTOMATIC1111/stable-diffusion-webui": 165507,
+    "balena-io/etcher": 34983,
+    "bitwarden/clients": 14528,
+    "blender/blender": 24297,
+    "cjpais/Handy": 43831,
+    "Comfy-Org/ComfyUI": 152978,
+    "dbeaver/dbeaver": 52814,
+    "ente/ente": 31331,
+    "excalidraw/excalidraw": 138051,
+    "eythaann/Seelen-UI": 19185,
+    "flameshot-org/flameshot": 32008,
+    "flet-dev/flet": 17649,
     "Foundry376/Mailspring": 18145,
-    "FreeTubeApp/FreeTube": 22793,
-    "ggml-org/llama.cpp": 140613,
-    "ggml-org/whisper.cpp": 56431,
-    "GNOME/gimp": 6685,
-    "godotengine/godot": 122760,
-    "GopeedLab/gopeed": 30465,
-    "GyulyVGC/sniffnet": 44207,
-    "HandBrake/HandBrake": 25542,
-    "HeliBorg/HeliBoard": 6907,
-    "immich-app/immich": 123941,
-    "ImranR98/Obtainium": 23041,
+    "FreeTubeApp/FreeTube": 22794,
+    "ggml-org/llama.cpp": 140662,
+    "ggml-org/whisper.cpp": 56443,
+    "GNOME/gimp": 6687,
+    "godotengine/godot": 122788,
+    "GopeedLab/gopeed": 30479,
+    "GyulyVGC/sniffnet": 44212,
+    "HandBrake/HandBrake": 25550,
+    "HeliBorg/HeliBoard": 6913,
+    "immich-app/immich": 123996,
+    "ImranR98/Obtainium": 23053,
     "inkscape/inkscape": 4232,
-    "janhq/jan": 46868,
-    "jellyfin/jellyfin": 60892,
-    "jesseduffield/lazygit": 84682,
-    "jgraph/drawio-desktop": 64605,
-    "jitsi/jitsi-meet-electron": 1641,
-    "KDE/krita": 11049,
-    "keepassxreboot/keepassxc": 30847,
+    "janhq/jan": 46874,
+    "jellyfin/jellyfin": 60906,
+    "jesseduffield/lazygit": 84688,
+    "jgraph/drawio-desktop": 64607,
+    "jitsi/jitsi-meet-electron": 1642,
+    "KDE/krita": 11053,
+    "keepassxreboot/keepassxc": 30851,
     "Kong/insomnia": 40234,
-    "laurent22/joplin": 57808,
-    "LibreOffice/core": 4839,
-    "localsend/localsend": 106138,
-    "logseq/logseq": 46058,
-    "luanti-org/luanti": 14019,
+    "laurent22/joplin": 57814,
+    "LibreOffice/core": 4843,
+    "localsend/localsend": 106217,
+    "logseq/logseq": 46062,
+    "luanti-org/luanti": 14020,
     "mattermost/desktop": 2295,
-    "MetrolistGroup/Metrolist": 16636,
+    "MetrolistGroup/Metrolist": 16661,
     "micro-editor/micro": 30145,
-    "mltframework/shotcut": 16047,
+    "mltframework/shotcut": 16053,
     "MonitorControl/MonitorControl": 35095,
-    "moonlight-stream/moonlight-qt": 20486,
-    "mpv-player/mpv": 38759,
-    "mullvad/mullvadvpn-app": 7963,
-    "neovim/neovim": 104504,
+    "moonlight-stream/moonlight-qt": 20497,
+    "mpv-player/mpv": 38771,
+    "mullvad/mullvadvpn-app": 7965,
+    "neovim/neovim": 104514,
     "nomic-ai/gpt4all": 77334,
-    "notepad-plus-plus/notepad-plus-plus": 30249,
-    "nukeop/nuclear": 19216,
-    "obsproject/obs-studio": 81645,
-    "ollama/ollama": 191325,
-    "OpenTTD/OpenTTD": 8629,
-    "organicmaps/organicmaps": 16429,
+    "notepad-plus-plus/notepad-plus-plus": 30255,
+    "nukeop/nuclear": 19217,
+    "obsproject/obs-studio": 81673,
+    "ollama/ollama": 191360,
+    "OpenTTD/OpenTTD": 8630,
+    "organicmaps/organicmaps": 16433,
     "pear-devs/pear-desktop": 34301,
-    "penpot/penpot": 63750,
+    "penpot/penpot": 63760,
     "PintaProject/Pinta": 4208,
-    "readest/readest": 27728,
-    "rizinorg/cutter": 20428,
-    "signalapp/Signal-Desktop": 16860,
-    "storytold/designcraft": 5651,
-    "storytold/effectcraft": 10167,
-    "storytold/filmcraft": 20301,
-    "storytold/lightcraft": 17220,
-    "storytold/pdfcraft": 24400,
-    "storytold/photocraft": 85872,
-    "storytold/vectorcraft": 12743,
-    "super-productivity/super-productivity": 24920,
-    "supertuxkart/stk-code": 5549,
-    "sxyazi/yazi": 44307,
-    "syncthing/syncthing": 92101,
-    "t8y2/dbx": 34559,
-    "tauri-apps/tauri": 114148,
-    "TeamNewPipe/NewPipe": 41606,
-    "thunderbird/thunderbird-android": 14455,
-    "TriliumNext/Trilium": 39660,
-    "ungoogled-software/ungoogled-chromium": 28572,
-    "videolan/vlc": 20942,
-    "VSCodium/vscodium": 34617,
-    "wesnoth/wesnoth": 7046,
-    "yorukot/superfile": 24283,
-    "zed-industries/zed": 97590
+    "readest/readest": 27745,
+    "rizinorg/cutter": 20430,
+    "signalapp/Signal-Desktop": 16861,
+    "storytold/designcraft": 5656,
+    "storytold/effectcraft": 10176,
+    "storytold/filmcraft": 20309,
+    "storytold/lightcraft": 17232,
+    "storytold/pdfcraft": 24426,
+    "storytold/photocraft": 85933,
+    "storytold/vectorcraft": 12750,
+    "super-productivity/super-productivity": 24930,
+    "supertuxkart/stk-code": 5550,
+    "sxyazi/yazi": 44311,
+    "syncthing/syncthing": 92120,
+    "t8y2/dbx": 34598,
+    "tauri-apps/tauri": 114163,
+    "TeamNewPipe/NewPipe": 41614,
+    "thunderbird/thunderbird-android": 14457,
+    "TriliumNext/Trilium": 39664,
+    "ungoogled-software/ungoogled-chromium": 28578,
+    "videolan/vlc": 20944,
+    "VSCodium/vscodium": 34616,
+    "wesnoth/wesnoth": 7047,
+    "yorukot/superfile": 24284,
+    "zed-industries/zed": 97613
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -2356,87 +2356,87 @@
     },
     "jesseduffield/lazygit": {
       "mac": {
-        "tag": "v0.68.0",
-        "date": "2026-12-12T15:26:25Z",
-        "page": "https://github.com/jesseduffield/lazygit/releases/tag/v0.68.0",
+        "tag": "v0.69.0",
+        "date": "2026-12-25T13:45:39Z",
+        "page": "https://github.com/jesseduffield/lazygit/releases/tag/v0.69.0",
         "files": [
           {
             "arch": "x64",
             "kind": "tar",
-            "name": "lazygit_0.68.0_darwin_x86_64.tar.gz",
-            "size": 8060951,
-            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_darwin_x86_64.tar.gz",
-            "sha256": "c1959acf74a07087eb5892a7064981a16b8438973723950a2936d6e76a3b1901"
+            "name": "lazygit_0.69.0_darwin_x86_64.tar.gz",
+            "size": 8385906,
+            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.69.0/lazygit_0.69.0_darwin_x86_64.tar.gz",
+            "sha256": "13aa1d55df4105924720168ffcde5ea59d819361854c5189d74806f9221953da"
           },
           {
             "arch": "arm64",
             "kind": "tar",
-            "name": "lazygit_0.68.0_darwin_arm64.tar.gz",
-            "size": 7460940,
-            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_darwin_arm64.tar.gz",
-            "sha256": "fe9fec74347dd42eb82d89c85ad0cfc8182b127d64ab1abc10168ae5c810862e"
+            "name": "lazygit_0.69.0_darwin_arm64.tar.gz",
+            "size": 7763947,
+            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.69.0/lazygit_0.69.0_darwin_arm64.tar.gz",
+            "sha256": "244401b25c72483ca2dba9d82d0f1bcc966d8a9447416248e40fcfda02afd71c"
           }
         ]
       },
       "win": {
-        "tag": "v0.68.0",
-        "date": "2026-12-12T15:26:25Z",
-        "page": "https://github.com/jesseduffield/lazygit/releases/tag/v0.68.0",
+        "tag": "v0.69.0",
+        "date": "2026-12-25T13:45:39Z",
+        "page": "https://github.com/jesseduffield/lazygit/releases/tag/v0.69.0",
         "files": [
           {
             "arch": "x64",
             "kind": "zip",
-            "name": "lazygit_0.68.0_windows_x86_64.zip",
-            "size": 8167824,
-            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_windows_x86_64.zip",
-            "sha256": "b8268b59245b7c78267137000194ff23c9072c9d7797689b82f8c7f67e1687b8"
+            "name": "lazygit_0.69.0_windows_x86_64.zip",
+            "size": 8493176,
+            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.69.0/lazygit_0.69.0_windows_x86_64.zip",
+            "sha256": "b21659ec3ce50d03a357dcf07da1404ecea6cadf98af46672d299d46c0336a96"
           },
           {
             "arch": "x86",
             "kind": "zip",
-            "name": "lazygit_0.68.0_windows_32-bit.zip",
-            "size": 7899829,
-            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_windows_32-bit.zip",
-            "sha256": "ff126553223e294d68a9ff05ef5baab16dc13054314b66ba5580acef49405fbb"
+            "name": "lazygit_0.69.0_windows_32-bit.zip",
+            "size": 8208195,
+            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.69.0/lazygit_0.69.0_windows_32-bit.zip",
+            "sha256": "e75d8f45d369668be6447e932b8ae19af749aa5c70c769d3c80232cc9a282caa"
           },
           {
             "arch": "arm64",
             "kind": "zip",
-            "name": "lazygit_0.68.0_windows_arm64.zip",
-            "size": 7270710,
-            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_windows_arm64.zip",
-            "sha256": "842765e15b6fd4ac6460a689db2569bb3d051bdd59ce31742c8ff54e816804b0"
+            "name": "lazygit_0.69.0_windows_arm64.zip",
+            "size": 7560060,
+            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.69.0/lazygit_0.69.0_windows_arm64.zip",
+            "sha256": "def1d3e9604381a516a4790d644c3fe1f855241262a35836b942c70c652cc207"
           }
         ]
       },
       "linux": {
-        "tag": "v0.68.0",
-        "date": "2026-12-12T15:26:25Z",
-        "page": "https://github.com/jesseduffield/lazygit/releases/tag/v0.68.0",
+        "tag": "v0.69.0",
+        "date": "2026-12-25T13:45:39Z",
+        "page": "https://github.com/jesseduffield/lazygit/releases/tag/v0.69.0",
         "files": [
           {
             "arch": "x64",
             "kind": "tar",
-            "name": "lazygit_0.68.0_linux_x86_64.tar.gz",
-            "size": 7922088,
-            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_linux_x86_64.tar.gz",
-            "sha256": "a6d8b2b1e193f5a51cd69d7f33009d38842e57740a38099deb0a2865cd7c58a4"
+            "name": "lazygit_0.69.0_linux_x86_64.tar.gz",
+            "size": 8245905,
+            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.69.0/lazygit_0.69.0_linux_x86_64.tar.gz",
+            "sha256": "d4455e225c3bf0647175fec5469ba0bd0e356f165d6606c0ea7691d7d1f08108"
           },
           {
             "arch": "x86",
             "kind": "tar",
-            "name": "lazygit_0.68.0_linux_32-bit.tar.gz",
-            "size": 7562342,
-            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_linux_32-bit.tar.gz",
-            "sha256": "f76dfd1f4c20064e6ef8dea041985ddebfc07f0f455b0e7ee549d4da82dc1891"
+            "name": "lazygit_0.69.0_linux_32-bit.tar.gz",
+            "size": 7864370,
+            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.69.0/lazygit_0.69.0_linux_32-bit.tar.gz",
+            "sha256": "b3920377a9cc2bbad766e83dfc6ba71fe4d23aefceb5c5c0fa0e85890155d53d"
           },
           {
             "arch": "arm64",
             "kind": "tar",
-            "name": "lazygit_0.68.0_linux_arm64.tar.gz",
-            "size": 7155634,
-            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygit_0.68.0_linux_arm64.tar.gz",
-            "sha256": "13b33efd07da18bb72728c794aafbcd5a5f6dd21ad427a235e4edf161660ccce"
+            "name": "lazygit_0.69.0_linux_arm64.tar.gz",
+            "size": 7445977,
+            "url": "https://github.com/jesseduffield/lazygit/releases/download/v0.69.0/lazygit_0.69.0_linux_arm64.tar.gz",
+            "sha256": "ab0770a6fc15f30642f0840b7fa36c50f718b153c4c1d5f81516249b8b3f6f93"
           }
         ]
       }
@@ -7595,7 +7595,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52809,
+      "stars": 52814,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7614,7 +7614,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 20058,
+      "stars": 20067,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7633,7 +7633,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20194,
+      "stars": 20201,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7652,7 +7652,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27728,
+      "stars": 27745,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7671,7 +7671,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 30465,
+      "stars": 30479,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7690,7 +7690,7 @@
       "cat": "work",
       "repo": "flameshot-org/flameshot",
       "lic": "GPL-3.0",
-      "stars": 32006,
+      "stars": 32008,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7728,7 +7728,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 34980,
+      "stars": 34983,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7747,7 +7747,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39660,
+      "stars": 39664,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7785,7 +7785,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 44207,
+      "stars": 44212,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7804,7 +7804,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20486,
+      "stars": 20497,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7823,7 +7823,7 @@
       "cat": "dev",
       "repo": "rizinorg/cutter",
       "lic": "GPL-3.0",
-      "stars": 20428,
+      "stars": 20430,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7842,7 +7842,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24283,
+      "stars": 24284,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7880,7 +7880,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 34559,
+      "stars": 34598,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7918,7 +7918,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 43805,
+      "stars": 43831,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7937,7 +7937,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44307,
+      "stars": 44311,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7956,7 +7956,7 @@
       "cat": "media",
       "repo": "MetrolistGroup/Metrolist",
       "lic": "GPL-3.0",
-      "stars": 16636,
+      "stars": 16661,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -7967,7 +7967,7 @@
       "os": "mwla",
       "issue": 46,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-24T11:37:02.130Z"
+      "checkedAt": "2026-12-25T14:04:19.183Z"
     },
     {
       "id": "flet",
@@ -7975,7 +7975,7 @@
       "cat": "work",
       "repo": "flet-dev/flet",
       "lic": "Apache-2.0",
-      "stars": 17648,
+      "stars": 17649,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7986,7 +7986,7 @@
       "os": "mwl",
       "issue": 45,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-24T11:37:02.130Z"
+      "checkedAt": "2026-12-25T14:04:19.183Z"
     },
     {
       "id": "mailspring",
@@ -8005,7 +8005,7 @@
       "os": "mwl",
       "issue": 44,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-24T11:37:02.130Z"
+      "checkedAt": "2026-12-25T14:04:19.183Z"
     },
     {
       "id": "seelen-ui",
@@ -8013,7 +8013,7 @@
       "cat": "work",
       "repo": "eythaann/Seelen-UI",
       "lic": "AGPL-3.0",
-      "stars": 19179,
+      "stars": 19185,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8024,7 +8024,7 @@
       "os": "w",
       "issue": 43,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-24T11:37:02.130Z"
+      "checkedAt": "2026-12-25T14:04:19.183Z"
     },
     {
       "id": "nuclear",
@@ -8032,7 +8032,7 @@
       "cat": "media",
       "repo": "nukeop/nuclear",
       "lic": "AGPL-3.0",
-      "stars": 19216,
+      "stars": 19217,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8043,7 +8043,7 @@
       "os": "mwl",
       "issue": 42,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-24T11:37:02.130Z"
+      "checkedAt": "2026-12-25T14:04:19.183Z"
     }
   ],
   "candidates": [],
