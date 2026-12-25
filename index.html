@@ -3594,8 +3594,10 @@ select.input option { background: var(--surface); color: var(--fg); }
     DOWNLOADS = sanitizeDownloads(data.downloads);
     PACKAGES = sanitizePackages(data.packages);
     downloadsReady = true;
-    const picks = (Array.isArray(data.picks) ? data.picks : []).map(p => ({ ...p, picked: true }));
-    SANDBOX_APPS = buildSandbox([...SANDBOX, ...(Array.isArray(data.sandbox) ? data.sandbox : []), ...picks]);
+    // MCP-серверы для агентов (kind: "mcp-server") в витрину не попадают: они в apps.json и в MCP-инструментах
+    const forPeople = list => (Array.isArray(list) ? list : []).filter(a => a && (!a.kind || a.kind === 'app'));
+    const picks = forPeople(data.picks).map(p => ({ ...p, picked: true }));
+    SANDBOX_APPS = buildSandbox([...SANDBOX, ...forPeople(data.sandbox), ...picks]);
     SANDBOX_APPS.forEach(localizePick);
     ALL = [...APPS, ...SANDBOX_APPS];
     byId = Object.fromEntries(ALL.map(a => [a.id, a]));

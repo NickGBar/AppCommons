@@ -55,6 +55,19 @@ const state = {
     'ollama/ollama': { created_at: ago(900), topics: [], license: { spdx_id: 'MIT' }, release: true, stargazers_count: 184000 },
     'neo/notes': { created_at: ago(700), topics: ['desktop-app', 'note-taking'], license: { spdx_id: 'MIT' }, release: true, stargazers_count: 5000 },
     'dev/clip': { created_at: ago(500), topics: ['appcommons', 'clipboard'], license: { spdx_id: 'MIT' }, release: true, stargazers_count: 2000 },
+    // MCP-серверы: релизов на GitHub нет, вместо них пакеты в npm и PyPI (ниже)
+    'mcp/files-mcp': { created_at: ago(200), topics: ['appcommons', 'mcp'], license: { spdx_id: 'MIT' }, release: false, stargazers_count: 800 },
+    'mcp/py-mcp': { created_at: ago(200), topics: ['mcp'], license: { spdx_id: 'Apache-2.0' }, release: true, stargazers_count: 300 },
+    'evil/files': { created_at: ago(200), topics: ['appcommons'], license: { spdx_id: 'MIT' }, release: false, stargazers_count: 2 },
+  },
+  // Реестры пакетов: ответ registry.npmjs.org/<имя>/latest и pypi.org/pypi/<имя>/json
+  npm: {
+    '@mcp/files': { name: '@mcp/files', version: '1.2.0', repository: { type: 'git', url: 'git+https://github.com/mcp/files-mcp.git' }, bin: { 'mcp-files': 'dist/index.js' }, dist: { integrity: 'sha512-AAAA' } },
+    // Ссылается на чужой репозиторий: так выдают свой пакет за известный сервер
+    'files-mcp-fake': { name: 'files-mcp-fake', version: '0.0.1', repository: 'github:mcp/files-mcp-fork', bin: 'index.js', dist: { integrity: 'sha512-BBBB' } },
+  },
+  pypi: {
+    'py-mcp': { info: { name: 'py-mcp', version: '0.3.0', project_urls: { Source: 'https://github.com/mcp/py-mcp' } }, urls: [{ packagetype: 'sdist', yanked: false, digests: { sha256: 'c'.repeat(64) } }] },
   },
   // appcommons.json в репозиториях приложений: строка, как она лежит в файле
   manifests: {},
@@ -90,6 +103,8 @@ const state = {
     'dev/clip': [rel(34, 'v1.4', true, ['Clip-1.4.dmg'], new Date(T0 + 17 * DAY).toISOString())],
     'old/editor': [rel(32, 'v1', true, ['Editor-1.dmg'], ago(800))],
     'src/only': [rel(33, 'v3', true, [])],
+    // У MCP-сервера есть релиз с файлами, но кнопке «Скачать» он не нужен
+    'mcp/py-mcp': [rel(35, 'v0.3.0', true, ['py-mcp-0.3.0.dmg'])],
     'mullvad/mullvadvpn-app': [
       rel(21, 'android/2', true, ['MullvadVPN-2.apk'], ago(1)),
       rel(20, '2026.1', false, ['MullvadVPN-2026.1.pkg', 'MullvadVPN-2026.1_x64.exe'], ago(5)),
@@ -133,8 +148,19 @@ createServer(async (req, res) => {
   if (req.method === 'POST' && p === '/__now') { state.now = (await readBody(req)).at; return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__search') { state.search.push((await readBody(req)).repo); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__manifest') { const b = await readBody(req); if (b.text === null) delete state.manifests[b.repo]; else state.manifests[b.repo] = b.text; return json(res, 200, {}); }
+  if (req.method === 'POST' && p === '/__npm') { const b = await readBody(req); Object.assign(state.npm[b.name], b.patch); return json(res, 200, {}); }
+  if (req.method === 'POST' && p === '/__pypi') { const b = await readBody(req); Object.assign(state.pypi[b.name].info, b.patch); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__repo') { const b = await readBody(req); Object.assign(state.repos[b.repo], b.patch); return json(res, 200, {}); }
   log.push(`${req.method} ${p}${url.search}`);
+  // --- реестры пакетов ---
+  if ((r = m(/^\/npm\/(.+)\/latest$/))) {
+    const doc = state.npm[decodeURIComponent(r[1])];
+    return doc ? json(res, 200, doc) : json(res, 404, { error: 'Not found' });
+  }
+  if ((r = m(/^\/pypi\/pypi\/([^/]+)\/json$/))) {
+    const doc = state.pypi[decodeURIComponent(r[1])];
+    return doc ? json(res, 200, doc) : json(res, 404, { message: 'Not Found' });
+  }
   // --- метки ---
   if (p === `/repos/${HOME}/labels`) {
     if (req.method === 'POST') { state.labels.push((await readBody(req)).name); return json(res, 201, {}); }

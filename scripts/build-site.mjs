@@ -82,10 +82,16 @@ const HOME_REPO = catalog.home || 'NickGBar/AppCommons';
 // Приложения сайта: каталог, опубликованная песочница и находки разведчика, кроме скрытых по жалобам
 const hidden = new Set((catalog.hidden || []).map(h => String(h.repo).toLowerCase()));
 const seen = new Set();
-const apps = [...APPS, ...(catalog.sandbox || []), ...(catalog.picks || [])]
+const entries = [...APPS, ...(catalog.sandbox || []), ...(catalog.picks || [])]
   .filter(a => a && /^[a-z0-9-]+$/.test(a.id) && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(a.repo) && a.name && a.desc)
   .filter(a => !hidden.has(a.repo.toLowerCase()) && !seen.has(a.id) && seen.add(a.id))
   .map(a => ({ ...a, stars: catalog.stars?.[a.repo] ?? a.stars ?? 0 }));
+// Приложения для людей — на страницах сайта. MCP-серверы для агентов (kind: "mcp-server") пока только
+// в apps.json: у них нет файлов для скачивания, и в основную витрину они не попадают.
+const apps = entries.filter(a => !a.kind || a.kind === 'app');
+const tools = entries.filter(a => a.kind === 'mcp-server' && a.mcp && ['npm', 'pypi'].includes(a.mcp.registry));
+// Полка «Работают с ИИ-агентом» в apps.json: приложения со своим MCP-сервером и сами MCP-серверы
+COLLECTIONS.find(c => c.id === 'agents').apps.push(...tools.map(a => a.id));
 // Счётчик на главной — основной каталог без песочницы, как на странице
 const sandboxIds = new Set((catalog.sandbox || []).map(a => a.id));
 const mainCount = apps.filter(a => !sandboxIds.has(a.id)).length;
@@ -604,6 +610,19 @@ for (const lang of LANGS) {
   fingerprint(url, PRODUCTS.map(p => [p.slug, p.apps.map(a => a.id)]));
 }
 
+// Пакет MCP-сервера в apps.json: только проверенные поля и команда запуска с точной версией
+const mcpOf = m => {
+  const run = m.registry === 'npm'
+    ? { command: 'npx', args: m.bin && m.bin !== m.package.split('/').pop() ? ['-y', '--package', `${m.package}@${m.version}`, m.bin] : ['-y', `${m.package}@${m.version}`] }
+    : { command: 'uvx', args: [`${m.package}==${m.version}`] };
+  return {
+    registry: m.registry, package: m.package, version: m.version, ...(m.bin && { bin: m.bin }),
+    ...(m.integrity && { integrity: m.integrity }), ...(m.sha256 && { sha256: m.sha256 }),
+    page: m.registry === 'npm' ? `https://www.npmjs.com/package/${m.package}/v/${m.version}` : `https://pypi.org/project/${m.package}/${m.version}/`,
+    run,
+  };
+};
+
 // Каталог для программ и ИИ-агентов
 const OS_KEY = { m: 'macOS', w: 'Windows', l: 'Linux', a: 'Android', i: 'iOS', b: 'Web' };
 const perLang = fn => Object.fromEntries(LANGS.map(lang => [lang, fn(lang)]));
@@ -616,10 +635,11 @@ await write('apps.json', `${JSON.stringify({
   collections: COLLECTIONS.map(c => ({
     id: c.id,
     title: perLang(lang => t(lang, `${c.id}.title`)),
-    apps: c.apps.filter(id => apps.some(a => a.id === id)),
+    apps: c.apps.filter(id => entries.some(a => a.id === id && (apps.includes(a) || tools.includes(a)))),
   })),
-  apps: apps.map(app => ({
+  apps: [...apps, ...tools].map(app => ({
     id: app.id,
+    kind: app.kind || 'app',
     name: app.name,
     category: app.cat,
     repo: app.repo,
@@ -628,7 +648,8 @@ await write('apps.json', `${JSON.stringify({
     platforms: appText('ru', app).os.map(c => OS_KEY[c]),
     replaces: REPLACES[app.id] || [],
     thirdParty: sandboxIds.has(app.id),
-    page: perLang(lang => pageURL(lang, app.id)),
+    // Своих страниц у MCP-серверов пока нет: ссылка ведёт в репозиторий
+    page: perLang(lang => (app.kind === 'mcp-server' ? `https://github.com/${app.repo}` : pageURL(lang, app.id))),
     description: perLang(lang => appText(lang, app).desc),
     about: perLang(lang => appText(lang, app).about),
     links: { repo: `https://github.com/${app.repo}`, ...(LINKS[app.id] || {}) },
@@ -637,9 +658,11 @@ await write('apps.json', `${JSON.stringify({
       ...AGENT[app.id],
       claudeCode: AGENT[app.id].url ? `claude mcp add --transport http ${app.id} ${AGENT[app.id].url}` : AGENT[app.id].cli ? `claude mcp add ${app.id} -- ${AGENT[app.id].cli}` : undefined,
     } : null,
-    downloads: catalog.downloads?.[app.repo] || {},
+    // MCP-сервер: пакет с точной версией и контрольной суммой; команды подключения собирает MCP-сервер AppCommons
+    ...(app.kind === 'mcp-server' && { mcp: mcpOf(app.mcp) }),
+    downloads: app.kind === 'mcp-server' ? {} : catalog.downloads?.[app.repo] || {},
     // Установка одной командой через Homebrew, winget, Scoop или Flathub: пакет сверен с репозиторием приложения
-    install: installOf(app),
+    install: app.kind === 'mcp-server' ? [] : installOf(app),
     // Снимки экрана из репозитория приложения; пусто, если у приложения есть только иллюстрации
     screenshots: screensOf(app.id),
   })),

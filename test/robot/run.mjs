@@ -47,7 +47,7 @@ const scoutRun = now => {
 };
 const tick = (now, extra = {}) => {
   const out = execFileSync('node', [`${SITE}/scripts/robot.mjs`], {
-    env: { ...process.env, ROBOT_NOW: now, GITHUB_API_URL: M, GITHUB_TOKEN: 'test', GITHUB_REPOSITORY: 'NickGBar/AppCommons', ...extra },
+    env: { ...process.env, ROBOT_NOW: now, GITHUB_API_URL: M, GITHUB_TOKEN: 'test', GITHUB_REPOSITORY: 'NickGBar/AppCommons', APPCOMMONS_NPM_URL: `${M}/npm`, APPCOMMONS_PYPI_URL: `${M}/pypi`, ...extra },
     encoding: 'utf8',
   });
   console.log(out.trim().split('\n').map(l => `    | ${l}`).join('\n'));
@@ -153,7 +153,8 @@ const formBody = (lang, f) => {
   const L = FORM_LABELS[lang];
   const consents = [1, 2, 3].map(i => ((f.consents ?? 3) >= i ? '- [X] ok' : '- [ ] ok')).join('\n');
   return [[L.repo, f.repo], [L.name, f.name], [L.category, f.category], [L.desc, f.desc], [L.about, f.about || '_No response_'],
-    [L.platforms, f.platforms || '_No response_'], [L.glyph, f.glyph || '_No response_'], [L.color, f.color || '_No response_'], [L.consents, consents]]
+    [L.platforms, f.platforms || '_No response_'], [L.glyph, f.glyph || '_No response_'], [L.color, f.color || '_No response_'],
+    ...(f.kind ? [[L.kind, f.kind]] : []), ...(f.package ? [[L.package, f.package]] : []), [L.consents, consents]]
     .map(([head, value]) => `### ${head}\n\n${value}`).join('\n\n');
 };
 const reportBody = (lang, repo) => { const L = FORM_LABELS[lang]; return `### ${L.repo}\n\n${repo}\n\n### ${L.reason}\n\nOtro\n\n### ${L.details}\n\nTest`; };
@@ -283,6 +284,37 @@ tick(at(28 * 24 + 6));
 c = catalog();
 clipNow = c.picks.find(a => a.repo === 'dev/clip');
 check('файл удалён — тексты автора сняты, карточка осталась', clipNow && !('authorText' in clipNow) && clipNow.name === 'Clip', JSON.stringify(clipNow));
+
+console.log('== Проход 15: MCP-серверы');
+const mcpForm = (repo, extra) => ({ repo, name: 'Files MCP', category: 'dev', desc: 'MCP server that gives an agent safe file access', ...extra });
+await post('/__issue', { number: 70, login: 'kim', title: 'Submission: Files MCP', body: formBody('en', mcpForm('mcp/files-mcp', { kind: 'mcp-server', package: 'npm:@mcp/files' })) });
+await post('/__issue', { number: 71, login: 'kim', title: 'Submission: Fake', body: formBody('en', mcpForm('evil/files', { kind: 'mcp-server', package: 'https://www.npmjs.com/package/files-mcp-fake' })) });
+await post('/__issue', { number: 72, login: 'kim', title: 'Submission: No package', body: formBody('en', mcpForm('evil/files', { kind: 'MCP server' })) });
+await post('/__issue', { number: 73, login: 'li', title: 'Заявка: виджет', body: formBody('ru', mcpForm('evil/files', { kind: 'виджет' })) });
+await post('/__issue', { number: 74, login: 'nick', title: 'Находка: Py MCP', labels: ['scout', 'approved'], body: '### Репозиторий\n\nmcp/py-mcp\n\n### Название\n\nPy MCP\n\n### Категория\n\nai\n\n### Коротко о приложении\n\nMCP-сервер для работы с Python-проектами\n\n### Вид\n\nmcp-server\n\n### Пакет\n\npypi:py-mcp' });
+tick(at(29 * 24));
+s = await state();
+c = catalog();
+const filesCand = c.candidates.find(x => x.issue === 70);
+check('#70 MCP-сервер без релиза прошёл проверку по пакету', labels(s, 70) === 'candidate,submission' && filesCand?.kind === 'mcp-server', labels(s, 70) + ' ' + robotText(s, 70));
+check('#71 пакет ссылается на чужой репозиторий — отказ', labels(s, 71) === 'invalid,submission' && robotText(s, 71).includes('does not link to this GitHub repository') && !robotText(s, 71).includes('no releases'), robotText(s, 71));
+check('#72 MCP-сервер без пакета — отказ', robotText(s, 72).includes('give the package as npm:name'), robotText(s, 72));
+check('#73 неизвестный вид — отказ на русском', robotText(s, 73).includes('Вид должен быть app'), robotText(s, 73));
+const pyPick = (c.picks || []).find(a => a.repo === 'mcp/py-mcp');
+check('находка-сервер из PyPI добавлена с версией и SHA-256', pyPick?.kind === 'mcp-server' && pyPick.mcp?.registry === 'pypi' && pyPick.mcp.package === 'py-mcp' && pyPick.mcp.version === '0.3.0' && pyPick.mcp.sha256 === 'c'.repeat(64), JSON.stringify(pyPick));
+check('у MCP-сервера нет файлов для «Скачать»', !c.downloads?.['mcp/py-mcp'] && c.stars?.['mcp/py-mcp'] === 300, JSON.stringify(c.downloads?.['mcp/py-mcp']));
+for (let i = 0; i < 11; i++) await post('/__react', { issue: 70, user: `voter${i}`, content: '+1', at: at(29 * 24 + 1) });
+await post('/__pypi', { name: 'py-mcp', patch: { version: '0.4.0' } });
+tick(at(37 * 24));
+s = await state();
+c = catalog();
+const filesPub = c.sandbox.find(a => a.repo === 'mcp/files-mcp');
+check('#70 опубликован как MCP-сервер с точной версией', filesPub?.kind === 'mcp-server' && filesPub.mcp?.package === '@mcp/files' && filesPub.mcp.version === '1.2.0' && filesPub.mcp.bin === 'mcp-files' && filesPub.mcp.integrity === 'sha512-AAAA', JSON.stringify(filesPub));
+check('версия пакета обновлена при перепроверке', c.picks.find(a => a.repo === 'mcp/py-mcp')?.mcp?.version === '0.4.0', JSON.stringify(c.picks.find(a => a.repo === 'mcp/py-mcp')?.mcp));
+await post('/__npm', { name: '@mcp/files', patch: { repository: 'github:someone/else' } });
+tick(at(38 * 24 + 1));
+c = catalog();
+check('пакет перестал ссылаться на репозиторий — сервер снят', !c.sandbox.some(a => a.repo === 'mcp/files-mcp'), JSON.stringify(c.sandbox.map(a => a.repo)));
 
 console.log('== Пороги на сайте и в формах совпадают с rules.json');
 const page = readFileSync(join(REPO, 'index.html'), 'utf8');

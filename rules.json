@@ -9,6 +9,12 @@
       "GPL-2.0", "GPL-3.0", "ISC", "LGPL-2.1", "LGPL-3.0", "MIT", "MPL-2.0", "Unlicense", "Zlib"
     ]
   },
+  "kinds": {
+    "mcp-server": {
+      "registries": ["npm", "pypi"],
+      "requirePackage": true
+    }
+  },
   "voting": {
     "days": 14,
     "votesNeeded": 3,

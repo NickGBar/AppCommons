@@ -31,7 +31,7 @@ export const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '')
 const host = url => { try { return new URL(url).hostname.replace(/^www\./, '').toLowerCase(); } catch { return ''; } };
 const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Ссылка именно на этот репозиторий, а не на соседний с похожим началом имени
-const linksRepo = (text, repo) => new RegExp(`github\\.com/${escape(repo)}(?![\\w.-])`, 'i').test(text || '');
+export const linksRepo = (text, repo) => new RegExp(`github\\.com/${escape(repo)}(?![\\w.-])`, 'i').test(text || '');
 // Ссылка на репозиторий того же проекта под сборку для одной системы: owner/app-windows, owner/app-macos
 const linksSibling = (text, repo) => new RegExp(`github\\.com/${escape(repo)}-(windows|win|macos|mac|linux|desktop|portable|binaries|builds?)(?![\\w.-])`, 'i').test(text || '');
 

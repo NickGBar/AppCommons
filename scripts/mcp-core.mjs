@@ -119,11 +119,53 @@ function agentLines(app) {
   ].filter(Boolean);
 }
 
+// MCP-сервер как запись каталога (kind: "mcp-server"): пакет npm или PyPI с точной версией.
+// Команда уйдёт в настройки агента пользователя, поэтому имя, версия и команда проверяются здесь заново,
+// даже если apps.json подменили. Нет пакета или он не прошёл проверку — сервер не показывается как подключаемый.
+const PKG_NAME = { npm: /^(@[a-z0-9][a-z0-9._-]{0,100}\/)?[a-z0-9][a-z0-9._-]{0,100}$/, pypi: /^[A-Za-z0-9]([A-Za-z0-9._-]{0,100}[A-Za-z0-9])?$/ };
+const PKG_VERSION = /^[0-9][0-9A-Za-z.+-]{0,63}$/;
+const BIN_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,100}$/;
+export const kindOf = app => app.kind || 'app';
+export function serverOf(app) {
+  const m = app.mcp;
+  if (kindOf(app) !== 'mcp-server' || !m || !PKG_NAME[m.registry]?.test(m.package || '') || !PKG_VERSION.test(m.version || '')) return null;
+  const bin = BIN_NAME.test(m.bin || '') && m.bin !== m.package.split('/').pop() ? m.bin : '';
+  const [command, args] = m.registry === 'npm'
+    ? ['npx', bin ? ['-y', '--package', `${m.package}@${m.version}`, bin] : ['-y', `${m.package}@${m.version}`]]
+    : ['uvx', [`${m.package}==${m.version}`]];
+  const id = /^[a-z0-9-]+$/.test(app.id) ? app.id : 'server';
+  return {
+    registry: m.registry,
+    package: m.package,
+    version: m.version,
+    ...(/^sha512-[A-Za-z0-9+/=]+$/.test(m.integrity || '') && { integrity: m.integrity }),
+    ...(/^[0-9a-f]{64}$/.test(m.sha256 || '') && { sha256: m.sha256 }),
+    command,
+    args,
+    claudeCode: `claude mcp add ${id} -- ${command} ${args.join(' ')}`,
+    config: { mcpServers: { [id]: { command, args } } },
+  };
+}
+const REGISTRY_NAMES = { npm: 'npm', pypi: 'PyPI' };
+function serverLines(app) {
+  const s = serverOf(app);
+  if (!s) return [];
+  return [
+    `MCP server for AI agents, package ${s.package} ${s.version} on ${REGISTRY_NAMES[s.registry]}. AppCommons checked that the package links to this repository.`,
+    s.integrity ? `npm integrity of this version: ${s.integrity}` : '', s.sha256 ? `SHA-256 of the source package: ${s.sha256}` : '',
+    `Run: ${s.command} ${s.args.join(' ')} (pinned to this version${s.registry === 'pypi' ? '; needs uv' : '; needs Node.js'})`,
+    `Connect in Claude Code: ${s.claudeCode}`,
+    `For Claude Desktop, Cursor and other clients, add to the MCP config: ${JSON.stringify(s.config)}`,
+    'Adding an MCP server changes the user\'s agent configuration and lets the server act with the agent\'s rights: ask before doing it.',
+  ].filter(Boolean);
+}
+
 /* ---------- Инструменты ---------- */
 
 export const langProp = { type: 'string', enum: LANGS, description: 'Language of app descriptions: ru, en, es or zh. Default en.' };
 const platformProp = { type: 'string', enum: Object.keys(PLATFORMS), description: 'Only apps for this platform.' };
 const limitProp = { type: 'integer', minimum: 1, maximum: 50, description: 'How many apps to return. Default 10.' };
+const kindProp = { type: 'string', enum: ['app', 'mcp-server'], description: 'Kind of entry: app (an app for people) or mcp-server (an MCP server an AI agent can connect to). Default: both.' };
 // Все три подсказки явно: каталог плагинов ChatGPT требует readOnlyHint, destructiveHint и openWorldHint у каждого инструмента
 export const readOnly = { readOnlyHint: true, destructiveHint: false, openWorldHint: true };
 
@@ -163,9 +205,12 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
     installWith: installOf(app).map(c => c.manager),
     worksWithAgents: Boolean(app.agent),
     thirdParty: app.thirdParty,
+    kind: kindOf(app),
+    ...(serverOf(app) && { package: `${serverOf(app).package}@${serverOf(app).version}` }),
   });
   const line = b => `- **${b.name}** (id: ${b.id}): ${b.description} ${b.category} · ${b.license} · ★ ${b.stars.toLocaleString('en-US')} · ${b.platforms.join(', ') || 'see page'}`
     + `${b.replaces.length ? ` · replaces ${b.replaces.join(', ')}` : ''}${b.thirdParty ? ' · third-party sandbox app, not vetted' : ''}`
+    + `${b.kind === 'mcp-server' ? ` · MCP server for AI agents${b.package ? `, package ${b.package}` : ''}` : ''}`
     + `${b.worksWithAgents ? ' · works with AI agents: has its own MCP server' : ''}${b.downloadForThisComputer ? ' · one-click download for this computer' : ''}`
     + `${b.installWith.length ? ` · one-line install via ${b.installWith.map(m => MANAGERS[m]).join(', ')}` : ''}\n  ${b.page}`;
   const list = (title, apps, lang, data) => {
@@ -185,26 +230,28 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
       app.thirdParty ? 'Third-party sandbox app: published by community vote, not vetted by the maintainer.' : '',
       `Page: ${app.page[lang]}`, `Repository: ${app.links.repo}`, app.links.web ? `Web version: ${app.links.web}` : '', app.links.site ? `Website: ${app.links.site}` : '',
       install.length ? `Install with one command:\n${installLines(install).join('\n')}\n${INSTALL_NOTE}` : '',
-      files.length ? `Files:\n${files.map(f => `- ${f}`).join('\n')}` : 'No ready-made files in GitHub releases.',
+      ...serverLines(app),
+      files.length ? `Files:\n${files.map(f => `- ${f}`).join('\n')}` : kindOf(app) === 'mcp-server' ? '' : 'No ready-made files in GitHub releases.',
       files.length && downloadTool ? `${downloadTool} gives ${b.downloadForThisComputer ? 'the right file for this computer' : 'the file for a chosen system'} with its SHA-256.` : '',
       ...agentLines(app),
       appDisclaimer(app.name),
     ].filter(Boolean).join('\n');
-    return { text, structured: { ...b, about: app.about[lang], links: app.links, install, downloads: app.downloads, screenshots: (app.screenshots || []).map(x => x.url), disclaimer: appDisclaimer(app.name) } };
+    return { text, structured: { ...b, about: app.about[lang], links: app.links, install, ...(serverOf(app) && { server: serverOf(app) }), downloads: app.downloads, screenshots: (app.screenshots || []).map(x => x.url), disclaimer: appDisclaimer(app.name) } };
   }
 
   const tools = [
     {
       name: 'search_apps',
       title: 'Search AppCommons',
-      description: 'Search the AppCommons catalog of free, open-source apps with no ads or trackers by keywords, category, platform or collection. Categories: dev, design, work, media, privacy, ai, games. Collections: adobe, google, microsoft, subs, agents. Set agent to true for apps that ship their own MCP server, so an agent can work inside them.',
-      inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Keywords, e.g. "photo editor" or "password manager".' }, category: { type: 'string', description: 'Category id: dev, design, work, media, privacy, ai or games.' }, platform: platformProp, collection: { type: 'string', description: 'Collection id: adobe, google, microsoft, subs (instead of subscriptions) or agents (apps with their own MCP server).' }, agent: { type: 'boolean', description: 'Only apps with their own MCP server from the authors.' }, lang: langProp, limit: limitProp } },
+      description: 'Search the AppCommons catalog of free, open-source apps with no ads or trackers by keywords, category, platform or collection. Categories: dev, design, work, media, privacy, ai, games. Collections: adobe, google, microsoft, subs, agents. Set agent to true for apps that ship their own MCP server, so an agent can work inside them. Set kind to mcp-server for open-source MCP servers an agent can connect to, each pinned to a checked package version.',
+      inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Keywords, e.g. "photo editor" or "password manager".' }, category: { type: 'string', description: 'Category id: dev, design, work, media, privacy, ai or games.' }, platform: platformProp, collection: { type: 'string', description: 'Collection id: adobe, google, microsoft, subs (instead of subscriptions) or agents (apps with their own MCP server, and MCP servers).' }, agent: { type: 'boolean', description: 'Only apps with their own MCP server from the authors.' }, kind: kindProp, lang: langProp, limit: limitProp } },
       annotations: readOnly,
       async run(args) {
         const data = await catalog();
         const lang = langOf(args.lang);
         const collection = args.collection && data.collections.find(c => c.id === norm(args.collection));
-        let apps = data.apps.filter(a => (!args.category || a.category === args.category) && onPlatform(a, args.platform) && (!collection || collection.apps.includes(a.id)) && (!args.agent || a.agent));
+        let apps = data.apps.filter(a => (!args.category || a.category === args.category) && onPlatform(a, args.platform) && (!collection || collection.apps.includes(a.id)) && (!args.agent || a.agent)
+          && (!args.kind || kindOf(a) === args.kind));
         apps = termsOf(args.query || '').length ? ranked(apps, args.query, data) : apps.sort((x, y) => y.stars - x.stars);
         return list(`AppCommons: ${apps.length} match${apps.length === 1 ? '' : 'es'}.`, apps.slice(0, args.limit || 10), lang, data);
       },
@@ -219,16 +266,18 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
         const data = await catalog();
         const lang = langOf(args.lang);
         const q = norm(args.product);
-        const direct = data.apps.filter(a => onPlatform(a, args.platform) && a.replaces.some(r => norm(r).includes(q) || q.includes(norm(r))));
+        // Замена платному продукту — приложение для человека, MCP-серверы сюда не попадают
+        const pool = data.apps.filter(a => kindOf(a) === 'app');
+        const direct = pool.filter(a => onPlatform(a, args.platform) && a.replaces.some(r => norm(r).includes(q) || q.includes(norm(r))));
         if (direct.length) return list(`Free, open-source replacements for ${args.product}:`, direct.sort((x, y) => y.stars - x.stars).slice(0, args.limit || 10), lang, data);
-        const apps = ranked(data.apps.filter(a => onPlatform(a, args.platform)), args.product, data).slice(0, args.limit || 5);
+        const apps = ranked(pool.filter(a => onPlatform(a, args.platform)), args.product, data).slice(0, args.limit || 5);
         return list(`AppCommons has no curated replacement for ${args.product}. Closest matches by keywords:`, apps, lang, data);
       },
     },
     {
       name: 'get_app',
       title: 'App details',
-      description: 'Full details about one app: description, platforms, license, stars, what it replaces, links, one-line install commands for Homebrew, winget, Scoop and Flathub, and the files available for download with sizes and SHA-256.',
+      description: 'Full details about one app: description, platforms, license, stars, what it replaces, links, one-line install commands for Homebrew, winget, Scoop and Flathub, and the files available for download with sizes and SHA-256. For an MCP server: its package pinned to a checked version and how to connect it to an agent.',
       inputSchema: { type: 'object', properties: { app: { type: 'string', description: 'App id or name, e.g. "zed" or "Zed".' }, lang: langProp }, required: ['app'] },
       annotations: readOnly,
       async run(args) {

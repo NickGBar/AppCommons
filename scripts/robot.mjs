@@ -20,6 +20,7 @@ import { gh, ghAll, graphqlRepos, hasToken, requestCount } from './github.mjs';
 import { LANGS, createTranslator } from './translate.mjs';
 import { applyManifest, fetchManifest } from './manifest.mjs';
 import { catalogApps, findPackages } from './packages.mjs';
+import { mcpEntry, packageFacts, packageProblems, parsePackage } from './mcp-package.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const HOME = process.env.GITHUB_REPOSITORY || 'NickGBar/AppCommons';
@@ -211,14 +212,49 @@ function repoBreaks(f) {
   return out;
 }
 
-function repoProblems(f) {
+function repoProblems(f, kind = 'app') {
   const out = repoBreaks(f);
   if (f.missing) return out;
   if (f.fork && !rules.repo.allowForks) out.push(['fork']);
   if (rules.repo.requireTopic && !f.topics.includes(rules.repo.requireTopic)) out.push(['topic', { topic: rules.repo.requireTopic }]);
   if (age(f.createdAt) < rules.repo.minAgeDays) out.push(['age', { days: rules.repo.minAgeDays, from: new Date(f.createdAt).getTime() + rules.repo.minAgeDays * DAY }]);
-  if (!f.release) out.push(['release']);
+  // У MCP-сервера вместо релиза — опубликованный пакет (kindProblems)
+  if (kind === 'app' && !f.release) out.push(['release']);
   return out;
+}
+
+/* ---------- Виды записей ---------- */
+// app — приложение для людей, mcp-server — MCP-сервер для ИИ-агентов (rules.json → kinds).
+// Пустое поле «Вид» значит приложение: старые формы и находки его не знают.
+const KIND_WORDS = { app: 'app', application: 'app', 'приложение': 'app', 'aplicación': 'app', 'aplicacion': 'app', '应用': 'app' };
+function kindOf(value) {
+  const word = norm(value).replace(/\s*\(.*$/, '');
+  if (!word) return 'app';
+  if (/^mcp([\s-]|$)/.test(word)) return rules.kinds?.['mcp-server'] ? 'mcp-server' : null;
+  return KIND_WORDS[word] || null;
+}
+const isApp = entry => !entry.kind || entry.kind === 'app';
+// Записи того же вида с этим репозиторием: у проекта могут быть и приложение, и отдельный MCP-сервер
+const sameKind = kind => entry => (kind === 'app' ? isApp(entry) : entry.kind === kind);
+
+// Пакет MCP-сервера: есть в npm или PyPI, ссылается на этот репозиторий, его можно запустить.
+// Возвращает проблемы и запись mcp для каталога.
+const packageCache = new Map();
+async function kindProblems(kind, form, repo) {
+  if (kind !== 'mcp-server') return { problems: [], mcp: null };
+  const pkg = parsePackage(form.package);
+  if (!pkg || !(rules.kinds['mcp-server'].registries || []).includes(pkg.registry)) return { problems: [['packageFormat']], mcp: null };
+  if (!repo) return { problems: [], mcp: null };
+  const key = `${pkg.registry}:${pkg.name}:${repo}`.toLowerCase();
+  if (!packageCache.has(key)) {
+    packageCache.set(key, await packageFacts(pkg, repo).catch(error => {
+      console.warn(`${pkg.registry}:${pkg.name}: ${error.message}`);
+      return { missing: true };
+    }));
+  }
+  const facts = packageCache.get(key);
+  const problems = packageProblems(facts, pkg);
+  return { problems, mcp: problems.length ? null : mcpEntry(facts) };
 }
 
 const fingerprint = issue => createHash('sha256').update(`${issue.title}\n${issue.body || ''}`).digest('hex').slice(0, 16);
@@ -234,7 +270,9 @@ async function checkSubmission(issue, ctx) {
   const about = oneLine(form.about, 800);
   // Подходит id категории, её название на любом языке сайта или «dev (Разработка)» целиком
   const category = ctx.site.catNames.get(norm(form.category)) || ctx.site.catNames.get(norm(form.category).split(/[\s(]/)[0]);
+  const kind = kindOf(form.kind);
   if (!repo) problems.push(['repoFormat']);
+  if (!kind) problems.push(['kind']);
   if (name.length < 2 || name.length > 40) problems.push(['nameLength']);
   if (desc.length < 10 || desc.length > 90) problems.push(['descLength']);
   if (about.length > 600) problems.push(['aboutLength']);
@@ -242,16 +280,23 @@ async function checkSubmission(issue, ctx) {
   if ((String(form.consents || '').match(/^- \[x\]/gim) || []).length < 3) problems.push(['consents']);
 
   let facts = null;
+  let mcp = null;
   if (repo) {
     facts = await repoFacts(repo);
-    problems.push(...repoProblems(facts));
+    problems.push(...repoProblems(facts, kind || 'app'));
     const key = (facts.repo || repo).toLowerCase();
-    if (ctx.site.repos.some(r => r.toLowerCase() === key) || ctx.catalog.picks.some(a => a.repo.toLowerCase() === key)
-      || ctx.catalog.sandbox.some(a => a.repo.toLowerCase() === key && a.issue !== issue.number)) {
+    const same = sameKind(kind || 'app');
+    if (((kind || 'app') === 'app' && ctx.site.repos.some(r => r.toLowerCase() === key)) || ctx.catalog.picks.some(a => same(a) && a.repo.toLowerCase() === key)
+      || ctx.catalog.sandbox.some(a => same(a) && a.repo.toLowerCase() === key && a.issue !== issue.number)) {
       problems.push(['duplicate']);
-    } else if (ctx.candidates.some(c => c.number !== issue.number && c.repo.toLowerCase() === key)) {
+    } else if (ctx.candidates.some(c => c.number !== issue.number && c.repo.toLowerCase() === key && (c.kind || 'app') === (kind || 'app'))) {
       problems.push(['votingElsewhere']);
     }
+  }
+  if (kind && !facts?.missing) {
+    const checked = await kindProblems(kind, form, facts?.repo || repo);
+    problems.push(...checked.problems);
+    mcp = checked.mcp;
   }
   const busy = ctx.candidates.filter(c => c.number !== issue.number && c.author === issue.user.login).length;
   if (busy >= rules.limits.candidatesPerAuthor) {
@@ -270,6 +315,7 @@ async function checkSubmission(issue, ctx) {
     desc,
     about,
     os: [...new Set(String(form.platforms || '').split(/[,;\n、，]/).map(p => ctx.site.osNames.get(norm(p))).filter(Boolean))].join(''),
+    ...(kind && kind !== 'app' && { kind, ...(mcp && { mcp }) }),
   };
   return { problems, app, lang };
 }
@@ -300,7 +346,7 @@ async function review(issue, ctx) {
     return next;
   }
   const keep = meta?.status === 'candidate' && meta.repo?.toLowerCase() === app.repo.toLowerCase();
-  const next = { status: 'candidate', print, lang, repo: app.repo, since: keep ? meta.since : NOW.toISOString() };
+  const next = { status: 'candidate', print, lang, repo: app.repo, ...(app.kind && { kind: app.kind }), since: keep ? meta.since : NOW.toISOString() };
   await setLabels(issue, ['candidate'], ['invalid']);
   await writeComment(issue, comment, candidateText(next), next);
   // Правка комментария не приходит автору уведомлением, а голосование уже идёт
@@ -413,19 +459,29 @@ async function approvePick(issue, ctx, { auto = false } = {}) {
   const desc = oneLine(form.desc, 120);
   const about = oneLine(form.about, 800);
   const category = ctx.site.catNames.get(norm(form.category)) || ctx.site.catNames.get(norm(form.category).split(/[\s(]/)[0]);
+  const kind = kindOf(form.kind);
   if (!repo) problems.push(['repoFormat']);
+  if (!kind) problems.push(['kind']);
   if (name.length < 2 || name.length > 40) problems.push(['nameLength']);
   if (desc.length < 10 || desc.length > 90) problems.push(['descLength']);
   if (about.length > 600) problems.push(['aboutLength']);
   if (!category) problems.push(['category', { list: Object.keys(ctx.site.cats).join(', ') }]);
   let facts = null;
+  let mcp = null;
   if (repo) {
     facts = await repoFacts(repo);
-    // Мейнтейнер выбрал приложение сам: тема appcommons, возраст и релиз не обязательны, только открытость и лицензия
+    // Мейнтейнер выбрал приложение сам: тема appcommons, возраст и релиз не обязательны, только открытость и лицензия.
+    // У MCP-сервера пакет обязателен всегда: по нему агент запускает сервер.
     problems.push(...repoBreaks(facts));
     const key = (facts.repo || repo).toLowerCase();
-    if (ctx.site.repos.some(r => r.toLowerCase() === key) || ctx.catalog.sandbox.some(a => a.repo.toLowerCase() === key)
-      || ctx.catalog.picks.some(a => a.repo.toLowerCase() === key)) problems.push(['duplicate']);
+    const same = sameKind(kind || 'app');
+    if (((kind || 'app') === 'app' && ctx.site.repos.some(r => r.toLowerCase() === key)) || ctx.catalog.sandbox.some(a => same(a) && a.repo.toLowerCase() === key)
+      || ctx.catalog.picks.some(a => same(a) && a.repo.toLowerCase() === key)) problems.push(['duplicate']);
+    if (kind && !facts.missing) {
+      const checked = await kindProblems(kind, form, facts.repo || repo);
+      problems.push(...checked.problems);
+      mcp = checked.mcp;
+    }
   }
   if (problems.length) {
     await change(`#${issue.number}: находку не добавить`, () => gh(`/repos/${HOME}/issues/${issue.number}/comments`, {
@@ -447,6 +503,7 @@ async function approvePick(issue, ctx, { auto = false } = {}) {
     desc,
     about,
     os: [...new Set(String(form.platforms || '').split(/[,;\n、，]/).map(p => ctx.site.osNames.get(norm(p))).filter(Boolean))].join(''),
+    ...(kind !== 'app' && { kind, mcp }),
     issue: issue.number,
     addedAt: NOW.toISOString(),
     checkedAt: NOW.toISOString(),
@@ -497,14 +554,14 @@ async function main() {
   const ctx = { site, catalog, candidates: [] };
   for (const issue of submissions) {
     const { meta } = await robotComment(issue);
-    if (meta?.status === 'candidate') ctx.candidates.push(issueFields(issue, { repo: meta.repo }));
+    if (meta?.status === 'candidate') ctx.candidates.push(issueFields(issue, { repo: meta.repo, kind: meta.kind }));
   }
   const metas = new Map();
   for (const issue of submissions) {
     const meta = await review(issue, ctx);
     metas.set(issue.number, meta);
     ctx.candidates = ctx.candidates.filter(c => c.number !== issue.number);
-    if (meta.status === 'candidate') ctx.candidates.push(issueFields(issue, { repo: meta.repo }));
+    if (meta.status === 'candidate') ctx.candidates.push(issueFields(issue, { repo: meta.repo, kind: meta.kind }));
   }
 
   // 3. Голоса: итоги по истёкшим, промежуточные счёты для страницы
@@ -520,7 +577,7 @@ async function main() {
       continue;
     }
     const { app } = await checkSubmission(issue, { ...ctx, candidates: [] });
-    candidates.push({ issue: issue.number, name: app.name, desc: app.desc, repo: app.repo, cat: app.cat, glyph: app.glyph, c: app.c, lic: app.lic, stars: app.stars, up: votes.up, down: votes.down, closesAt: closesAt.toISOString() });
+    candidates.push({ issue: issue.number, name: app.name, desc: app.desc, repo: app.repo, cat: app.cat, glyph: app.glyph, c: app.c, lic: app.lic, stars: app.stars, ...(app.kind && { kind: app.kind }), up: votes.up, down: votes.down, closesAt: closesAt.toISOString() });
   }
 
   // 3а. Находки разведчика, которые мейнтейнер одобрил меткой approved
@@ -552,6 +609,13 @@ async function main() {
       if (app.checkedAt && age(app.checkedAt) < 1) { kept.push(app); continue; }
       const facts = await repoFacts(app.repo);
       const breaks = repoBreaks(facts);
+      // MCP-сервер: пакет всё ещё есть, ссылается на репозиторий, а версия — последняя
+      let mcp = app.mcp;
+      if (app.kind === 'mcp-server' && !breaks.length) {
+        const checked = await kindProblems(app.kind, { package: `${app.mcp?.registry}:${app.mcp?.package}` }, facts.repo);
+        breaks.push(...checked.problems);
+        mcp = checked.mcp || mcp;
+      }
       if (breaks.length) {
         const reasons = render(app.lang || 'ru', breaks).join(' ');
         console.log(`снято: ${app.repo}: ${render('ru', breaks).join(' ')}`);
@@ -560,7 +624,7 @@ async function main() {
         }
         continue;
       }
-      kept.push(await authorCard({ ...app, repo: facts.repo, lic: facts.license, checkedAt: NOW.toISOString() }));
+      kept.push(await authorCard({ ...app, repo: facts.repo, lic: facts.license, ...(mcp && { mcp }), checkedAt: NOW.toISOString() }));
     }
     return kept;
   };
@@ -601,6 +665,8 @@ async function main() {
 
   // 7. Звёзды одним GraphQL-запросом на сотню репозиториев
   const repos = [...new Set([...site.repos, ...catalog.sandbox.map(a => a.repo), ...catalog.picks.map(a => a.repo)])];
+  // Файлы релизов и пакетные менеджеры нужны только приложениям: MCP-сервер запускается из своего пакета
+  const appRepos = new Set([...site.repos, ...catalog.sandbox.filter(isApp).map(a => a.repo), ...catalog.picks.filter(isApp).map(a => a.repo)]);
   const stars = { ...(catalog.stars || {}) };
   const homepages = {};
   for (const [slug, repo] of await graphqlRepos(repos, 'stargazerCount homepageUrl', { chunk: 100 })) {
@@ -613,8 +679,8 @@ async function main() {
   // Если GitHub не ответил про репозиторий, остаются прежние файлы.
   const dlRules = rules.downloads || {};
   const skipDl = new Set((dlRules.skip || []).map(slug => slug.toLowerCase()));
-  const downloads = Object.fromEntries(Object.entries(catalog.downloads || {}).filter(([slug]) => repos.includes(slug) && !skipDl.has(slug.toLowerCase())));
-  const dlRepos = repos.filter(slug => !skipDl.has(slug.toLowerCase()));
+  const downloads = Object.fromEntries(Object.entries(catalog.downloads || {}).filter(([slug]) => appRepos.has(slug) && !skipDl.has(slug.toLowerCase())));
+  const dlRepos = repos.filter(slug => appRepos.has(slug) && !skipDl.has(slug.toLowerCase()));
   // Монорепозиториям вроде Ente нужно смотреть глубже: нужный продукт выходит реже остальных
   const prerelease = new Set(dlRules.prerelease || []);
   const byCount = new Map();
@@ -635,12 +701,12 @@ async function main() {
   let packages = catalog.packages || {};
   let packagesChecked = catalog.packagesChecked || null;
   if (process.env.APPCOMMONS_PACKAGES !== 'off' && !DRY && (!packagesChecked || age(packagesChecked) >= 1)) {
-    const apps = catalogApps(await readFile(`${ROOT}index.html`, 'utf8'), catalog, homepages);
+    const apps = catalogApps(await readFile(`${ROOT}index.html`, 'utf8'), { sandbox: catalog.sandbox.filter(isApp), picks: catalog.picks.filter(isApp) }, homepages);
     packages = await findPackages(apps, { gh, previous: packages, log: text => console.warn(text) });
     packagesChecked = NOW.toISOString();
     console.log(`пакетные менеджеры: найдено для ${Object.keys(packages).length} из ${apps.length} приложений`);
   }
-  packages = Object.fromEntries(Object.entries(packages).filter(([slug]) => repos.includes(slug)).sort(([a], [b]) => a.localeCompare(b)));
+  packages = Object.fromEntries(Object.entries(packages).filter(([slug]) => appRepos.has(slug)).sort(([a], [b]) => a.localeCompare(b)));
 
   // 9. Перенос на главную: проверено временем и звёздами, без жалоб
   for (const app of catalog.sandbox) {

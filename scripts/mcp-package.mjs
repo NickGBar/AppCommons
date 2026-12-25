@@ -1,0 +1,122 @@
+// Пакет MCP-сервера в npm или PyPI: какая версия последняя, как его запустить и правда ли он собран
+// из того репозитория, который указан в заявке. Робот (scripts/robot.mjs) проверяет так записи с kind: "mcp-server"
+// вместо релиза на GitHub и раз в сутки обновляет версию.
+//
+// Пакет принимается, только если в его описании есть ссылка на этот же репозиторий на GitHub. Иначе любой мог бы
+// выдать чужой пакет за сервер из хорошего репозитория.
+//
+// Источники открытые, без ключей: registry.npmjs.org/<имя>/latest и pypi.org/pypi/<имя>/json.
+// Адреса можно подменить (APPCOMMONS_NPM_URL, APPCOMMONS_PYPI_URL), так делают тесты.
+
+import { linksRepo } from './packages.mjs';
+
+export const REGISTRIES = ['npm', 'pypi'];
+const NPM = (process.env.APPCOMMONS_NPM_URL || 'https://registry.npmjs.org').replace(/\/+$/, '');
+const PYPI = (process.env.APPCOMMONS_PYPI_URL || 'https://pypi.org').replace(/\/+$/, '');
+const UA = { 'User-Agent': 'appcommons-robot', Accept: 'application/json' };
+
+// Допустимые имена: те же правила, что у самих реестров. Имя потом попадает в команду запуска,
+// поэтому всё остальное отбрасывается здесь, а MCP-сервер проверяет его ещё раз (scripts/mcp-core.mjs).
+export const NPM_NAME = /^(@[a-z0-9][a-z0-9._-]{0,100}\/)?[a-z0-9][a-z0-9._-]{0,100}$/;
+export const PYPI_NAME = /^[A-Za-z0-9]([A-Za-z0-9._-]{0,100}[A-Za-z0-9])?$/;
+export const VERSION = /^[0-9][0-9A-Za-z.+-]{0,63}$/;
+
+// «npm:@scope/name», «pypi:name», адрес страницы пакета или просто «@scope/name» (это всегда npm)
+export function parsePackage(text) {
+  const value = String(text || '').trim();
+  const pick = (registry, name) => {
+    const clean = String(name || '').replace(/\/+$/, '');
+    return (registry === 'npm' ? NPM_NAME : PYPI_NAME).test(clean) ? { registry, name: clean } : null;
+  };
+  let m = /^(npm|pypi)\s*:\s*(\S+)$/i.exec(value);
+  if (m) return pick(m[1].toLowerCase(), m[2]);
+  m = /^(?:https?:\/\/)?(?:www\.)?npmjs\.com\/package\/(\S+?)\/?$/i.exec(value);
+  if (m) return pick('npm', decodeURIComponent(m[1]));
+  m = /^(?:https?:\/\/)?pypi\.org\/project\/([^/\s]+)\/?$/i.exec(value);
+  if (m) return pick('pypi', m[1]);
+  if (value.startsWith('@')) return pick('npm', value);
+  return null;
+}
+
+async function getJSON(url) {
+  const res = await fetch(url, { headers: UA });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+  return res.json();
+}
+
+const npmBin = (doc, name) => {
+  const bin = doc.bin;
+  if (typeof bin === 'string') return name.split('/').pop();
+  const keys = Object.keys(bin && typeof bin === 'object' ? bin : {});
+  if (!keys.length) return '';
+  // Команда с именем пакета, иначе первая: её и запускаем, явно указывая имя
+  const own = name.split('/').pop();
+  return keys.includes(own) ? own : keys[0];
+};
+
+async function npmFacts(name, repo) {
+  const doc = await getJSON(`${NPM}/${name.replace('/', '%2F')}/latest`);
+  if (!doc?.version) return { missing: true };
+  const repoUrl = typeof doc.repository === 'string' ? doc.repository : doc.repository?.url;
+  // «github:owner/name» и «owner/name» в поле repository npm понимает как GitHub
+  const text = [repoUrl, doc.homepage, doc.bugs?.url].filter(Boolean).join(' ')
+    .replace(/(^|\s)(?:github:)?([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)(?=\s|$)/g, '$1https://github.com/$2');
+  const bin = npmBin(doc, name);
+  return {
+    registry: 'npm',
+    package: name,
+    version: String(doc.version),
+    deprecated: Boolean(doc.deprecated),
+    linked: linksRepo(text.replace(/\.git(?=\s|$|#)/g, ''), repo),
+    bin,
+    runnable: Boolean(bin),
+    integrity: /^sha512-[A-Za-z0-9+/=]+$/.test(doc.dist?.integrity || '') ? doc.dist.integrity : '',
+  };
+}
+
+async function pypiFacts(name, repo) {
+  const doc = await getJSON(`${PYPI}/pypi/${encodeURIComponent(name)}/json`);
+  const info = doc?.info;
+  if (!info?.version) return { missing: true };
+  const files = (Array.isArray(doc.urls) ? doc.urls : []).filter(f => !f.yanked);
+  const text = [info.home_page, info.project_url, info.download_url, ...Object.values(info.project_urls || {})].filter(Boolean).join(' ');
+  const sdist = files.find(f => f.packagetype === 'sdist') || files[0];
+  return {
+    registry: 'pypi',
+    package: info.name || name,
+    version: String(info.version),
+    deprecated: Boolean(info.yanked) || !files.length,
+    linked: linksRepo(text.replace(/\.git(?=\s|$|#)/g, ''), repo),
+    bin: '',
+    runnable: true,
+    sha256: /^[0-9a-f]{64}$/.test(sdist?.digests?.sha256 || '') ? sdist.digests.sha256 : '',
+  };
+}
+
+// Сведения о пакете для репозитория repo (owner/name). Нет пакета — { missing: true }, сбой сети — ошибка.
+export async function packageFacts({ registry, name }, repo) {
+  if (registry === 'npm') return npmFacts(name, repo);
+  if (registry === 'pypi') return pypiFacts(name, repo);
+  return { missing: true };
+}
+
+// Что не так с пакетом: те же ключи, что у остальных проблем заявки (scripts/robot-i18n.mjs)
+export function packageProblems(facts, pkg) {
+  if (facts.missing) return [['packageMissing', { name: pkg.name, registry: pkg.registry }]];
+  const out = [];
+  if (facts.deprecated) out.push(['packageDeprecated', { name: pkg.name }]);
+  if (!facts.linked) out.push(['packageRepo', { name: pkg.name }]);
+  if (!facts.runnable) out.push(['packageCommand', { name: pkg.name }]);
+  return out;
+}
+
+// Запись для каталога: только проверенные поля
+export const mcpEntry = facts => ({
+  registry: facts.registry,
+  package: facts.package,
+  version: facts.version,
+  ...(facts.bin && { bin: facts.bin }),
+  ...(facts.integrity && { integrity: facts.integrity }),
+  ...(facts.sha256 && { sha256: facts.sha256 }),
+});
