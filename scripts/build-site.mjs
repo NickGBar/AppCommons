@@ -714,6 +714,7 @@ await write('apps.json', `${JSON.stringify({
         kind: c.kind || 'app',
         repo: c.repo,
         category: c.cat,
+        platforms: [...String(c.os || '')].map(os => OS_KEY[os]).filter(Boolean),
         license: c.lic,
         stars: c.stars,
         up: c.up,

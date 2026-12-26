@@ -241,7 +241,7 @@ The server is published on npm as [`appcommons-mcp`](https://www.npmjs.com/packa
 | Tool | What it does |
 |---|---|
 | `find_alternative` | Free replacements for a product: «Notion», «Photoshop», «Slack» |
-| `search_apps` | Search by keywords, category, platform or collection |
+| `search_apps` | Search by keywords, category, platform or collection. Matching projects still in voting come separately, marked as not approved |
 | `get_app` | Description, platforms, license, links, and files with sizes and SHA-256 |
 | `recent_updates` | Apps with new releases |
 | `list_collections` | The «Instead of …» collections and the categories |

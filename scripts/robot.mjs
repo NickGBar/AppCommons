@@ -822,7 +822,7 @@ async function main() {
       await setLabels(issue, ['invalid'], ['candidate']);
       continue;
     }
-    candidates.push({ issue: issue.number, name: app.name, desc: app.desc, repo: app.repo, cat: app.cat, glyph: app.glyph, c: app.c, lic: app.lic, stars: app.stars, ...(app.kind && { kind: app.kind }), up: votes.up, down: votes.down, closesAt });
+    candidates.push({ issue: issue.number, name: app.name, desc: app.desc, repo: app.repo, cat: app.cat, glyph: app.glyph, c: app.c, lic: app.lic, stars: app.stars, ...(app.os && { os: app.os }), ...(app.kind && { kind: app.kind }), up: votes.up, down: votes.down, closesAt });
   }
 
   // 3а. Находки разведчика, которые мейнтейнер одобрил меткой approved

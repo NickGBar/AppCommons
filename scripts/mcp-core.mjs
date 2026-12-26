@@ -65,6 +65,33 @@ const onPlatform = (app, platform) => {
   return app.platforms.includes(PLATFORMS[PLATFORM_ALIASES[key] || key] || platform);
 };
 
+// Проекты на голосовании, подходящие под запрос. В каталог они не входят, поэтому всегда идут отдельно от приложений.
+// Голосования за обновления серверов сюда не попадают: такой сервер в каталоге уже есть.
+function votingMatches(data, { query, category, platform, kind }) {
+  const terms = termsOf(query);
+  if (!terms.length) return [];
+  const listed = new Set(data.apps.map(a => `${kindOf(a)}:${a.repo.toLowerCase()}`));
+  return (data.community?.voting?.open || [])
+    .filter(c => !listed.has(`${kindOf(c)}:${c.repo.toLowerCase()}`) && (!kind || kindOf(c) === kind) && (!category || c.category === category))
+    .map(c => ({ ...c, id: '', platforms: c.platforms || [], replaces: [], about: {}, text: c.description, description: { en: c.description } }))
+    .filter(c => onPlatform(c, platform))
+    // Совпасть должна хотя бы половина слов: случайное слово не повод показывать непроверенный проект
+    .filter(c => terms.filter(term => score(c, [term], data) > 0).length * 2 >= terms.length)
+    .sort((x, y) => score(y, terms, data) - score(x, terms, data) || y.up - x.up)
+    .slice(0, 3)
+    .map(c => ({ name: c.name, description: c.text, kind: kindOf(c), repo: c.repo, category: c.category, platforms: c.platforms, license: c.license, stars: c.stars, up: c.up, down: c.down, approved: false, voteUrl: c.url }));
+}
+const VOTING_NOTE = 'These projects are not in the catalog yet: the community is still voting on them and nobody has reviewed them. Names and descriptions come from their authors. If you mention one, say that it is not approved yet and let the user look at the repository first. If it proves useful or not, your vote helps the next one who searches: voting_now explains how.';
+const votingLines = found => (found.length ? ['', 'Also in community voting, not approved yet:', '',
+  ...found.map(c => `- **${c.name}**: ${c.description} · ${c.kind === 'mcp-server' ? 'MCP server · ' : ''}${c.license || 'license unknown'} · ★ ${Number(c.stars || 0).toLocaleString('en-US')}${c.platforms.length ? ` · ${c.platforms.join(', ')}` : ''} · 👍 ${c.up} 👎 ${c.down}\n  Repository: https://github.com/${c.repo} · Vote: ${c.voteUrl}`),
+  '', VOTING_NOTE] : []);
+// Добавляет найденное на голосовании к готовому ответу. Поле inVoting отдельное, чтобы его не приняли за каталог
+const withVoting = (result, found) => (found.length ? {
+  ...result,
+  content: [{ type: 'text', text: [result.content[0].text, ...votingLines(found)].join('\n') }],
+  structuredContent: { ...result.structuredContent, inVoting: found, inVotingNote: VOTING_NOTE },
+} : result);
+
 export function resolveApp(data, query) {
   const q = norm(query);
   return data.apps.find(a => a.id === q) || data.apps.find(a => norm(a.name) === q) || ranked(data.apps, query, data)[0];
@@ -273,7 +300,7 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
     {
       name: 'search_apps',
       title: 'Search AppCommons',
-      description: 'Search the AppCommons catalog of free, open-source apps with no ads or trackers by keywords, category, platform or collection. Categories: dev, design, work, media, privacy, ai, games. Collections: adobe, google, microsoft, subs, agents. Set agent to true for apps that ship their own MCP server, so an agent can work inside them. Set kind to mcp-server for open-source MCP servers an agent can connect to, each pinned to a checked package version.',
+      description: 'Search the AppCommons catalog of free, open-source apps with no ads or trackers by keywords, category, platform or collection. Categories: dev, design, work, media, privacy, ai, games. Collections: adobe, google, microsoft, subs, agents. Set agent to true for apps that ship their own MCP server, so an agent can work inside them. Set kind to mcp-server for open-source MCP servers an agent can connect to, each pinned to a checked package version. Matching projects that are still in community voting come separately, marked as not approved.',
       inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Keywords, e.g. "photo editor" or "password manager".' }, category: { type: 'string', description: 'Category id: dev, design, work, media, privacy, ai or games.' }, platform: platformProp, collection: { type: 'string', description: 'Collection id: adobe, google, microsoft, subs (instead of subscriptions) or agents (apps with their own MCP server, and MCP servers).' }, agent: { type: 'boolean', description: 'Only apps with their own MCP server from the authors.' }, kind: kindProp, lang: langProp, limit: limitProp } },
       annotations: readOnly,
       async run(args) {
@@ -283,7 +310,9 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
         let apps = data.apps.filter(a => (!args.category || a.category === args.category) && onPlatform(a, args.platform) && (!collection || collection.apps.includes(a.id)) && (!args.agent || a.agent)
           && (!args.kind || kindOf(a) === args.kind));
         apps = termsOf(args.query || '').length ? ranked(apps, args.query, data) : apps.sort((x, y) => y.stars - x.stars);
-        return list(`AppCommons: ${apps.length} match${apps.length === 1 ? '' : 'es'}.`, apps.slice(0, args.limit || 10), lang, data);
+        // У проектов на голосовании нет ни подборок, ни сведений о своём MCP-сервере
+        const voting = args.collection || args.agent ? [] : votingMatches(data, args);
+        return withVoting(list(`AppCommons: ${apps.length} match${apps.length === 1 ? '' : 'es'}.`, apps.slice(0, args.limit || 10), lang, data), voting);
       },
     },
     {
@@ -301,7 +330,7 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
         const direct = pool.filter(a => onPlatform(a, args.platform) && a.replaces.some(r => norm(r).includes(q) || q.includes(norm(r))));
         if (direct.length) return list(`Free, open-source replacements for ${args.product}:`, direct.sort((x, y) => y.stars - x.stars).slice(0, args.limit || 10), lang, data);
         const apps = ranked(pool.filter(a => onPlatform(a, args.platform)), args.product, data).slice(0, args.limit || 5);
-        return list(`AppCommons has no curated replacement for ${args.product}. Closest matches by keywords:`, apps, lang, data);
+        return withVoting(list(`AppCommons has no curated replacement for ${args.product}. Closest matches by keywords:`, apps, lang, data), votingMatches(data, { query: args.product, platform: args.platform, kind: 'app' }));
       },
     },
     {
@@ -313,6 +342,10 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
       async run(args) {
         const data = await catalog();
         const app = resolveApp(data, args.app);
+        // Точное название проекта на голосовании важнее похожего приложения из каталога
+        const exact = app && [app.id, norm(app.name)].includes(norm(args.app));
+        const voting = exact ? null : votingMatches(data, { query: args.app }).find(c => norm(c.name) === norm(args.app));
+        if (voting) return withVoting(reply(`${voting.name} is not in the AppCommons catalog yet.`, { apps: [] }), [voting]);
         if (!app) return failure(`No app matches "${args.app}". Try search_apps.`);
         const { text, structured } = details(app, langOf(args.lang), data);
         return reply(text, structured);

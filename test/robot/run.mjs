@@ -78,7 +78,7 @@ check('#7 обычный вопрос не тронут', labels(s, 7) === '' &&
 check('#8 поддельный маркер не помешал', labels(s, 8) === 'candidate,submission' && (s.comments[8] || []).length === 2);
 check('#9 дубль каталога отклонён', robotText(s, 9).includes('уже есть в AppCommons'), robotText(s, 9));
 check('кандидаты в catalog.json', c.candidates.map(x => x.issue).join(',') === '1,3,8', JSON.stringify(c.candidates.map(x => x.issue)));
-check('платформы и цвет разобраны', (() => { const x = c.candidates.find(x => x.issue === 1); return x && x.c[0] === '#63D471' && x.repo === 'alice/tiny-timer'; })(), JSON.stringify(c.candidates[0]));
+check('платформы и цвет разобраны', (() => { const x = c.candidates.find(x => x.issue === 1); return x && x.os === 'mlb' && x.c[0] === '#63D471' && x.repo === 'alice/tiny-timer'; })(), JSON.stringify(c.candidates[0]));
 check('звёзды каталога записаны', c.stars['ollama/ollama'] === 184000 && Object.keys(c.stars).length >= 42, Object.keys(c.stars).length);
 
 const dl = c.downloads || {};
