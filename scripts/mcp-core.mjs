@@ -336,7 +336,7 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
         const voting = data.community?.voting;
         if (!voting) return failure('This catalog has no voting data.');
         const how = VOTE_HOW(data.community.repo, voting.rules);
-        const open = voting.open.map(c => `- **${c.name}** (${c.repo}, ${c.license || 'license unknown'}, ★ ${Number(c.stars || 0).toLocaleString('en-US')}): ${c.description}\n  Score 👍 ${c.up} · 👎 ${c.down}, closes ${String(c.closesAt).slice(0, 10)}. Vote: ${c.url}`);
+        const open = voting.open.map(c => `- **${c.name}** (${c.kind === 'mcp-server' ? 'MCP server, ' : ''}${c.repo}, ${c.license || 'license unknown'}, ★ ${Number(c.stars || 0).toLocaleString('en-US')}): ${c.description}\n  Score 👍 ${c.up} · 👎 ${c.down}, closes ${String(c.closesAt).slice(0, 10)}. Vote: ${c.url}`);
         const text = [
           open.length ? `Apps in community voting now (${open.length}):\n\n${open.join('\n')}` : 'No apps are in community voting right now.',
           '', how,

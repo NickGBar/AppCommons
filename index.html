@@ -808,7 +808,8 @@ button.pill-link:disabled { opacity: 0.5; cursor: progress; }
 .slot-icon svg { width: 24px; height: 24px; fill: none; stroke: var(--fg-2); stroke-width: 2; stroke-linecap: round; }
 .slot-title { margin: 0; font: 700 17px/22px var(--font); color: var(--fg); }
 .slot-text { margin: 0; font-size: 15px; line-height: 20px; }
-.meta-tags { flex: none; display: flex; align-items: center; gap: 6px; }
+.app-meta { flex-wrap: wrap; row-gap: 6px; }
+.meta-tags { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 100%; margin-left: auto; }
 .agent-tag { padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); font: 600 11px/16px var(--font); letter-spacing: 0.02em; white-space: nowrap; }
 .cmd { display: flex; align-items: center; gap: 12px; max-width: 72ch; padding: 10px 14px; border-radius: 12px; background: var(--surface); }
 .cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font: 13px/20px var(--font-mono); scrollbar-width: none; }
@@ -1574,6 +1575,22 @@ select.input option { background: var(--surface); color: var(--fg); }
  "agent.safety": "MCP-сервер работает с вашими правами: подключайте агентов только к тому, чему доверяете.",
  "agent.docs": "Инструкция авторов",
  "agent.copy": "Скопировать",
+ "agents.subServers": "Здесь приложения со своим MCP-сервером от авторов и отдельные MCP-серверы, которые дают агенту новые инструменты. Как подключить — на странице каждого.",
+ "server.tag": "MCP-сервер",
+ "server.tagTitle": "MCP-сервер: инструмент для ИИ-агента, а не приложение для человека",
+ "server.connect": "Подключить",
+ "server.title": "Как подключить",
+ "server.lead": "{name} — это MCP-сервер: он даёт ИИ-агенту новые инструменты. Робот AppCommons проверил, что пакет {package} ссылается на репозиторий проекта, и закрепил версию {version}.",
+ "server.needsNode": "Для запуска нужен Node.js.",
+ "server.needsUv": "Для запуска нужен uv.",
+ "server.claude": "В Claude Code:",
+ "server.config": "В Claude Desktop, Cursor и других клиентах добавьте в настройки MCP:",
+ "server.sum": "Контрольная сумма пакета: {sum}",
+ "server.safety": "Сервер работает с вашими правами: он может читать файлы, выходить в сеть и менять данные. Код сервера AppCommons не проверял, посмотрите его перед подключением.",
+ "server.more": "Другие MCP-серверы",
+ "server.moreSub": "Инструменты с открытым кодом для ИИ-агентов.",
+ "info.package": "Пакет",
+ "seo.serverTitle": "{name}: MCP-сервер с открытым кодом · AppCommons",
  "detail.announce": "Страница приложения {name}",
  "detail.source": "Исходный код",
  "detail.thirdTitle": "Стороннее приложение",
@@ -1938,6 +1955,22 @@ select.input option { background: var(--surface); color: var(--fg); }
   const safeTexts = map => Object.fromEntries(Object.entries(map && typeof map === 'object' ? map : {})
     .filter(([code, tr]) => /^[a-z]{2}$/.test(code) && tr && typeof tr.desc === 'string' && tr.desc)
     .map(([code, tr]) => [code, { desc: esc(tr.desc), about: typeof tr.about === 'string' ? esc(tr.about) : '' }]));
+  // Пакет MCP-сервера: имя и версия попадают в команду, которую человек вставит в терминал, поэтому пропускаем
+  // только то, что разрешают сами реестры. Те же правила — в scripts/mcp-core.mjs (serverOf).
+  const PKG_NAME = { npm: /^(@[a-z0-9][a-z0-9._-]{0,100}\/)?[a-z0-9][a-z0-9._-]{0,100}$/, pypi: /^[A-Za-z0-9]([A-Za-z0-9._-]{0,100}[A-Za-z0-9])?$/ };
+  const sanitizeServer = raw => {
+    const m = raw?.mcp;
+    if (raw?.kind !== 'mcp-server' || !m || !Object.hasOwn(PKG_NAME, m.registry) || !PKG_NAME[m.registry].test(m.package || '') || !/^[0-9][0-9A-Za-z.+-]{0,63}$/.test(m.version || '')) return null;
+    const npm = m.registry === 'npm';
+    const pinned = `${m.package}${npm ? '@' : '=='}${m.version}`;
+    const bin = /^[A-Za-z0-9][A-Za-z0-9._-]{0,100}$/.test(m.bin || '') && m.bin !== m.package.split('/').pop() ? m.bin : '';
+    return {
+      registry: npm ? 'npm' : 'PyPI', package: m.package, version: m.version, npm,
+      page: npm ? `https://www.npmjs.com/package/${m.package}/v/${m.version}` : `https://pypi.org/project/${m.package}/${m.version}/`,
+      sum: /^sha512-[A-Za-z0-9+/=]+$/.test(m.integrity || '') ? m.integrity : /^[0-9a-f]{64}$/.test(m.sha256 || '') ? `SHA-256 ${m.sha256}` : '',
+      run: npm ? { command: 'npx', args: bin ? ['-y', '--package', pinned, bin] : ['-y', pinned] } : { command: 'uvx', args: [pinned] },
+    };
+  };
   const sanitizeSandbox = raw => {
     const valid = raw && /^[a-z0-9-]+$/.test(raw.id) && !seenIds.has(raw.id)
       && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(raw.repo) && raw.name && raw.desc;
@@ -2007,6 +2040,13 @@ select.input option { background: var(--surface); color: var(--fg); }
     return list.flatMap(sanitizeSandbox);
   };
   let SANDBOX_APPS = buildSandbox(SANDBOX);
+  // MCP-серверы для ИИ-агентов (catalog.json, kind: "mcp-server"). Отдельный список: на полке «ИИ-агенты», в поиске
+  // и на своих страницах они есть, а в топ, категории, «Свежее» и счётчик приложений не попадают.
+  let SERVERS = [];
+  const buildServers = list => list.flatMap(raw => {
+    const server = sanitizeServer(raw);
+    return server ? sanitizeSandbox(raw).map(app => ({ ...app, server })) : [];
+  });
   let ALL = [...APPS, ...SANDBOX_APPS];
   // Основной каталог: приложения из index.html и одобренные находки разведчика из catalog.json
   const mainApps = () => [...APPS, ...SANDBOX_APPS.filter(a => a.picked)];
@@ -2098,7 +2138,7 @@ select.input option { background: var(--surface); color: var(--fg); }
       c.sub = LOCALE.cats?.[c.id]?.sub || BASE.cats[c.id].sub;
     });
     APPS.forEach(a => { a.desc = LOCALE.apps?.[a.id]?.desc || BASE.desc[a.id]; });
-    SANDBOX_APPS.forEach(localizePick);
+    [...SANDBOX_APPS, ...SERVERS].forEach(localizePick);
     Object.entries(DETAILS).forEach(([id, d]) => {
       const tr = LOCALE.apps?.[id];
       d.about = tr?.about || BASE.details[id].about;
@@ -2285,6 +2325,8 @@ select.input option { background: var(--surface); color: var(--fg); }
 
   // Кнопка у каждого приложения. Файл скачивается прямо с GitHub, остальное открывается в новой вкладке.
   const getHTML = app => {
+    // У MCP-сервера нечего скачивать: кнопка ведёт на его страницу, к командам подключения
+    if (app.server) return `<span class="get-wrap"><a class="get" href="${appHref(app.id)}" data-open="${app.id}">${t('server.connect')}<span class="sr-only"> ${plainName(app)}</span></a></span>`;
     const g = getTarget(app);
     const label = { file: t('get.download'), pending: t('get.download'), web: t('get.open'), site: t('get.site'), repo: 'GitHub' }[g.kind];
     const title = esc(targetTitle(app, g));
@@ -2307,11 +2349,12 @@ select.input option { background: var(--surface); color: var(--fg); }
     `</a>`;
   };
 
+  const serverTag = () => `<span class="agent-tag" title="${t('server.tagTitle')}">${t('server.tag')}</span>`;
   const cardLabel = app => auth.starred.has(app.repo) ? t('card.starred', { name: app.name }) : app.name;
   const cardHTML = app => `<article class="app${auth.starred.has(app.repo) ? ' is-starred' : ''}" role="listitem" data-app="${app.id}" aria-label="${cardLabel(app)}">` +
       `<div class="app-top"><span class="icon-wrap">${iconHTML(app, 64)}<b class="mine-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${STAR_PATH}"/></svg></b></span>${getHTML(app)}</div>` +
       `<div class="app-text"><h3 class="app-name"><a class="app-link" href="${appHref(app.id)}" data-open="${app.id}">${app.name}</a></h3><p class="app-desc">${app.desc}</p></div>` +
-      `<div class="app-meta">${ratingHTML(app)}<span class="meta-tags">${app.thirdParty ? `<span class="tp-badge" title="${t('card.thirdPartyTitle')}">${t('card.thirdParty')}</span>` : ''}${AGENT[app.id] ? `<span class="agent-tag" title="${t('agent.tagTitle')}">${t('agent.tag')}</span>` : ''}<span class="license" title="${t('card.license')}">${app.lic}</span></span></div>` +
+      `<div class="app-meta">${ratingHTML(app)}<span class="meta-tags">${app.thirdParty ? `<span class="tp-badge" title="${t('card.thirdPartyTitle')}">${t('card.thirdParty')}</span>` : ''}${app.server ? serverTag() : ''}${AGENT[app.id] ? `<span class="agent-tag" title="${t('agent.tagTitle')}">${t('agent.tag')}</span>` : ''}<span class="license" title="${t('card.license')}">${app.lic}</span></span></div>` +
     `</article>`;
 
   const lockupHTML = (app, size = 52, sub, link = false) => `${iconHTML(app, size)}` +
@@ -2629,6 +2672,7 @@ select.input option { background: var(--surface); color: var(--fg); }
     'ab-download-manager': ['Internet Download Manager'], gopeed: ['Internet Download Manager'], activitywatch: ['RescueTime'],
     flameshot: ['Snagit', 'CleanShot X'], trilium: ['Evernote', 'Obsidian'], sniffnet: ['GlassWire'],
   };
+  const serversByStars = () => SERVERS.filter(visible).sort((a, b) => b.stars - a.stars);
   const renderPicks = () => {
     const shelf = (id, list) => {
       document.getElementById(id).innerHTML = list.map(app => byId[app]).filter(app => app && visible(app)).map(cardHTML).join('');
@@ -2637,8 +2681,12 @@ select.input option { background: var(--surface); color: var(--fg); }
     shelf('google-track', GOOGLE_PICKS);
     shelf('microsoft-track', MICROSOFT_PICKS);
     shelf('subs-track', SUBS_PICKS);
-    // Все приложения с пометкой «ИИ-агент», в порядке списка AGENT
-    shelf('agents-track', Object.keys(AGENT));
+    // Все приложения с пометкой «ИИ-агент», в порядке списка AGENT, за ними MCP-серверы по звёздам
+    const servers = serversByStars();
+    shelf('agents-track', [...Object.keys(AGENT), ...servers.map(a => a.id)]);
+    const sub = document.querySelector('#agents .shelf-sub');
+    sub.dataset.i18n = servers.length ? 'agents.subServers' : 'agents.sub';
+    sub.textContent = t(sub.dataset.i18n);
   };
 
   const renderShelfTracks = () => CATS.forEach(c => {
@@ -3040,7 +3088,7 @@ select.input option { background: var(--surface); color: var(--fg); }
   const norm = s => s.toLowerCase().replace(/ё/g, 'е');
   let haystack = {};
   const rebuildHaystack = () => {
-    haystack = Object.fromEntries(ALL.map(a => [a.id, norm([a.name, a.desc, catName[a.cat], a.lic, a.repo, a.thirdParty ? t('search.sandboxTerms') : ''].join(' '))]));
+    haystack = Object.fromEntries(ALL.map(a => [a.id, norm([a.name, a.desc, catName[a.cat], a.lic, a.repo, a.thirdParty ? t('search.sandboxTerms') : '', a.server ? `mcp ${t('server.tag')} ${a.server.package}` : ''].join(' '))]));
   };
   rebuildHaystack();
 
@@ -3073,7 +3121,7 @@ select.input option { background: var(--surface); color: var(--fg); }
   const baseTitle = document.title;
   // На собранных страницах заголовок главной свой на каждом языке, его же видят поисковики
   const homeTitle = () => (PAGES ? t('seo.homeTitle') : baseTitle);
-  const appTitle = app => (PAGES ? t('seo.appTitle', { name: plainName(app) }) : `${plainName(app)} · AppCommons`);
+  const appTitle = app => (PAGES ? t(app.server ? 'seo.serverTitle' : 'seo.appTitle', { name: plainName(app) }) : `${plainName(app)} · AppCommons`);
   const starsDate = new Date(STARS_UPDATED + 'T00:00:00');
   const arrowOut = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
   const checkIcon = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="m5.8 10.3 2.7 2.7 5.7-5.9"/></svg>';
@@ -3113,6 +3161,25 @@ select.input option { background: var(--surface); color: var(--fg); }
         ${a.warn ? `<p class="agent-warn">${t('agent.warn')}</p>` : ''}
         ${steps}
         <p class="agent-note">${t('agent.safety')}${a.docs ? ` ${outLink(esc(a.docs), t('agent.docs') + arrowOut)}` : ''}</p>
+      </section>`;
+  };
+
+  // MCP-сервер: команда для Claude Code, установка в один клик и настройки для остальных клиентов. Версия закреплена.
+  const serverHTML = app => {
+    const s = app.server;
+    const json = JSON.stringify(s.run);
+    const cursor = `https://cursor.com/install-mcp?name=${app.id}&config=${encodeURIComponent(btoa(json))}`;
+    const vscode = `https://vscode.dev/redirect?url=${encodeURIComponent(`vscode:mcp/install?${encodeURIComponent(JSON.stringify({ name: app.id, ...s.run }))}`)}`;
+    return `<section class="d-block wrap agent-block" aria-labelledby="server-title">
+        <h2 class="shelf-title" id="server-title">${t('server.title')}</h2>
+        <p class="d-text">${esc(t('server.lead', { name: plainName(app), package: s.package, version: s.version }))} ${t(s.npm ? 'server.needsNode' : 'server.needsUv')}</p>
+        <p class="d-text">${t('server.claude')}</p>
+        ${cmdHTML(`claude mcp add ${app.id} -- ${s.run.command} ${s.run.args.join(' ')}`)}
+        <p class="d-text">${t('mcp.install')} ${outLink(esc(vscode), 'VS Code' + arrowOut)} · ${outLink(esc(cursor), 'Cursor' + arrowOut)}</p>
+        <p class="d-text">${t('server.config')}</p>
+        ${cmdHTML(JSON.stringify({ mcpServers: { [app.id]: s.run } }))}
+        <p class="agent-warn">${t('server.safety')}</p>
+        ${s.sum ? `<p class="agent-note">${esc(t('server.sum', { sum: s.sum }))}</p>` : ''}
       </section>`;
   };
 
@@ -3160,11 +3227,13 @@ select.input option { background: var(--surface); color: var(--fg); }
 
   const renderDetail = (app, backLabel) => {
     const third = Boolean(app.thirdParty);
+    const server = app.server;
     const d = DETAILS[app.id] || { about: app.about || app.desc, os: app.os || '', shots: app.shots || [] };
     const r = ratingOf(app.stars);
     const owner = app.repo.split('/')[0];
-    const ranked = (third ? SANDBOX_APPS.filter(a => a.thirdParty) : mainApps().filter(a => a.cat === app.cat)).filter(visible).sort((a, b) => b.stars - a.stars);
+    const ranked = server ? serversByStars() : (third ? SANDBOX_APPS.filter(a => a.thirdParty) : mainApps().filter(a => a.cat === app.cat)).filter(visible).sort((a, b) => b.stars - a.stars);
     const related = ranked.filter(a => a !== app);
+    const relatedTitle = server ? t('server.more') : third ? t('detail.moreSandbox') : t('detail.moreCat', { cat: catName[app.cat] });
     const captions = third ? [] : d.shots.map(s => s.caption || s[1]);
     const screens = third ? [] : SCREENS[app.id] || [];
     const gallery = screens.length ? screens : d.shots;
@@ -3177,8 +3246,8 @@ select.input option { background: var(--surface); color: var(--fg); }
         <div class="d-title">
           <h1 class="d-name" id="d-title" tabindex="-1">${app.name}</h1>
           <p class="d-sub">${app.desc}</p>
-          <div class="d-actions">${getHTML(app)}${starButtonHTML(app)}<a class="pill-link" href="https://github.com/${app.repo}" target="_blank" rel="noopener">${t('detail.source')}${arrowOut}</a></div>
-          <p class="d-dl">${dlLineHTML(app)}</p>
+          <div class="d-actions">${server ? '' : getHTML(app)}${starButtonHTML(app)}<a class="pill-link" href="https://github.com/${app.repo}" target="_blank" rel="noopener">${t('detail.source')}${arrowOut}</a></div>
+          <p class="d-dl">${server ? esc(`${t('server.tag')} · ${server.registry} · ${server.package} ${server.version}`) : dlLineHTML(app)}</p>
           <p class="d-note is-info" id="d-dlnote" role="status" hidden></p>
           <p class="d-note" id="d-note" role="status" hidden></p>
         </div>
@@ -3190,9 +3259,9 @@ select.input option { background: var(--surface); color: var(--fg); }
         ${fact(t('fact.license'), app.lic, `<span class="fact-sub">${t('fact.licenseSub')}</span>`, 'is-mono')}
         ${third
           ? fact(t('fact.section'), t('nav.sandbox'), `<span class="fact-sub">${t('fact.sandboxSub')}</span>`, 'is-text')
-          : fact(t('fact.category'), t('fact.rank', { n: ranked.indexOf(app) + 1 }), `<span class="fact-sub">${catName[app.cat]}</span>`)}
+          : fact(t('fact.category'), t('fact.rank', { n: ranked.indexOf(app) + 1 }), `<span class="fact-sub">${server ? t('server.tag') : catName[app.cat]}</span>`)}
         ${fact(t('fact.developer'), owner, `<span class="fact-sub">${t('fact.developerSub')}</span>`, 'is-text')}
-        ${fact(t('fact.price'), t('price.zero'), `<span class="fact-sub">${t(third ? 'fact.priceSubSandbox' : 'fact.priceSub')}</span>`)}
+        ${fact(t('fact.price'), t('price.zero'), `<span class="fact-sub">${t(third ? 'fact.priceSubSandbox' : server ? 'fact.licenseSub' : 'fact.priceSub')}</span>`)}
       </div>
       ${gallery.length ? `
       <section class="shelf" aria-labelledby="shots-title">
@@ -3205,6 +3274,7 @@ select.input option { background: var(--surface); color: var(--fg); }
         </div>
         <div class="track is-shots${screens.length ? ' is-real' : ''}" id="shots-track" role="list" tabindex="0" aria-label="${t('detail.shotsAria', { name: app.name })}">${gallery.map((s, i) => shotHTML(app, s, i)).join('')}</div>
       </section>` : ''}
+      ${server ? serverHTML(app) : ''}
       <div class="d-grid wrap">
         <section class="d-block" aria-labelledby="about-title">
           <h2 class="shelf-title" id="about-title">${t('detail.about')}</h2>
@@ -3219,25 +3289,24 @@ select.input option { background: var(--surface); color: var(--fg); }
             ${third ? infoRow(t('info.section'), t('info.sectionValue')) : ''}
             ${infoRow(t('info.license'), `<span class="license">${app.lic}</span>`)}
             ${infoRow(t('info.stars'), fmtInt.format(app.stars))}
-            ${infoRow(t('info.platforms'), platforms)}
+            ${server ? infoRow(t('info.package'), outLink(server.page, `${server.package} ${server.version}`)) : infoRow(t('info.platforms'), platforms)}
             ${infoRow(t('info.price'), t('info.free'))}
-            ${infoRow(t('info.ads'), t(third ? 'info.adsUnchecked' : 'info.adsNo'))}
+            ${infoRow(t('info.ads'), t(third || server ? 'info.adsUnchecked' : 'info.adsNo'))}
           </dl>
           <a class="link-btn report-link" href="${reportURL(app)}" target="_blank" rel="noopener">${t('detail.report')}</a>
         </section>
       </div>
-      ${downloadsHTML(app)}
-      ${agentHTML(app)}
+      ${server ? '' : downloadsHTML(app) + agentHTML(app)}
       ${related.length ? `
       <section class="shelf" aria-labelledby="related-title">
         <div class="shelf-head wrap">
           <div class="shelf-heading">
-            <h2 class="shelf-title" id="related-title">${third ? t('detail.moreSandbox') : t('detail.moreCat', { cat: catName[app.cat] })}</h2>
-            <p class="shelf-sub">${third ? t('sandbox.sub') : catSub[app.cat]}</p>
+            <h2 class="shelf-title" id="related-title">${relatedTitle}</h2>
+            <p class="shelf-sub">${server ? t('server.moreSub') : third ? t('sandbox.sub') : catSub[app.cat]}</p>
           </div>
           <div class="shelf-nav" data-nav="related-track"></div>
         </div>
-        <div class="track" id="related-track" role="list" tabindex="0" aria-label="${third ? t('detail.moreSandbox') : t('detail.moreCat', { cat: catName[app.cat] })}">${related.map(cardHTML).join('')}</div>
+        <div class="track" id="related-track" role="list" tabindex="0" aria-label="${relatedTitle}">${related.map(cardHTML).join('')}</div>
       </section>` : ''}`;
     detail.querySelectorAll('.track').forEach(setupTrack);
   };
@@ -3525,6 +3594,7 @@ select.input option { background: var(--surface); color: var(--fg); }
       repo: raw.repo,
       name: esc(raw.name),
       desc: esc(raw.desc || ''),
+      server: raw.kind === 'mcp-server',
       glyph: GLYPHS[raw.glyph] ? raw.glyph : 'blocks',
       c: [safeColor(colors[0], '#636366'), safeColor(colors[1], '#2C2C2E')],
       up: count(raw.up),
@@ -3539,7 +3609,7 @@ select.input option { background: var(--surface); color: var(--fg); }
     const left = days ? t('voting.left', { days: t('unit.days', { n: days }) }) : t('voting.today');
     return `<article class="app candidate" role="listitem" aria-label="${t('voting.aria', { name: c.name, up: c.up, needed: RULES.votesNeeded })}">` +
       `<div class="app-top">${iconHTML(c, 64)}<a class="pill-link vote-link" href="https://github.com/${HOME_REPO}/issues/${c.issue}" target="_blank" rel="noopener">${t('voting.vote')}${arrowOut}</a></div>` +
-      `<div class="app-text"><h4 class="app-name">${c.name}</h4><p class="app-desc">${c.desc}</p></div>` +
+      `<div class="app-text"><h4 class="app-name">${c.name}${c.server ? ` ${serverTag()}` : ''}</h4><p class="app-desc">${c.desc}</p></div>` +
       `<div class="vote-meta"><span class="vote-bar" aria-hidden="true"><b style="width:${pct}%"></b></span>` +
       `<span class="vote-count">${t('voting.count', { up: c.up, needed: RULES.votesNeeded })}${c.down ? ` · ${c.down} 👎` : ''} · ${left}</span></div>` +
       `</article>`;
@@ -3594,12 +3664,12 @@ select.input option { background: var(--surface); color: var(--fg); }
     DOWNLOADS = sanitizeDownloads(data.downloads);
     PACKAGES = sanitizePackages(data.packages);
     downloadsReady = true;
-    // MCP-серверы для агентов (kind: "mcp-server") в витрину не попадают: они в apps.json и в MCP-инструментах
     const forPeople = list => (Array.isArray(list) ? list : []).filter(a => a && (!a.kind || a.kind === 'app'));
     const picks = forPeople(data.picks).map(p => ({ ...p, picked: true }));
     SANDBOX_APPS = buildSandbox([...SANDBOX, ...forPeople(data.sandbox), ...picks]);
-    SANDBOX_APPS.forEach(localizePick);
-    ALL = [...APPS, ...SANDBOX_APPS];
+    SERVERS = buildServers([...(Array.isArray(data.sandbox) ? data.sandbox : []), ...(Array.isArray(data.picks) ? data.picks : []).map(p => ({ ...p, picked: true }))]);
+    [...SANDBOX_APPS, ...SERVERS].forEach(localizePick);
+    ALL = [...APPS, ...SANDBOX_APPS, ...SERVERS];
     byId = Object.fromEntries(ALL.map(a => [a.id, a]));
     rebuildHaystack();
     candidates = (Array.isArray(data.candidates) ? data.candidates : []).map(sanitizeCandidate).filter(Boolean);
@@ -3726,7 +3796,7 @@ select.input option { background: var(--surface); color: var(--fg); }
     setFieldError('f-repo', '');
     updatePreview();
     const key = slug.toLowerCase();
-    if (ALL.some(a => a.repo.toLowerCase() === key) || candidates.some(c => c.repo.toLowerCase() === key)) {
+    if (ALL.some(a => !a.server && a.repo.toLowerCase() === key) || candidates.some(c => c.repo.toLowerCase() === key)) {
       repoCheck.error = 'duplicate';
       setRepoStatus('bad', t('repo.duplicate'));
       return;

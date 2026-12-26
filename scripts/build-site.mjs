@@ -23,6 +23,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { INDEXNOW_KEY } from './indexnow.mjs';
+import { serverOf } from './mcp-core.mjs';
 import { installCommands } from './packages.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -75,7 +76,9 @@ COLLECTIONS.push({ id: 'agents', apps: Object.keys(AGENT) });
 const RU = JSON.parse(/<script type="application\/json" id="i18n-ru">([\s\S]*?)<\/script>/.exec(html)[1]);
 const LOCALES = { ru: {} };
 for (const code of LANGS.slice(1)) LOCALES[code] = JSON.parse(await readFile(`${ROOT}locales/${code}.json`, 'utf8'));
-const catalog = JSON.parse(await readFile(`${ROOT}catalog.json`, 'utf8').catch(() => '{}'));
+// APPCOMMONS_CATALOG: другой catalog.json, нужен тестам
+const CATALOG = process.env.APPCOMMONS_CATALOG || `${ROOT}catalog.json`;
+const catalog = JSON.parse(await readFile(CATALOG, 'utf8').catch(() => '{}'));
 const RULES = JSON.parse(await readFile(`${ROOT}rules.json`, 'utf8'));
 const HOME_REPO = catalog.home || 'NickGBar/AppCommons';
 
@@ -86,12 +89,14 @@ const entries = [...APPS, ...(catalog.sandbox || []), ...(catalog.picks || [])]
   .filter(a => a && /^[a-z0-9-]+$/.test(a.id) && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(a.repo) && a.name && a.desc)
   .filter(a => !hidden.has(a.repo.toLowerCase()) && !seen.has(a.id) && seen.add(a.id))
   .map(a => ({ ...a, stars: catalog.stars?.[a.repo] ?? a.stars ?? 0 }));
-// Приложения для людей — на страницах сайта. MCP-серверы для агентов (kind: "mcp-server") пока только
-// в apps.json: у них нет файлов для скачивания, и в основную витрину они не попадают.
+// Приложения для людей и MCP-серверы для агентов (kind: "mcp-server"). У серверов свои страницы, но в счётчик,
+// категории и страницы замен они не попадают. Команду подключения собирает и проверяет serverOf из mcp-core.mjs.
 const apps = entries.filter(a => !a.kind || a.kind === 'app');
-const tools = entries.filter(a => a.kind === 'mcp-server' && a.mcp && ['npm', 'pypi'].includes(a.mcp.registry));
+const tools = entries.filter(a => serverOf(a));
 // Полка «Работают с ИИ-агентом» в apps.json: приложения со своим MCP-сервером и сами MCP-серверы
-COLLECTIONS.find(c => c.id === 'agents').apps.push(...tools.map(a => a.id));
+COLLECTIONS.find(c => c.id === 'agents').apps.push(...[...tools].sort((a, b) => b.stars - a.stars).map(a => a.id));
+const REGISTRY_NAME = { npm: 'npm', pypi: 'PyPI' };
+const packageURL = s => (s.registry === 'npm' ? `https://www.npmjs.com/package/${s.package}/v/${s.version}` : `https://pypi.org/project/${s.package}/${s.version}/`);
 // Счётчик на главной — основной каталог без песочницы, как на странице
 const sandboxIds = new Set((catalog.sandbox || []).map(a => a.id));
 const mainCount = apps.filter(a => !sandboxIds.has(a.id)).length;
@@ -153,6 +158,7 @@ const translateMarkup = (page, lang) => {
 
 const render = ({ lang, rel, url, title, description, alt, jsonLd, detail, noindex, verify, image, markdown }) => {
   let page = html.replace('<html lang="ru">', () => `<html lang="${lang || 'ru'}">`);
+  if (tools.length) page = page.replace('data-i18n="agents.sub"', 'data-i18n="agents.subServers"');
   page = page.replace(STYLE, () => `<link rel="stylesheet" href="${esc(rel + ASSETS.css.file)}">`);
   page = page.replace(SCRIPT, () => `<script src="${esc(rel + ASSETS.js.file)}"></script>`);
   page = page.replace('<title>AppCommons</title>\n', '');
@@ -200,6 +206,8 @@ const render = ({ lang, rel, url, title, description, alt, jsonLd, detail, noind
   return page;
 };
 
+const serverLead = (lang, app, s) => `${t(lang, 'server.lead', { name: app.name, package: s.package, version: s.version })} ${t(lang, s.registry === 'npm' ? 'server.needsNode' : 'server.needsUv')}`;
+
 // Текст страницы приложения для поисковиков: то же, что покажет интерфейс, но обычной разметкой
 const detailHTML = (lang, app, rel) => {
   const text = appText(lang, app);
@@ -208,16 +216,21 @@ const detailHTML = (lang, app, rel) => {
   const releases = catalog.downloads?.[app.repo] || {};
   const files = Object.entries(releases).filter(([os]) => DL_OS[os]).flatMap(([os, rel]) =>
     rel.files.map(f => `<li><a href="${esc(f.url)}">${esc(t(lang, `os.${DL_OS[os]}`))} · ${esc(f.name)}</a> · ${esc(fmtSize(lang, f.size))}</li>`));
-  const related = apps.filter(a => a.cat === app.cat && a.id !== app.id).sort((a, b) => b.stars - a.stars).slice(0, 12);
+  const server = serverOf(app);
+  const related = (server ? tools : apps.filter(a => a.cat === app.cat)).filter(a => a.id !== app.id).sort((a, b) => b.stars - a.stars).slice(0, 12);
   return `
       <div class="d-nav wrap"><a class="back" href="${esc(rel + lang)}/"><span>${esc(t(lang, 'nav.today'))}</span></a></div>
       <header class="d-head wrap">
         <div class="d-title">
           <h1 class="d-name" id="d-title">${esc(app.name)}</h1>
           <p class="d-sub">${esc(text.desc)}</p>
-          <p class="d-dl">${esc([catName(lang, app.cat), app.lic, platforms].filter(Boolean).join(' · '))}</p>
+          <p class="d-dl">${esc([server ? t(lang, 'server.tag') : catName(lang, app.cat), app.lic, platforms].filter(Boolean).join(' · '))}</p>
         </div>
       </header>
+      ${server ? `<section class="d-block wrap agent-block"><h2 class="shelf-title">${esc(t(lang, 'server.title'))}</h2><p class="d-text">${esc(serverLead(lang, app, server))}</p>
+        <p class="d-text">${esc(t(lang, 'server.claude'))}</p><div class="cmd"><code>${esc(server.claudeCode)}</code></div>
+        <p class="d-text">${esc(t(lang, 'server.config'))}</p><div class="cmd"><code>${esc(JSON.stringify(server.config))}</code></div>
+        <p class="agent-warn">${esc(t(lang, 'server.safety'))}</p></section>` : ''}
       <div class="d-grid wrap">
         <section class="d-block">
           <h2 class="shelf-title">${esc(t(lang, 'detail.about'))}</h2>
@@ -230,14 +243,15 @@ const detailHTML = (lang, app, rel) => {
             ${row(t(lang, 'info.repo'), `<a href="https://github.com/${esc(app.repo)}">${esc(app.repo)}</a>`)}
             ${row(t(lang, 'info.license'), esc(app.lic))}
             ${row(t(lang, 'info.stars'), esc(new Intl.NumberFormat(INTL[lang]).format(app.stars)))}
+            ${server ? row(t(lang, 'info.package'), `<a href="${esc(packageURL(server))}">${esc(`${server.package} ${server.version}`)}</a>`) : ''}
             ${platforms ? row(t(lang, 'info.platforms'), esc(platforms)) : ''}
             ${row(t(lang, 'info.price'), esc(t(lang, 'info.free')))}
             ${REPLACES[app.id]?.length ? row(ALT[lang].replaces, REPLACES[app.id].map(p => `<a href="${esc(`${rel}${lang}/alternatives/${altSlug(p)}/`)}">${esc(p)}</a>`).join(', ')) : ''}
           </dl>
         </section>
       </div>
-      ${files.length || installOf(app).length ? `<section class="d-block wrap dl-block"><h2 class="shelf-title">${esc(t(lang, 'dl.title'))}</h2>${files.length ? `<ul>${files.join('')}</ul>` : ''}${installOf(app).length ? `<div class="dl-pm"><h3 class="dl-pm-title">${esc(t(lang, 'dl.pm'))}</h3><p class="d-text">${esc(t(lang, 'dl.pmLead'))}</p><ul>${installOf(app).map(c => `<li>${esc(MANAGER_NAME[c.manager])} (${esc(c.platforms.join(', '))}): <code>${esc(c.command)}</code></li>`).join('')}</ul></div>` : ''}</section>` : ''}
-      ${related.length ? `<section class="d-block wrap"><h2 class="shelf-title">${esc(t(lang, 'detail.moreCat', { cat: catName(lang, app.cat) }))}</h2><ul>${related.map(a => `<li><a href="${esc(`${rel}${lang}/app/${a.id}/`)}">${esc(a.name)}</a> — ${esc(appText(lang, a).desc)}</li>`).join('')}</ul></section>` : ''}`;
+      ${!server && (files.length || installOf(app).length) ? `<section class="d-block wrap dl-block"><h2 class="shelf-title">${esc(t(lang, 'dl.title'))}</h2>${files.length ? `<ul>${files.join('')}</ul>` : ''}${installOf(app).length ? `<div class="dl-pm"><h3 class="dl-pm-title">${esc(t(lang, 'dl.pm'))}</h3><p class="d-text">${esc(t(lang, 'dl.pmLead'))}</p><ul>${installOf(app).map(c => `<li>${esc(MANAGER_NAME[c.manager])} (${esc(c.platforms.join(', '))}): <code>${esc(c.command)}</code></li>`).join('')}</ul></div>` : ''}</section>` : ''}
+      ${related.length ? `<section class="d-block wrap"><h2 class="shelf-title">${esc(server ? t(lang, 'server.more') : t(lang, 'detail.moreCat', { cat: catName(lang, app.cat) }))}</h2><ul>${related.map(a => `<li><a href="${esc(`${rel}${lang}/app/${a.id}/`)}">${esc(a.name)}</a> — ${esc(appText(lang, a).desc)}</li>`).join('')}</ul></section>` : ''}`;
 };
 
 const write = async (file, content) => {
@@ -248,7 +262,8 @@ const write = async (file, content) => {
 
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
-for (const file of ['catalog.json', 'rules.json']) if (existsSync(`${ROOT}${file}`)) await cp(`${ROOT}${file}`, `${OUT}${file}`);
+if (existsSync(CATALOG)) await cp(CATALOG, `${OUT}catalog.json`);
+if (existsSync(`${ROOT}rules.json`)) await cp(`${ROOT}rules.json`, `${OUT}rules.json`);
 for (const dir of ['locales', 'screens']) if (existsSync(`${ROOT}${dir}`)) await cp(`${ROOT}${dir}`, `${OUT}${dir}`, { recursive: true });
 // Значок проекта: на него ссылается server.json в MCP Registry
 if (existsSync(`${ROOT}media/icon.png`)) await cp(`${ROOT}media/icon.png`, `${OUT}icon.png`);
@@ -530,8 +545,8 @@ const fingerprint = (url, value) => { FINGERPRINTS[url] = hash(JSON.stringify(va
 for (const lang of LANGS) {
   await write(`${lang}/index.html`, render({ ...home(lang), lang, rel: '../', url: pageURL(lang), alt: alternates() }));
   urls.push({ loc: pageURL(lang), alt: alternates() });
-  fingerprint(pageURL(lang), apps.map(x => x.id));
-  for (const app of apps) {
+  fingerprint(pageURL(lang), [...apps, ...tools].map(x => x.id));
+  for (const app of [...apps, ...tools]) {
     const text = appText(lang, app);
     const url = pageURL(lang, app.id);
     const lic = /^[A-Za-z0-9.+-]+$/.test(app.lic || '') ? `https://spdx.org/licenses/${app.lic}.html` : undefined;
@@ -541,7 +556,7 @@ for (const lang of LANGS) {
       rel: '../../../',
       url,
       alt: alternates(app.id),
-      title: t(lang, 'seo.appTitle', { name: app.name }),
+      title: t(lang, serverOf(app) ? 'seo.serverTitle' : 'seo.appTitle', { name: app.name }),
       description: t(lang, 'seo.appDesc', { desc: text.desc, lic: app.lic }),
       detail: detailHTML(lang, app, '../../../'),
       image: screens[0],
@@ -552,7 +567,8 @@ for (const lang of LANGS) {
         name: app.name,
         description: text.desc,
         url,
-        applicationCategory: SCHEMA_CATEGORY[app.cat],
+        applicationCategory: serverOf(app) ? 'DeveloperApplication' : SCHEMA_CATEGORY[app.cat],
+        softwareVersion: serverOf(app)?.version,
         operatingSystem: text.os.map(c => OS_NAMES[c]).join(', ') || undefined,
         license: lic,
         sameAs: `https://github.com/${app.repo}`,
@@ -561,7 +577,7 @@ for (const lang of LANGS) {
       },
     }));
     urls.push({ loc: url, alt: alternates(app.id), images: screens.map(x => x.url) });
-    fingerprint(url, { name: app.name, text, lic: app.lic, files: bestFiles(app).map(f => f.file.name), replaces: REPLACES[app.id] || [] });
+    fingerprint(url, { name: app.name, text, lic: app.lic, files: serverOf(app) ? [serverOf(app).claudeCode] : bestFiles(app).map(f => f.file.name), replaces: REPLACES[app.id] || [] });
   }
 }
 
@@ -611,16 +627,9 @@ for (const lang of LANGS) {
 }
 
 // Пакет MCP-сервера в apps.json: только проверенные поля и команда запуска с точной версией
-const mcpOf = m => {
-  const run = m.registry === 'npm'
-    ? { command: 'npx', args: m.bin && m.bin !== m.package.split('/').pop() ? ['-y', '--package', `${m.package}@${m.version}`, m.bin] : ['-y', `${m.package}@${m.version}`] }
-    : { command: 'uvx', args: [`${m.package}==${m.version}`] };
-  return {
-    registry: m.registry, package: m.package, version: m.version, ...(m.bin && { bin: m.bin }),
-    ...(m.integrity && { integrity: m.integrity }), ...(m.sha256 && { sha256: m.sha256 }),
-    page: m.registry === 'npm' ? `https://www.npmjs.com/package/${m.package}/v/${m.version}` : `https://pypi.org/project/${m.package}/${m.version}/`,
-    run,
-  };
+const mcpOf = app => {
+  const { command, args, claudeCode, config, ...pkgInfo } = serverOf(app);
+  return { ...pkgInfo, ...(app.mcp.bin && { bin: app.mcp.bin }), page: packageURL(pkgInfo), run: { command, args } };
 };
 
 // Каталог для программ и ИИ-агентов
@@ -635,7 +644,7 @@ await write('apps.json', `${JSON.stringify({
   collections: COLLECTIONS.map(c => ({
     id: c.id,
     title: perLang(lang => t(lang, `${c.id}.title`)),
-    apps: c.apps.filter(id => entries.some(a => a.id === id && (apps.includes(a) || tools.includes(a)))),
+    apps: c.apps.filter(id => [...apps, ...tools].some(a => a.id === id)),
   })),
   apps: [...apps, ...tools].map(app => ({
     id: app.id,
@@ -648,8 +657,7 @@ await write('apps.json', `${JSON.stringify({
     platforms: appText('ru', app).os.map(c => OS_KEY[c]),
     replaces: REPLACES[app.id] || [],
     thirdParty: sandboxIds.has(app.id),
-    // Своих страниц у MCP-серверов пока нет: ссылка ведёт в репозиторий
-    page: perLang(lang => (app.kind === 'mcp-server' ? `https://github.com/${app.repo}` : pageURL(lang, app.id))),
+    page: perLang(lang => pageURL(lang, app.id)),
     description: perLang(lang => appText(lang, app).desc),
     about: perLang(lang => appText(lang, app).about),
     links: { repo: `https://github.com/${app.repo}`, ...(LINKS[app.id] || {}) },
@@ -659,7 +667,7 @@ await write('apps.json', `${JSON.stringify({
       claudeCode: AGENT[app.id].url ? `claude mcp add --transport http ${app.id} ${AGENT[app.id].url}` : AGENT[app.id].cli ? `claude mcp add ${app.id} -- ${AGENT[app.id].cli}` : undefined,
     } : null,
     // MCP-сервер: пакет с точной версией и контрольной суммой; команды подключения собирает MCP-сервер AppCommons
-    ...(app.kind === 'mcp-server' && { mcp: mcpOf(app.mcp) }),
+    ...(serverOf(app) && { mcp: mcpOf(app) }),
     downloads: app.kind === 'mcp-server' ? {} : catalog.downloads?.[app.repo] || {},
     // Установка одной командой через Homebrew, winget, Scoop или Flathub: пакет сверен с репозиторием приложения
     install: app.kind === 'mcp-server' ? [] : installOf(app),
@@ -693,6 +701,7 @@ await write('apps.json', `${JSON.stringify({
         url: `https://github.com/${HOME_REPO}/issues/${c.issue}`,
         name: c.name,
         description: c.desc,
+        kind: c.kind || 'app',
         repo: c.repo,
         category: c.cat,
         license: c.lic,
@@ -730,12 +739,13 @@ const appMarkdown = (lang, app) => {
   const rows = releases.flatMap(([os, rel]) => rel.files.map(f =>
     `| ${MD_OS[os]} | ${mdText(rel.tag)} | [${mdText(f.name)}](${f.url}) | ${mdText(f.arch)} | ${fmtSize(lang, f.size)} | \`${f.sha256 || '—'}\` |`));
   const command = agentCommand(app);
+  const server = serverOf(app);
   return [
     `# ${mdText(app.name)}`,
     '',
     `> ${mdText(text.desc)}`,
     '',
-    [L.free + ` (${app.lic})`, catName(lang, app.cat), text.os.map(c => OS_NAMES[c]).join(', '), `${t(lang, 'info.stars')}: ${new Intl.NumberFormat(INTL[lang]).format(app.stars)}`].filter(Boolean).join(' · '),
+    [L.free + ` (${app.lic})`, server ? t(lang, 'server.tag') : catName(lang, app.cat), text.os.map(c => OS_NAMES[c]).join(', '), `${t(lang, 'info.stars')}: ${new Intl.NumberFormat(INTL[lang]).format(app.stars)}`].filter(Boolean).join(' · '),
     '',
     `- ${L.page}: ${pageURL(lang, app.id)}`,
     `- ${t(lang, 'info.repo')}: https://github.com/${app.repo}`,
@@ -749,12 +759,17 @@ const appMarkdown = (lang, app) => {
     mdText(text.about),
     ...(text.features.length ? ['', ...text.features.map(f => `- ${mdText(f)}`)] : []),
     '',
-    `## ${t(lang, 'dl.title')}`,
+    ...(server ? [
+      `## ${t(lang, 'server.title')}`, '', serverLead(lang, app, server), '',
+      `- ${t(lang, 'info.package')}: [${mdText(server.package)} ${server.version}](${packageURL(server)}) (${REGISTRY_NAME[server.registry]})`,
+      server.integrity || server.sha256 ? `- ${t(lang, 'server.sum', { sum: `\`${server.integrity || server.sha256}\`` })}` : null,
+      '', t(lang, 'server.claude'), '', '```bash', server.claudeCode, '```', '', t(lang, 'server.config'), '', '```json', JSON.stringify(server.config, null, 2), '```', '', t(lang, 'server.safety'),
+    ] : [`## ${t(lang, 'dl.title')}`,
     '',
     rows.length ? [L.files, '', `| ${L.os} | ${L.version} | ${L.file} | ${L.arch} | ${L.size} | SHA-256 |`, '|---|---|---|---|---|---|', ...rows].join('\n') : L.noFiles,
     '',
-    `https://github.com/${app.repo}/releases`,
-    ...(installOf(app).length ? ['', `### ${t(lang, 'dl.pm')}`, '', t(lang, 'dl.pmLead'), '', ...installOf(app).map(c => `- ${MANAGER_NAME[c.manager]} (${c.platforms.join(', ')}): \`${c.command}\``)] : []),
+    `https://github.com/${app.repo}/releases`]),
+    ...(!server && installOf(app).length ? ['', `### ${t(lang, 'dl.pm')}`, '', t(lang, 'dl.pmLead'), '', ...installOf(app).map(c => `- ${MANAGER_NAME[c.manager]} (${c.platforms.join(', ')}): \`${c.command}\``)] : []),
     ...(screensOf(app.id).length ? ['', `## ${L.shots}`, '', ...screensOf(app.id).map(x => `- ${x.url}`)] : []),
     '',
     `## ${L.agents}`,
@@ -768,7 +783,7 @@ const appMarkdown = (lang, app) => {
     '',
   ].filter(line => line !== null).join('\n').replace(/\n{3,}/g, '\n\n') + '\n';
 };
-for (const lang of LANGS) for (const app of apps) await write(`${lang}/app/${app.id}/index.md`, appMarkdown(lang, app));
+for (const lang of LANGS) for (const app of [...apps, ...tools]) await write(`${lang}/app/${app.id}/index.md`, appMarkdown(lang, app));
 
 // llms.txt (llmstxt.org): что это за сайт и где лежат машинные версии — для ИИ-агентов и поиска на основе ИИ
 const byCat = CATS.map(c => ({ c, list: apps.filter(a => a.cat === c.id).sort((a, b) => b.stars - a.stars) })).filter(x => x.list.length);
@@ -810,6 +825,8 @@ await write('llms.txt', [
     return list.length ? [`## ${t('en', `${col.id}.title`)}`, '', ...list.map(appLine), ''] : [];
   }),
   ...byCat.flatMap(({ c, list }) => [`## ${catName('en', c.id)}`, '', ...list.map(appLine), '']),
+  ...(tools.length ? ['## MCP servers', '', 'Open-source MCP servers an agent can connect to. Each package was checked to link to its repository, and its version is pinned; the code itself was not reviewed. Ask the user before connecting one.', '',
+    ...[...tools].sort((a, b) => b.stars - a.stars).map(a => `${appLine(a)} Connect: \`${serverOf(a).claudeCode}\``), ''] : []),
   '## Optional',
   '',
   `- [Sandbox rules](${new URL('rules.json', SITE).href}): how independent authors submit apps and how the community votes`,
@@ -833,4 +850,4 @@ ${u.alt.map(([hl, href]) => `    <xhtml:link rel="alternate" hreflang="${hl}" hr
 </urlset>
 `);
 
-console.log(`Сайт собран в ${OUT}: ${apps.length} приложений × ${LANGS.length} языка, ${urls.length} адресов в sitemap.xml, адрес ${SITE.href}`);
+console.log(`Сайт собран в ${OUT}: ${apps.length} приложений и ${tools.length} MCP-серверов × ${LANGS.length} языка, ${urls.length} адресов в sitemap.xml, адрес ${SITE.href}`);
