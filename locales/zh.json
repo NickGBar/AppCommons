@@ -105,7 +105,7 @@
     "rules.title": "如何进入沙盒",
     "rules.step1": "应用免费，采用开源许可证，在 GitHub 上至少有一个版本发布，且仓库创建至少 {age}。为仓库添加主题“{topic}”。",
     "rules.step2": "填写表单：申请会在 GitHub 上打开，机器人会在几分钟内完成检查。",
-    "rules.step3": "社区在申请下用 👍 投票，为期 {days}。只统计{older}的 GitHub 账号。",
+    "rules.step3": "社区在申请下用 👍 投票，为期 {days}。只统计{older}的 GitHub 账号。MCP 服务器的投票没有截止日期，直到票数足够为止。",
     "rules.step4": {
       "other": "获得 {n} 票后，机器人会自动把应用发布到这里。"
     },
@@ -124,6 +124,7 @@
     "voting.vote": "投票",
     "voting.count": "{up} / {needed} 👍",
     "voting.left": "还剩 {days}",
+    "voting.open": "无截止日期",
     "voting.today": "今天出结果",
     "voting.aria": "{name}：{up} / {needed} 票",
     "slot.title": "你的应用可以出现在这里",

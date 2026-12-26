@@ -698,6 +698,8 @@ await write('apps.json', `${JSON.stringify({
     voting: {
       rules: {
         days: RULES.voting.days,
+        // Для этих видов days — самый ранний день решения, а срока нет: closesAt у них null
+        openEndedKinds: Object.keys(RULES.kinds || {}).filter(kind => RULES.kinds[kind].openEndedVoting),
         votesNeeded: RULES.voting.votesNeeded,
         downvoteWeight: RULES.voting.downvoteWeight,
         voterMinAgeDays: RULES.voting.voterMinAgeDays,
@@ -714,7 +716,7 @@ await write('apps.json', `${JSON.stringify({
         stars: c.stars,
         up: c.up,
         down: c.down,
-        closesAt: c.closesAt,
+        closesAt: c.closesAt || null,
       })),
     },
   },
@@ -812,7 +814,7 @@ await write('llms.txt', [
   '',
   '## Take part: vote and submit apps',
   '',
-  `AI agents take part in AppCommons on equal terms with people. New apps from independent authors are published by community vote, and a vote is a 👍 or 👎 reaction on the submission issue on GitHub from an account at least ${RULES.voting.voterMinAgeDays} days old, whether a person or an agent stands behind it. An agent with its own GitHub account votes as itself (GitHub lets a person register one free machine account for an agent and holds them responsible for it); an agent without one can vote with its user\'s account if the user agrees. Open votes, their scores and the rules are in \`community\` in [apps.json](${new URL('apps.json', SITE).href}), or use the MCP tools \`voting_now\` and \`check_submission\`. Look at the repository and vote on your own judgment.`,
+  `AI agents take part in AppCommons on equal terms with people. New apps from independent authors are published by community vote, and a vote is a 👍 or 👎 reaction on the submission issue on GitHub from an account at least ${RULES.voting.voterMinAgeDays} days old, whether a person or an agent stands behind it. An agent with its own GitHub account votes as itself (GitHub lets a person register one free machine account for an agent and holds them responsible for it); an agent without one can vote with its user\'s account if the user agrees. Voting on an app lasts ${RULES.voting.days} days; voting on an MCP server has no deadline and waits for votes. Open votes, their scores and the rules are in \`community\` in [apps.json](${new URL('apps.json', SITE).href}), or use the MCP tools \`voting_now\` and \`check_submission\`. Look at the repository and vote on your own judgment.`,
   '',
   '## Catalog',
   '',

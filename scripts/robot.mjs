@@ -329,6 +329,7 @@ async function checkSubmission(issue, ctx) {
 function candidateText(meta) {
   const v = rules.voting;
   return msg(meta.lang, 'candidate', {
+    openEnded: openEnded(meta.kind),
     until: formatDate(meta.lang, new Date(meta.since).getTime() + v.days * DAY),
     voterAge: v.voterMinAgeDays,
     needed: v.votesNeeded,
@@ -395,6 +396,17 @@ function uniqueId(name, catalog, site) {
 }
 
 const votePassed = votes => votes.up >= rules.voting.votesNeeded && votes.up - rules.voting.downvoteWeight * votes.down >= rules.voting.votesNeeded;
+
+// Голосование за новый MCP-сервер идёт без срока (rules.json → kinds.<вид>.openEndedVoting): voting.days — самый ранний
+// день решения, а дальше оно ждёт, пока сервер не пройдёт или против не наберётся votesNeeded голосов.
+// Возвращает: early — решать ещё рано, over — пора подводить итог, closesAt — дата для страницы, null у бессрочного
+const openEnded = kind => Boolean(kind && rules.kinds?.[kind]?.openEndedVoting);
+function votingState(kind, since, votes) {
+  const end = new Date(since.getTime() + rules.voting.days * DAY);
+  const early = NOW < end;
+  const decided = votePassed(votes) || votes.down >= rules.voting.votesNeeded;
+  return { early, over: !early && (!openEnded(kind) || decided), closesAt: openEnded(kind) ? null : end.toISOString() };
+}
 
 async function finishVoting(issue, meta, votes, ctx) {
   const v = rules.voting;
@@ -476,18 +488,29 @@ const isServerFind = issue => issue.user?.login === BOT && !hasLabel(issue, 'inv
 // Возвращает кандидата для страницы, пока голосование идёт, иначе null
 async function voteOnFind(issue, ctx) {
   const since = new Date(issue.created_at);
-  const closesAt = new Date(since.getTime() + rules.voting.days * DAY);
   const votes = await countVotes(issue, since);
+  const { early, over, closesAt } = votingState('mcp-server', since, votes);
   const { form } = parseForm(issue.body);
-  if (NOW < closesAt) {
+  if (!over) {
     const repo = parseRepo(form.repo);
-    const facts = repo && await repoFacts(repo);
-    if (!repo || repoBreaks(facts).length) return null;
+    if (!repo) return null;
+    const facts = await repoFacts(repo);
+    const breaks = repoBreaks(facts);
+    // Без срока голосование само не кончится: проверяем и пакет, иначе находка вечно занимала бы место (scout.maxOpen)
+    if (!early && !breaks.length) breaks.push(...(await kindProblems('mcp-server', form, facts.repo)).problems);
+    if (breaks.length) {
+      if (early) return null;
+      const body = [msg('en', 'findStopped'), '', ...render('en', breaks).map(p => `- ${p}`)].join('\n');
+      await change(`#${issue.number}: находка больше не подходит`, () => gh(`/repos/${HOME}/issues/${issue.number}/comments`, { method: 'POST', body: { body } }));
+      await setLabels(issue, ['invalid']);
+      await closeIssue(issue, 'not_planned');
+      return null;
+    }
     return {
       issue: issue.number, name: oneLine(form.name, 40), desc: oneLine(form.desc, 90), repo: facts.repo,
       cat: ctx.site.catNames.get(norm(form.category)) || 'dev', glyph: /^[a-z0-9]{1,20}$/.test(norm(form.glyph)) ? norm(form.glyph) : 'blocks',
       c: PALETTE[ctx.site.colorNames.get(norm(form.color)) ?? 0].slice(1), lic: facts.license, stars: facts.stars,
-      kind: 'mcp-server', up: votes.up, down: votes.down, closesAt: closesAt.toISOString(),
+      kind: 'mcp-server', up: votes.up, down: votes.down, closesAt,
     };
   }
   if (votePassed(votes)) {
@@ -728,14 +751,21 @@ async function main() {
     const meta = metas.get(issue.number);
     if (meta?.status !== 'candidate') continue;
     const since = new Date(meta.since);
-    const closesAt = new Date(since.getTime() + rules.voting.days * DAY);
     const votes = await countVotes(issue, since);
-    if (NOW >= closesAt) {
+    const { early, over, closesAt } = votingState(meta.kind, since, votes);
+    if (over) {
       await finishVoting(issue, meta, votes, ctx);
       continue;
     }
-    const { app } = await checkSubmission(issue, { ...ctx, candidates: [] });
-    candidates.push({ issue: issue.number, name: app.name, desc: app.desc, repo: app.repo, cat: app.cat, glyph: app.glyph, c: app.c, lic: app.lic, stars: app.stars, ...(app.kind && { kind: app.kind }), up: votes.up, down: votes.down, closesAt: closesAt.toISOString() });
+    const { app, problems, unavailable } = await checkSubmission(issue, { ...ctx, candidates: [] });
+    // Бессрочное голосование не должно вечно идти за проект, который перестал подходить
+    if (!early && problems.length && !unavailable) {
+      const { comment } = await robotComment(issue);
+      await writeComment(issue, comment, problemList(meta.lang, problems), { ...meta, status: 'invalid' });
+      await setLabels(issue, ['invalid'], ['candidate']);
+      continue;
+    }
+    candidates.push({ issue: issue.number, name: app.name, desc: app.desc, repo: app.repo, cat: app.cat, glyph: app.glyph, c: app.c, lic: app.lic, stars: app.stars, ...(app.kind && { kind: app.kind }), up: votes.up, down: votes.down, closesAt });
   }
 
   // 3а. Находки разведчика, которые мейнтейнер одобрил меткой approved

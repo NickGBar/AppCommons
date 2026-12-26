@@ -107,7 +107,7 @@
     "rules.title": "How to get into the sandbox",
     "rules.step1": "The app is free, has an open license and at least one release on GitHub, and the repository is at least {age} old. Add the «{topic}» topic to it.",
     "rules.step2": "Fill in the form: the submission opens on GitHub, and the robot checks it within a few minutes.",
-    "rules.step3": "The community votes 👍 on the submission for {days}. Only GitHub accounts {older} count.",
+    "rules.step3": "The community votes 👍 on the submission for {days}. Only GitHub accounts {older} count. Voting on MCP servers has no deadline: it stays open until there are enough votes.",
     "rules.step4": {
       "one": "With {n} vote, the robot publishes the app here on its own.",
       "other": "With {n} votes, the robot publishes the app here on its own."
@@ -130,6 +130,7 @@
     "voting.vote": "Vote",
     "voting.count": "{up} of {needed} 👍",
     "voting.left": "{days} left",
+    "voting.open": "no deadline",
     "voting.today": "results today",
     "voting.aria": "{name}: {up} of {needed} votes",
     "slot.title": "Your app could be here",

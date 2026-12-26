@@ -377,7 +377,16 @@ c = catalog();
 const searchPick = c.picks.find(a => a.repo === 'srv/search');
 check('сервер добавлен той версией, за которую голосовали, а не последней', searchPick?.kind === 'mcp-server' && searchPick.mcp?.package === 'srv-search' && searchPick.mcp.version === '2.0.0' && searchPick.votes === 12, JSON.stringify(searchPick));
 check('задача принятого сервера закрыта с ответом', s.issues.find(i => i.number === search.number).state === 'closed' && robotText(s, search.number).includes('voted this MCP server in') && robotText(s, search.number).includes('/en/app/'), robotText(s, search.number));
-check('без голосов сервер не прошёл и сам не одобрен', !c.picks.some(a => a.repo === 'srv/docs') && labels(s, docs.number) === 'rejected,scout' && s.issues.find(i => i.number === docs.number).state === 'closed' && robotText(s, docs.number).includes('did not pass'), labels(s, docs.number));
+const docsCand = () => catalog().candidates.find(x => x.issue === docs.number);
+check('голосов мало — сервер не в каталоге, голосование идёт дальше без срока', !c.picks.some(a => a.repo === 'srv/docs') && labels(s, docs.number) === 'scout' && s.issues.find(i => i.number === docs.number).state === 'open' && docsCand()?.closesAt === null && docsCand().up === 9 && docs.body.includes('no deadline'), JSON.stringify(docsCand()));
+await post('/__fail-packages', { on: true });
+tick(at(48 * 24 + 1.2));
+check('реестр не ответил — бессрочное голосование не прервано', Boolean(docsCand()));
+await post('/__fail-packages', { on: false });
+for (let i = 20; i < 20 + testRules.voting.votesNeeded; i++) await post('/__react', { issue: docs.number, user: `voter${i}`, content: '-1', at: at(48 * 24 + 1.5) });
+tick(at(48 * 24 + 1.8));
+s = await state();
+check('набралось достаточно голосов против — отказ', !docsCand() && !catalog().picks.some(a => a.repo === 'srv/docs') && labels(s, docs.number) === 'rejected,scout' && s.issues.find(i => i.number === docs.number).state === 'closed' && robotText(s, docs.number).includes('did not pass'), labels(s, docs.number));
 scoutRun(at(48 * 24 + 2), 'scout-mcp');
 check('отклонённый сервер больше не предлагается', scoutIssues(await state()).length === 3);
 
@@ -421,6 +430,23 @@ check('через 90 дней за то же самое можно голосо�
 await post('/__label', { issue: search.number, name: 'blocked' });
 await day(171);
 check('сервер снят — его голосование закрыто', !server() && updates(s).every(i => i.state === 'closed'), JSON.stringify(updates(s).map(i => i.state)));
+
+console.log('== Проход 18: бессрочное голосование за сервер, который перестал подходить');
+const docsPkg = docs.body.trim().split('\n').at(-1).split(':');
+const link = (pkg, repo) => (pkg[0] === 'npm' ? post('/__npm', { name: pkg[1], patch: { repository: `github:${repo}` } }) : post('/__pypi', { name: pkg[1], patch: { project_urls: { Source: `https://github.com/${repo}` } } }));
+await link(['npm', '@mcp/files'], 'mcp/files-mcp');
+await post('/__now', { at: at(172 * 24) });
+await post('/__issue', { number: 200, login: 'kim', title: 'Submission: Files MCP', body: formBody('en', mcpForm('mcp/files-mcp', { kind: 'mcp-server', package: 'npm:@mcp/files' })) });
+await post('/__issue', { number: 201, login: 'github-actions[bot]', title: 'Vote: Docs', labels: ['scout'], body: docs.body });
+await day(172);
+await day(181);
+const cand = n => catalog().candidates.find(x => x.issue === n);
+check('заявка и находка ждут голосов дольше voting.days', cand(200)?.closesAt === null && cand(201)?.closesAt === null && robotText(s, 200).includes('no deadline'), JSON.stringify(catalog().candidates) + robotText(s, 200));
+await link(['npm', '@mcp/files'], 'someone/else');
+await link(docsPkg, 'someone/else');
+await day(182);
+check('пакет заявки больше не подходит — голосование остановлено, автору сказано почему', !cand(200) && labels(s, 200) === 'invalid,submission' && robotText(s, 200).includes('does not link to this GitHub repository'), labels(s, 200) + robotText(s, 200));
+check('пакет находки больше не подходит — находка закрыта', !cand(201) && labels(s, 201) === 'invalid,scout' && s.issues.find(i => i.number === 201).state === 'closed' && robotText(s, 201).includes('Voting stopped'), labels(s, 201) + robotText(s, 201));
 
 console.log('== Пороги на сайте и в формах совпадают с rules.json');
 const page = readFileSync(join(REPO, 'index.html'), 'utf8');

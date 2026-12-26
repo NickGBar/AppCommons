@@ -44,8 +44,8 @@ const MESSAGES = {
     release: () => 'В репозитории нет ни одного релиза. Кнопка OPEN в маркете ведёт на страницу релизов.',
     invalid: () => '❌ **Заявка не прошла проверку.** Поля заявки правьте через «Edit», а остальное — в самом репозитории. Робот перепроверяет открытые заявки примерно раз в час, закрывать заявку не нужно. Что исправить:',
     recheckPassed: ({ author }) => `@${author}, заявка прошла повторную проверку, голосование открыто. Подробности в первом комментарии робота.`,
-    candidate: ({ until, voterAge, needed, weight }) => [
-      `✅ **Заявка прошла проверку.** Голосование открыто до ${until}.`,
+    candidate: ({ until, openEnded, voterAge, needed, weight }) => [
+      `✅ **Заявка прошла проверку.** ${openEnded ? `Голосование идёт без срока, пока не наберутся голоса. Итог подводится не раньше ${until}.` : `Голосование открыто до ${until}.`}`,
       '',
       `Голосуйте реакцией 👍 под первым сообщением этой заявки, против — 👎. Учитываются аккаунты старше ${voterAge} ${pick('ru', voterAge, { one: 'дня', few: 'дней', many: 'дней', other: 'дня' })}, автор заявки не голосует, а одновременные 👍 и 👎 от одного человека не считаются.`,
       '',
@@ -90,8 +90,8 @@ const MESSAGES = {
     release: () => 'The repository has no releases. The OPEN button in the market leads to the releases page.',
     invalid: () => '❌ **The submission did not pass the check.** Fix the form fields with «Edit» and everything else in the repository itself. The robot rechecks open submissions about once an hour, so there is no need to close this one. What to fix:',
     recheckPassed: ({ author }) => `@${author}, your submission passed the recheck and voting is open. See the robot\'s first comment for details.`,
-    candidate: ({ until, voterAge, needed, weight }) => [
-      `✅ **The submission passed the check.** Voting is open until ${until}.`,
+    candidate: ({ until, openEnded, voterAge, needed, weight }) => [
+      `✅ **The submission passed the check.** ${openEnded ? `Voting has no deadline: it stays open until there are enough votes. The result comes no earlier than ${until}.` : `Voting is open until ${until}.`}`,
       '',
       `Vote with a 👍 reaction on the first message of this submission, or 👎 against. Only accounts older than ${voterAge} ${pick('en', voterAge, { one: 'day', other: 'days' })} count, the author can't vote, and a 👍 together with a 👎 from the same person doesn't count.`,
       '',
@@ -109,6 +109,7 @@ const MESSAGES = {
     // Находки разведчика MCP-серверов: их задачи на английском, поэтому и тексты только здесь
     findAccepted: ({ tally }) => `🎉 **The community voted this MCP server in.** ${tally} Thanks to everyone who voted.`,
     findRejected: ({ tally, needed, weight }) => `**Voting is over, the server did not pass.** ${tally} It needs at least ${needed} 👍 and 👍 − ${weight}×👎 of at least ${needed}. The scout won't suggest it again; its author can still submit it with the form.`,
+    findStopped: () => '**Voting stopped: this server no longer meets the catalog rules.** Its author can submit it again with the form once this is fixed:',
     // Голосование за новую версию сервера, которая может больше прежней
     updateAccepted: ({ tally }) => `🎉 **The community accepted the new access.** ${tally} The catalog moves to the latest version. Thanks to everyone who voted.`,
     updateRejected: ({ tally, version, days }) => `**The new access did not get enough votes.** ${tally} The catalog stays on version ${version}. If the latest version still needs this access in ${days} days, a new vote opens.`,
@@ -142,8 +143,8 @@ const MESSAGES = {
     release: () => 'El repositorio no tiene ninguna release. El botón OPEN del mercado lleva a la página de releases.',
     invalid: () => '❌ **La solicitud no pasó la revisión.** Corrige los campos con «Edit» y lo demás en el propio repositorio. El robot vuelve a revisar las solicitudes abiertas aproximadamente cada hora, no hace falta cerrarla. Qué corregir:',
     recheckPassed: ({ author }) => `@${author}, tu solicitud pasó la nueva revisión y la votación está abierta. Los detalles están en el primer comentario del robot.`,
-    candidate: ({ until, voterAge, needed, weight }) => [
-      `✅ **La solicitud pasó la revisión.** La votación está abierta hasta el ${until}.`,
+    candidate: ({ until, openEnded, voterAge, needed, weight }) => [
+      `✅ **La solicitud pasó la revisión.** ${openEnded ? `La votación no tiene plazo: sigue abierta hasta reunir votos suficientes. El resultado no llegará antes del ${until}.` : `La votación está abierta hasta el ${until}.`}`,
       '',
       `Vota con la reacción 👍 en el primer mensaje de esta solicitud, o 👎 en contra. Solo cuentan las cuentas con más de ${voterAge} ${pick('es', voterAge, { one: 'día', many: 'días', other: 'días' })} de antigüedad, el autor no vota y un 👍 junto con un 👎 de la misma persona no cuentan.`,
       '',
@@ -185,8 +186,8 @@ const MESSAGES = {
     release: () => '该仓库没有任何版本发布。市场中的 OPEN 按钮会打开版本发布页面。',
     invalid: () => '❌ **申请未通过检查。** 请通过“Edit”修改申请内容，其余问题请在仓库中修改。机器人大约每小时重新检查一次未关闭的申请，无需关闭本申请。需要修改：',
     recheckPassed: ({ author }) => `@${author}，你的申请已通过重新检查，投票现已开始。详情见机器人的第一条评论。`,
-    candidate: ({ until, voterAge, needed, weight }) => [
-      `✅ **申请已通过检查。** 投票开放至 ${until}。`,
+    candidate: ({ until, openEnded, voterAge, needed, weight }) => [
+      `✅ **申请已通过检查。** ${openEnded ? `投票没有截止日期，直到票数足够为止。结果最早于 ${until} 公布。` : `投票开放至 ${until}。`}`,
       '',
       `请在这份申请的第一条消息下用 👍 反应投赞成票，用 👎 投反对票。只统计注册超过 ${voterAge} 天的账号，申请作者不能投票，同一个人同时投 👍 和 👎 不计入。`,
       '',

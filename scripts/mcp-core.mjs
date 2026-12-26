@@ -366,11 +366,11 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
         const voting = data.community?.voting;
         if (!voting) return failure('This catalog has no voting data.');
         const how = VOTE_HOW(data.community.repo, voting.rules);
-        const open = voting.open.map(c => `- **${c.name}** (${c.kind === 'mcp-server' ? 'MCP server, ' : ''}${c.repo}, ${c.license || 'license unknown'}, ★ ${Number(c.stars || 0).toLocaleString('en-US')}): ${c.description}\n  Score 👍 ${c.up} · 👎 ${c.down}, closes ${String(c.closesAt).slice(0, 10)}. Vote: ${c.url}`);
+        const open = voting.open.map(c => `- **${c.name}** (${c.kind === 'mcp-server' ? 'MCP server, ' : ''}${c.repo}, ${c.license || 'license unknown'}, ★ ${Number(c.stars || 0).toLocaleString('en-US')}): ${c.description}\n  Score 👍 ${c.up} · 👎 ${c.down}, ${c.closesAt ? `closes ${String(c.closesAt).slice(0, 10)}` : 'no deadline, open until there are enough votes'}. Vote: ${c.url}`);
         const text = [
           open.length ? `Apps in community voting now (${open.length}):\n\n${open.join('\n')}` : 'No apps are in community voting right now.',
           '', how,
-          `Voting lasts ${voting.rules.days} days. Scores are refreshed about once an hour.`,
+          `Voting lasts ${voting.rules.days} days${voting.rules.openEndedKinds?.includes('mcp-server') ? `; for a new MCP server that is the minimum, and voting then stays open until there are enough votes` : ''}. Scores are refreshed about once an hour.`,
         ].join('\n');
         return reply(text, { open: voting.open, rules: voting.rules, howToVote: how });
       },
@@ -437,7 +437,7 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
         }
         const text = problems.length
           ? `${repo.full_name} isn't ready to submit yet:\n${problems.map(p => `- ${p}`).join('\n')}\n\n${ruleText}`
-          : `${repo.full_name} meets the rules (${license}, ${age} days old). Submit it with this form; the repository is already filled in: ${form}\nThe robot re-checks the submission within minutes, then the community votes for ${data.community.voting.rules.days} days.`;
+          : `${repo.full_name} meets the rules (${license}, ${age} days old). Submit it with this form; the repository is already filled in: ${form}\nThe robot re-checks the submission within minutes, then the community votes for ${server && data.community.voting.rules.openEndedKinds?.includes('mcp-server') ? 'at least ' : ''}${data.community.voting.rules.days} days.`;
         return reply(text, { repo: repo.full_name, kind: server ? 'mcp-server' : 'app', ready: !problems.length, problems, license, form, rules });
       },
     },

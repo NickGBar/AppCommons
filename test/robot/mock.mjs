@@ -43,7 +43,7 @@ const state = {
   reactions: {},
   users: {
     alice: ago(400), bob: ago(400), carol: ago(400), dave: ago(400), erin: ago(400), frank: ago(400), mallory: ago(400), ivan: ago(400),
-    newbie: ago(10), kim: ago(400), li: ago(400), ana: ago(400), both: ago(400), ...Object.fromEntries(Array.from({ length: 14 }, (_, i) => [`voter${i}`, ago(200)])),
+    newbie: ago(10), kim: ago(400), li: ago(400), ana: ago(400), both: ago(400), ...Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`voter${i}`, ago(200)])),
   },
   repos: {
     'alice/tiny-timer': { created_at: ago(200), topics: ['appcommons'], license: { spdx_id: 'MIT' }, release: true, stargazers_count: 120 },

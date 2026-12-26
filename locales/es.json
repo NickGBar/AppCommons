@@ -109,7 +109,7 @@
     "rules.title": "Cómo entrar en el sandbox",
     "rules.step1": "La app es gratuita, tiene una licencia abierta y al menos una release en GitHub, y el repositorio tiene al menos {age}. Añádele el tema «{topic}».",
     "rules.step2": "Rellena el formulario: la solicitud se abrirá en GitHub y el robot la revisará en pocos minutos.",
-    "rules.step3": "La comunidad vota 👍 en la solicitud durante {days}. Solo cuentan las cuentas de GitHub {older}.",
+    "rules.step3": "La comunidad vota 👍 en la solicitud durante {days}. Solo cuentan las cuentas de GitHub {older}. La votación de servidores MCP no tiene plazo: sigue abierta hasta reunir votos suficientes.",
     "rules.step4": {
       "one": "Con {n} voto, el robot publicará la app aquí por sí solo.",
       "many": "Con {n} votos, el robot publicará la app aquí por sí solo.",
@@ -136,6 +136,7 @@
     "voting.vote": "Votar",
     "voting.count": "{up} de {needed} 👍",
     "voting.left": "quedan {days}",
+    "voting.open": "sin plazo",
     "voting.today": "resultados hoy",
     "voting.aria": "{name}: {up} de {needed} votos",
     "slot.title": "Aquí aparecerá tu app",

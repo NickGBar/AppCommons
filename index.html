@@ -1424,7 +1424,7 @@ select.input option { background: var(--surface); color: var(--fg); }
  "rules.title": "Как попасть в песочницу",
  "rules.step1": "Приложение бесплатное, с открытой лицензией и хотя бы одним релизом на GitHub, а репозиторию не меньше {age}. Добавьте ему тему «{topic}».",
  "rules.step2": "Заполните форму: заявка откроется на GitHub, робот проверит её за несколько минут.",
- "rules.step3": "Сообщество голосует 👍 под заявкой {days}. Учитываются аккаунты GitHub {older}.",
+ "rules.step3": "Сообщество голосует 👍 под заявкой {days}. Учитываются аккаунты GitHub {older}. Голосование за MCP-серверы идёт без срока, пока не наберутся голоса.",
  "rules.step4": {
   "one": "При {n} голосе робот сам опубликует приложение здесь.",
   "few": "При {n} голосах робот сам опубликует приложение здесь.",
@@ -1455,6 +1455,7 @@ select.input option { background: var(--surface); color: var(--fg); }
  "voting.vote": "Голосовать",
  "voting.count": "{up} из {needed} 👍",
  "voting.left": "ещё {days}",
+ "voting.open": "без срока",
  "voting.today": "итоги сегодня",
  "voting.aria": "{name}: {up} из {needed} голосов",
  "slot.title": "Здесь появится ваше приложение",
@@ -3631,7 +3632,6 @@ select.input option { background: var(--surface); color: var(--fg); }
     if (!raw || !Number.isInteger(raw.issue) || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(raw.repo || '') || !raw.name) return null;
     const colors = Array.isArray(raw.c) ? raw.c : [];
     const count = value => (Number.isInteger(value) && value >= 0 ? value : 0);
-    const closes = Date.parse(raw.closesAt);
     return {
       issue: raw.issue,
       repo: raw.repo,
@@ -3642,14 +3642,14 @@ select.input option { background: var(--surface); color: var(--fg); }
       c: [safeColor(colors[0], '#636366'), safeColor(colors[1], '#2C2C2E')],
       up: count(raw.up),
       down: count(raw.down),
-      closesAt: Number.isNaN(closes) ? Date.now() : closes,
+      closesAt: Date.parse(raw.closesAt) || null, // null — голосование без срока
     };
   };
 
   const candidateHTML = c => {
     const pct = Math.min(100, Math.round(c.up / Math.max(1, RULES.votesNeeded) * 100));
     const days = Math.max(0, Math.ceil((c.closesAt - Date.now()) / 86400000));
-    const left = days ? t('voting.left', { days: t('unit.days', { n: days }) }) : t('voting.today');
+    const left = !c.closesAt ? t('voting.open') : days ? t('voting.left', { days: t('unit.days', { n: days }) }) : t('voting.today');
     return `<article class="app candidate" role="listitem" aria-label="${t('voting.aria', { name: c.name, up: c.up, needed: RULES.votesNeeded })}">` +
       `<div class="app-top">${iconHTML(c, 64)}<a class="pill-link vote-link" href="https://github.com/${HOME_REPO}/issues/${c.issue}" target="_blank" rel="noopener">${t('voting.vote')}${arrowOut}</a></div>` +
       `<div class="app-text"><h4 class="app-name">${c.name}${c.server ? ` ${serverTag()}` : ''}</h4><p class="app-desc">${c.desc}</p></div>` +

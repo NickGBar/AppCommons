@@ -52,7 +52,7 @@ The market runs without a server and without day-to-day moderators. The site is 
 1. The author adds the `appcommons` topic to their repository and publishes a release. Only people with rights to a repository can set its topics, so nobody can submit someone else's project.
 2. In the Sandbox section the author clicks «Submit an app» and fills in the form. It opens an already filled-in submission on GitHub in the site's language; the author ticks three confirmations and submits it.
 3. The robot checks the submission within a few minutes and replies with a comment in the language of the form. If something is wrong, the author fixes the submission or the repository. The robot rechecks open submissions about once an hour, and when a repository is too young it names the date the condition will be met.
-4. The community votes 👍 or 👎 on the submission. Voting lasts 14 days, and while it's open the submission is shown on the site's «Voting now» shelf.
+4. The community votes 👍 or 👎 on the submission. Voting on an app lasts 14 days. Voting on an MCP server has no deadline: after the same 14 days it is decided as soon as there are enough 👍, or 3 or more 👎 without a pass. While voting is open the submission is shown on the site's «Voting now» shelf.
 5. If there are enough votes, the robot adds the app to the sandbox, closes the submission and republishes the site.
 6. After 90 days, an app with 500 stars and no reports is moved to its regular category on the main page. It keeps its «Third-party» badge.
 
@@ -81,6 +81,7 @@ All numbers come from `rules.json`.
 | `scout.autoApproveDays` | Days after which the robot approves a find by itself if nobody closed or blocked it; 0 turns this off | 7 |
 | `scout.skip` | Repositories the scout never suggests | none |
 | `kinds.mcp-server.registries` | Package registries accepted for MCP servers | npm, PyPI |
+| `kinds.mcp-server.openEndedVoting` | Voting on a new server has no deadline; `voting.days` is the earliest day of the decision | yes |
 | `kinds.mcp-server.updateRetryDays` | Days before a rejected server update can be voted on again | 90 |
 | `kinds.mcp-server.scout.enabled` | Whether the scout looks for MCP servers | no |
 | `kinds.mcp-server.scout.minStars` | Minimum stars for a server | 200 |
