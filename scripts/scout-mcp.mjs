@@ -14,7 +14,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { gh, ghAll, graphqlRepos, hasToken, requestCount } from './github.mjs';
-import { readAccess } from './mcp-access.mjs';
+import { accessKeys, accessText, readAccess } from './mcp-access.mjs';
 import { packageFacts, packageProblems, parsePackage } from './mcp-package.mjs';
 import { FORM_LABELS } from './robot-i18n.mjs';
 import { CAT_GLYPH, colorFor, guessCategory, oneLine, prettyName } from './scout-text.mjs';
@@ -146,11 +146,8 @@ async function withRepos(list) {
 }
 
 // Для голосующих: что робот увидел в файлах пакета, не запуская их
-const ACCESS_CELL = { commands: 'runs other programs', destructive: 'has tools marked destructive', changes: 'has tools marked as changing data', files: 'writes files', network: 'uses the network' };
-const accessCell = access => [
-  ...(access?.found || []).map(key => ACCESS_CELL[key]),
-  !access || access.unknown ? 'the package files don\'t show everything' : !access.found.length && 'no recognized code that runs programs, writes files or uses the network, which does not mean there is none',
-].filter(Boolean).join(', ');
+const accessCell = access => (!access ? 'could not be read'
+  : accessText(accessKeys(access)) || 'no recognized code that runs programs, writes files or uses the network, which does not mean there is none');
 
 function issueFor(item) {
   const L = FORM_LABELS.en;
@@ -182,7 +179,7 @@ function issueFor(item) {
       `| MCP Registry | \`${oneLine(item.name, 200).replace(/[`|]/g, '')}\` |`,
       '',
       // Метка стоит до полей: после последнего поля она попала бы в его значение
-      `<!-- ${MARK} ${JSON.stringify({ repo: item.repo, package: `${registry}:${pkgName}` })} -->`,
+      `<!-- ${MARK} ${JSON.stringify({ repo: item.repo, package: `${registry}:${pkgName}`, version: item.version })} -->`,
       '',
       field(L.repo, item.repo),
       field(L.name, name),

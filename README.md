@@ -81,6 +81,7 @@ All numbers come from `rules.json`.
 | `scout.autoApproveDays` | Days after which the robot approves a find by itself if nobody closed or blocked it; 0 turns this off | 7 |
 | `scout.skip` | Repositories the scout never suggests | none |
 | `kinds.mcp-server.registries` | Package registries accepted for MCP servers | npm, PyPI |
+| `kinds.mcp-server.updateRetryDays` | Days before a rejected server update can be voted on again | 90 |
 | `kinds.mcp-server.scout.enabled` | Whether the scout looks for MCP servers | no |
 | `kinds.mcp-server.scout.minStars` | Minimum stars for a server | 200 |
 | `kinds.mcp-server.scout.updatedWithinDays` | The registry entry must be updated within this many days | 180 |
@@ -155,6 +156,8 @@ A second scout, `scripts/scout-mcp.mjs`, reads the official [MCP Registry](https
 **Servers are never approved automatically.** A server runs with the user's permissions and nobody has reviewed its code, so people and AI agents vote on it: 👍 and 👎 on the issue for `voting.days` days, with the same thresholds as for submissions. The robot then adds the server or closes the issue, and the scout won't suggest it again. The maintainer can still use `approved` and `blocked`, as with apps.
 
 For every new version the robot reads the package files in memory, never running them, and the server's page shows what it found: running other programs, writing files, using the network, and tools the author marked as changing or deleting data. The archive must match the checksum in the catalog. This is not a security review: the page lists only what was found and never calls a server safe or read-only. Check a package by hand with `node scripts/mcp-access.mjs npm:name`.
+
+**Updates.** A new version is adopted automatically only while the server can't do more than the community accepted. If it gains something, such as running programs, the catalog stays on the previous version and the robot opens an `update-vote` issue with the usual thresholds. A rejected request is not repeated for `updateRetryDays` days. A server enters the catalog with the version people voted on, not with whatever was released during the vote.
 
 `node scripts/scout-mcp.mjs --dry-run` shows the finds without opening issues. It needs `GH_TOKEN` and takes several minutes, because the registry is large.
 

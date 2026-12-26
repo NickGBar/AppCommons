@@ -177,8 +177,8 @@ createServer(async (req, res) => {
   if (req.method === 'POST' && p === '/__fail-graphql') { state.failGraphql = (await readBody(req)).times; return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__fail-packages') { state.failPackages = (await readBody(req)).on; return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__archive') { const b = await readBody(req); state.archives[b.path] = b.body; return json(res, 200, {}); }
-  if (req.method === 'POST' && p === '/__npm') { const b = await readBody(req); Object.assign(state.npm[b.name], b.patch); return json(res, 200, {}); }
-  if (req.method === 'POST' && p === '/__pypi') { const b = await readBody(req); Object.assign(state.pypi[b.name].info, b.patch); return json(res, 200, {}); }
+  if (req.method === 'POST' && p === '/__npm') { const b = await readBody(req); const old = state.npm[b.name]; state.npm[`${b.name}@${old.version}`] = structuredClone(old); Object.assign(old, b.patch); return json(res, 200, {}); }
+  if (req.method === 'POST' && p === '/__pypi') { const b = await readBody(req); const old = state.pypi[b.name]; state.pypi[`${b.name}@${old.info.version}`] = structuredClone(old); Object.assign(old.info, b.patch); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__repo') { const b = await readBody(req); Object.assign(state.repos[b.repo], b.patch); return json(res, 200, {}); }
   log.push(`${req.method} ${p}${url.search}`);
   // --- реестр MCP: по три записи на странице ---
@@ -196,12 +196,14 @@ createServer(async (req, res) => {
   }
   // --- реестры пакетов ---
   if (state.failPackages && /^\/(npm|pypi)\//.test(p)) return json(res, 503, { error: 'Unavailable' });
-  if ((r = m(/^\/npm\/(.+)\/(?:latest|\d[^/]*)$/))) {
-    const doc = state.npm[decodeURIComponent(r[1])];
+  if ((r = m(/^\/npm\/(.+)\/(latest|\d[^/]*)$/))) {
+    const name = decodeURIComponent(r[1]);
+    const doc = r[2] === 'latest' || state.npm[name]?.version === r[2] ? state.npm[name] : state.npm[`${name}@${r[2]}`];
     return doc ? json(res, 200, doc) : json(res, 404, { error: 'Not found' });
   }
-  if ((r = m(/^\/pypi\/pypi\/([^/]+)(?:\/[^/]+)?\/json$/))) {
-    const doc = state.pypi[decodeURIComponent(r[1])];
+  if ((r = m(/^\/pypi\/pypi\/([^/]+)(?:\/([^/]+))?\/json$/))) {
+    const name = decodeURIComponent(r[1]);
+    const doc = !r[2] || state.pypi[name]?.info.version === r[2] ? state.pypi[name] : state.pypi[`${name}@${r[2]}`];
     return doc ? json(res, 200, doc) : json(res, 404, { message: 'Not Found' });
   }
   // --- метки ---

@@ -127,6 +127,15 @@ export async function readAccess({ registry, package: name, version, integrity, 
   }
 }
 
+// Возможности одним списком. unknown здесь тоже возможность: код, которого не видно в пакете
+export const accessKeys = access => [...access.found, ...(access.unknown ? ['unknown'] : [])];
+// Для задач на голосовании, на английском
+const KEY_TEXT = {
+  commands: 'runs other programs', destructive: 'has tools marked destructive', changes: 'has tools marked as changing data',
+  files: 'writes files', network: 'uses the network', unknown: 'has code the package files don\'t show',
+};
+export const accessText = keys => keys.map(key => KEY_TEXT[key]).filter(Boolean).join(', ');
+
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const { packageFacts } = await import('./mcp-package.mjs');
   for (const arg of process.argv.slice(2)) {

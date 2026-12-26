@@ -61,8 +61,8 @@ const npmBin = (doc, name) => {
   return keys.includes(own) ? own : keys[0];
 };
 
-async function npmFacts(name, repo) {
-  const doc = await getJSON(`${NPM}/${name.replace('/', '%2F')}/latest`);
+async function npmFacts(name, repo, version) {
+  const doc = await getJSON(`${NPM}/${name.replace('/', '%2F')}/${version || 'latest'}`);
   if (!doc?.version) return { missing: true };
   const repoUrl = typeof doc.repository === 'string' ? doc.repository : doc.repository?.url;
   // «github:owner/name» и «owner/name» в поле repository npm понимает как GitHub
@@ -81,8 +81,8 @@ async function npmFacts(name, repo) {
   };
 }
 
-async function pypiFacts(name, repo) {
-  const doc = await getJSON(`${PYPI}/pypi/${encodeURIComponent(name)}/json`);
+async function pypiFacts(name, repo, version) {
+  const doc = await getJSON(`${PYPI}/pypi/${encodeURIComponent(name)}${version ? `/${encodeURIComponent(version)}` : ''}/json`);
   const info = doc?.info;
   if (!info?.version) return { missing: true };
   const files = (Array.isArray(doc.urls) ? doc.urls : []).filter(f => !f.yanked);
@@ -100,10 +100,10 @@ async function pypiFacts(name, repo) {
   };
 }
 
-// Сведения о пакете для репозитория repo (owner/name). Нет пакета — { missing: true }, сбой сети — ошибка.
-export async function packageFacts({ registry, name }, repo) {
-  if (registry === 'npm') return npmFacts(name, repo);
-  if (registry === 'pypi') return pypiFacts(name, repo);
+// Сведения о пакете для репозитория repo (owner/name): о последней версии или о точной version. Нет пакета — { missing: true }, сбой сети — ошибка.
+export async function packageFacts({ registry, name, version }, repo) {
+  if (registry === 'npm') return npmFacts(name, repo, version);
+  if (registry === 'pypi') return pypiFacts(name, repo, version);
   return { missing: true };
 }
 

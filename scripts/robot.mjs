@@ -20,7 +20,7 @@ import { gh, ghAll, graphqlRepos, hasToken, requestCount } from './github.mjs';
 import { LANGS, createTranslator } from './translate.mjs';
 import { applyManifest, fetchManifest } from './manifest.mjs';
 import { catalogApps, findPackages } from './packages.mjs';
-import { readAccess } from './mcp-access.mjs';
+import { accessKeys, accessText, readAccess } from './mcp-access.mjs';
 import { mcpEntry, packageFacts, packageProblems, parsePackage } from './mcp-package.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -34,6 +34,7 @@ const MARK = 'appcommons-robot';
 const OLD_MARK = 'vibemarket-robot';
 
 const LABELS = {
+  'update-vote': ['1D76DB', 'Голосование за новую версию MCP-сервера'],
   submission: ['0A84FF', 'Заявка в песочницу'],
   candidate: ['FFD60A', 'Прошла проверку, идёт голосование'],
   invalid: ['FF453A', 'Не прошла проверку, нужно исправить'],
@@ -351,8 +352,10 @@ async function review(issue, ctx) {
     await writeComment(issue, comment, problemList(lang, problems), next);
     return next;
   }
-  const keep = meta?.status === 'candidate' && meta.repo?.toLowerCase() === app.repo.toLowerCase();
-  const next = { status: 'candidate', print, lang, repo: app.repo, ...(app.kind && { kind: app.kind }), since: keep ? meta.since : NOW.toISOString() };
+  // Голосуют за конкретный пакет: другой пакет в том же репозитории — новое голосование
+  const pkg = app.mcp && `${app.mcp.registry}:${app.mcp.package}`;
+  const keep = meta?.status === 'candidate' && meta.repo?.toLowerCase() === app.repo.toLowerCase() && (!meta.package || meta.package === pkg);
+  const next = { status: 'candidate', print, lang, repo: app.repo, ...(app.kind && { kind: app.kind }), ...(pkg && { package: pkg, version: (keep && meta.version) || app.mcp.version }), since: keep ? meta.since : NOW.toISOString() };
   await setLabels(issue, ['candidate'], ['invalid']);
   await writeComment(issue, comment, candidateText(next), next);
   // Правка комментария не приходит автору уведомлением, а голосование уже идёт
@@ -403,6 +406,12 @@ async function finishVoting(issue, meta, votes, ctx) {
     const { problems, app, unavailable } = await checkSubmission(issue, { ...ctx, candidates: [] });
     if (unavailable) return;
     const breaks = problems.filter(([key]) => key !== 'busy');
+    if (app.mcp && !breaks.length) {
+      const voted = await votedVersion(app.mcp, meta.version, app.repo);
+      if (!voted) return;
+      breaks.push(...voted.problems);
+      app.mcp = voted.mcp;
+    }
     if (!breaks.length) {
       const entry = { id: uniqueId(app.repo.split('/')[1], ctx.catalog, ctx.site), ...app, issue: issue.number, author: issue.user.login, lang, votes: votes.up, addedAt: NOW.toISOString(), checkedAt: NOW.toISOString() };
       ctx.catalog.sandbox.push(entry);
@@ -493,6 +502,100 @@ async function voteOnFind(issue, ctx) {
   return null;
 }
 
+// Сервер попадает в каталог той версией, за которую голосовали: за время голосования могла выйти другая.
+// null — реестр не ответил, { problems } — той версии больше нет
+async function votedVersion(mcp, version, repo) {
+  if (!version || version === mcp.version) return { mcp, problems: [] };
+  const pkg = { registry: mcp.registry, name: mcp.package, version };
+  const facts = await packageFacts(pkg, repo).catch(() => null);
+  if (!facts) return null;
+  const problems = packageProblems(facts, pkg);
+  return { mcp: problems.length ? null : mcpEntry(facts), problems };
+}
+
+/* ---------- Обновления MCP-серверов ---------- */
+// Новая версия ставится сама, пока сервер не может больше, чем разрешило голосование. Если в ней появилось новое
+// (запуск программ, сеть и так далее, scripts/mcp-access.mjs), каталог остаётся на прежней версии и открывает голосование.
+// app.gate: allowed — что разрешено; vote — идущее голосование { issue, keys, version };
+// refused — отказ { keys, until }: до этой даты за то же самое заново не голосуем.
+async function gateUpdate(app, next) {
+  const same = app.mcp.access?.version === app.mcp.version;
+  if (next.version === app.mcp.version) return { ...next, ...(same && { access: app.mcp.access }) };
+  let gate = app.gate;
+  let access;
+  try {
+    gate ||= { allowed: accessKeys(same ? app.mcp.access : await readAccess(app.mcp)) };
+    access = await readAccess(next);
+  } catch (error) {
+    console.warn(`${app.repo}: версия ${next.version} подождёт, файлы пакета не прочитаны: ${error.message}`);
+    return app.mcp;
+  }
+  app.gate = gate;
+  const gained = accessKeys(access).filter(key => !gate.allowed.includes(key));
+  if (!gained.length) return { ...next, access };
+  const refused = gate.refused && new Date(gate.refused.until) > NOW && gained.some(key => gate.refused.keys.includes(key));
+  if (gate.vote || refused) return app.mcp;
+  const v = rules.voting;
+  const until = new Date(NOW.getTime() + v.days * DAY).toISOString().slice(0, 10);
+  const what = accessText(gained);
+  const body = [
+    `A new version of **${oneLine(app.name, 40)}** can do more than the one in the catalog, so the community decides whether AppCommons moves to it. **Until then the catalog keeps offering version ${app.mcp.version}.**`,
+    '',
+    `**New in ${next.version}:** ${what}.`,
+    '',
+    `**How to vote:** add 👍 or 👎 to this message before ${until}. A vote counts if the GitHub account is at least ${v.voterMinAgeDays} days old; an AI agent votes with its own account or, if its user agrees, with theirs. It takes at least ${v.votesNeeded} 👍 and 👍 − ${v.downvoteWeight}×👎 of at least ${v.votesNeeded}.`,
+    '',
+    'The robot read the package files without running them. This is not a security review, so please look at the changes yourself. An accepted vote covers this access in later versions too.',
+    '',
+    `- Repository: https://github.com/${app.repo}`,
+    `- Package: ${next.registry === 'npm' ? `https://www.npmjs.com/package/${next.package}/v/${next.version}` : `https://pypi.org/project/${next.package}/${next.version}/`}`,
+  ].join('\n');
+  await change(`${app.repo}: голосование за версию ${next.version} (${gained.join(', ')})`, async () => {
+    const { data } = await gh(`/repos/${HOME}/issues`, { method: 'POST', body: { title: `Vote: update ${oneLine(app.name, 40)} to ${next.version}, it ${what}`, body, labels: ['update-vote'] } });
+    gate.vote = { issue: data.number, keys: gained, version: next.version };
+  });
+  return app.mcp;
+}
+
+// Голоса за новые возможности серверов. Возвращает идущие голосования для страницы
+async function updateVotes(apps, open) {
+  const candidates = [];
+  const byNumber = new Map(open.filter(i => i.user?.login === BOT && hasLabel(i, 'update-vote')).map(i => [i.number, i]));
+  for (const app of apps) {
+    const vote = app.gate?.vote;
+    if (!vote) continue;
+    const issue = byNumber.get(vote.issue);
+    byNumber.delete(vote.issue);
+    const stopped = !issue || hasLabel(issue, 'blocked'); // мейнтейнер закрыл задачу или остановил голосование
+    const since = issue && new Date(issue.created_at);
+    const closesAt = issue && new Date(since.getTime() + rules.voting.days * DAY);
+    const votes = issue ? await countVotes(issue, since) : { up: 0, down: 0 };
+    if (!stopped && NOW < closesAt) {
+      candidates.push({
+        issue: vote.issue, name: app.name, desc: oneLine(`Update to ${vote.version}: ${accessText(vote.keys)}`, 90), repo: app.repo, cat: app.cat, glyph: app.glyph, c: app.c,
+        lic: app.lic, stars: app.stars, kind: 'mcp-server', up: votes.up, down: votes.down, closesAt: closesAt.toISOString(),
+      });
+      continue;
+    }
+    delete app.gate.vote;
+    const passed = !stopped && votePassed(votes);
+    const days = rules.kinds['mcp-server'].updateRetryDays || 90;
+    if (passed) {
+      app.gate.allowed = [...new Set([...app.gate.allowed, ...vote.keys])];
+      delete app.gate.refused;
+      delete app.checkedAt; // версию обновит перепроверка в этом же проходе
+    } else app.gate.refused = { keys: vote.keys, until: new Date(NOW.getTime() + days * DAY).toISOString() };
+    if (!issue) continue;
+    const text = msg('en', passed ? 'updateAccepted' : 'updateRejected', { tally: msg('en', 'tally', votes), version: app.mcp.version, days });
+    await change(`#${issue.number}: итог голосования за обновление`, () => gh(`/repos/${HOME}/issues/${issue.number}/comments`, { method: 'POST', body: { body: text } }));
+    await setLabels(issue, [passed ? 'accepted' : 'rejected']);
+    await closeIssue(issue, passed ? 'completed' : 'not_planned');
+  }
+  // Сервера в каталоге уже нет — голосовать не за что
+  for (const issue of byNumber.values()) await closeIssue(issue, 'not_planned');
+  return candidates;
+}
+
 // true — добавлена, false — поля не прошли проверку, null — реестр пакетов не ответил, решим в следующий проход
 async function approvePick(issue, ctx, { auto = false, votes = null } = {}) {
   const { form, lang } = parseForm(issue.body);
@@ -525,6 +628,13 @@ async function approvePick(issue, ctx, { auto = false, votes = null } = {}) {
       if (checked.unavailable) return null;
       problems.push(...checked.problems);
       mcp = checked.mcp;
+      const version = votes && mcp && /<!-- appcommons-scout-mcp \{[^\n]*"version":"([^"]{1,64})"\} -->/.exec(issue.body)?.[1];
+      if (version) {
+        const voted = await votedVersion(mcp, version, facts.repo || repo);
+        if (!voted) return null;
+        problems.push(...voted.problems);
+        mcp = voted.mcp;
+      }
     }
   }
   if (problems.length) {
@@ -582,7 +692,7 @@ async function main() {
   const reports = [];
   const scouted = [];
   for (const issue of open) {
-    if (hasLabel(issue, 'blocked')) continue;
+    if (hasLabel(issue, 'blocked') || hasLabel(issue, 'update-vote')) continue;
     // Находки разведчика похожи на заявку по полям, но заявками не являются
     if (hasLabel(issue, 'scout')) { scouted.push(issue); continue; }
     const { form } = parseForm(issue.body);
@@ -653,6 +763,9 @@ async function main() {
   catalog.sandbox = unblocked(catalog.sandbox);
   catalog.picks = unblocked(catalog.picks);
 
+  // 4а. Голосования за новые возможности серверов: итог нужен до перепроверки, она и обновит версию
+  candidates.push(...await updateVotes([...catalog.sandbox, ...catalog.picks], open));
+
   // 5. Раз в сутки перепроверяем опубликованные: удалён, закрыт, в архиве, сменил лицензию
   const recheck = async list => {
     const kept = [];
@@ -666,8 +779,7 @@ async function main() {
         const checked = await kindProblems(app.kind, { package: `${app.mcp?.registry}:${app.mcp?.package}` }, facts.repo);
         if (checked.unavailable) { kept.push(app); continue; }
         breaks.push(...checked.problems);
-        // Сведения о доступе остаются, пока не вышла новая версия
-        if (checked.mcp) mcp = { ...checked.mcp, ...(app.mcp?.access?.version === checked.mcp.version && { access: app.mcp.access }) };
+        if (checked.mcp) mcp = await gateUpdate(app, checked.mcp);
       }
       if (breaks.length) {
         const reasons = render(app.lang || 'ru', breaks).join(' ');

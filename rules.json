@@ -13,6 +13,7 @@
     "mcp-server": {
       "registries": ["npm", "pypi"],
       "requirePackage": true,
+      "updateRetryDays": 90,
       "scout": {
         "enabled": false,
         "perRun": 5,

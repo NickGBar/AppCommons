@@ -109,6 +109,9 @@ const MESSAGES = {
     // Находки разведчика MCP-серверов: их задачи на английском, поэтому и тексты только здесь
     findAccepted: ({ tally }) => `🎉 **The community voted this MCP server in.** ${tally} Thanks to everyone who voted.`,
     findRejected: ({ tally, needed, weight }) => `**Voting is over, the server did not pass.** ${tally} It needs at least ${needed} 👍 and 👍 − ${weight}×👎 of at least ${needed}. The scout won't suggest it again; its author can still submit it with the form.`,
+    // Голосование за новую версию сервера, которая может больше прежней
+    updateAccepted: ({ tally }) => `🎉 **The community accepted the new access.** ${tally} The catalog moves to the latest version. Thanks to everyone who voted.`,
+    updateRejected: ({ tally, version, days }) => `**The new access did not get enough votes.** ${tally} The catalog stays on version ${version}. If the latest version still needs this access in ${days} days, a new vote opens.`,
     pickInvalid: () => '**Could not add the app.** Fix the fields in the issue description and add the `approved` label again:',
     autoApproved: ({ days }) => `🤖 **Approved automatically.** Nobody removed this find in ${days} days, and the repository still meets the scout's rules.`,
   },
