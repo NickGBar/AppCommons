@@ -52,7 +52,7 @@ The market runs without a server and without day-to-day moderators. The site is 
 1. The author publishes a release and submits from the GitHub account that owns the repository. If the repository belongs to an organization or another account, it needs the `appcommons` topic: only people with rights to a repository can set its topics, so nobody can submit someone else's project. A web app can do without a release if the repository has a website or GitHub Pages.
 2. In the Sandbox section the author clicks «Submit an app» and fills in the form. It opens an already filled-in submission on GitHub in the site's language; the author ticks three confirmations and submits it.
 3. The robot checks the submission within a few minutes and replies with a comment in the language of the form. If something is wrong, the author fixes the submission or the repository. The robot rechecks open submissions about once an hour, and when a repository is too young it names the date the condition will be met.
-4. The community votes 👍 or 👎 on the submission. Voting on an app lasts 14 days. Voting on an MCP server has no deadline: after the same 14 days it is decided as soon as there are enough 👍, or 3 or more 👎 without a pass. While voting is open the submission is shown on the site's «Voting now» shelf.
+4. The community votes 👍 or 👎 on the submission. Voting has no deadline: after the first 14 days it is decided as soon as there are enough 👍, or 3 or more 👎 without a pass. Until then the submission stays on the site's «Voting now» shelf.
    A maintainer can admit an app without a vote with the `approved` label; the same checks apply, and if something is missing, the robot tells the author and publishes the app once it is fixed. MCP servers always need a vote.
 5. If there are enough votes, the robot adds the app to the sandbox, closes the submission and republishes the site.
 6. After 90 days, an app with 500 stars and no reports is moved to its regular category on the main page. It keeps its «Third-party» badge.
@@ -68,7 +68,8 @@ All numbers come from `rules.json`.
 | `repo.requireTopic` | Topic that proves rights to the repository when the submission isn't from its owner's account | `appcommons` |
 | `repo.allowForks` | Accept forks | no |
 | `repo.licenses` | Allowed licenses (SPDX) | MIT, Apache-2.0, GPL and other open licenses |
-| `voting.days` | Voting period, days | 14 |
+| `voting.days` | The earliest day of the decision, counted from the start of voting. Votes on updates of listed MCP servers close on this day | 14 |
+| `voting.openEnded` | Voting on new apps and servers has no deadline and waits for votes | yes |
 | `voting.votesNeeded` | 👍 needed. 👍 − weight×👎 must also be at least this number | 3 |
 | `voting.downvoteWeight` | Weight of one 👎 | 2 |
 | `voting.voterMinAgeDays` | Minimum voter account age, days | 90 |
@@ -82,7 +83,6 @@ All numbers come from `rules.json`.
 | `scout.autoApproveDays` | Days after which the robot approves a find by itself if nobody closed or blocked it; 0 turns this off | 7 |
 | `scout.skip` | Repositories the scout never suggests | none |
 | `kinds.mcp-server.registries` | Package registries accepted for MCP servers | npm, PyPI |
-| `kinds.mcp-server.openEndedVoting` | Voting on a new server has no deadline; `voting.days` is the earliest day of the decision | yes |
 | `kinds.mcp-server.updateRetryDays` | Days before a rejected server update can be voted on again | 90 |
 | `kinds.mcp-server.scout.enabled` | Whether the scout looks for MCP servers | no |
 | `kinds.mcp-server.scout.minStars` | Minimum stars for a server | 200 |

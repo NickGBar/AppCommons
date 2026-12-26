@@ -357,7 +357,7 @@ async function checkSubmission(issue, ctx) {
 function candidateText(meta) {
   const v = rules.voting;
   return msg(meta.lang, 'candidate', {
-    openEnded: openEnded(meta.kind),
+    openEnded,
     others: `${siteURL()}${meta.lang}/#sandbox`,
     until: formatDate(meta.lang, new Date(meta.since).getTime() + v.days * DAY),
     voterAge: v.voterMinAgeDays,
@@ -426,15 +426,15 @@ function uniqueId(name, catalog, site) {
 
 const votePassed = votes => votes.up >= rules.voting.votesNeeded && votes.up - rules.voting.downvoteWeight * votes.down >= rules.voting.votesNeeded;
 
-// Голосование за новый MCP-сервер идёт без срока (rules.json → kinds.<вид>.openEndedVoting): voting.days — самый ранний
-// день решения, а дальше оно ждёт, пока сервер не пройдёт или против не наберётся votesNeeded голосов.
+// Голосование за новые приложения и серверы идёт без срока (rules.json → voting.openEnded): voting.days — самый ранний
+// день решения, а дальше оно ждёт, пока проект не пройдёт или против не наберётся votesNeeded голосов.
 // Возвращает: early — решать ещё рано, over — пора подводить итог, closesAt — дата для страницы, null у бессрочного
-const openEnded = kind => Boolean(kind && rules.kinds?.[kind]?.openEndedVoting);
-function votingState(kind, since, votes) {
+const openEnded = Boolean(rules.voting.openEnded);
+function votingState(since, votes) {
   const end = new Date(since.getTime() + rules.voting.days * DAY);
   const early = NOW < end;
   const decided = votePassed(votes) || votes.down >= rules.voting.votesNeeded;
-  return { early, over: !early && (!openEnded(kind) || decided), closesAt: openEnded(kind) ? null : end.toISOString() };
+  return { early, over: !early && (!openEnded || decided), closesAt: openEnded ? null : end.toISOString() };
 }
 
 // Мейнтейнер одобрил заявку меткой approved: приложение попадает в песочницу без голосования, но с теми же проверками.
@@ -545,7 +545,7 @@ const isServerFind = issue => issue.user?.login === BOT && !hasLabel(issue, 'inv
 async function voteOnFind(issue, ctx) {
   const since = new Date(issue.created_at);
   const votes = await countVotes(issue, since);
-  const { early, over, closesAt } = votingState('mcp-server', since, votes);
+  const { early, over, closesAt } = votingState(since, votes);
   const { form } = parseForm(issue.body);
   if (!over) {
     const repo = parseRepo(form.repo);
@@ -809,7 +809,7 @@ async function main() {
     if (meta?.status !== 'candidate') continue;
     const since = new Date(meta.since);
     const votes = await countVotes(issue, since);
-    const { early, over, closesAt } = votingState(meta.kind, since, votes);
+    const { early, over, closesAt } = votingState(since, votes);
     if (over) {
       await finishVoting(issue, meta, votes, ctx);
       continue;

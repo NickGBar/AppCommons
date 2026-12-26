@@ -13,7 +13,6 @@
     "mcp-server": {
       "registries": ["npm", "pypi"],
       "requirePackage": true,
-      "openEndedVoting": true,
       "updateRetryDays": 90,
       "scout": {
         "enabled": false,
@@ -27,6 +26,7 @@
   },
   "voting": {
     "days": 14,
+    "openEnded": true,
     "votesNeeded": 3,
     "downvoteWeight": 2,
     "voterMinAgeDays": 90

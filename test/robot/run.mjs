@@ -122,8 +122,20 @@ c = catalog();
 const app = c.sandbox.find(a => a.repo === 'alice/tiny-timer');
 check('#1 опубликована и закрыта', app && s.issues.find(i => i.number === 1).state === 'closed' && labels(s, 1) === 'accepted,submission', labels(s, 1));
 check('запись песочницы собрана из полей', app?.id === 'sb-tiny-timer' && app.cat === 'work' && app.os === 'mlb' && app.lic === 'MIT' && app.about === 'Подробно о таймере' && app.issue === 1, JSON.stringify(app));
-check('#3 не набрала голосов', labels(s, 3) === 'rejected,submission' && s.issues.find(i => i.number === 3).state === 'closed', labels(s, 3));
-check('#8 не набрала голосов', labels(s, 8) === 'rejected,submission', labels(s, 8));
+check('#3 и #8 не набрали голосов и ждут дальше без срока', labels(s, 3) === 'candidate,submission' && labels(s, 8) === 'candidate,submission' && c.candidates.map(x => `${x.issue}:${x.closesAt}`).join() === '3:null,8:null', JSON.stringify(c.candidates));
+for (let i = 14; i < 14 + testRules.voting.votesNeeded; i++) await post('/__react', { issue: 3, user: `voter${i}`, content: '-1', at: at(8 * 24 + 0.2) });
+tick(at(8 * 24 + 0.4));
+s = await state();
+check('#3 отклонена: против набралось достаточно голосов', labels(s, 3) === 'rejected,submission' && s.issues.find(i => i.number === 3).state === 'closed' && labels(s, 8) === 'candidate,submission', labels(s, 3));
+// Если срок вернут в rules.json, заявка без голосов снова закрывается
+testRules.voting.openEnded = false;
+writeFileSync(join(SITE, 'rules.json'), JSON.stringify(testRules));
+tick(at(8 * 24 + 0.6));
+testRules.voting.openEnded = true;
+writeFileSync(join(SITE, 'rules.json'), JSON.stringify(testRules));
+s = await state();
+c = catalog();
+check('#8 со сроком не набрала голосов', labels(s, 8) === 'rejected,submission', labels(s, 8));
 check('голосование пусто', c.candidates.length === 0);
 check('скрытых пока нет (2 жалобы от старых аккаунтов)', c.hidden.length === 0, JSON.stringify(c.hidden));
 

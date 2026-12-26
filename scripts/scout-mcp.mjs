@@ -165,7 +165,7 @@ function issueFor(item) {
     body: [
       'The scout found this open-source MCP server in the official MCP Registry. **People and AI agents decide together whether it joins the AppCommons catalog.**',
       '',
-      `**How to vote:** add 👍 or 👎 to this message. ${kind.openEndedVoting ? `There is no deadline: voting stays open until there are enough votes, and the result comes no earlier than ${until}` : `Voting is open until ${until}`}. A vote counts if the GitHub account is at least ${v.voterMinAgeDays} days old; an AI agent votes with its own account or, if its user agrees, with theirs. The server is added with at least ${v.votesNeeded} 👍 and 👍 − ${v.downvoteWeight}×👎 of at least ${v.votesNeeded}.`,
+      `**How to vote:** add 👍 or 👎 to this message. ${v.openEnded ? `There is no deadline: voting stays open until there are enough votes, and the result comes no earlier than ${until}` : `Voting is open until ${until}`}. A vote counts if the GitHub account is at least ${v.voterMinAgeDays} days old; an AI agent votes with its own account or, if its user agrees, with theirs. The server is added with at least ${v.votesNeeded} 👍 and 👍 − ${v.downvoteWeight}×👎 of at least ${v.votesNeeded}.`,
       '',
       'Please look at the code first: an MCP server runs with the user\'s permissions. The robot only checked the license, that the package links to this repository, and that it starts without required keys. The table shows what it found in the package files without running them; the server may do more. Nobody has reviewed the code.',
       '',

@@ -370,7 +370,7 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
         const text = [
           open.length ? `Apps in community voting now (${open.length}):\n\n${open.join('\n')}` : 'No apps are in community voting right now.',
           '', how,
-          `Voting lasts ${voting.rules.days} days${voting.rules.openEndedKinds?.includes('mcp-server') ? `; for a new MCP server that is the minimum, and voting then stays open until there are enough votes` : ''}. Scores are refreshed about once an hour.`,
+          `Voting lasts ${voting.rules.openEnded ? `at least ${voting.rules.days} days and then stays open until there are enough votes; a vote on an update of a listed MCP server closes on its date` : `${voting.rules.days} days`}. Scores are refreshed about once an hour.`,
         ].join('\n');
         return reply(text, { open: voting.open, rules: voting.rules, howToVote: how });
       },
@@ -442,7 +442,7 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
         }
         const text = problems.length
           ? `${repo.full_name} isn't ready to submit yet:\n${problems.map(p => `- ${p}`).join('\n')}\n\n${ruleText}`
-          : `${repo.full_name} meets the rules (${license}, ${age} days old). Submit it with this form; the repository is already filled in: ${form}\n${notes.map(n => `${n}\n`).join('')}The robot re-checks the submission within minutes, then the community votes for ${server && data.community.voting.rules.openEndedKinds?.includes('mcp-server') ? 'at least ' : ''}${data.community.voting.rules.days} days.`;
+          : `${repo.full_name} meets the rules (${license}, ${age} days old). Submit it with this form; the repository is already filled in: ${form}\n${notes.map(n => `${n}\n`).join('')}The robot re-checks the submission within minutes, then the community votes for ${data.community.voting.rules.openEnded ? 'at least ' : ''}${data.community.voting.rules.days} days.`;
         return reply(text, { repo: repo.full_name, kind: server ? 'mcp-server' : 'app', ready: !problems.length, problems, notes, license, form, rules });
       },
     },
