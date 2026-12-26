@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-26T18:55:06.050Z",
+  "updated": "2026-12-26T22:49:52.960Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -14,97 +14,97 @@
   },
   "stars": {
     "00-Evan/shattered-pixel-dungeon": 7015,
-    "ActivityWatch/activitywatch": 20220,
-    "amir1376/ab-download-manager": 20086,
-    "ankitects/anki": 33745,
-    "Anuken/Mindustry": 30246,
-    "AppFlowy-IO/AppFlowy": 80941,
-    "audacity/audacity": 19473,
-    "AUTOMATIC1111/stable-diffusion-webui": 165520,
+    "ActivityWatch/activitywatch": 20221,
+    "amir1376/ab-download-manager": 20085,
+    "ankitects/anki": 33747,
+    "Anuken/Mindustry": 30248,
+    "AppFlowy-IO/AppFlowy": 80951,
+    "audacity/audacity": 19476,
+    "AUTOMATIC1111/stable-diffusion-webui": 165522,
     "balena-io/etcher": 34987,
-    "bitwarden/clients": 14541,
-    "blender/blender": 24390,
-    "cjpais/Handy": 43960,
-    "Comfy-Org/ComfyUI": 153160,
+    "bitwarden/clients": 14543,
+    "blender/blender": 24395,
+    "cjpais/Handy": 43977,
+    "Comfy-Org/ComfyUI": 153197,
     "dbeaver/dbeaver": 52822,
-    "ente/ente": 31372,
-    "excalidraw/excalidraw": 138115,
-    "eythaann/Seelen-UI": 19223,
+    "ente/ente": 31378,
+    "excalidraw/excalidraw": 138132,
+    "eythaann/Seelen-UI": 19227,
     "flameshot-org/flameshot": 32026,
-    "flet-dev/flet": 17652,
+    "flet-dev/flet": 17653,
     "Foundry376/Mailspring": 18147,
-    "FreeTubeApp/FreeTube": 22802,
-    "ggml-org/llama.cpp": 140820,
-    "ggml-org/whisper.cpp": 56484,
+    "FreeTubeApp/FreeTube": 22803,
+    "ggml-org/llama.cpp": 140845,
+    "ggml-org/whisper.cpp": 56491,
     "GNOME/gimp": 6691,
-    "godotengine/godot": 122887,
-    "GopeedLab/gopeed": 30528,
-    "GyulyVGC/sniffnet": 44252,
-    "HandBrake/HandBrake": 25574,
+    "godotengine/godot": 122910,
+    "GopeedLab/gopeed": 30531,
+    "GyulyVGC/sniffnet": 44253,
+    "HandBrake/HandBrake": 25576,
     "HeliBorg/HeliBoard": 6930,
-    "immich-app/immich": 124250,
-    "ImranR98/Obtainium": 23113,
+    "immich-app/immich": 124287,
+    "ImranR98/Obtainium": 23120,
     "inkscape/inkscape": 4234,
-    "janhq/jan": 46909,
-    "jellyfin/jellyfin": 60946,
-    "jesseduffield/lazygit": 84718,
-    "jgraph/drawio-desktop": 64628,
+    "janhq/jan": 46912,
+    "jellyfin/jellyfin": 60952,
+    "jesseduffield/lazygit": 84720,
+    "jgraph/drawio-desktop": 64627,
     "jitsi/jitsi-meet-electron": 1642,
-    "KDE/krita": 11065,
-    "keepassxreboot/keepassxc": 30877,
-    "Kong/insomnia": 40234,
-    "laurent22/joplin": 57834,
-    "LibreOffice/core": 4847,
-    "localsend/localsend": 106496,
-    "logseq/logseq": 46082,
+    "KDE/krita": 11071,
+    "keepassxreboot/keepassxc": 30882,
+    "Kong/insomnia": 40233,
+    "laurent22/joplin": 57837,
+    "LibreOffice/core": 4844,
+    "localsend/localsend": 106520,
+    "logseq/logseq": 46085,
     "luanti-org/luanti": 14026,
     "mattermost/desktop": 2296,
-    "MetrolistGroup/Metrolist": 16726,
+    "MetrolistGroup/Metrolist": 16734,
     "micro-editor/micro": 30155,
-    "mltframework/shotcut": 16061,
+    "mltframework/shotcut": 16062,
     "MonitorControl/MonitorControl": 35101,
-    "moonlight-stream/moonlight-qt": 20523,
-    "mpv-player/mpv": 38793,
-    "mullvad/mullvadvpn-app": 7975,
-    "neovim/neovim": 104568,
+    "moonlight-stream/moonlight-qt": 20528,
+    "mpv-player/mpv": 38795,
+    "mullvad/mullvadvpn-app": 7974,
+    "neovim/neovim": 104584,
     "Nicoskin/LightBox": 0,
-    "nomic-ai/gpt4all": 77338,
-    "notepad-plus-plus/notepad-plus-plus": 30266,
-    "nukeop/nuclear": 19217,
-    "obsproject/obs-studio": 81750,
+    "nomic-ai/gpt4all": 77339,
+    "notepad-plus-plus/notepad-plus-plus": 30267,
+    "nukeop/nuclear": 19219,
+    "obsproject/obs-studio": 81769,
     "OlegChe77/GTA6Timer": 0,
-    "ollama/ollama": 191502,
+    "ollama/ollama": 191518,
     "OpenTTD/OpenTTD": 8636,
-    "organicmaps/organicmaps": 16453,
+    "organicmaps/organicmaps": 16454,
     "pear-devs/pear-desktop": 34304,
-    "penpot/penpot": 63794,
+    "penpot/penpot": 63800,
     "PintaProject/Pinta": 4211,
     "posoxAI/posoxAI": 0,
-    "readest/readest": 27788,
-    "rizinorg/cutter": 20435,
-    "signalapp/Signal-Desktop": 16867,
-    "storytold/designcraft": 5662,
-    "storytold/effectcraft": 10205,
-    "storytold/filmcraft": 20357,
-    "storytold/lightcraft": 17270,
-    "storytold/pdfcraft": 24530,
-    "storytold/photocraft": 86126,
-    "storytold/vectorcraft": 12769,
-    "super-productivity/super-productivity": 24957,
+    "readest/readest": 27793,
+    "rizinorg/cutter": 20437,
+    "signalapp/Signal-Desktop": 16872,
+    "storytold/designcraft": 5666,
+    "storytold/effectcraft": 10215,
+    "storytold/filmcraft": 20371,
+    "storytold/lightcraft": 17282,
+    "storytold/pdfcraft": 24550,
+    "storytold/photocraft": 86143,
+    "storytold/vectorcraft": 12776,
+    "super-productivity/super-productivity": 24958,
     "supertuxkart/stk-code": 5551,
-    "sxyazi/yazi": 44330,
-    "syncthing/syncthing": 92183,
-    "t8y2/dbx": 34659,
-    "tauri-apps/tauri": 114231,
+    "sxyazi/yazi": 44331,
+    "syncthing/syncthing": 92190,
+    "t8y2/dbx": 34661,
+    "tauri-apps/tauri": 114249,
     "TeamNewPipe/NewPipe": 41641,
-    "thunderbird/thunderbird-android": 14466,
-    "TriliumNext/Trilium": 39691,
-    "ungoogled-software/ungoogled-chromium": 28587,
-    "videolan/vlc": 20959,
-    "VSCodium/vscodium": 34624,
+    "thunderbird/thunderbird-android": 14467,
+    "TriliumNext/Trilium": 39698,
+    "ungoogled-software/ungoogled-chromium": 28589,
+    "videolan/vlc": 20960,
+    "VSCodium/vscodium": 34626,
     "wesnoth/wesnoth": 7047,
-    "yorukot/superfile": 24290,
-    "zed-industries/zed": 97663
+    "yorukot/superfile": 24292,
+    "zed-industries/zed": 97672
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -171,135 +171,135 @@
     },
     "ActivityWatch/activitywatch": {
       "mac": {
-        "tag": "v0.14.5",
-        "date": "2026-12-21T20:51:51Z",
-        "page": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.5",
+        "tag": "v0.14.6",
+        "date": "2026-12-26T22:25:41Z",
+        "page": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.6",
         "files": [
           {
             "arch": "x64",
             "kind": "dmg",
-            "name": "activitywatch-v0.14.5-macos-x86_64.dmg",
-            "size": 74881996,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-v0.14.5-macos-x86_64.dmg",
-            "sha256": "e58cdadd4a194c89392d9ba994e1dd998f5b81df5ea2c0fea1c48b718c344676"
+            "name": "activitywatch-v0.14.6-macos-x86_64.dmg",
+            "size": 74891078,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-macos-x86_64.dmg",
+            "sha256": "718cfffaadbf3f3290348a2d7bd696e979d3a14fbe0ca592f0ea8d5a340578cf"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
-            "name": "activitywatch-v0.14.5-macos-arm64.dmg",
-            "size": 68882504,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-v0.14.5-macos-arm64.dmg",
-            "sha256": "d11a43a15d7ccedaef16a62c2888ccdf66637ee3e9eeadb700833365f291ac79"
+            "name": "activitywatch-v0.14.6-macos-arm64.dmg",
+            "size": 68868931,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-macos-arm64.dmg",
+            "sha256": "7368a1dba17d4112a19b10ebc63eed72a662fcc92c64da68023290051ffcab28"
           },
           {
             "arch": "x64",
             "kind": "dmg",
-            "name": "activitywatch-tauri-v0.14.5-macos-x86_64.dmg",
-            "size": 57690343,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-tauri-v0.14.5-macos-x86_64.dmg",
-            "sha256": "d08c23a3ab4f3a6b97c1099be597cbf57049b13f70e2df22528cc773aca685cd"
+            "name": "activitywatch-tauri-v0.14.6-macos-x86_64.dmg",
+            "size": 57677889,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-tauri-v0.14.6-macos-x86_64.dmg",
+            "sha256": "0b293ea946262d1ef17555710f63eb2dd63c03031179e1a809d52885b7ca3df2"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
-            "name": "activitywatch-tauri-v0.14.5-macos-arm64.dmg",
-            "size": 53854338,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-tauri-v0.14.5-macos-arm64.dmg",
-            "sha256": "71906bc12b9261a5fa4c8c3c20576590351c27b9eb0b4acbb087f643b16e2a73"
+            "name": "activitywatch-tauri-v0.14.6-macos-arm64.dmg",
+            "size": 53819597,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-tauri-v0.14.6-macos-arm64.dmg",
+            "sha256": "179472c12655aa52303ff6afd6659d9b55815c862df777c61ce5f7cbd3c4cf44"
           }
         ]
       },
       "win": {
-        "tag": "v0.14.5",
-        "date": "2026-12-21T20:51:51Z",
-        "page": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.5",
+        "tag": "v0.14.6",
+        "date": "2026-12-26T22:25:41Z",
+        "page": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.6",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "activitywatch-v0.14.5-windows-x86_64-setup.exe",
-            "size": 84460482,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-v0.14.5-windows-x86_64-setup.exe",
-            "sha256": "c0472170ba204adcf0385fa28370f8308473ad69f6f09d9e48aa19538b53aa7b"
+            "name": "activitywatch-v0.14.6-windows-x86_64-setup.exe",
+            "size": 84428801,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-v0.14.6-windows-x86_64-setup.exe",
+            "sha256": "c0146e484b3f8457a5385788448feb1a1030d1bcfde998e6824121156dd9e554"
           },
           {
             "arch": "arm64",
             "kind": "exe",
-            "name": "activitywatch-tauri-v0.14.5-windows-aarch64-setup.exe",
-            "size": 50186420,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-tauri-v0.14.5-windows-aarch64-setup.exe",
-            "sha256": "d45a317be4039802dc3f405efd872cb667b48fdeed2d6a0df65d31f708700bfb"
+            "name": "activitywatch-tauri-v0.14.6-windows-aarch64-setup.exe",
+            "size": 50221601,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-tauri-v0.14.6-windows-aarch64-setup.exe",
+            "sha256": "4567cda2127ada518dd7cb3a6954131be735756e6585e9233f4feac47d2f01f0"
           },
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "activitywatch-tauri-v0.14.5-windows-x86_64-setup.exe",
-            "size": 44449309,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-tauri-v0.14.5-windows-x86_64-setup.exe",
-            "sha256": "597fd538134bf8e2c4fd53ca115b544e7ea194f1d1c3720672cb670312c9bf12"
+            "name": "activitywatch-tauri-v0.14.6-windows-x86_64-setup.exe",
+            "size": 44383083,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-tauri-v0.14.6-windows-x86_64-setup.exe",
+            "sha256": "764052e7089a137aca101f76805862d31240f24d5341b0423e560a6c1cb65b9a"
           },
           {
             "arch": "arm64",
             "kind": "zip",
-            "name": "activitywatch-tauri-v0.14.5-windows-aarch64.zip",
-            "size": 63668632,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-tauri-v0.14.5-windows-aarch64.zip",
-            "sha256": "425d0967d188ece032b715fe0f343417677d287d7fa614c00b9131031957aaaf"
+            "name": "activitywatch-tauri-v0.14.6-windows-aarch64.zip",
+            "size": 63716693,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-tauri-v0.14.6-windows-aarch64.zip",
+            "sha256": "b596cc02d167a9c210a1cecbd0a33472df2e55be6b01b344290546c05532264c"
           }
         ]
       },
       "linux": {
-        "tag": "v0.14.5",
-        "date": "2026-12-21T20:51:51Z",
-        "page": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.5",
+        "tag": "v0.14.6",
+        "date": "2026-12-26T22:25:41Z",
+        "page": "https://github.com/ActivityWatch/activitywatch/releases/tag/v0.14.6",
         "files": [
           {
             "arch": "x64",
             "kind": "appimage",
             "name": "activitywatch-linux-x86_64.AppImage",
-            "size": 110922232,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-linux-x86_64.AppImage",
-            "sha256": "c7cea078e2d97f89fd6c5f8472019e53ebd15109cff71ab1fc315350e76605af"
+            "size": 110856696,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-linux-x86_64.AppImage",
+            "sha256": "0f556463bed0235df55d7567027f09c7753269f56d1622ce4aad1b4156944ff4"
           },
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "activitywatch-tauri-v0.14.5-linux-x86_64.AppImage",
-            "size": 105159160,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-tauri-v0.14.5-linux-x86_64.AppImage",
-            "sha256": "26a9787fd7978bee12a539e11b65ce6fb9103623abf24aadbdecf4a9dba2e8fd"
+            "name": "activitywatch-tauri-v0.14.6-linux-x86_64.AppImage",
+            "size": 105089528,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-tauri-v0.14.6-linux-x86_64.AppImage",
+            "sha256": "067c961bf48d66e612956ad866635e33a52db8f917d197c35dcea614d4eb7fdb"
           },
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "activitywatch-tauri-0.14.5-linux-x86_64.AppImage",
-            "size": 105159160,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-tauri-0.14.5-linux-x86_64.AppImage",
-            "sha256": "26a9787fd7978bee12a539e11b65ce6fb9103623abf24aadbdecf4a9dba2e8fd"
+            "name": "activitywatch-tauri-0.14.6-linux-x86_64.AppImage",
+            "size": 105089528,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-tauri-0.14.6-linux-x86_64.AppImage",
+            "sha256": "067c961bf48d66e612956ad866635e33a52db8f917d197c35dcea614d4eb7fdb"
           },
           {
             "arch": "arm64",
             "kind": "appimage",
-            "name": "activitywatch-tauri-v0.14.5-linux-aarch64.AppImage",
-            "size": 104270344,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-tauri-v0.14.5-linux-aarch64.AppImage",
-            "sha256": "5c7af251d8232fc2eaf8a6e9eb324bd885e4067d6a963aeb156969c704207c43"
+            "name": "activitywatch-tauri-v0.14.6-linux-aarch64.AppImage",
+            "size": 104229384,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-tauri-v0.14.6-linux-aarch64.AppImage",
+            "sha256": "eec2bd15a2631b078baa7ffa1e93ced089d6ebe75c63ea8492ca66a247adc1b0"
           },
           {
             "arch": "arm64",
             "kind": "appimage",
-            "name": "activitywatch-tauri-0.14.5-linux-aarch64.AppImage",
-            "size": 104270344,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-tauri-0.14.5-linux-aarch64.AppImage",
-            "sha256": "5c7af251d8232fc2eaf8a6e9eb324bd885e4067d6a963aeb156969c704207c43"
+            "name": "activitywatch-tauri-0.14.6-linux-aarch64.AppImage",
+            "size": 104229384,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-tauri-0.14.6-linux-aarch64.AppImage",
+            "sha256": "eec2bd15a2631b078baa7ffa1e93ced089d6ebe75c63ea8492ca66a247adc1b0"
           },
           {
             "arch": "arm64",
             "kind": "deb",
-            "name": "activitywatch-tauri-0.14.5-linux-aarch64-deb.deb",
-            "size": 34078210,
-            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.5/activitywatch-tauri-0.14.5-linux-aarch64-deb.deb",
-            "sha256": "74eb28e8afd57103b3b0c0d5e01b569ed2cf248a9119adfd50fe8619574ce4b2"
+            "name": "activitywatch-tauri-v0.14.6-linux-aarch64.deb",
+            "size": 34037664,
+            "url": "https://github.com/ActivityWatch/activitywatch/releases/download/v0.14.6/activitywatch-tauri-v0.14.6-linux-aarch64.deb",
+            "sha256": "b07f3b6e62735254c7f61440307af586a52cbe56f8449a900d8cd1c6747a8383"
           }
         ]
       }
@@ -1398,87 +1398,87 @@
     },
     "flet-dev/flet": {
       "mac": {
-        "tag": "v1.2.0",
-        "date": "2026-12-24T22:31:32Z",
-        "page": "https://github.com/flet-dev/flet/releases/tag/v1.2.0",
+        "tag": "v1.2.1",
+        "date": "2026-12-26T21:41:01Z",
+        "page": "https://github.com/flet-dev/flet/releases/tag/v1.2.1",
         "files": [
           {
             "arch": "any",
             "kind": "tar",
             "name": "flet-macos.tar.gz",
-            "size": 59458515,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.0/flet-macos.tar.gz",
-            "sha256": "13d67612ebd0bf674f91146364fcb4379ffae31de208dc861c05d4a2bce22755"
+            "size": 59458534,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.1/flet-macos.tar.gz",
+            "sha256": "ebecb81d52bbcc6326a01ff823c8c9c4c5602ed3654a43bd334355e675a4b294"
           }
         ]
       },
       "win": {
-        "tag": "v1.2.0",
-        "date": "2026-12-24T22:31:32Z",
-        "page": "https://github.com/flet-dev/flet/releases/tag/v1.2.0",
+        "tag": "v1.2.1",
+        "date": "2026-12-26T21:41:01Z",
+        "page": "https://github.com/flet-dev/flet/releases/tag/v1.2.1",
         "files": [
           {
             "arch": "x64",
             "kind": "zip",
             "name": "flet-windows.zip",
-            "size": 45079112,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.0/flet-windows.zip",
-            "sha256": "813c2c88170a94df3b042caa6ce9f3dd11ab06abdc8354edef3a078a250ef8b4"
+            "size": 45079142,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.1/flet-windows.zip",
+            "sha256": "ce3994236b2ae19a59241533a3860b0d3da5ae722ff1aa7bd26fa2e946d0c531"
           }
         ]
       },
       "linux": {
-        "tag": "v1.2.0",
-        "date": "2026-12-24T22:31:32Z",
-        "page": "https://github.com/flet-dev/flet/releases/tag/v1.2.0",
+        "tag": "v1.2.1",
+        "date": "2026-12-26T21:41:01Z",
+        "page": "https://github.com/flet-dev/flet/releases/tag/v1.2.1",
         "files": [
           {
             "arch": "x64",
             "kind": "tar",
             "name": "flet-linux-ubuntu24.04-amd64.tar.gz",
-            "size": 24059517,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.0/flet-linux-ubuntu24.04-amd64.tar.gz",
-            "sha256": "40df830a16e1581e2d71501ccc942eab11fb2d7e20a841b33e133042109bcbd8"
+            "size": 24059236,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.1/flet-linux-ubuntu24.04-amd64.tar.gz",
+            "sha256": "19524931b9e47068c5814210477cef9cf8aa1282d9785579933a0ddf1dbf6a81"
           },
           {
             "arch": "x64",
             "kind": "tar",
             "name": "flet-linux-debian12-amd64.tar.gz",
-            "size": 20973955,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.0/flet-linux-debian12-amd64.tar.gz",
-            "sha256": "2c9d5f5103c74e4186f6d94c45ad5be53371adb64ac0dc3df153ff98c7510c9d"
+            "size": 20972164,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.1/flet-linux-debian12-amd64.tar.gz",
+            "sha256": "40740946b3303bbff0134eb8718247a3c8a71339fcb91328f568d9e4cc062b73"
           },
           {
             "arch": "x64",
             "kind": "tar",
             "name": "flet-linux-ubuntu22.04-amd64.tar.gz",
-            "size": 20962309,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.0/flet-linux-ubuntu22.04-amd64.tar.gz",
-            "sha256": "1969ffdb5401c9a2c585efe188b810d578bfee3915a3ed031c45b9e663609e02"
+            "size": 20962402,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.1/flet-linux-ubuntu22.04-amd64.tar.gz",
+            "sha256": "9daa71afb3abce5446cffb5c334df38d3b6a2409bbdea486524fc2e7d46e0bca"
           },
           {
             "arch": "arm64",
             "kind": "tar",
             "name": "flet-linux-ubuntu24.04-arm64.tar.gz",
-            "size": 20504230,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.0/flet-linux-ubuntu24.04-arm64.tar.gz",
-            "sha256": "e28af45ac1ab2a890ced9dc82ed1d44ab43865895071f0d736eb9093631576ac"
+            "size": 20503789,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.1/flet-linux-ubuntu24.04-arm64.tar.gz",
+            "sha256": "0bf8cdeb1200c2d946468c6625b25a269876af2f9ef30274453d34123bcae63b"
           },
           {
             "arch": "arm64",
             "kind": "tar",
             "name": "flet-linux-debian12-arm64.tar.gz",
-            "size": 20503459,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.0/flet-linux-debian12-arm64.tar.gz",
-            "sha256": "aca09ab855def6e9a41c4dbf959a75b7b4b254043870dc05e4577babf6a799b1"
+            "size": 20503455,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.1/flet-linux-debian12-arm64.tar.gz",
+            "sha256": "617f12be48807d1cd8d1f973283f04712e9aa70ec130eaab8e7edce83ae50b49"
           },
           {
             "arch": "arm64",
             "kind": "tar",
             "name": "flet-linux-ubuntu22.04-arm64.tar.gz",
-            "size": 20486789,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.0/flet-linux-ubuntu22.04-arm64.tar.gz",
-            "sha256": "05ce64c3ab1664370ce0c5515e19bd2951d914c1c3dad27975d65a0339fd8574"
+            "size": 20486874,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.1/flet-linux-ubuntu22.04-arm64.tar.gz",
+            "sha256": "5b631710c7dd4ffa9f33ac5f423665c99c6514c7894bc71e8335a560765c691f"
           }
         ]
       }
@@ -7705,7 +7705,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 20086,
+      "stars": 20085,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7724,7 +7724,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20220,
+      "stars": 20221,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7743,7 +7743,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27788,
+      "stars": 27793,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7762,7 +7762,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 30528,
+      "stars": 30531,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7838,7 +7838,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39691,
+      "stars": 39698,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7857,7 +7857,7 @@
       "cat": "dev",
       "repo": "Kong/insomnia",
       "lic": "Apache-2.0",
-      "stars": 40234,
+      "stars": 40233,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7876,7 +7876,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 44252,
+      "stars": 44253,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7895,7 +7895,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20523,
+      "stars": 20528,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7914,7 +7914,7 @@
       "cat": "dev",
       "repo": "rizinorg/cutter",
       "lic": "GPL-3.0",
-      "stars": 20435,
+      "stars": 20437,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7933,7 +7933,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24290,
+      "stars": 24292,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7971,7 +7971,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 34659,
+      "stars": 34661,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8009,7 +8009,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 43960,
+      "stars": 43977,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8028,7 +8028,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44330,
+      "stars": 44331,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8047,7 +8047,7 @@
       "cat": "media",
       "repo": "MetrolistGroup/Metrolist",
       "lic": "GPL-3.0",
-      "stars": 16726,
+      "stars": 16734,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8066,7 +8066,7 @@
       "cat": "work",
       "repo": "flet-dev/flet",
       "lic": "Apache-2.0",
-      "stars": 17652,
+      "stars": 17653,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8104,7 +8104,7 @@
       "cat": "work",
       "repo": "eythaann/Seelen-UI",
       "lic": "AGPL-3.0",
-      "stars": 19223,
+      "stars": 19227,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8123,7 +8123,7 @@
       "cat": "media",
       "repo": "nukeop/nuclear",
       "lic": "AGPL-3.0",
-      "stars": 19217,
+      "stars": 19219,
       "glyph": "play",
       "c": [
         "#4AA8FF",
