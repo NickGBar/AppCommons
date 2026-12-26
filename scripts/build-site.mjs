@@ -63,6 +63,8 @@ const CATS = literal('CATS');
 const APPS = literal('APPS');
 const DETAILS = literal('DETAILS');
 const LINKS = literal('LINKS');
+// Как linksOf в index.html: у веб-приложений песочницы адрес записал робот
+const linksOf = app => LINKS[app.id] || (/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:[/?#][^\s"'<>]*)?$/i.test(app.web || '') ? { web: app.web } : {});
 const REPLACES = literal('REPLACES');
 const AGENT = literal('AGENT');
 const SCREENS = literal('SCREENS');
@@ -666,7 +668,7 @@ await write('apps.json', `${JSON.stringify({
     page: perLang(lang => pageURL(lang, app.id)),
     description: perLang(lang => appText(lang, app).desc),
     about: perLang(lang => appText(lang, app).about),
-    links: { repo: `https://github.com/${app.repo}`, ...(LINKS[app.id] || {}) },
+    links: { repo: `https://github.com/${app.repo}`, ...linksOf(app) },
     // MCP-сервер самого приложения: команда для Claude Code, адрес или инструкция
     agent: AGENT[app.id] ? {
       ...AGENT[app.id],
@@ -742,7 +744,7 @@ const agentCommand = app => {
 const appMarkdown = (lang, app) => {
   const L = MD[lang];
   const text = appText(lang, app);
-  const links = LINKS[app.id] || {};
+  const links = linksOf(app);
   const releases = Object.entries(catalog.downloads?.[app.repo] || {}).filter(([os]) => MD_OS[os]);
   const rows = releases.flatMap(([os, rel]) => rel.files.map(f =>
     `| ${MD_OS[os]} | ${mdText(rel.tag)} | [${mdText(f.name)}](${f.url}) | ${mdText(f.arch)} | ${fmtSize(lang, f.size)} | \`${f.sha256 || '—'}\` |`));

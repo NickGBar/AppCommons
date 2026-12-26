@@ -257,7 +257,7 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
       `**${app.name}** (id: ${app.id}), ${b.category}, ${app.license}, ★ ${app.stars.toLocaleString('en-US')}`,
       app.about[lang],
       `Platforms: ${app.platforms.join(', ') || 'see page'}.${app.replaces.length ? ` Replaces: ${app.replaces.join(', ')}.` : ''}`,
-      app.thirdParty ? 'Third-party sandbox app: published by community vote, not vetted by the maintainer.' : '',
+      app.thirdParty ? 'Third-party sandbox app: from an independent author, admitted by community vote or by the maintainer. Its code has not been reviewed.' : '',
       `Page: ${app.page[lang]}`, `Repository: ${app.links.repo}`, app.links.web ? `Web version: ${app.links.web}` : '', app.links.site ? `Website: ${app.links.site}` : '',
       install.length ? `Install with one command:\n${installLines(install).join('\n')}\n${INSTALL_NOTE}` : '',
       ...serverLines(app),
@@ -378,7 +378,7 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
     {
       name: 'check_submission',
       title: 'Check an app before submitting',
-      description: 'Check whether a GitHub repository meets the AppCommons rules for submitting an app (open license, release, age, the appcommons topic) or an MCP server (an npm or PyPI package linked to the repository instead of a release) and get the link to the submission form. Anyone with rights to the repository, a person or an AI agent, can submit; the community then votes.',
+      description: 'Check whether a GitHub repository meets the AppCommons rules for submitting an app (open license, release or web address, age, rights to the repository) or an MCP server (an npm or PyPI package linked to the repository instead of a release) and get the link to the submission form. Anyone with rights to the repository, a person or an AI agent, can submit; the community then votes.',
       inputSchema: { type: 'object', properties: { repo: { type: 'string', description: 'GitHub repository, owner/name or its URL.' }, kind: { type: 'string', enum: ['app', 'mcp-server'], description: 'What is submitted: an app for people (default) or an MCP server for AI agents.' }, package: { type: 'string', description: 'MCP servers only: the package, for example npm:@octocat/my-mcp or pypi:my-mcp.' }, lang: langProp }, required: ['repo'] },
       annotations: readOnly,
       async run(args) {
@@ -392,7 +392,7 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
         const pkg = server ? parsePackage(args.package) : null;
         const sameKind = entry => (entry.kind === 'mcp-server') === server;
         const form = `${submit.form[langOf(args.lang)]}&repo=${encodeURIComponent(`https://github.com/${slug}`)}${server ? `&kind=mcp-server${pkg ? `&package=${encodeURIComponent(`${pkg.registry}:${pkg.name}`)}` : ''}` : ''}`;
-        const ruleText = `Rules: an open license (${rules.licenses.join(', ')}), ${server ? 'a package on npm or PyPI that links to the repository, ' : rules.requireRelease ? 'at least one release, ' : ''}the repository at least ${rules.minAgeDays} days old, ${rules.allowForks ? '' : 'not a fork, '}and the topic "${rules.topic}" on the repository: only people with rights to it can set topics, so nobody can submit someone else's project. An author can have ${rules.candidatesPerAuthor} submissions in voting at once.`;
+        const ruleText = `Rules: an open license (${rules.licenses.join(', ')}), ${server ? 'a package on npm or PyPI that links to the repository, ' : rules.requireRelease ? 'at least one release, ' : ''}the repository at least ${rules.minAgeDays} days old, ${rules.allowForks ? '' : 'not a fork, '}and proof of rights to it: submit from the GitHub account that owns the repository, or add the topic "${rules.topic}" to it, which only people with rights can do. A web app can have a website or GitHub Pages instead of a release: add "web" to the platforms in the form. An author can have ${rules.candidatesPerAuthor} submissions in voting at once.`;
         const key = slug.toLowerCase();
         const listed = data.apps.find(a => sameKind(a) && a.repo.toLowerCase() === key);
         if (listed) return reply(`${slug} is already in AppCommons as ${listed.name}: ${listed.page[langOf(args.lang)]}`, { repo: slug, ready: false, problems: ['already listed'] });
@@ -421,7 +421,11 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
         if (repo.archived) problems.push('the repository is archived');
         if (!rules.licenses.includes(license)) problems.push(license ? `license ${license} is not on the list of open licenses` : 'no license GitHub can recognize');
         if (repo.fork && !rules.allowForks) problems.push('forks are not accepted');
-        if (rules.topic && !(repo.topics || []).includes(rules.topic)) problems.push(`no "${rules.topic}" topic: add it in the repository settings (About → Topics)`);
+        // Чей аккаунт подаст заявку, здесь не узнать. У личного репозитория робот сверит автора с владельцем
+        const personal = repo.owner?.type === 'User';
+        const topicMissing = rules.topic && !(repo.topics || []).includes(rules.topic);
+        if (topicMissing && !personal) problems.push(`no "${rules.topic}" topic: add it in the repository settings (About → Topics)`);
+        const notes = topicMissing && personal ? [`Submit from the GitHub account ${repo.owner.login}; from any other account the repository needs the "${rules.topic}" topic.`] : [];
         const age = days(Date.now() - new Date(repo.created_at).getTime());
         if (age < rules.minAgeDays) problems.push(`the repository is ${age} days old, submissions open at ${rules.minAgeDays} days`);
         if (server) {
@@ -432,13 +436,14 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
           else problems.push(...packageProblems(facts, pkg).map(([code]) => PACKAGE_PROBLEMS[code](pkg)));
         } else if (rules.requireRelease) {
           const release = await api(`/repos/${repo.full_name}/releases/latest`);
-          if (release.status === 404) problems.push('no published release');
+          if (release.status === 404 && !repo.has_pages && !/^https:\/\//.test(repo.homepage || '')) problems.push('no published release (a web app can have a website or GitHub Pages instead)');
+          else if (release.status === 404) notes.push('There is no release, so this works only for a web app: add "web" to the platforms in the form.');
           else if (!release.ok) problems.push(`couldn't check releases (HTTP ${release.status}): make sure there is at least one`);
         }
         const text = problems.length
           ? `${repo.full_name} isn't ready to submit yet:\n${problems.map(p => `- ${p}`).join('\n')}\n\n${ruleText}`
-          : `${repo.full_name} meets the rules (${license}, ${age} days old). Submit it with this form; the repository is already filled in: ${form}\nThe robot re-checks the submission within minutes, then the community votes for ${server && data.community.voting.rules.openEndedKinds?.includes('mcp-server') ? 'at least ' : ''}${data.community.voting.rules.days} days.`;
-        return reply(text, { repo: repo.full_name, kind: server ? 'mcp-server' : 'app', ready: !problems.length, problems, license, form, rules });
+          : `${repo.full_name} meets the rules (${license}, ${age} days old). Submit it with this form; the repository is already filled in: ${form}\n${notes.map(n => `${n}\n`).join('')}The robot re-checks the submission within minutes, then the community votes for ${server && data.community.voting.rules.openEndedKinds?.includes('mcp-server') ? 'at least ' : ''}${data.community.voting.rules.days} days.`;
+        return reply(text, { repo: repo.full_name, kind: server ? 'mcp-server' : 'app', ready: !problems.length, problems, notes, license, form, rules });
       },
     },
   ];

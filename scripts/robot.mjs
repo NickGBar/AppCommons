@@ -43,7 +43,7 @@ const LABELS = {
   blocked: ['1C1C1E', 'Снято мейнтейнером'],
   report: ['FF9F0A', 'Жалоба на приложение'],
   scout: ['5E5CE6', 'Находка робота-разведчика'],
-  approved: ['64D2FF', 'Мейнтейнер одобрил находку: добавить в каталог'],
+  approved: ['64D2FF', 'Мейнтейнер одобрил: добавить находку в каталог, заявку в песочницу'],
 };
 
 // Заголовок поля формы → поле и язык. Формы на всех языках присылают поля как «### Заголовок».
@@ -178,6 +178,16 @@ const parseRepo = value => {
 };
 
 const repoCache = new Map();
+// Где работает веб-приложение: сайт из настроек репозитория или его GitHub Pages. И то и другое задаёт только владелец
+function webAddress(data) {
+  let url = null;
+  try { url = new URL(data.homepage); } catch { /* сайта нет или это не адрес */ }
+  if (url?.protocol === 'https:' && !url.username && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(url.hostname) && !/(^|\.)github\.com$/.test(url.hostname) && url.href.length <= 200) return url.href;
+  const [owner, name] = data.full_name.split('/');
+  if (!data.has_pages) return '';
+  return `https://${owner.toLowerCase()}.github.io/${name.toLowerCase() === `${owner.toLowerCase()}.github.io` ? '' : `${name}/`}`;
+}
+
 async function repoFacts(slug) {
   const key = slug.toLowerCase();
   if (repoCache.has(key)) return repoCache.get(key);
@@ -198,6 +208,7 @@ async function repoFacts(slug) {
       createdAt: data.created_at,
       stars: data.stargazers_count,
       release,
+      web: webAddress(data),
     };
   }
   repoCache.set(key, facts);
@@ -214,14 +225,17 @@ function repoBreaks(f) {
   return out;
 }
 
-function repoProblems(f, kind = 'app') {
+// author — кто подал заявку, web — в заявке указано, что приложение работает в браузере
+function repoProblems(f, kind = 'app', { author = '', web = false } = {}) {
   const out = repoBreaks(f);
   if (f.missing) return out;
   if (f.fork && !rules.repo.allowForks) out.push(['fork']);
-  if (rules.repo.requireTopic && !f.topics.includes(rules.repo.requireTopic)) out.push(['topic', { topic: rules.repo.requireTopic }]);
+  // Тема доказывает права на репозиторий. Владельцу она не нужна: его аккаунт уже подтвердил GitHub
+  const owner = f.repo.split('/')[0].toLowerCase() === author.toLowerCase();
+  if (rules.repo.requireTopic && !owner && !f.topics.includes(rules.repo.requireTopic)) out.push(['topic', { topic: rules.repo.requireTopic }]);
   if (age(f.createdAt) < rules.repo.minAgeDays) out.push(['age', { days: rules.repo.minAgeDays, from: new Date(f.createdAt).getTime() + rules.repo.minAgeDays * DAY }]);
   // У MCP-сервера вместо релиза — опубликованный пакет (kindProblems)
-  if (kind === 'app' && !f.release) out.push(['release']);
+  if (kind === 'app' && !f.release && !(web && f.web)) out.push(['release']);
   return out;
 }
 
@@ -265,6 +279,14 @@ const fingerprint = issue => createHash('sha256').update(`${issue.title}\n${issu
 
 /* ---------- Заявки ---------- */
 
+// Название совпадает с именем другого репозитория автора, а не этого: его подставила форма для прошлой заявки
+function sameName(other, name, repo) {
+  const plain = text => norm(text).replace(/[\s_.-]+/g, '');
+  const otherRepo = parseRepo(parseForm(other.body).form.repo);
+  if (!repo || !otherRepo || otherRepo.toLowerCase() === repo.toLowerCase()) return false;
+  return plain(otherRepo.split('/')[1]) === plain(name) && plain(repo.split('/')[1]) !== plain(name);
+}
+
 async function checkSubmission(issue, ctx) {
   const { form, lang } = parseForm(issue.body);
   const problems = [];
@@ -281,6 +303,10 @@ async function checkSubmission(issue, ctx) {
   if (desc.length < 10 || desc.length > 90) problems.push(['descLength']);
   if (about.length > 600) problems.push(['aboutLength']);
   if (!category) problems.push(['category', { list: Object.keys(ctx.site.cats).join(', ') }]);
+  const os = [...new Set(String(form.platforms || '').split(/[,;\n、，]/).map(p => ctx.site.osNames.get(norm(p))).filter(Boolean))].join('');
+  // Название осталось от прошлой заявки того же автора: в каталог попал бы чужой текст
+  const twin = ctx.submissions?.find(i => i.number < issue.number && i.user.login === issue.user.login && sameName(i, name, repo));
+  if (twin) problems.push(['sameName', { n: twin.number, name }]);
   if ((String(form.consents || '').match(/^- \[x\]/gim) || []).length < 3) problems.push(['consents']);
 
   let facts = null;
@@ -288,7 +314,7 @@ async function checkSubmission(issue, ctx) {
   let unavailable = false;
   if (repo) {
     facts = await repoFacts(repo);
-    problems.push(...repoProblems(facts, kind || 'app'));
+    problems.push(...repoProblems(facts, kind || 'app', { author: issue.user.login, web: os.includes('b') }));
     const key = (facts.repo || repo).toLowerCase();
     const same = sameKind(kind || 'app');
     if (((kind || 'app') === 'app' && ctx.site.repos.some(r => r.toLowerCase() === key)) || ctx.catalog.picks.some(a => same(a) && a.repo.toLowerCase() === key)
@@ -320,7 +346,9 @@ async function checkSubmission(issue, ctx) {
     c: PALETTE[ctx.site.colorNames.get(norm(form.color)) ?? 7].slice(1),
     desc,
     about,
-    os: [...new Set(String(form.platforms || '').split(/[,;\n、，]/).map(p => ctx.site.osNames.get(norm(p))).filter(Boolean))].join(''),
+    os,
+    // Веб-приложение без релиза открывается кнопкой по этому адресу
+    ...((kind || 'app') === 'app' && !facts?.release && os.includes('b') && facts?.web && { web: facts.web }),
     ...(kind && kind !== 'app' && { kind, ...(mcp && { mcp }) }),
   };
   return { problems, app, lang, unavailable };
@@ -330,6 +358,7 @@ function candidateText(meta) {
   const v = rules.voting;
   return msg(meta.lang, 'candidate', {
     openEnded: openEnded(meta.kind),
+    others: `${siteURL()}${meta.lang}/#sandbox`,
     until: formatDate(meta.lang, new Date(meta.since).getTime() + v.days * DAY),
     voterAge: v.voterMinAgeDays,
     needed: v.votesNeeded,
@@ -408,6 +437,34 @@ function votingState(kind, since, votes) {
   return { early, over: !early && (!openEnded(kind) || decided), closesAt: openEnded(kind) ? null : end.toISOString() };
 }
 
+// Мейнтейнер одобрил заявку меткой approved: приложение попадает в песочницу без голосования, но с теми же проверками.
+// Если что-то ещё не так, автор один раз узнаёт, что проект ждут, а публикация произойдёт сама после исправления.
+// MCP-серверов это не касается: их пропускает только голосование. false — заявка идёт обычным путём.
+async function admit(issue, ctx) {
+  const { problems, app, lang, unavailable } = await checkSubmission(issue, { ...ctx, candidates: [] });
+  if (app.kind || unavailable) return false;
+  const { comment, meta } = await robotComment(issue);
+  const own = { ...meta, lang, repo: app.repo };
+  if (problems.length) {
+    await setLabels(issue, ['invalid'], ['candidate']);
+    await writeComment(issue, comment, problemList(lang, problems), { ...own, status: 'invalid', print: '', told: true });
+    if (!meta?.told) await change(`#${issue.number}: проект одобрен, сказать автору, что осталось`, () => gh(`/repos/${HOME}/issues/${issue.number}/comments`, { method: 'POST', body: { body: [msg(lang, 'admitWait', { author: issue.user.login }), '', ...render(lang, problems).map(p => `- ${p}`)].join('\n') } }));
+    return true;
+  }
+  const entry = publish(issue, app, lang, 0, ctx);
+  await writeComment(issue, comment, msg(lang, 'accepted', { tally: '' }), { ...own, status: 'accepted' });
+  await change(`#${issue.number}: опубликовано по решению мейнтейнера`, () => gh(`/repos/${HOME}/issues/${issue.number}/comments`, { method: 'POST', body: { body: msg(lang, 'admitted', { author: issue.user.login, url: `${siteURL()}${lang}/app/${entry.id}/` }) } }));
+  await setLabels(issue, ['accepted'], ['candidate', 'invalid', 'rejected', 'approved']);
+  await closeIssue(issue, 'completed');
+  return true;
+}
+
+function publish(issue, app, lang, votes, ctx) {
+  const entry = { id: uniqueId(app.repo.split('/')[1], ctx.catalog, ctx.site), ...app, issue: issue.number, author: issue.user.login, lang, votes, addedAt: NOW.toISOString(), checkedAt: NOW.toISOString() };
+  ctx.catalog.sandbox.push(entry);
+  return entry;
+}
+
 async function finishVoting(issue, meta, votes, ctx) {
   const v = rules.voting;
   const lang = meta.lang || parseForm(issue.body).lang;
@@ -425,8 +482,7 @@ async function finishVoting(issue, meta, votes, ctx) {
       app.mcp = voted.mcp;
     }
     if (!breaks.length) {
-      const entry = { id: uniqueId(app.repo.split('/')[1], ctx.catalog, ctx.site), ...app, issue: issue.number, author: issue.user.login, lang, votes: votes.up, addedAt: NOW.toISOString(), checkedAt: NOW.toISOString() };
-      ctx.catalog.sandbox.push(entry);
+      publish(issue, app, lang, votes.up, ctx);
       await writeComment(issue, comment, msg(lang, 'accepted', { tally }), { ...meta, status: 'accepted' });
       await setLabels(issue, ['accepted'], ['candidate']);
       await closeIssue(issue, 'completed');
@@ -729,7 +785,7 @@ async function main() {
   }
 
   // 2. Проверка новых и изменённых заявок
-  const ctx = { site, catalog, candidates: [] };
+  const ctx = { site, catalog, submissions, candidates: [] };
   for (const issue of submissions) {
     const { meta } = await robotComment(issue);
     if (meta?.status === 'candidate') ctx.candidates.push(issueFields(issue, { repo: meta.repo, kind: meta.kind }));
@@ -739,6 +795,7 @@ async function main() {
   }
   const metas = new Map();
   for (const issue of submissions) {
+    if (hasLabel(issue, 'approved') && await admit(issue, ctx)) continue;
     const meta = await review(issue, ctx);
     metas.set(issue.number, meta);
     ctx.candidates = ctx.candidates.filter(c => c.number !== issue.number);
@@ -803,6 +860,7 @@ async function main() {
       if (app.checkedAt && age(app.checkedAt) < 1) { kept.push(app); continue; }
       const facts = await repoFacts(app.repo);
       const breaks = repoBreaks(facts);
+      if (app.web && !breaks.length && !facts.web && !facts.release) breaks.push(['release']);
       // MCP-сервер: пакет всё ещё есть, ссылается на репозиторий, а версия — последняя
       let mcp = app.mcp;
       if (app.kind === 'mcp-server' && !breaks.length) {
@@ -819,7 +877,7 @@ async function main() {
         }
         continue;
       }
-      kept.push(await authorCard({ ...app, repo: facts.repo, lic: facts.license, ...(mcp && { mcp }), checkedAt: NOW.toISOString() }));
+      kept.push(await authorCard({ ...app, repo: facts.repo, lic: facts.license, ...(app.web && facts.web && { web: facts.web }), ...(mcp && { mcp }), checkedAt: NOW.toISOString() }));
     }
     return kept;
   };

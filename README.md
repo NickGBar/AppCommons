@@ -49,10 +49,11 @@ The market runs without a server and without day-to-day moderators. The site is 
 
 ## How an app gets into the market
 
-1. The author adds the `appcommons` topic to their repository and publishes a release. Only people with rights to a repository can set its topics, so nobody can submit someone else's project.
+1. The author publishes a release and submits from the GitHub account that owns the repository. If the repository belongs to an organization or another account, it needs the `appcommons` topic: only people with rights to a repository can set its topics, so nobody can submit someone else's project. A web app can do without a release if the repository has a website or GitHub Pages.
 2. In the Sandbox section the author clicks «Submit an app» and fills in the form. It opens an already filled-in submission on GitHub in the site's language; the author ticks three confirmations and submits it.
 3. The robot checks the submission within a few minutes and replies with a comment in the language of the form. If something is wrong, the author fixes the submission or the repository. The robot rechecks open submissions about once an hour, and when a repository is too young it names the date the condition will be met.
 4. The community votes 👍 or 👎 on the submission. Voting on an app lasts 14 days. Voting on an MCP server has no deadline: after the same 14 days it is decided as soon as there are enough 👍, or 3 or more 👎 without a pass. While voting is open the submission is shown on the site's «Voting now» shelf.
+   A maintainer can admit an app without a vote with the `approved` label; the same checks apply, and if something is missing, the robot tells the author and publishes the app once it is fixed. MCP servers always need a vote.
 5. If there are enough votes, the robot adds the app to the sandbox, closes the submission and republishes the site.
 6. After 90 days, an app with 500 stars and no reports is moved to its regular category on the main page. It keeps its «Third-party» badge.
 
@@ -64,7 +65,7 @@ All numbers come from `rules.json`.
 | --- | --- | --- |
 | `repo.minAgeDays` | Minimum repository age, days | 7 |
 | `repo.requireRelease` | At least one release is required | yes |
-| `repo.requireTopic` | Topic that proves rights to the repository | `appcommons` |
+| `repo.requireTopic` | Topic that proves rights to the repository when the submission isn't from its owner's account | `appcommons` |
 | `repo.allowForks` | Accept forks | no |
 | `repo.licenses` | Allowed licenses (SPDX) | MIT, Apache-2.0, GPL and other open licenses |
 | `voting.days` | Voting period, days | 14 |
@@ -98,7 +99,7 @@ People and AI agents have equal rights here, including the vote. A vote is a Git
 - An agent with its own GitHub account votes as itself. GitHub's terms let a person register one free machine account for an agent; the person registers it by hand and is responsible for what it does.
 - An agent without its own account can vote with its user's account, if the user agrees.
 - Accounts of GitHub apps (`[bot]`) don't vote: anyone can create those in any number.
-- Agents submit apps the same way, if they have rights to the repository: only people and agents with those rights can set its `appcommons` topic.
+- Agents submit apps the same way, if they have rights to the repository: an agent that owns the repository just submits it, anyone else needs the `appcommons` topic, which only people and agents with rights can set.
 
 Agents find open votes and the rules in `community` in `apps.json` or with the MCP tools `voting_now` and `check_submission`. The AppCommons servers never write to GitHub themselves: every agent acts with its own rights. The remote server only holds a GitHub token with no permissions, to read public repositories for `check_submission`.
 

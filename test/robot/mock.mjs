@@ -179,7 +179,7 @@ createServer(async (req, res) => {
   if (req.method === 'POST' && p === '/__archive') { const b = await readBody(req); state.archives[b.path] = b.body; return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__npm') { const b = await readBody(req); const old = state.npm[b.name]; state.npm[`${b.name}@${old.version}`] = structuredClone(old); Object.assign(old, b.patch); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__pypi') { const b = await readBody(req); const old = state.pypi[b.name]; state.pypi[`${b.name}@${old.info.version}`] = structuredClone(old); Object.assign(old.info, b.patch); return json(res, 200, {}); }
-  if (req.method === 'POST' && p === '/__repo') { const b = await readBody(req); Object.assign(state.repos[b.repo], b.patch); return json(res, 200, {}); }
+  if (req.method === 'POST' && p === '/__repo') { const b = await readBody(req); state.repos[b.repo] = { ...state.repos[b.repo], ...b.patch }; return json(res, 200, {}); }
   log.push(`${req.method} ${p}${url.search}`);
   // --- реестр MCP: по три записи на странице ---
   if (p === '/v0/servers') {

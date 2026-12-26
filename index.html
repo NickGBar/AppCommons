@@ -1422,7 +1422,7 @@ select.input option { background: var(--surface); color: var(--fg); }
  "sandbox.noticeText": "Их публикуют сами авторы, а не AppCommons. Мы не проверяем приложения из песочницы и не несём ответственности за их работу, безопасность и содержание. Перед установкой посмотрите исходный код и автора. Устанавливайте на свой риск.",
  "sandbox.published": "Опубликованные",
  "rules.title": "Как попасть в песочницу",
- "rules.step1": "Приложение бесплатное, с открытой лицензией и хотя бы одним релизом на GitHub, а репозиторию не меньше {age}. Добавьте ему тему «{topic}».",
+ "rules.step1": "Приложение бесплатное, с открытой лицензией и хотя бы одним релизом на GitHub, а репозиторию не меньше {age}. Веб-приложению вместо релиза хватит рабочего адреса. Если подаёте не с аккаунта владельца, добавьте репозиторию тему «{topic}».",
  "rules.step2": "Заполните форму: заявка откроется на GitHub, робот проверит её за несколько минут.",
  "rules.step3": "Сообщество голосует 👍 под заявкой {days}. Учитываются аккаунты GitHub {older}. Голосование за MCP-серверы идёт без срока, пока не наберутся голоса.",
  "rules.step4": {
@@ -2037,6 +2037,7 @@ select.input option { background: var(--surface); color: var(--fg); }
         .filter(shot => shot && typeof shot.src === 'string' && SAFE_IMAGE.test(shot.src))
         .slice(0, 8)
         .map(shot => ({ src: shot.src, caption: esc(shot.caption || raw.name) })),
+      web: typeof raw.web === 'string' && /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:[/?#][^\s"'<>]*)?$/i.test(raw.web) ? raw.web : '',
       issue: Number.isInteger(raw.issue) ? raw.issue : 0,
       votes: Number.isInteger(raw.votes) ? raw.votes : 0,
       // Находки разведчика одобряет мейнтейнер: они сразу в основном каталоге и без пометки «Стороннее»
@@ -2331,9 +2332,11 @@ select.input option { background: var(--surface); color: var(--fg); }
     const level = f => { const i = tiers.findIndex(tier => tier.includes(f.arch)); return i < 0 ? tiers.length : i; };
     return [...files].sort((a, b) => level(a) - level(b));
   };
+  // Официальные ссылки из каталога, а у веб-приложений песочницы — адрес, который проверил робот
+  const linksOf = app => LINKS[app.id] || (app.web ? { web: app.web } : {});
   // Что делает кнопка: скачивает файл, открывает веб-версию, ведёт на сайт проекта или на GitHub
   const getTarget = app => {
-    const links = LINKS[app.id] || {};
+    const links = linksOf(app);
     const all = releasesOf(app);
     const rel = all?.[PLATFORM.os];
     const file = pickFile(rel, PLATFORM.os, PLATFORM.arch);
@@ -3231,7 +3234,7 @@ select.input option { background: var(--surface); color: var(--fg); }
   const downloadsHTML = app => {
     const all = releasesOf(app);
     const g = getTarget(app);
-    const links = LINKS[app.id] || {};
+    const links = linksOf(app);
     let body;
     if (all) {
       const order = ['mac', 'win', 'linux', 'android'].filter(os => all[os]).sort((a, b) => (b === PLATFORM.os) - (a === PLATFORM.os));
@@ -3835,6 +3838,16 @@ select.input option { background: var(--surface); color: var(--fg); }
     field('f-desc-count').textContent = t('form.descCount', { n: field('f-desc').value.length });
   };
 
+  // Подставляем текст из репозитория, пока поле пустое или в нём наша же подстановка: иначе при подаче второго проекта
+  // остались бы название и описание первого
+  const filled = {};
+  const autofill = (id, text, max) => {
+    const el = field(id);
+    if (el.value.trim() && el.value !== filled[id]) return;
+    const cut = text.length <= max ? text : text.slice(0, max + 1).replace(/\s+\S*$/, '').slice(0, max).replace(/[\s—–·,;:(-]+$/, '');
+    el.value = filled[id] = cut;
+  };
+
   // Репозиторий проверяем прямо в GitHub API без токена: 60 запросов в час на посетителя.
   // Если запрос не прошёл, не страшно: то же самое и даже больше проверит робот.
   const checkRepo = async () => {
@@ -3871,17 +3884,18 @@ select.input option { background: var(--surface); color: var(--fg); }
       const data = await res.json();
       if (repoCheck.slug !== slug) return;
       const spdx = data.license?.spdx_id;
-      const info = { repo: data.full_name, name: data.name, description: data.description || '', license: spdx && spdx !== 'NOASSERTION' ? spdx : '', stars: data.stargazers_count, topics: data.topics || [] };
+      const info = { repo: data.full_name, name: data.name, description: data.description || '', license: spdx && spdx !== 'NOASSERTION' ? spdx : '', stars: data.stargazers_count, topics: data.topics || [], org: data.owner?.type === 'Organization' };
       if (data.archived) { repoCheck.error = 'archived'; setRepoStatus('bad', t('repo.archived')); return; }
       if (data.fork) { repoCheck.error = 'fork'; setRepoStatus('bad', t('repo.fork')); return; }
       repoCheck.info = info;
       const todo = [];
       if (!info.license) todo.push(t('repo.todoLicense'));
-      if (!info.topics.includes(RULES.topic)) todo.push(t('repo.todoTopic', { topic: RULES.topic }));
+      // Владельцу-человеку тема не нужна: робот сверит его аккаунт с репозиторием. У организации так не проверить
+      if (info.org && !info.topics.includes(RULES.topic)) todo.push(t('repo.todoTopic', { topic: RULES.topic }));
       const facts = t('repo.facts', { repo: info.repo, license: info.license ? t('repo.license', { spdx: info.license }) : t('repo.noLicense'), stars: starsWord(info.stars) });
       setRepoStatus(todo.length ? 'warn' : 'ok', todo.length ? `${facts} ${t('repo.todo', { items: todo.join(t('repo.and')) })}` : facts);
-      if (!field('f-name').value.trim()) field('f-name').value = info.name.slice(0, 40);
-      if (!field('f-desc').value.trim() && info.description) field('f-desc').value = info.description.slice(0, 90);
+      autofill('f-name', info.name, 40);
+      autofill('f-desc', info.description, 90);
       updateCount();
       updatePreview();
     } catch (err) {

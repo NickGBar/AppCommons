@@ -8,7 +8,7 @@ body:
       value: |
         El robot revisará la solicitud en pocos minutos y responderá con un comentario. Si todo está bien, empieza la votación: la comunidad pone 👍 en esta solicitud y, con los votos necesarios, la app aparece sola en el sandbox. Los umbrales están en [rules.json](https://github.com/NickGBar/AppCommons/blob/main/rules.json).
 
-        Antes de enviar, comprueba tu repositorio: tiene al menos 7 días, una licencia abierta, el tema `appcommons` y al menos una release.
+        Antes de enviar, comprueba tu repositorio: tiene al menos 7 días, una licencia abierta y al menos una release. A una app web le basta un sitio web en los ajustes del repositorio o GitHub Pages en lugar de la release: indica la plataforma `web`. Si el repositorio no pertenece a tu cuenta, por ejemplo es de una organización, añádele el tema `appcommons`.
 
         ¿Envías un servidor MCP para agentes de IA? Indica el tipo `mcp-server` y su paquete de npm o PyPI, que debe enlazar a este repositorio. En ese caso no hace falta una release.
   - type: input
