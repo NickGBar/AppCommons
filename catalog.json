@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-26T18:05:52.679Z",
+  "updated": "2026-12-26T18:07:35.354Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -37,7 +37,7 @@
     "ggml-org/llama.cpp": 140808,
     "ggml-org/whisper.cpp": 56481,
     "GNOME/gimp": 6691,
-    "godotengine/godot": 122881,
+    "godotengine/godot": 122883,
     "GopeedLab/gopeed": 30527,
     "GyulyVGC/sniffnet": 44250,
     "HandBrake/HandBrake": 25574,
@@ -73,7 +73,7 @@
     "nukeop/nuclear": 19217,
     "obsproject/obs-studio": 81748,
     "OlegChe77/GTA6Timer": 0,
-    "ollama/ollama": 191499,
+    "ollama/ollama": 191500,
     "OpenTTD/OpenTTD": 8636,
     "organicmaps/organicmaps": 16453,
     "pear-devs/pear-desktop": 34305,
