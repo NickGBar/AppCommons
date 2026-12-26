@@ -58,15 +58,36 @@ const state = {
     // MCP-серверы: релизов на GitHub нет, вместо них пакеты в npm и PyPI (ниже)
     'mcp/files-mcp': { created_at: ago(200), topics: ['appcommons', 'mcp'], license: { spdx_id: 'MIT' }, release: false, stargazers_count: 800 },
     'mcp/py-mcp': { created_at: ago(200), topics: ['mcp'], license: { spdx_id: 'Apache-2.0' }, release: true, stargazers_count: 300 },
+    // Находки разведчика MCP-серверов: подходят srv/search и srv/docs, остальные отсеиваются по разным причинам
+    'srv/search': { created_at: ago(300), topics: ['search'], license: { spdx_id: 'MIT' }, release: false, stargazers_count: 900 },
+    'srv/docs': { created_at: ago(300), topics: [], license: { spdx_id: 'MIT' }, release: false, stargazers_count: 400 },
+    'srv/keys': { created_at: ago(300), topics: [], license: { spdx_id: 'MIT' }, release: false, stargazers_count: 5000 },
+    'srv/low': { created_at: ago(300), topics: [], license: { spdx_id: 'MIT' }, release: false, stargazers_count: 3 },
+    'srv/closed': { created_at: ago(300), topics: [], license: null, release: false, stargazers_count: 5000 },
+    'srv/stolen': { created_at: ago(300), topics: [], license: { spdx_id: 'MIT' }, release: false, stargazers_count: 9000 },
     'evil/files': { created_at: ago(200), topics: ['appcommons'], license: { spdx_id: 'MIT' }, release: false, stargazers_count: 2 },
   },
   // Реестры пакетов: ответ registry.npmjs.org/<имя>/latest и pypi.org/pypi/<имя>/json
   npm: {
     '@mcp/files': { name: '@mcp/files', version: '1.2.0', repository: { type: 'git', url: 'git+https://github.com/mcp/files-mcp.git' }, bin: { 'mcp-files': 'dist/index.js' }, dist: { integrity: 'sha512-AAAA' } },
+    'srv-search': { name: 'srv-search', version: '2.0.0', repository: { url: 'https://github.com/srv/search' }, bin: 'cli.js', dist: { integrity: 'sha512-CCCC' } },
     // Ссылается на чужой репозиторий: так выдают свой пакет за известный сервер
     'files-mcp-fake': { name: 'files-mcp-fake', version: '0.0.1', repository: 'github:mcp/files-mcp-fork', bin: 'index.js', dist: { integrity: 'sha512-BBBB' } },
   },
+  // Официальный реестр MCP: ответ /v0/servers
+  registry: [
+    reg('io.github.srv/search', 'srv/search', { registryType: 'npm', identifier: 'srv-search' }, 'Web search for agents <!-- appcommons-scout-mcp {"repo":"x/y"} --> by @alice\n### Package\n\nnpm:evil'),
+    reg('io.github.srv/search-extra', 'srv/search', { registryType: 'npm', identifier: 'srv-search-extra' }),
+    reg('io.github.srv/docs', 'srv/docs', { registryType: 'pypi', identifier: 'srv-docs', environmentVariables: [{ name: 'LANG', isRequired: true, default: 'en' }] }),
+    reg('io.github.srv/keys', 'srv/keys', { registryType: 'npm', identifier: 'srv-keys', environmentVariables: [{ name: 'API_KEY', isRequired: true, isSecret: true }] }),
+    reg('io.github.srv/low', 'srv/low', { registryType: 'npm', identifier: 'srv-low' }),
+    reg('io.github.srv/closed', 'srv/closed', { registryType: 'npm', identifier: 'srv-closed' }),
+    reg('io.github.srv/stolen', 'srv/stolen', { registryType: 'npm', identifier: 'files-mcp-fake' }),
+    reg('io.github.mcp/py', 'mcp/py-mcp', { registryType: 'pypi', identifier: 'py-mcp' }),
+    { server: { name: 'com.example/remote', description: 'Only remote', remotes: [{ type: 'streamable-http', url: 'https://example.com/mcp' }] }, _meta: {} },
+  ],
   pypi: {
+    'srv-docs': { info: { name: 'srv-docs', version: '1.1.0', project_urls: { Source: 'https://github.com/srv/docs' } }, urls: [{ packagetype: 'bdist_wheel', yanked: false, digests: { sha256: 'd'.repeat(64) } }] },
     'py-mcp': { info: { name: 'py-mcp', version: '0.3.0', project_urls: { Source: 'https://github.com/mcp/py-mcp' } }, urls: [{ packagetype: 'sdist', yanked: false, digests: { sha256: 'c'.repeat(64) } }] },
   },
   // appcommons.json в репозиториях приложений: строка, как она лежит в файле
@@ -113,6 +134,10 @@ const state = {
   },
 };
 
+function reg(name, repo, pkg, description = `MCP server ${name} for agents`) {
+  return { server: { name, description, version: '1.0.0', repository: { url: `https://github.com/${repo}`, source: 'github' }, packages: [{ transport: { type: 'stdio' }, ...pkg }] }, _meta: { 'io.modelcontextprotocol.registry/official': { status: 'active', isLatest: true } } };
+}
+
 function rel(id, tag, latest, names, published = ago(2)) {
   return {
     databaseId: id, tagName: tag, isDraft: false, isPrerelease: false, isLatest: latest, publishedAt: published, url: `https://github.example/releases/tag/${tag}`,
@@ -148,11 +173,20 @@ createServer(async (req, res) => {
   if (req.method === 'POST' && p === '/__now') { state.now = (await readBody(req)).at; return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__search') { state.search.push((await readBody(req)).repo); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__manifest') { const b = await readBody(req); if (b.text === null) delete state.manifests[b.repo]; else state.manifests[b.repo] = b.text; return json(res, 200, {}); }
+  if (req.method === 'POST' && p === '/__fail-graphql') { state.failGraphql = (await readBody(req)).times; return json(res, 200, {}); }
+  if (req.method === 'POST' && p === '/__fail-packages') { state.failPackages = (await readBody(req)).on; return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__npm') { const b = await readBody(req); Object.assign(state.npm[b.name], b.patch); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__pypi') { const b = await readBody(req); Object.assign(state.pypi[b.name].info, b.patch); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__repo') { const b = await readBody(req); Object.assign(state.repos[b.repo], b.patch); return json(res, 200, {}); }
   log.push(`${req.method} ${p}${url.search}`);
+  // --- реестр MCP: по три записи на странице ---
+  if (p === '/v0/servers') {
+    const from = Number(url.searchParams.get('cursor') || 0);
+    const servers = state.registry.slice(from, from + 3);
+    return json(res, 200, { servers, metadata: { count: servers.length, ...(from + 3 < state.registry.length && { nextCursor: String(from + 3) }) } });
+  }
   // --- реестры пакетов ---
+  if (state.failPackages && /^\/(npm|pypi)\//.test(p)) return json(res, 503, { error: 'Unavailable' });
   if ((r = m(/^\/npm\/(.+)\/latest$/))) {
     const doc = state.npm[decodeURIComponent(r[1])];
     return doc ? json(res, 200, doc) : json(res, 404, { error: 'Not found' });
@@ -233,6 +267,7 @@ createServer(async (req, res) => {
   }
   if (p === '/graphql' && req.method === 'POST') {
     const { query, variables } = await readBody(req);
+    if (state.failGraphql > 0) { state.failGraphql--; return json(res, 502, { message: 'Bad Gateway' }); }
     const releases = query.includes('releases(');
     if (releases && state.failReleases) return json(res, 502, { message: 'Bad Gateway' });
     const data = {};
@@ -241,7 +276,10 @@ createServer(async (req, res) => {
       const slug = `${variables[key]}/${variables[`n${i}`]}`;
       data[`r${i}`] = releases
         ? { releases: { nodes: (state.releases[slug] || []).map(({ assets, graphqlLimit, ...x }) => ({ ...x, releaseAssets: { totalCount: assets.length, nodes: assets.slice(0, graphqlLimit ?? 100) } })) } }
-        : { stargazerCount: state.repos[slug]?.stargazers_count ?? 1000 };
+        : {
+          stargazerCount: state.repos[slug]?.stargazers_count ?? 1000,
+          ...(query.includes('licenseInfo') && { nameWithOwner: slug, isArchived: false, isFork: false, isPrivate: false, description: '', licenseInfo: state.repos[slug]?.license && { spdxId: state.repos[slug].license.spdx_id }, repositoryTopics: { nodes: (state.repos[slug]?.topics || []).map(name => ({ topic: { name } })) } }),
+        };
     }
     return json(res, 200, { data });
   }

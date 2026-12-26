@@ -249,10 +249,12 @@ async function kindProblems(kind, form, repo) {
   if (!packageCache.has(key)) {
     packageCache.set(key, await packageFacts(pkg, repo).catch(error => {
       console.warn(`${pkg.registry}:${pkg.name}: ${error.message}`);
-      return { missing: true };
+      return { unavailable: true };
     }));
   }
   const facts = packageCache.get(key);
+  // Реестр не ответил: решение по записи откладывается до следующего прохода
+  if (facts.unavailable) return { problems: [], mcp: null, unavailable: true };
   const problems = packageProblems(facts, pkg);
   return { problems, mcp: problems.length ? null : mcpEntry(facts) };
 }
@@ -281,6 +283,7 @@ async function checkSubmission(issue, ctx) {
 
   let facts = null;
   let mcp = null;
+  let unavailable = false;
   if (repo) {
     facts = await repoFacts(repo);
     problems.push(...repoProblems(facts, kind || 'app'));
@@ -297,6 +300,7 @@ async function checkSubmission(issue, ctx) {
     const checked = await kindProblems(kind, form, facts?.repo || repo);
     problems.push(...checked.problems);
     mcp = checked.mcp;
+    unavailable = Boolean(checked.unavailable);
   }
   const busy = ctx.candidates.filter(c => c.number !== issue.number && c.author === issue.user.login).length;
   if (busy >= rules.limits.candidatesPerAuthor) {
@@ -317,7 +321,7 @@ async function checkSubmission(issue, ctx) {
     os: [...new Set(String(form.platforms || '').split(/[,;\n、，]/).map(p => ctx.site.osNames.get(norm(p))).filter(Boolean))].join(''),
     ...(kind && kind !== 'app' && { kind, ...(mcp && { mcp }) }),
   };
-  return { problems, app, lang };
+  return { problems, app, lang, unavailable };
 }
 
 function candidateText(meta) {
@@ -338,7 +342,8 @@ async function review(issue, ctx) {
   const sameText = meta?.print === print;
   // Отклонённую заявку проверяем каждый проход: тема, лицензия, релиз и возраст меняются в репозитории, а не в её тексте
   if (sameText && meta.status !== 'invalid') return meta;
-  const { problems, app, lang } = await checkSubmission(issue, ctx);
+  const { problems, app, lang, unavailable } = await checkSubmission(issue, ctx);
+  if (unavailable) return meta || { status: 'waiting' };
   if (problems.length) {
     const next = { status: 'invalid', print, lang };
     await setLabels(issue, ['invalid'], ['candidate']);
@@ -385,15 +390,17 @@ function uniqueId(name, catalog, site) {
   return id;
 }
 
+const votePassed = votes => votes.up >= rules.voting.votesNeeded && votes.up - rules.voting.downvoteWeight * votes.down >= rules.voting.votesNeeded;
+
 async function finishVoting(issue, meta, votes, ctx) {
   const v = rules.voting;
-  const score = votes.up - v.downvoteWeight * votes.down;
   const lang = meta.lang || parseForm(issue.body).lang;
   const tally = msg(lang, 'tally', votes);
   const { comment } = await robotComment(issue);
-  if (votes.up >= v.votesNeeded && score >= v.votesNeeded) {
+  if (votePassed(votes)) {
     repoCache.clear();
-    const { problems, app } = await checkSubmission(issue, { ...ctx, candidates: [] });
+    const { problems, app, unavailable } = await checkSubmission(issue, { ...ctx, candidates: [] });
+    if (unavailable) return;
     const breaks = problems.filter(([key]) => key !== 'busy');
     if (!breaks.length) {
       const entry = { id: uniqueId(app.repo.split('/')[1], ctx.catalog, ctx.site), ...app, issue: issue.number, author: issue.user.login, lang, votes: votes.up, addedAt: NOW.toISOString(), checkedAt: NOW.toISOString() };
@@ -451,8 +458,43 @@ async function autoApprovable(issue) {
   return !repoBreaks(facts).length && facts.stars >= (rules.scout?.minStars || 0);
 }
 
-async function approvePick(issue, ctx, { auto = false } = {}) {
+// Находки разведчика MCP-серверов (scripts/scout-mcp.mjs) сами не одобряются: сервер работает с правами пользователя,
+// поэтому его пропускает только голосование, по тем же правилам, что и заявки. Голоса — реакции под задачей с её создания.
+const isServerFind = issue => issue.user?.login === BOT && !hasLabel(issue, 'invalid') && !hasLabel(issue, 'rejected')
+  && kindOf(parseForm(issue.body).form.kind) === 'mcp-server';
+
+// Возвращает кандидата для страницы, пока голосование идёт, иначе null
+async function voteOnFind(issue, ctx) {
+  const since = new Date(issue.created_at);
+  const closesAt = new Date(since.getTime() + rules.voting.days * DAY);
+  const votes = await countVotes(issue, since);
   const { form } = parseForm(issue.body);
+  if (NOW < closesAt) {
+    const repo = parseRepo(form.repo);
+    const facts = repo && await repoFacts(repo);
+    if (!repo || repoBreaks(facts).length) return null;
+    return {
+      issue: issue.number, name: oneLine(form.name, 40), desc: oneLine(form.desc, 90), repo: facts.repo,
+      cat: ctx.site.catNames.get(norm(form.category)) || 'dev', glyph: /^[a-z0-9]{1,20}$/.test(norm(form.glyph)) ? norm(form.glyph) : 'blocks',
+      c: PALETTE[ctx.site.colorNames.get(norm(form.color)) ?? 0].slice(1), lic: facts.license, stars: facts.stars,
+      kind: 'mcp-server', up: votes.up, down: votes.down, closesAt: closesAt.toISOString(),
+    };
+  }
+  if (votePassed(votes)) {
+    // Репозиторий или пакет за время голосования перестал подходить: причины в комментарии, метка invalid, чтобы не повторять
+    if ((await approvePick(issue, ctx, { votes })) === false) await setLabels(issue, ['invalid']);
+    return null;
+  }
+  const text = msg('en', 'findRejected', { tally: msg('en', 'tally', votes), needed: rules.voting.votesNeeded, weight: rules.voting.downvoteWeight });
+  await change(`#${issue.number}: находка не набрала голосов`, () => gh(`/repos/${HOME}/issues/${issue.number}/comments`, { method: 'POST', body: { body: text } }));
+  await setLabels(issue, ['rejected']);
+  await closeIssue(issue, 'not_planned');
+  return null;
+}
+
+// true — добавлена, false — поля не прошли проверку, null — реестр пакетов не ответил, решим в следующий проход
+async function approvePick(issue, ctx, { auto = false, votes = null } = {}) {
+  const { form, lang } = parseForm(issue.body);
   const problems = [];
   const repo = parseRepo(form.repo);
   const name = oneLine(form.name, 60);
@@ -479,13 +521,14 @@ async function approvePick(issue, ctx, { auto = false } = {}) {
       || ctx.catalog.picks.some(a => same(a) && a.repo.toLowerCase() === key)) problems.push(['duplicate']);
     if (kind && !facts.missing) {
       const checked = await kindProblems(kind, form, facts.repo || repo);
+      if (checked.unavailable) return null;
       problems.push(...checked.problems);
       mcp = checked.mcp;
     }
   }
   if (problems.length) {
     await change(`#${issue.number}: находку не добавить`, () => gh(`/repos/${HOME}/issues/${issue.number}/comments`, {
-      method: 'POST', body: { body: [msg('ru', 'pickInvalid'), '', ...render('ru', problems).map(p => `- ${p}`)].join('\n') },
+      method: 'POST', body: { body: [msg(lang, 'pickInvalid'), '', ...render(lang, problems).map(p => `- ${p}`)].join('\n') },
     }));
     await setLabels(issue, [], ['approved']);
     return false;
@@ -504,6 +547,7 @@ async function approvePick(issue, ctx, { auto = false } = {}) {
     about,
     os: [...new Set(String(form.platforms || '').split(/[,;\n、，]/).map(p => ctx.site.osNames.get(norm(p))).filter(Boolean))].join(''),
     ...(kind !== 'app' && { kind, mcp }),
+    ...(votes && { votes: votes.up }),
     issue: issue.number,
     addedAt: NOW.toISOString(),
     checkedAt: NOW.toISOString(),
@@ -512,7 +556,7 @@ async function approvePick(issue, ctx, { auto = false } = {}) {
   ctx.catalog.picks.push(own);
   console.log(`находка добавлена: ${own.repo} → ${own.id}${own.authorText ? ` (appcommons.json: ${Object.keys(own.authorText).join(', ')})` : ''}`);
   await change(`#${issue.number}: находка добавлена`, () => gh(`/repos/${HOME}/issues/${issue.number}/comments`, {
-    method: 'POST', body: { body: [auto && msg('ru', 'autoApproved', { days: rules.scout.autoApproveDays }), msg('ru', 'picked', { url: `${siteURL()}ru/app/${own.id}/` })].filter(Boolean).join('\n\n') },
+    method: 'POST', body: { body: [auto && msg(lang, 'autoApproved', { days: rules.scout.autoApproveDays }), votes && msg('en', 'findAccepted', { tally: msg('en', 'tally', votes) }), msg(lang, 'picked', { url: `${siteURL()}${lang}/app/${own.id}/` })].filter(Boolean).join('\n\n') },
   }));
   await closeIssue(issue, 'completed');
   return true;
@@ -556,6 +600,9 @@ async function main() {
     const { meta } = await robotComment(issue);
     if (meta?.status === 'candidate') ctx.candidates.push(issueFields(issue, { repo: meta.repo, kind: meta.kind }));
   }
+  for (const issue of scouted) {
+    if (isServerFind(issue)) ctx.candidates.push(issueFields(issue, { repo: parseRepo(parseForm(issue.body).form.repo), kind: 'mcp-server' }));
+  }
   const metas = new Map();
   for (const issue of submissions) {
     const meta = await review(issue, ctx);
@@ -583,11 +630,14 @@ async function main() {
   // 3а. Находки разведчика, которые мейнтейнер одобрил меткой approved
   for (const issue of scouted) {
     if (hasLabel(issue, 'approved')) await approvePick(issue, ctx);
-    else if (await autoApprovable(issue)) {
+    else if (isServerFind(issue)) {
+      const candidate = await voteOnFind(issue, ctx);
+      if (candidate) candidates.push(candidate);
+    } else if (await autoApprovable(issue)) {
       console.log(`#${issue.number}: одобрено автоматически`);
       await setLabels(issue, ['approved']);
       // Поля задачи не прошли проверку: метка invalid, чтобы не повторять попытку каждый час
-      if (!(await approvePick(issue, ctx, { auto: true }))) await setLabels(issue, ['invalid']);
+      if ((await approvePick(issue, ctx, { auto: true })) === false) await setLabels(issue, ['invalid']);
     }
   }
 
@@ -613,6 +663,7 @@ async function main() {
       let mcp = app.mcp;
       if (app.kind === 'mcp-server' && !breaks.length) {
         const checked = await kindProblems(app.kind, { package: `${app.mcp?.registry}:${app.mcp?.package}` }, facts.repo);
+        if (checked.unavailable) { kept.push(app); continue; }
         breaks.push(...checked.problems);
         mcp = checked.mcp || mcp;
       }

@@ -9,6 +9,8 @@ body:
         机器人会在几分钟内检查申请，并以评论回复。如果一切正常，投票就会开始：社区成员在这份申请下点 👍，票数足够后应用会自动出现在沙盒中。具体门槛见 [rules.json](https://github.com/NickGBar/AppCommons/blob/main/rules.json)。
 
         提交前，请检查你的仓库：创建至少 7 天，采用开源许可证，带有主题 `appcommons`，并至少发布一个版本。
+
+        要提交面向 AI 智能体的 MCP 服务器？请将类型填为 `mcp-server`，并填写 npm 或 PyPI 软件包，该软件包必须链接到此仓库。这种情况下不需要发布版本。
   - type: input
     id: repo
     attributes:
@@ -44,6 +46,18 @@ body:
     attributes:
       label: 详细介绍
       description: 最多 600 个字符。
+  - type: input
+    id: kind
+    attributes:
+      label: 类型
+      description: "app 或 mcp-server（面向 AI 智能体的 MCP 服务器）。留空表示 app。"
+      placeholder: app
+  - type: input
+    id: package
+    attributes:
+      label: 软件包
+      description: "仅用于 MCP 服务器：npm:名称 或 pypi:名称。"
+      placeholder: npm:@octocat/my-mcp
   - type: input
     id: platforms
     attributes:

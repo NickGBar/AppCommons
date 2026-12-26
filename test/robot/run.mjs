@@ -38,9 +38,9 @@ const finish = code => { mock.kill(); rmSync(SITE, { recursive: true, force: tru
 const at = hours => new Date(T0 + hours * 3600e3).toISOString();
 let failures = 0;
 
-const scoutRun = now => {
-  const out = execFileSync('node', [`${SITE}/scripts/scout.mjs`], {
-    env: { ...process.env, ROBOT_NOW: now, GITHUB_API_URL: M, GITHUB_TOKEN: 'test', GITHUB_REPOSITORY: 'NickGBar/AppCommons' },
+const scoutRun = (now, script = 'scout') => {
+  const out = execFileSync('node', [`${SITE}/scripts/${script}.mjs`], {
+    env: { ...process.env, ROBOT_NOW: now, GITHUB_API_URL: M, GITHUB_TOKEN: 'test', GITHUB_REPOSITORY: 'NickGBar/AppCommons', APPCOMMONS_REGISTRY_URL: M, APPCOMMONS_NPM_URL: `${M}/npm`, APPCOMMONS_PYPI_URL: `${M}/pypi` },
     encoding: 'utf8',
   });
   console.log(out.trim().split('\n').map(l => `    | ${l}`).join('\n'));
@@ -311,10 +311,60 @@ c = catalog();
 const filesPub = c.sandbox.find(a => a.repo === 'mcp/files-mcp');
 check('#70 опубликован как MCP-сервер с точной версией', filesPub?.kind === 'mcp-server' && filesPub.mcp?.package === '@mcp/files' && filesPub.mcp.version === '1.2.0' && filesPub.mcp.bin === 'mcp-files' && filesPub.mcp.integrity === 'sha512-AAAA', JSON.stringify(filesPub));
 check('версия пакета обновлена при перепроверке', c.picks.find(a => a.repo === 'mcp/py-mcp')?.mcp?.version === '0.4.0', JSON.stringify(c.picks.find(a => a.repo === 'mcp/py-mcp')?.mcp));
-await post('/__npm', { name: '@mcp/files', patch: { repository: 'github:someone/else' } });
+await post('/__fail-packages', { on: true });
 tick(at(38 * 24 + 1));
 c = catalog();
+check('npm и PyPI не ответили — серверы остались в каталоге', c.sandbox.some(a => a.repo === 'mcp/files-mcp') && c.picks.some(a => a.repo === 'mcp/py-mcp'), JSON.stringify(c.sandbox.map(a => a.repo)));
+await post('/__fail-packages', { on: false });
+await post('/__npm', { name: '@mcp/files', patch: { repository: 'github:someone/else' } });
+tick(at(38 * 24 + 2));
+c = catalog();
 check('пакет перестал ссылаться на репозиторий — сервер снят', !c.sandbox.some(a => a.repo === 'mcp/files-mcp'), JSON.stringify(c.sandbox.map(a => a.repo)));
+
+console.log('== Проход 16: разведчик MCP-серверов');
+const scoutIssues = st => st.issues.filter(i => i.title.startsWith('Vote: '));
+const byRepo = (st, repo) => scoutIssues(st).find(i => i.body.includes(`### ${FORM_LABELS.en.repo}\n\n${repo}\n`));
+testRules.kinds['mcp-server'].scout = { ...testRules.kinds['mcp-server'].scout, enabled: false, perRun: 5, maxOpen: 10, minStars: 200, skip: [] };
+writeFileSync(join(SITE, 'rules.json'), JSON.stringify(testRules));
+await post('/__now', { at: at(40 * 24) });
+scoutRun(at(40 * 24), 'scout-mcp');
+check('выключенный разведчик ничего не заводит', !scoutIssues(await state()).length);
+testRules.kinds['mcp-server'].scout.enabled = true;
+writeFileSync(join(SITE, 'rules.json'), JSON.stringify(testRules));
+// Первый ответ GitHub про репозитории — сбой: разведчик должен повторить, а не потерять находки
+await post('/__fail-graphql', { times: 1 });
+scoutRun(at(40 * 24), 'scout-mcp');
+s = await state();
+const search = byRepo(s, 'srv/search');
+const docs = byRepo(s, 'srv/docs');
+check('найдены только подходящие серверы, по одному на репозиторий', scoutIssues(s).length === 2 && search && docs, scoutIssues(s).map(i => i.title).join(' | '));
+check('чужой текст не подделывает поля и метку', search.body.split('<!-- appcommons-scout-mcp').length === 2 && search.body.split('\n### Package\n').length === 2 && search.body.endsWith('\nnpm:srv-search') && !search.body.includes('@alice'), search.body);
+scoutRun(at(40 * 24 + 1), 'scout-mcp');
+check('повторный поиск не дублирует серверы', scoutIssues(await state()).length === 2);
+await post('/__issue', { number: 90, login: 'kim', title: 'Vote: чужая', labels: ['scout'], body: docs.body });
+for (let i = 0; i < 12; i++) await post('/__react', { issue: search.number, user: `voter${i}`, content: '+1', at: at(41 * 24) });
+for (let i = 0; i < 12; i++) await post('/__react', { issue: 90, user: `voter${i}`, content: '+1', at: at(41 * 24) });
+for (let i = 0; i < 9; i++) await post('/__react', { issue: docs.number, user: `voter${i}`, content: '+1', at: at(41 * 24) });
+tick(at(46 * 24));
+s = await state();
+c = catalog();
+const searchCand = c.candidates.find(x => x.issue === search.number);
+check('серверы на голосовании, а не в каталоге', searchCand?.kind === 'mcp-server' && searchCand.up === 12 && c.candidates.some(x => x.issue === docs.number && x.up === 9) && !c.picks.some(a => a.repo.startsWith('srv/')), JSON.stringify(c.candidates));
+check('задача не от разведчика не голосуется', !c.candidates.some(x => x.issue === 90), JSON.stringify(c.candidates));
+await post('/__fail-packages', { on: true });
+tick(at(48 * 24));
+s = await state();
+check('npm не ответил в день итогов — решение отложено', labels(s, search.number) === 'scout' && s.issues.find(i => i.number === search.number).state === 'open' && !robotText(s, search.number), labels(s, search.number));
+await post('/__fail-packages', { on: false });
+tick(at(48 * 24 + 1));
+s = await state();
+c = catalog();
+const searchPick = c.picks.find(a => a.repo === 'srv/search');
+check('сервер с голосами добавлен с точной версией', searchPick?.kind === 'mcp-server' && searchPick.mcp?.package === 'srv-search' && searchPick.mcp.version === '2.0.0' && searchPick.votes === 12, JSON.stringify(searchPick));
+check('задача принятого сервера закрыта с ответом', s.issues.find(i => i.number === search.number).state === 'closed' && robotText(s, search.number).includes('voted this MCP server in') && robotText(s, search.number).includes('/en/app/'), robotText(s, search.number));
+check('без голосов сервер не прошёл и сам не одобрен', !c.picks.some(a => a.repo === 'srv/docs') && labels(s, docs.number) === 'rejected,scout' && s.issues.find(i => i.number === docs.number).state === 'closed' && robotText(s, docs.number).includes('did not pass'), labels(s, docs.number));
+scoutRun(at(48 * 24 + 2), 'scout-mcp');
+check('отклонённый сервер больше не предлагается', scoutIssues(await state()).length === 3);
 
 console.log('== Пороги на сайте и в формах совпадают с rules.json');
 const page = readFileSync(join(REPO, 'index.html'), 'utf8');

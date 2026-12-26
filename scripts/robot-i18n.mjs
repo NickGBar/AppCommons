@@ -106,6 +106,9 @@ const MESSAGES = {
     rejected: ({ tally, needed, weight }) => `**Voting is over, the app did not pass.** ${tally} It needs at least ${needed} 👍 and 👍 − ${weight}×👎 of at least ${needed}. You can reopen the submission to start a new vote.`,
     removed: ({ reasons }) => `The app was unpublished: ${reasons}`,
     picked: ({ url }) => `✅ **Added to the catalog.** App page: ${url}\n\nTo remove it, add the \`blocked\` label to this issue.`,
+    // Находки разведчика MCP-серверов: их задачи на английском, поэтому и тексты только здесь
+    findAccepted: ({ tally }) => `🎉 **The community voted this MCP server in.** ${tally} Thanks to everyone who voted.`,
+    findRejected: ({ tally, needed, weight }) => `**Voting is over, the server did not pass.** ${tally} It needs at least ${needed} 👍 and 👍 − ${weight}×👎 of at least ${needed}. The scout won't suggest it again; its author can still submit it with the form.`,
     pickInvalid: () => '**Could not add the app.** Fix the fields in the issue description and add the `approved` label again:',
     autoApproved: ({ days }) => `🤖 **Approved automatically.** Nobody removed this find in ${days} days, and the repository still meets the scout's rules.`,
   },

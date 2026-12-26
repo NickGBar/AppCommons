@@ -9,6 +9,8 @@ body:
         Робот проверит заявку за несколько минут и ответит комментарием. Если всё в порядке, начнётся голосование: сообщество ставит 👍 под этой заявкой, и при нужном числе голосов приложение появится в песочнице само. Пороги записаны в [rules.json](https://github.com/NickGBar/AppCommons/blob/main/rules.json).
 
         Перед отправкой проверьте репозиторий: ему не меньше 7 дней, указана открытая лицензия, есть тема (topic) `appcommons` и хотя бы один релиз.
+
+        Подаёте MCP-сервер для ИИ-агентов? Укажите вид `mcp-server` и пакет в npm или PyPI, который ссылается на этот репозиторий. Релиз тогда не нужен.
   - type: input
     id: repo
     attributes:
@@ -44,6 +46,18 @@ body:
     attributes:
       label: Подробное описание
       description: До 600 символов.
+  - type: input
+    id: kind
+    attributes:
+      label: Вид
+      description: "app или mcp-server (MCP-сервер для ИИ-агентов). Пустое поле означает app."
+      placeholder: app
+  - type: input
+    id: package
+    attributes:
+      label: Пакет
+      description: "Только для MCP-сервера: npm:имя или pypi:имя."
+      placeholder: npm:@octocat/my-mcp
   - type: input
     id: platforms
     attributes:

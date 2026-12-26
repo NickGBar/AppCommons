@@ -2,6 +2,7 @@
 // Здесь каталог, поиск, тексты ответов, общие инструменты и разбор сообщений JSON-RPC.
 // Без зависимостей и без модулей node: — код работает и в Node, и в Cloudflare Workers.
 
+import { packageFacts, packageProblems, parsePackage } from './mcp-package.mjs';
 import { pickFile } from './pick-file.mjs';
 
 export const VERSION = '0.5.0';
@@ -186,6 +187,13 @@ const parseSlug = text => {
 };
 const days = ms => Math.floor(ms / 864e5);
 
+const PACKAGE_PROBLEMS = {
+  packageMissing: pkg => `package ${pkg.name} was not found on ${pkg.registry === 'npm' ? 'npm' : 'PyPI'}`,
+  packageDeprecated: pkg => `the latest version of ${pkg.name} is deprecated or yanked`,
+  packageRepo: pkg => `package ${pkg.name} does not link to this repository: add the link (repository in package.json, project_urls on PyPI)`,
+  packageCommand: pkg => `package ${pkg.name} has no command to run (bin in package.json)`,
+};
+
 // githubApi: адрес API GitHub (в тестах — локальный). Без токена у GitHub лимит 60 запросов в час на адрес,
 // а адреса Cloudflare общие, поэтому удалённый сервер передаёт githubToken: токен без прав, только чтение публичных репозиториев.
 export function createTools({ catalog, here = {}, downloadTool, githubApi = 'https://api.github.com', githubToken }) {
@@ -348,8 +356,8 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
     {
       name: 'check_submission',
       title: 'Check an app before submitting',
-      description: 'Check whether a GitHub repository meets the AppCommons rules for submitting an app (open license, release, age, the appcommons topic) and get the link to the submission form. Anyone with rights to the repository, a person or an AI agent, can submit; the community then votes.',
-      inputSchema: { type: 'object', properties: { repo: { type: 'string', description: 'GitHub repository, owner/name or its URL.' }, lang: langProp }, required: ['repo'] },
+      description: 'Check whether a GitHub repository meets the AppCommons rules for submitting an app (open license, release, age, the appcommons topic) or an MCP server (an npm or PyPI package linked to the repository instead of a release) and get the link to the submission form. Anyone with rights to the repository, a person or an AI agent, can submit; the community then votes.',
+      inputSchema: { type: 'object', properties: { repo: { type: 'string', description: 'GitHub repository, owner/name or its URL.' }, kind: { type: 'string', enum: ['app', 'mcp-server'], description: 'What is submitted: an app for people (default) or an MCP server for AI agents.' }, package: { type: 'string', description: 'MCP servers only: the package, for example npm:@octocat/my-mcp or pypi:my-mcp.' }, lang: langProp }, required: ['repo'] },
       annotations: readOnly,
       async run(args) {
         const data = await catalog();
@@ -358,12 +366,15 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
         const rules = submit.rules;
         const slug = parseSlug(args.repo);
         if (!slug) return failure(`Not a GitHub repository: "${args.repo}". Use owner/name or https://github.com/owner/name.`);
-        const form = `${submit.form[langOf(args.lang)]}&repo=${encodeURIComponent(`https://github.com/${slug}`)}`;
-        const ruleText = `Rules: an open license (${rules.licenses.join(', ')}), ${rules.requireRelease ? 'at least one release, ' : ''}the repository at least ${rules.minAgeDays} days old, ${rules.allowForks ? '' : 'not a fork, '}and the topic "${rules.topic}" on the repository: only people with rights to it can set topics, so nobody can submit someone else's project. An author can have ${rules.candidatesPerAuthor} submissions in voting at once.`;
+        const server = args.kind === 'mcp-server' || (!args.kind && Boolean(args.package));
+        const pkg = server ? parsePackage(args.package) : null;
+        const sameKind = entry => (entry.kind === 'mcp-server') === server;
+        const form = `${submit.form[langOf(args.lang)]}&repo=${encodeURIComponent(`https://github.com/${slug}`)}${server ? `&kind=mcp-server${pkg ? `&package=${encodeURIComponent(`${pkg.registry}:${pkg.name}`)}` : ''}` : ''}`;
+        const ruleText = `Rules: an open license (${rules.licenses.join(', ')}), ${server ? 'a package on npm or PyPI that links to the repository, ' : rules.requireRelease ? 'at least one release, ' : ''}the repository at least ${rules.minAgeDays} days old, ${rules.allowForks ? '' : 'not a fork, '}and the topic "${rules.topic}" on the repository: only people with rights to it can set topics, so nobody can submit someone else's project. An author can have ${rules.candidatesPerAuthor} submissions in voting at once.`;
         const key = slug.toLowerCase();
-        const listed = data.apps.find(a => a.repo.toLowerCase() === key);
+        const listed = data.apps.find(a => sameKind(a) && a.repo.toLowerCase() === key);
         if (listed) return reply(`${slug} is already in AppCommons as ${listed.name}: ${listed.page[langOf(args.lang)]}`, { repo: slug, ready: false, problems: ['already listed'] });
-        const voting = data.community.voting?.open.find(c => c.repo.toLowerCase() === key);
+        const voting = data.community.voting?.open.find(c => sameKind(c) && c.repo.toLowerCase() === key);
         if (voting) return reply(`${slug} is already in community voting: ${voting.url}`, { repo: slug, ready: false, problems: ['already in voting'] });
 
         const api = async path => {
@@ -391,7 +402,13 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
         if (rules.topic && !(repo.topics || []).includes(rules.topic)) problems.push(`no "${rules.topic}" topic: add it in the repository settings (About → Topics)`);
         const age = days(Date.now() - new Date(repo.created_at).getTime());
         if (age < rules.minAgeDays) problems.push(`the repository is ${age} days old, submissions open at ${rules.minAgeDays} days`);
-        if (rules.requireRelease) {
+        if (server) {
+          // Те же проверки пакета, что у робота (scripts/mcp-package.mjs)
+          const facts = pkg && await packageFacts(pkg, repo.full_name).catch(() => null);
+          if (!pkg) problems.push('no valid package: give it as npm:name or pypi:name');
+          else if (!facts) problems.push(`couldn't check the package ${pkg.name}: ${pkg.registry === 'npm' ? 'npm' : 'PyPI'} did not answer, try again later`);
+          else problems.push(...packageProblems(facts, pkg).map(([code]) => PACKAGE_PROBLEMS[code](pkg)));
+        } else if (rules.requireRelease) {
           const release = await api(`/repos/${repo.full_name}/releases/latest`);
           if (release.status === 404) problems.push('no published release');
           else if (!release.ok) problems.push(`couldn't check releases (HTTP ${release.status}): make sure there is at least one`);
@@ -399,7 +416,7 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
         const text = problems.length
           ? `${repo.full_name} isn't ready to submit yet:\n${problems.map(p => `- ${p}`).join('\n')}\n\n${ruleText}`
           : `${repo.full_name} meets the rules (${license}, ${age} days old). Submit it with this form; the repository is already filled in: ${form}\nThe robot re-checks the submission within minutes, then the community votes for ${data.community.voting.rules.days} days.`;
-        return reply(text, { repo: repo.full_name, ready: !problems.length, problems, license, form, rules });
+        return reply(text, { repo: repo.full_name, kind: server ? 'mcp-server' : 'app', ready: !problems.length, problems, license, form, rules });
       },
     },
   ];

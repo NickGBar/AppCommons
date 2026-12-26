@@ -60,11 +60,15 @@ const ghRepo = (full_name, extra = {}) => JSON.stringify({ full_name, private: f
 files.set('/repos/good/app', ghRepo('good/app'));
 files.set('/repos/good/app/releases/latest', '{}');
 files.set('/repos/bad/app', ghRepo('bad/app', { license: { spdx_id: 'NOASSERTION' }, topics: [], created_at: new Date().toISOString() }));
+// Репозиторий MCP-сервера без релиза и его пакет в npm
+files.set('/repos/good/mcp', ghRepo('good/mcp'));
+files.set('/npm/good-mcp/latest', JSON.stringify({ name: 'good-mcp', version: '1.0.0', repository: { url: 'git+https://github.com/good/mcp.git' }, bin: 'cli.js' }));
+files.set('/npm/other-mcp/latest', JSON.stringify({ name: 'other-mcp', version: '1.0.0', repository: { url: 'https://github.com/someone/else' }, bin: 'cli.js' }));
 writeFileSync(join(TMP, 'apps.json'), JSON.stringify(data));
 
 // Сервер MCP и простой клиент JSON-RPC поверх stdio
 const mcp = spawn('node', [join(REPO, 'scripts/mcp.mjs')], {
-  env: { ...process.env, APPCOMMONS_DATA: join(TMP, 'apps.json'), APPCOMMONS_DOWNLOAD_ORIGIN: ORIGIN, APPCOMMONS_GITHUB_API: ORIGIN.replace(/\/$/, '') },
+  env: { ...process.env, APPCOMMONS_NPM_URL: `${ORIGIN.replace(/\/$/, '')}/npm`, APPCOMMONS_PYPI_URL: `${ORIGIN.replace(/\/$/, '')}/pypi`, APPCOMMONS_DATA: join(TMP, 'apps.json'), APPCOMMONS_DOWNLOAD_ORIGIN: ORIGIN, APPCOMMONS_GITHUB_API: ORIGIN.replace(/\/$/, '') },
   stdio: ['pipe', 'pipe', 'ignore'],
 });
 process.on('exit', () => mcp.kill());
@@ -126,6 +130,14 @@ r = await tool('check_submission', { repo: data.apps[0].repo });
 check('check_submission: уже в каталоге', /already in AppCommons/.test(r.content[0].text), r.content[0].text);
 r = await tool('check_submission', { repo: 'nobody/missing' });
 check('check_submission: нет репозитория', r.structuredContent.ready === false && /no public repository/.test(r.content[0].text), r.content[0].text);
+r = await tool('check_submission', { repo: 'good/mcp', package: 'npm:good-mcp' });
+check('check_submission: MCP-сервер без релиза подходит по пакету, форма заполнена', r.structuredContent.ready === true && r.structuredContent.kind === 'mcp-server' && r.structuredContent.form.endsWith('&kind=mcp-server&package=npm%3Agood-mcp'), r.content[0].text);
+r = await tool('check_submission', { repo: 'good/mcp', package: 'npm:other-mcp' });
+check('check_submission: пакет ссылается на чужой репозиторий', r.structuredContent.ready === false && /does not link to this repository/.test(r.content[0].text), r.content[0].text);
+r = await tool('check_submission', { repo: 'good/mcp', kind: 'mcp-server' });
+check('check_submission: у MCP-сервера не указан пакет', r.structuredContent.ready === false && /npm:name or pypi:name/.test(r.content[0].text), r.content[0].text);
+r = await tool('check_submission', { repo: 'tester/testapp', package: 'npm:no-such-package' });
+check('check_submission: приложение на голосовании не мешает подать его сервер', !/already in/.test(r.content[0].text), r.content[0].text);
 r = await tool('check_submission', { repo: 'not a repo' });
 check('check_submission: не адрес — ошибка', r.isError === true);
 r = await tool('search_apps', { query: 'password manager', platform: 'win' });

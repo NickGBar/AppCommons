@@ -873,6 +873,7 @@ button.app-slot:hover { border-color: var(--accent); background: color-mix(in sr
 .field-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 @media (min-width: 640px) { .field-row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
 .input {
+  box-sizing: border-box;
   width: 100%; min-height: 44px; padding: 10px 12px;
   border: 1px solid transparent; border-radius: 12px;
   background: var(--fill); color: var(--fg);
@@ -1208,12 +1209,25 @@ select.input option { background: var(--surface); color: var(--fg); }
           <form class="submit-form" id="submit-form" novalidate>
             <div class="form-grid">
               <div class="form-main">
+                <fieldset class="form-field">
+                  <legend data-i18n="form.kind">Что вы предлагаете</legend>
+                  <div class="checks">
+                    <label class="check-chip"><input type="radio" name="kind" value="app" checked><span data-i18n="form.kindApp">Приложение</span></label>
+                    <label class="check-chip"><input type="radio" name="kind" value="mcp-server"><span data-i18n="form.kindServer">MCP-сервер</span></label>
+                  </div>
+                </fieldset>
                 <div class="form-field">
                   <label for="f-repo" data-i18n="form.repo">Репозиторий на GitHub</label>
                   <input class="input" id="f-repo" type="text" inputmode="url" placeholder="владелец/репозиторий" data-i18n-attr="placeholder:form.repoPlaceholder" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="f-repo-hint f-repo-status f-repo-error">
                   <p class="hint" id="f-repo-hint" data-i18n="form.repoHint">Например, octocat/my-app или ссылка на github.com. Репозиторий должен быть публичным.</p>
                   <p class="repo-status" id="f-repo-status" aria-live="polite"></p>
                   <p class="field-error" id="f-repo-error" hidden></p>
+                </div>
+                <div class="form-field" id="f-package-field" hidden>
+                  <label for="f-package" data-i18n="form.package">Пакет в npm или PyPI</label>
+                  <input class="input" id="f-package" type="text" maxlength="220" placeholder="npm:@octocat/my-mcp" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="f-package-hint f-package-error">
+                  <p class="hint" id="f-package-hint" data-i18n="form.packageHint">Например, npm:@octocat/my-mcp или pypi:my-mcp. Пакет должен ссылаться на этот репозиторий, а релиз на GitHub не нужен.</p>
+                  <p class="field-error" id="f-package-error" hidden></p>
                 </div>
                 <div class="field-row">
                   <div class="form-field">
@@ -1238,7 +1252,7 @@ select.input option { background: var(--surface); color: var(--fg); }
                   <textarea class="input" id="f-about" rows="4" maxlength="600" aria-describedby="f-about-error"></textarea>
                   <p class="field-error" id="f-about-error" hidden></p>
                 </div>
-                <fieldset class="form-field">
+                <fieldset class="form-field" id="f-os-field">
                   <legend><span data-i18n="form.platforms">Платформы</span> <span class="opt" data-i18n="form.optional">необязательно</span></legend>
                   <div class="checks" id="f-os"></div>
                 </fieldset>
@@ -1460,6 +1474,11 @@ select.input option { background: var(--surface); color: var(--fg); }
  "form.repoPlaceholder": "владелец/репозиторий",
  "form.repoHint": "Например, octocat/my-app или ссылка на github.com. Репозиторий должен быть публичным.",
  "form.name": "Название",
+ "form.kind": "Что вы предлагаете",
+ "form.kindApp": "Приложение",
+ "form.kindServer": "MCP-сервер",
+ "form.package": "Пакет в npm или PyPI",
+ "form.packageHint": "Например, npm:@octocat/my-mcp или pypi:my-mcp. Пакет должен ссылаться на этот репозиторий, а релиз на GitHub не нужен.",
  "form.cat": "Категория",
  "form.catChoose": "Выберите",
  "form.desc": "Коротко о приложении",
@@ -1494,6 +1513,7 @@ select.input option { background: var(--surface); color: var(--fg); }
  "err.repoBlocked": "Этот репозиторий нельзя отправить, причина указана выше.",
  "err.name": "Название должно быть от 2 до 40 символов.",
  "err.cat": "Выберите категорию.",
+ "err.package": "Укажите пакет: npm:имя или pypi:имя.",
  "err.desc": "Опишите приложение хотя бы в 10 символах.",
  "error.http": "ошибка {status}",
  "results.title": "Результаты",
@@ -3759,6 +3779,20 @@ select.input option { background: var(--surface); color: var(--fg); }
     field('f-error').hidden = !text;
   };
 
+  // MCP-серверу нужен пакет вместо релиза, а платформы для него не важны
+  const isServerForm = () => form.elements.kind.value === 'mcp-server';
+  const packageOf = () => {
+    const m = /^(npm|pypi)\s*:\s*((?:@[a-z0-9][\w.-]*\/)?[a-z0-9][\w.-]*)$/i.exec(field('f-package').value.trim());
+    return m && (m[1].toLowerCase() === 'npm' || !m[2].startsWith('@')) ? `${m[1].toLowerCase()}:${m[2]}` : '';
+  };
+  const updateKind = () => {
+    field('f-package-field').hidden = !isServerForm();
+    field('f-os-field').hidden = isServerForm();
+    // Репозиторий приложения из каталога может подать и свой MCP-сервер: повтор ищем среди записей того же вида
+    repoCheck = { slug: '', info: null, error: '' };
+    checkRepo();
+  };
+
   const draftApp = () => {
     const [, c1, c2] = PALETTE[Number(form.elements.color.value) || 0];
     return {
@@ -3796,7 +3830,7 @@ select.input option { background: var(--surface); color: var(--fg); }
     setFieldError('f-repo', '');
     updatePreview();
     const key = slug.toLowerCase();
-    if (ALL.some(a => !a.server && a.repo.toLowerCase() === key) || candidates.some(c => c.repo.toLowerCase() === key)) {
+    if ([...ALL, ...candidates].some(a => Boolean(a.server) === isServerForm() && a.repo.toLowerCase() === key)) {
       repoCheck.error = 'duplicate';
       setRepoStatus('bad', t('repo.duplicate'));
       return;
@@ -3838,10 +3872,11 @@ select.input option { background: var(--surface); color: var(--fg); }
     const errors = {};
     if (!parseRepo(field('f-repo').value)) errors['f-repo'] = t('err.repo');
     else if (['format', 'duplicate', 'missing', 'archived', 'fork'].includes(repoCheck.error)) errors['f-repo'] = t('err.repoBlocked');
+    if (isServerForm() && !packageOf()) errors['f-package'] = t('err.package');
     if (field('f-name').value.trim().length < 2) errors['f-name'] = t('err.name');
     if (!field('f-cat').value) errors['f-cat'] = t('err.cat');
     if (field('f-desc').value.trim().length < 10) errors['f-desc'] = t('err.desc');
-    ['f-repo', 'f-name', 'f-cat', 'f-desc', 'f-about'].forEach(id => setFieldError(id, errors[id]));
+    ['f-repo', 'f-package', 'f-name', 'f-cat', 'f-desc', 'f-about'].forEach(id => setFieldError(id, errors[id]));
     return Object.keys(errors);
   };
 
@@ -3856,7 +3891,9 @@ select.input option { background: var(--surface); color: var(--fg); }
       name: field('f-name').value.trim(),
       category: field('f-cat').value,
       desc: field('f-desc').value.trim(),
-      platforms: [...form.querySelectorAll('input[name="os"]:checked')].map(input => OS[input.value]).join(', '),
+      ...(isServerForm()
+        ? { kind: 'mcp-server', package: packageOf() }
+        : { platforms: [...form.querySelectorAll('input[name="os"]:checked')].map(input => OS[input.value]).join(', ') }),
       glyph: form.elements.glyph.value,
       color: colorId,
     });
@@ -3907,7 +3944,10 @@ select.input option { background: var(--surface); color: var(--fg); }
     if (e.target.id === 'f-desc') updateCount();
     if (e.target.id !== 'f-repo') updatePreview();
   });
-  form.addEventListener('change', updatePreview);
+  form.addEventListener('change', e => {
+    if (e.target.name === 'kind') updateKind();
+    updatePreview();
+  });
   document.addEventListener('click', e => {
     if (e.target.closest('[data-submit-open]')) { openSubmit(); return; }
     if (e.target.closest('[data-submit-close]')) { closeSubmit(); return; }

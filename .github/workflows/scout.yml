@@ -30,3 +30,9 @@ jobs:
         run: node scripts/scout.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # MCP-серверы из официального реестра. Включается в rules.json → kinds.mcp-server.scout.enabled
+      - name: MCP-серверы
+        if: ${{ !cancelled() }}
+        run: node scripts/scout-mcp.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -7,13 +7,18 @@
 //
 // Источники открытые, без ключей: registry.npmjs.org/<имя>/latest и pypi.org/pypi/<имя>/json.
 // Адреса можно подменить (APPCOMMONS_NPM_URL, APPCOMMONS_PYPI_URL), так делают тесты.
-
-import { linksRepo } from './packages.mjs';
+//
+// Модуль нужен и MCP-серверу (check_submission), в том числе в Cloudflare, поэтому без модулей Node.
 
 export const REGISTRIES = ['npm', 'pypi'];
-const NPM = (process.env.APPCOMMONS_NPM_URL || 'https://registry.npmjs.org').replace(/\/+$/, '');
-const PYPI = (process.env.APPCOMMONS_PYPI_URL || 'https://pypi.org').replace(/\/+$/, '');
+const ENV = globalThis.process?.env || {};
+const NPM = (ENV.APPCOMMONS_NPM_URL || 'https://registry.npmjs.org').replace(/\/+$/, '');
+const PYPI = (ENV.APPCOMMONS_PYPI_URL || 'https://pypi.org').replace(/\/+$/, '');
 const UA = { 'User-Agent': 'appcommons-robot', Accept: 'application/json' };
+
+const escape = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Ссылка именно на этот репозиторий, а не на соседний с похожим началом имени
+export const linksRepo = (text, repo) => new RegExp(`github\\.com/${escape(repo)}(?![\\w.-])`, 'i').test(text || '');
 
 // Допустимые имена: те же правила, что у самих реестров. Имя потом попадает в команду запуска,
 // поэтому всё остальное отбрасывается здесь, а MCP-сервер проверяет его ещё раз (scripts/mcp-core.mjs).
@@ -39,8 +44,9 @@ export function parsePackage(text) {
 }
 
 async function getJSON(url) {
-  const res = await fetch(url, { headers: UA });
-  if (res.status === 404) return null;
+  const res = await fetch(url, { headers: UA, signal: AbortSignal.timeout(20000) });
+  // 4xx — такого пакета нет. 429, 5xx и обрыв связи — сбой реестра: это ошибка, а не «пакет пропал»
+  if (res.status >= 400 && res.status < 500 && res.status !== 429) return null;
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
   return res.json();
 }

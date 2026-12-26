@@ -9,6 +9,8 @@ body:
         El robot revisará la solicitud en pocos minutos y responderá con un comentario. Si todo está bien, empieza la votación: la comunidad pone 👍 en esta solicitud y, con los votos necesarios, la app aparece sola en el sandbox. Los umbrales están en [rules.json](https://github.com/NickGBar/AppCommons/blob/main/rules.json).
 
         Antes de enviar, comprueba tu repositorio: tiene al menos 7 días, una licencia abierta, el tema `appcommons` y al menos una release.
+
+        ¿Envías un servidor MCP para agentes de IA? Indica el tipo `mcp-server` y su paquete de npm o PyPI, que debe enlazar a este repositorio. En ese caso no hace falta una release.
   - type: input
     id: repo
     attributes:
@@ -44,6 +46,18 @@ body:
     attributes:
       label: Descripción completa
       description: Hasta 600 caracteres.
+  - type: input
+    id: kind
+    attributes:
+      label: Tipo
+      description: "app o mcp-server (servidor MCP para agentes de IA). Si lo dejas vacío, es app."
+      placeholder: app
+  - type: input
+    id: package
+    attributes:
+      label: Paquete
+      description: "Solo para servidores MCP: npm:nombre o pypi:nombre."
+      placeholder: npm:@octocat/my-mcp
   - type: input
     id: platforms
     attributes:

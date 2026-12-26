@@ -12,7 +12,15 @@
   "kinds": {
     "mcp-server": {
       "registries": ["npm", "pypi"],
-      "requirePackage": true
+      "requirePackage": true,
+      "scout": {
+        "enabled": false,
+        "perRun": 5,
+        "maxOpen": 10,
+        "minStars": 200,
+        "updatedWithinDays": 180,
+        "skip": []
+      }
     }
   },
   "voting": {

@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
-const FILES = ['mcp.mjs', 'mcp-core.mjs', 'pick-file.mjs'];
+const FILES = ['mcp.mjs', 'mcp-core.mjs', 'mcp-package.mjs', 'pick-file.mjs'];
 const SITE = pkg.homepage;
 
 // Инструменты прямо у сервера: tools/list не ходит в сеть

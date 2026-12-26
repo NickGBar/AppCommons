@@ -25,6 +25,7 @@ The market runs without a server and without day-to-day moderators. The site is 
 | `scripts/downloads.mjs` | Sorts release files by system and processor for the Get button |
 | `scripts/packages.mjs` | Finds each app in Homebrew, winget, Scoop and Flathub for one-line install commands |
 | `scripts/scout.mjs` | The scout: finds new open-source apps on GitHub every week |
+| `scripts/scout-mcp.mjs` | The MCP server scout: suggests servers from the official MCP Registry for voting |
 | `scripts/build-site.mjs` | Builds the site for GitHub Pages: a page for every app in four languages and `sitemap.xml` |
 | `scripts/github.mjs` | GitHub API requests shared by the robot and the scout |
 | `scripts/translate.mjs` | Translation of new finds into the site languages through the Claude API |
@@ -78,6 +79,12 @@ All numbers come from `rules.json`.
 | `scout.perRun` | Finds per run | 5 |
 | `scout.autoApproveDays` | Days after which the robot approves a find by itself if nobody closed or blocked it; 0 turns this off | 7 |
 | `scout.skip` | Repositories the scout never suggests | none |
+| `kinds.mcp-server.registries` | Package registries accepted for MCP servers | npm, PyPI |
+| `kinds.mcp-server.scout.enabled` | Whether the scout looks for MCP servers | no |
+| `kinds.mcp-server.scout.minStars` | Minimum stars for a server | 200 |
+| `kinds.mcp-server.scout.updatedWithinDays` | The registry entry must be updated within this many days | 180 |
+| `kinds.mcp-server.scout.perRun`, `maxOpen` | New servers per run, and finds in voting at the same time | 5, 10 |
+| `kinds.mcp-server.scout.skip` | Repositories the server scout never suggests | none |
 
 Votes from the submission author, from accounts younger than the threshold, votes cast before voting started, and a 👍 together with a 👎 from the same person don't count. If the author changes the repository in the submission, voting starts over.
 
@@ -136,6 +143,17 @@ For every find the scout opens an issue labeled `scout` with the card fields alr
 Approved finds have no «Third-party» badge: they passed the scout's rules and the maintainer could veto them. If the fields of a find don't pass the check, the robot adds the `invalid` label and stops trying until the maintainer fixes them and adds `approved`. Only issues the scout opened itself are approved automatically.
 
 An approved find is removed with the `blocked` label, and the daily re-check applies to it just like to sandbox apps. You can also add an app by hand: open an issue with the same fields and add the `scout` and `approved` labels.
+
+### MCP servers
+
+A second scout, `scripts/scout-mcp.mjs`, reads the official [MCP Registry](https://registry.modelcontextprotocol.io) and suggests MCP servers for AI agents. It is off until `kinds.mcp-server.scout.enabled` is `true`. A server must:
+- have a public GitHub repository, not a fork or an archive, with a license from `repo.licenses` and at least `minStars` stars;
+- have an npm or PyPI package that links back to that repository;
+- start on the user's computer without required keys or arguments, so that the ready-made command works.
+
+**Servers are never approved automatically.** A server runs with the user's permissions and nobody has reviewed its code, so people and AI agents vote on it: 👍 and 👎 on the issue for `voting.days` days, with the same thresholds as for submissions. The robot then adds the server or closes the issue, and the scout won't suggest it again. The maintainer can still use `approved` and `blocked`, as with apps.
+
+`node scripts/scout-mcp.mjs --dry-run` shows the finds without opening issues. It needs `GH_TOKEN` and takes several minutes, because the registry is large.
 
 ### appcommons.json for app authors
 
@@ -220,7 +238,7 @@ The server is published on npm as [`appcommons-mcp`](https://www.npmjs.com/packa
 | `recent_updates` | Apps with new releases |
 | `list_collections` | The «Instead of …» collections and the categories |
 | `voting_now` | Apps in community voting now, their scores, and how to vote with a GitHub account |
-| `check_submission` | Checks a repository against the submission rules and gives the link to the filled-in form |
+| `check_submission` | Checks a repository, or an MCP server with its package, against the submission rules and gives the link to the filled-in form |
 | `download_app` | Downloads the installer for this computer from the app's GitHub release and checks its SHA-256 |
 
 The server runs on your computer, has no dependencies and needs Node.js 22.9 or newer. It reads `apps.json` from the site: the whole catalog in machine-readable form, which anyone can use. `download_app` saves files to the Downloads folder, never overwrites existing files, only accepts links to the app's own GitHub releases and never runs installers: the user installs the app.
