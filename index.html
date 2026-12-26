@@ -818,6 +818,8 @@ button.pill-link:disabled { opacity: 0.5; cursor: progress; }
 .agent-note a, .agent-block .d-text a { color: var(--accent); }
 .agent-note a:hover, .agent-block .d-text a:hover { text-decoration: underline; }
 .agent-note svg, .agent-block .d-text svg { width: 12px; height: 12px; margin-left: 2px; vertical-align: -1px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.access-title { margin: 8px 0 0; font-size: 17px; line-height: 22px; font-weight: 600; }
+.access-list { margin: 0; padding-left: 20px; max-width: 62ch; font-size: 17px; line-height: 25px; }
 .agent-warn { margin: 0; max-width: 72ch; color: var(--warning); font-size: 15px; line-height: 21px; font-weight: 600; }
 .t-agent { grid-column: 1 / -1; }
 .t-agent-how { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
@@ -1606,6 +1608,15 @@ select.input option { background: var(--surface); color: var(--fg); }
  "server.claude": "В Claude Code:",
  "server.config": "В Claude Desktop, Cursor и других клиентах добавьте в настройки MCP:",
  "server.sum": "Контрольная сумма пакета: {sum}",
+ "server.access": "Что сервер может делать",
+ "server.access.commands": "В коде есть запуск других программ на компьютере.",
+ "server.access.destructive": "Автор отметил инструменты, которые могут удалять или перезаписывать данные.",
+ "server.access.changes": "Автор отметил инструменты, которые меняют данные.",
+ "server.access.files": "В коде есть запись файлов.",
+ "server.access.network": "В коде есть выход в сеть.",
+ "server.access.none": "Знакомых признаков запуска программ, записи файлов и выхода в сеть робот в коде не узнал. Это не значит, что их нет.",
+ "server.access.unknown": "Основной код сервера лежит не в самом пакете, поэтому список неполный.",
+ "server.access.note": "Робот прочитал файлы версии {version}, не запуская их. Это не проверка безопасности: сервер может делать и то, чего нет в списке, например через зависимости.",
  "server.safety": "Сервер работает с вашими правами: он может читать файлы, выходить в сеть и менять данные. Код сервера AppCommons не проверял, посмотрите его перед подключением.",
  "server.more": "Другие MCP-серверы",
  "server.moreSub": "Инструменты с открытым кодом для ИИ-агентов.",
@@ -1978,6 +1989,7 @@ select.input option { background: var(--surface); color: var(--fg); }
   // Пакет MCP-сервера: имя и версия попадают в команду, которую человек вставит в терминал, поэтому пропускаем
   // только то, что разрешают сами реестры. Те же правила — в scripts/mcp-core.mjs (serverOf).
   const PKG_NAME = { npm: /^(@[a-z0-9][a-z0-9._-]{0,100}\/)?[a-z0-9][a-z0-9._-]{0,100}$/, pypi: /^[A-Za-z0-9]([A-Za-z0-9._-]{0,100}[A-Za-z0-9])?$/ };
+  const ACCESS_KEYS = ['commands', 'destructive', 'changes', 'files', 'network']; // как ACCESS в scripts/mcp-core.mjs
   const sanitizeServer = raw => {
     const m = raw?.mcp;
     if (raw?.kind !== 'mcp-server' || !m || !Object.hasOwn(PKG_NAME, m.registry) || !PKG_NAME[m.registry].test(m.package || '') || !/^[0-9][0-9A-Za-z.+-]{0,63}$/.test(m.version || '')) return null;
@@ -1988,6 +2000,7 @@ select.input option { background: var(--surface); color: var(--fg); }
       registry: npm ? 'npm' : 'PyPI', package: m.package, version: m.version, npm,
       page: npm ? `https://www.npmjs.com/package/${m.package}/v/${m.version}` : `https://pypi.org/project/${m.package}/${m.version}/`,
       sum: /^sha512-[A-Za-z0-9+/=]+$/.test(m.integrity || '') ? m.integrity : /^[0-9a-f]{64}$/.test(m.sha256 || '') ? `SHA-256 ${m.sha256}` : '',
+      access: m.access?.version === m.version && Array.isArray(m.access.found) ? { found: ACCESS_KEYS.filter(key => m.access.found.includes(key)), unknown: m.access.unknown === true } : null,
       run: npm ? { command: 'npx', args: bin ? ['-y', '--package', pinned, bin] : ['-y', pinned] } : { command: 'uvx', args: [pinned] },
     };
   };
@@ -3185,6 +3198,15 @@ select.input option { background: var(--surface); color: var(--fg); }
   };
 
   // MCP-сервер: команда для Claude Code, установка в один клик и настройки для остальных клиентов. Версия закреплена.
+  // Что робот нашёл в файлах пакета. Только найденное: «безопасно» каталог не пишет никогда
+  const accessHTML = s => {
+    if (!s.access) return '';
+    const { found, unknown } = s.access;
+    const items = [...found.map(key => t(`server.access.${key}`)), ...(unknown ? [t('server.access.unknown')] : found.length ? [] : [t('server.access.none')])];
+    return `<h3 class="access-title">${t('server.access')}</h3>
+        <ul class="access-list">${items.map(text => `<li>${esc(text)}</li>`).join('')}</ul>
+        <p class="agent-note">${esc(t('server.access.note', { version: s.version }))}</p>`;
+  };
   const serverHTML = app => {
     const s = app.server;
     const json = JSON.stringify(s.run);
@@ -3198,6 +3220,7 @@ select.input option { background: var(--surface); color: var(--fg); }
         <p class="d-text">${t('mcp.install')} ${outLink(esc(vscode), 'VS Code' + arrowOut)} · ${outLink(esc(cursor), 'Cursor' + arrowOut)}</p>
         <p class="d-text">${t('server.config')}</p>
         ${cmdHTML(JSON.stringify({ mcpServers: { [app.id]: s.run } }))}
+        ${accessHTML(s)}
         <p class="agent-warn">${t('server.safety')}</p>
         ${s.sum ? `<p class="agent-note">${esc(t('server.sum', { sum: s.sum }))}</p>` : ''}
       </section>`;

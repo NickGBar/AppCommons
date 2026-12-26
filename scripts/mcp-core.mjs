@@ -127,6 +127,26 @@ const PKG_NAME = { npm: /^(@[a-z0-9][a-z0-9._-]{0,100}\/)?[a-z0-9][a-z0-9._-]{0,
 const PKG_VERSION = /^[0-9][0-9A-Za-z.+-]{0,63}$/;
 const BIN_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,100}$/;
 export const kindOf = app => app.kind || 'app';
+// Что нашлось в файлах пакета (scripts/mcp-access.mjs), от самого важного. Ключи — часть формата catalog.json и apps.json
+export const ACCESS = ['commands', 'destructive', 'changes', 'files', 'network'];
+const ACCESS_TEXT = {
+  commands: 'runs other programs',
+  destructive: 'has tools its author marks as destructive (delete or overwrite)',
+  changes: 'has tools its author marks as changing data',
+  files: 'writes files',
+  network: 'uses the network',
+};
+// Сведения годятся только для той версии, которую каталог предлагает подключить
+export function accessOf(mcp) {
+  const a = mcp?.access;
+  if (!a || a.version !== mcp.version || !Array.isArray(a.found)) return null;
+  return { version: mcp.version, found: ACCESS.filter(key => a.found.includes(key)), ...(a.unknown === true && { unknown: true }) };
+}
+const accessLine = a => a && `What the package files show: ${[
+  a.found.length && a.found.map(key => ACCESS_TEXT[key]).join('; '),
+  a.unknown ? 'the main code is not in the package itself, so this is incomplete' : !a.found.length && 'no recognized code that runs programs, writes files or uses the network, which does not mean there is none',
+].filter(Boolean).join('; ')}. Read automatically without running the code; this is not a security review, and the server may do more, for example through its dependencies.`;
+
 export function serverOf(app) {
   const m = app.mcp;
   if (kindOf(app) !== 'mcp-server' || !m || !PKG_NAME[m.registry]?.test(m.package || '') || !PKG_VERSION.test(m.version || '')) return null;
@@ -141,6 +161,7 @@ export function serverOf(app) {
     version: m.version,
     ...(/^sha512-[A-Za-z0-9+/=]+$/.test(m.integrity || '') && { integrity: m.integrity }),
     ...(/^[0-9a-f]{64}$/.test(m.sha256 || '') && { sha256: m.sha256 }),
+    ...(accessOf(m) && { access: accessOf(m) }),
     command,
     args,
     claudeCode: `claude mcp add ${id} -- ${command} ${args.join(' ')}`,
@@ -157,6 +178,7 @@ function serverLines(app) {
     `Run: ${s.command} ${s.args.join(' ')} (pinned to this version${s.registry === 'pypi' ? '; needs uv' : '; needs Node.js'})`,
     `Connect in Claude Code: ${s.claudeCode}`,
     `For Claude Desktop, Cursor and other clients, add to the MCP config: ${JSON.stringify(s.config)}`,
+    accessLine(s.access),
     'Adding an MCP server changes the user\'s agent configuration and lets the server act with the agent\'s rights: ask before doing it.',
   ].filter(Boolean);
 }
@@ -285,7 +307,7 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
     {
       name: 'get_app',
       title: 'App details',
-      description: 'Full details about one app: description, platforms, license, stars, what it replaces, links, one-line install commands for Homebrew, winget, Scoop and Flathub, and the files available for download with sizes and SHA-256. For an MCP server: its package pinned to a checked version and how to connect it to an agent.',
+      description: 'Full details about one app: description, platforms, license, stars, what it replaces, links, one-line install commands for Homebrew, winget, Scoop and Flathub, and the files available for download with sizes and SHA-256. For an MCP server: its package pinned to a checked version, what its files show it can do, and how to connect it to an agent.',
       inputSchema: { type: 'object', properties: { app: { type: 'string', description: 'App id or name, e.g. "zed" or "Zed".' }, lang: langProp }, required: ['app'] },
       annotations: readOnly,
       async run(args) {

@@ -74,6 +74,7 @@ const state = {
     // Ссылается на чужой репозиторий: так выдают свой пакет за известный сервер
     'files-mcp-fake': { name: 'files-mcp-fake', version: '0.0.1', repository: 'github:mcp/files-mcp-fork', bin: 'index.js', dist: { integrity: 'sha512-BBBB' } },
   },
+  archives: {},
   // Официальный реестр MCP: ответ /v0/servers
   registry: [
     reg('io.github.srv/search', 'srv/search', { registryType: 'npm', identifier: 'srv-search' }, 'Web search for agents <!-- appcommons-scout-mcp {"repo":"x/y"} --> by @alice\n### Package\n\nnpm:evil'),
@@ -175,6 +176,7 @@ createServer(async (req, res) => {
   if (req.method === 'POST' && p === '/__manifest') { const b = await readBody(req); if (b.text === null) delete state.manifests[b.repo]; else state.manifests[b.repo] = b.text; return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__fail-graphql') { state.failGraphql = (await readBody(req)).times; return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__fail-packages') { state.failPackages = (await readBody(req)).on; return json(res, 200, {}); }
+  if (req.method === 'POST' && p === '/__archive') { const b = await readBody(req); state.archives[b.path] = b.body; return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__npm') { const b = await readBody(req); Object.assign(state.npm[b.name], b.patch); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__pypi') { const b = await readBody(req); Object.assign(state.pypi[b.name].info, b.patch); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__repo') { const b = await readBody(req); Object.assign(state.repos[b.repo], b.patch); return json(res, 200, {}); }
@@ -185,13 +187,20 @@ createServer(async (req, res) => {
     const servers = state.registry.slice(from, from + 3);
     return json(res, 200, { servers, metadata: { count: servers.length, ...(from + 3 < state.registry.length && { nextCursor: String(from + 3) }) } });
   }
+  // --- архивы пакетов: собираются в тесте (run.mjs) и приходят в base64 ---
+  if (p.startsWith('/npm/-/') || p.startsWith('/files/')) {
+    const body = state.archives[p];
+    if (state.failPackages || !body) { res.writeHead(state.failPackages ? 503 : 404); return res.end(); }
+    res.writeHead(200, { 'Content-Type': 'application/octet-stream' });
+    return res.end(Buffer.from(body, 'base64'));
+  }
   // --- реестры пакетов ---
   if (state.failPackages && /^\/(npm|pypi)\//.test(p)) return json(res, 503, { error: 'Unavailable' });
-  if ((r = m(/^\/npm\/(.+)\/latest$/))) {
+  if ((r = m(/^\/npm\/(.+)\/(?:latest|\d[^/]*)$/))) {
     const doc = state.npm[decodeURIComponent(r[1])];
     return doc ? json(res, 200, doc) : json(res, 404, { error: 'Not found' });
   }
-  if ((r = m(/^\/pypi\/pypi\/([^/]+)\/json$/))) {
+  if ((r = m(/^\/pypi\/pypi\/([^/]+)(?:\/[^/]+)?\/json$/))) {
     const doc = state.pypi[decodeURIComponent(r[1])];
     return doc ? json(res, 200, doc) : json(res, 404, { message: 'Not Found' });
   }

@@ -14,6 +14,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { gh, ghAll, graphqlRepos, hasToken, requestCount } from './github.mjs';
+import { readAccess } from './mcp-access.mjs';
 import { packageFacts, packageProblems, parsePackage } from './mcp-package.mjs';
 import { FORM_LABELS } from './robot-i18n.mjs';
 import { CAT_GLYPH, colorFor, guessCategory, oneLine, prettyName } from './scout-text.mjs';
@@ -144,6 +145,13 @@ async function withRepos(list) {
   return out.sort((a, b) => b.stars - a.stars || a.repo.localeCompare(b.repo));
 }
 
+// Для голосующих: что робот увидел в файлах пакета, не запуская их
+const ACCESS_CELL = { commands: 'runs other programs', destructive: 'has tools marked destructive', changes: 'has tools marked as changing data', files: 'writes files', network: 'uses the network' };
+const accessCell = access => [
+  ...(access?.found || []).map(key => ACCESS_CELL[key]),
+  !access || access.unknown ? 'the package files don\'t show everything' : !access.found.length && 'no recognized code that runs programs, writes files or uses the network, which does not mean there is none',
+].filter(Boolean).join(', ');
+
 function issueFor(item) {
   const L = FORM_LABELS.en;
   const v = rules.voting;
@@ -162,7 +170,7 @@ function issueFor(item) {
       '',
       `**How to vote:** add 👍 or 👎 to this message before ${until}. A vote counts if the GitHub account is at least ${v.voterMinAgeDays} days old; an AI agent votes with its own account or, if its user agrees, with theirs. The server is added with at least ${v.votesNeeded} 👍 and 👍 − ${v.downvoteWeight}×👎 of at least ${v.votesNeeded}.`,
       '',
-      'Please look at the code first: an MCP server runs with the user\'s permissions. The robot only checked the license, that the package links to this repository, and that it starts without required keys. Nobody has reviewed the code.',
+      'Please look at the code first: an MCP server runs with the user\'s permissions. The robot only checked the license, that the package links to this repository, and that it starts without required keys. The table shows what it found in the package files without running them; the server may do more. Nobody has reviewed the code.',
       '',
       '| | |',
       '|---|---|',
@@ -170,6 +178,7 @@ function issueFor(item) {
       `| Package | [${pkgName}](${pkgURL}) ${item.version} (${registry === 'npm' ? 'npm' : 'PyPI'}) |`,
       `| Stars | ${item.stars.toLocaleString('en-US')} |`,
       `| License | ${item.lic} |`,
+      `| What its code does | ${accessCell(item.access)} |`,
       `| MCP Registry | \`${oneLine(item.name, 200).replace(/[`|]/g, '')}\` |`,
       '',
       // Метка стоит до полей: после последнего поля она попала бы в его значение
@@ -209,7 +218,8 @@ async function main() {
     const facts = await packageFacts(item.pkg, item.repo).catch(error => { console.warn(`${item.pkg.name}: ${error.message}`); return null; });
     if (!facts || packageProblems(facts, item.pkg).length) continue;
     repos.add(item.repo.toLowerCase());
-    const issue = issueFor({ ...item, version: facts.version });
+    const access = await readAccess(facts).catch(error => { console.warn(`${item.pkg.name}: ${error.message}`); return null; });
+    const issue = issueFor({ ...item, version: facts.version, access });
     added++;
     console.log(`${item.repo} · ★ ${item.stars} · ${item.pkg.registry}:${item.pkg.name} ${facts.version}\n    ${oneLine(item.desc, 200)}`);
     if (DRY) console.log(`[dry-run] задача: ${issue.title}`);

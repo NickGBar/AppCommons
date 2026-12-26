@@ -2,9 +2,11 @@
 // Робот работает с копией сайта во временной папке и с поддельным GitHub API (mock.mjs), настоящий GitHub не нужен.
 //   npm test
 import { execFileSync, spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import { FORM_LABELS } from '../../scripts/robot-i18n.mjs';
 
 const DIR = new URL('.', import.meta.url).pathname;
@@ -37,6 +39,7 @@ process.on('exit', () => mock.kill());
 const finish = code => { mock.kill(); rmSync(SITE, { recursive: true, force: true }); process.exit(code); };
 const at = hours => new Date(T0 + hours * 3600e3).toISOString();
 let failures = 0;
+let FILES_SUM = '';
 
 const scoutRun = (now, script = 'scout') => {
   const out = execFileSync('node', [`${SITE}/scripts/${script}.mjs`], {
@@ -292,6 +295,15 @@ await post('/__issue', { number: 71, login: 'kim', title: 'Submission: Fake', bo
 await post('/__issue', { number: 72, login: 'kim', title: 'Submission: No package', body: formBody('en', mcpForm('evil/files', { kind: 'MCP server' })) });
 await post('/__issue', { number: 73, login: 'li', title: 'Заявка: виджет', body: formBody('ru', mcpForm('evil/files', { kind: 'виджет' })) });
 await post('/__issue', { number: 74, login: 'nick', title: 'Находка: Py MCP', labels: ['scout', 'approved'], body: '### Репозиторий\n\nmcp/py-mcp\n\n### Название\n\nPy MCP\n\n### Категория\n\nai\n\n### Коротко о приложении\n\nMCP-сервер для работы с Python-проектами\n\n### Вид\n\nmcp-server\n\n### Пакет\n\npypi:py-mcp' });
+// Архив пакета, как в npm: tar.gz с кодом. Сумма в каталоге — от этих же байтов
+const tarball = entries => gzipSync(Buffer.concat([...Object.entries(entries).map(([name, text]) => {
+  const head = Buffer.alloc(512);
+  head.write(`package/${name}`, 0); head.write(Buffer.byteLength(text).toString(8).padStart(11, '0'), 124); head.write('0', 156);
+  return Buffer.concat([head, Buffer.from(text), Buffer.alloc((512 - Buffer.byteLength(text) % 512) % 512)]);
+}), Buffer.alloc(1024)]));
+const archive = tarball({ 'dist/index.js': "import { spawn } from 'node:child_process'; server.registerTool('rm', { annotations: { destructiveHint: true } });", 'README.md': 'fetch(', 'test/x.js': 'fetch("x")' });
+await post('/__archive', { path: '/npm/-/files.tgz', body: archive.toString('base64') });
+await post('/__npm', { name: '@mcp/files', patch: { dist: { tarball: `${M}/npm/-/files.tgz`, integrity: FILES_SUM = `sha512-${createHash('sha512').update(archive).digest('base64')}` } } });
 tick(at(29 * 24));
 s = await state();
 c = catalog();
@@ -309,7 +321,9 @@ tick(at(37 * 24));
 s = await state();
 c = catalog();
 const filesPub = c.sandbox.find(a => a.repo === 'mcp/files-mcp');
-check('#70 опубликован как MCP-сервер с точной версией', filesPub?.kind === 'mcp-server' && filesPub.mcp?.package === '@mcp/files' && filesPub.mcp.version === '1.2.0' && filesPub.mcp.bin === 'mcp-files' && filesPub.mcp.integrity === 'sha512-AAAA', JSON.stringify(filesPub));
+check('#70 опубликован как MCP-сервер с точной версией', filesPub?.kind === 'mcp-server' && filesPub.mcp?.package === '@mcp/files' && filesPub.mcp.version === '1.2.0' && filesPub.mcp.bin === 'mcp-files' && filesPub.mcp.integrity === FILES_SUM, JSON.stringify(filesPub));
+check('права сервера прочитаны из архива: запуск программ и пометка автора, без тестов и README', JSON.stringify(filesPub?.mcp?.access) === '{"version":"1.2.0","found":["commands","destructive"]}', JSON.stringify(filesPub?.mcp?.access));
+check('архива с известной суммой нет — права неизвестны, а не «ничего нет»', c.picks.find(a => a.repo === 'mcp/py-mcp')?.mcp?.access?.unknown === true, JSON.stringify(c.picks.find(a => a.repo === 'mcp/py-mcp')?.mcp));
 check('версия пакета обновлена при перепроверке', c.picks.find(a => a.repo === 'mcp/py-mcp')?.mcp?.version === '0.4.0', JSON.stringify(c.picks.find(a => a.repo === 'mcp/py-mcp')?.mcp));
 await post('/__fail-packages', { on: true });
 tick(at(38 * 24 + 1));

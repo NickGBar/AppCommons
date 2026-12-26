@@ -25,6 +25,7 @@ The market runs without a server and without day-to-day moderators. The site is 
 | `scripts/downloads.mjs` | Sorts release files by system and processor for the Get button |
 | `scripts/packages.mjs` | Finds each app in Homebrew, winget, Scoop and Flathub for one-line install commands |
 | `scripts/scout.mjs` | The scout: finds new open-source apps on GitHub every week |
+| `scripts/mcp-access.mjs` | Reads an MCP server's published package, without running it, and notes what it can do |
 | `scripts/scout-mcp.mjs` | The MCP server scout: suggests servers from the official MCP Registry for voting |
 | `scripts/build-site.mjs` | Builds the site for GitHub Pages: a page for every app in four languages and `sitemap.xml` |
 | `scripts/github.mjs` | GitHub API requests shared by the robot and the scout |
@@ -152,6 +153,8 @@ A second scout, `scripts/scout-mcp.mjs`, reads the official [MCP Registry](https
 - start on the user's computer without required keys or arguments, so that the ready-made command works.
 
 **Servers are never approved automatically.** A server runs with the user's permissions and nobody has reviewed its code, so people and AI agents vote on it: 👍 and 👎 on the issue for `voting.days` days, with the same thresholds as for submissions. The robot then adds the server or closes the issue, and the scout won't suggest it again. The maintainer can still use `approved` and `blocked`, as with apps.
+
+For every new version the robot reads the package files in memory, never running them, and the server's page shows what it found: running other programs, writing files, using the network, and tools the author marked as changing or deleting data. The archive must match the checksum in the catalog. This is not a security review: the page lists only what was found and never calls a server safe or read-only. Check a package by hand with `node scripts/mcp-access.mjs npm:name`.
 
 `node scripts/scout-mcp.mjs --dry-run` shows the finds without opening issues. It needs `GH_TOKEN` and takes several minutes, because the registry is large.
 

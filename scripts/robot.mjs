@@ -20,6 +20,7 @@ import { gh, ghAll, graphqlRepos, hasToken, requestCount } from './github.mjs';
 import { LANGS, createTranslator } from './translate.mjs';
 import { applyManifest, fetchManifest } from './manifest.mjs';
 import { catalogApps, findPackages } from './packages.mjs';
+import { readAccess } from './mcp-access.mjs';
 import { mcpEntry, packageFacts, packageProblems, parsePackage } from './mcp-package.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -665,7 +666,8 @@ async function main() {
         const checked = await kindProblems(app.kind, { package: `${app.mcp?.registry}:${app.mcp?.package}` }, facts.repo);
         if (checked.unavailable) { kept.push(app); continue; }
         breaks.push(...checked.problems);
-        mcp = checked.mcp || mcp;
+        // Сведения о доступе остаются, пока не вышла новая версия
+        if (checked.mcp) mcp = { ...checked.mcp, ...(app.mcp?.access?.version === checked.mcp.version && { access: app.mcp.access }) };
       }
       if (breaks.length) {
         const reasons = render(app.lang || 'ru', breaks).join(' ');
@@ -681,6 +683,16 @@ async function main() {
   };
   catalog.sandbox = await recheck(catalog.sandbox);
   catalog.picks = await recheck(catalog.picks);
+
+  // 5б. Что новые версии MCP-серверов могут делать на компьютере: по файлам пакета, без запуска (scripts/mcp-access.mjs)
+  const unread = [...catalog.sandbox, ...catalog.picks].filter(app => app.kind === 'mcp-server' && app.mcp && app.mcp.access?.version !== app.mcp.version);
+  for (const app of unread.slice(0, 10)) {
+    try {
+      app.mcp = { ...app.mcp, access: await readAccess(app.mcp) };
+    } catch (error) {
+      console.warn(`${app.repo}: файлы пакета не прочитаны: ${error.message}`);
+    }
+  }
 
   // 5а. Перевод находок на языки сайта (scripts/translate.mjs). Только если задан ANTHROPIC_API_KEY.
   // Неудачную попытку повторяем через неделю, чтобы не платить за один и тот же отказ каждый час.

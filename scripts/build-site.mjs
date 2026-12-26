@@ -206,6 +206,11 @@ const render = ({ lang, rel, url, title, description, alt, jsonLd, detail, noind
   return page;
 };
 
+// Что робот нашёл в файлах пакета: строки списка на нужном языке, пусто — ещё не читал
+const accessItems = (lang, s) => (s.access ? [
+  ...s.access.found.map(key => t(lang, `server.access.${key}`)),
+  ...(s.access.unknown ? [t(lang, 'server.access.unknown')] : s.access.found.length ? [] : [t(lang, 'server.access.none')]),
+] : []);
 const serverLead = (lang, app, s) => `${t(lang, 'server.lead', { name: app.name, package: s.package, version: s.version })} ${t(lang, s.registry === 'npm' ? 'server.needsNode' : 'server.needsUv')}`;
 
 // Текст страницы приложения для поисковиков: то же, что покажет интерфейс, но обычной разметкой
@@ -230,6 +235,7 @@ const detailHTML = (lang, app, rel) => {
       ${server ? `<section class="d-block wrap agent-block"><h2 class="shelf-title">${esc(t(lang, 'server.title'))}</h2><p class="d-text">${esc(serverLead(lang, app, server))}</p>
         <p class="d-text">${esc(t(lang, 'server.claude'))}</p><div class="cmd"><code>${esc(server.claudeCode)}</code></div>
         <p class="d-text">${esc(t(lang, 'server.config'))}</p><div class="cmd"><code>${esc(JSON.stringify(server.config))}</code></div>
+        ${server.access ? `<h3 class="access-title">${esc(t(lang, 'server.access'))}</h3><ul class="access-list">${accessItems(lang, server).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="agent-note">${esc(t(lang, 'server.access.note', { version: server.version }))}</p>` : ''}
         <p class="agent-warn">${esc(t(lang, 'server.safety'))}</p></section>` : ''}
       <div class="d-grid wrap">
         <section class="d-block">
@@ -763,7 +769,9 @@ const appMarkdown = (lang, app) => {
       `## ${t(lang, 'server.title')}`, '', serverLead(lang, app, server), '',
       `- ${t(lang, 'info.package')}: [${mdText(server.package)} ${server.version}](${packageURL(server)}) (${REGISTRY_NAME[server.registry]})`,
       server.integrity || server.sha256 ? `- ${t(lang, 'server.sum', { sum: `\`${server.integrity || server.sha256}\`` })}` : null,
-      '', t(lang, 'server.claude'), '', '```bash', server.claudeCode, '```', '', t(lang, 'server.config'), '', '```json', JSON.stringify(server.config, null, 2), '```', '', t(lang, 'server.safety'),
+      '', t(lang, 'server.claude'), '', '```bash', server.claudeCode, '```', '', t(lang, 'server.config'), '', '```json', JSON.stringify(server.config, null, 2), '```', '',
+      ...(server.access ? [`### ${t(lang, 'server.access')}`, '', ...accessItems(lang, server).map(x => `- ${x}`), '', t(lang, 'server.access.note', { version: server.version }), ''] : []),
+      t(lang, 'server.safety'),
     ] : [`## ${t(lang, 'dl.title')}`,
     '',
     rows.length ? [L.files, '', `| ${L.os} | ${L.version} | ${L.file} | ${L.arch} | ${L.size} | SHA-256 |`, '|---|---|---|---|---|---|', ...rows].join('\n') : L.noFiles,
