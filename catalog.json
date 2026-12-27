@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-27T19:56:31.903Z",
+  "updated": "2026-12-27T19:57:46.469Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -25,9 +25,9 @@
     "bitwarden/clients": 14548,
     "blender/blender": 24458,
     "cjpais/Handy": 44072,
-    "Comfy-Org/ComfyUI": 153414,
+    "Comfy-Org/ComfyUI": 153415,
     "dbeaver/dbeaver": 52823,
-    "ente/ente": 31399,
+    "ente/ente": 31398,
     "excalidraw/excalidraw": 138193,
     "eythaann/Seelen-UI": 19241,
     "flameshot-org/flameshot": 32029,
@@ -42,7 +42,7 @@
     "GyulyVGC/sniffnet": 44288,
     "HandBrake/HandBrake": 25598,
     "HeliBorg/HeliBoard": 6944,
-    "immich-app/immich": 124459,
+    "immich-app/immich": 124460,
     "ImranR98/Obtainium": 23159,
     "inkscape/inkscape": 4237,
     "janhq/jan": 46923,
@@ -103,7 +103,7 @@
     "videolan/vlc": 20978,
     "VSCodium/vscodium": 34636,
     "wesnoth/wesnoth": 7047,
-    "yorukot/superfile": 24291,
+    "yorukot/superfile": 24290,
     "zed-industries/zed": 97710
   },
   "downloads": {
@@ -7933,7 +7933,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24291,
+      "stars": 24290,
       "glyph": "code",
       "c": [
         "#4AA8FF",
