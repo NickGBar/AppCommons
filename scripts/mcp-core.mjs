@@ -376,8 +376,8 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
     {
       name: 'find_alternative',
       title: 'Find a free alternative',
-      description: 'Find free, open-source replacements for a paid or proprietary product such as Photoshop, Notion, Slack, Google Photos or Microsoft Office.',
-      inputSchema: { type: 'object', properties: { product: { type: 'string', description: 'The product to replace, e.g. "Photoshop" or "Notion".' }, platform: platformProp, lang: langProp, limit: limitProp }, required: ['product'] },
+      description: 'Find free, open-source replacements for a paid or proprietary product the user names, such as Photoshop, Notion or Microsoft Office. Use it only when a product is named, not when the user describes a task or a kind of app. Returns apps for people, not MCP servers, with the most GitHub stars first: id, description, license, platforms, what each one replaces, package managers and page link. Install commands and files are in the details of a single app, not here. If nobody has marked a replacement for the product, the answer says so and gives the closest keyword matches, which may not be real replacements.',
+      inputSchema: { type: 'object', properties: { product: { type: 'string', description: 'Name of one product to replace, without extra words, e.g. "Photoshop" or "Google Photos".' }, platform: platformProp, lang: langProp, limit: limitProp }, required: ['product'] },
       annotations: readOnly,
       async run(args) {
         const data = await catalog();
@@ -431,7 +431,7 @@ export function createTools({ catalog, here = {}, downloadTool, githubApi = 'htt
     {
       name: 'list_collections',
       title: 'Collections and categories',
-      description: 'The curated collections (Instead of Adobe, Google, Microsoft, subscriptions; Works with AI agents) and categories of the catalog, with the apps in each collection.',
+      description: 'List every curated collection in the catalog with the apps in it, and every category. Use it to show what the catalog offers when the user has no particular app, product or task in mind. Collections gather replacements for one company or for subscriptions, or apps that work with AI agents. The answer has names and ids only, without descriptions, licenses or platforms; the ids of collections, categories and apps can be used to filter the catalog or open one app. Categories come without their apps.',
       inputSchema: { type: 'object', properties: { lang: langProp } },
       annotations: readOnly,
       async run(args) {
