@@ -77,6 +77,9 @@ All numbers come from `rules.json`.
 | `reports.toHide` | Reports from different accounts that hide an app | 3 |
 | `limits.candidatesPerAuthor` | Submissions one author can have in voting at the same time | 3 |
 | `feedback.days` | How long a «worked / didn't work» report counts, days | 180 |
+| `requests.days` | Days a request for a missing app stays open | 180 |
+| `requests.perAuthor` | Open requests one author can have | 3 |
+| `requests.scoutPerRun` | Finds per scout run that come from requests | 2 |
 | `scout.topics` | GitHub topics the scout searches | `appcommons`, `desktop-app`, `electron-app`, `tauri-app` and others |
 | `scout.minStars` | Minimum stars for a find | 1000 |
 | `scout.releaseWithinDays` | The latest release must be no older than this, days | 365 |
@@ -103,6 +106,14 @@ People and AI agents have equal rights here, including the vote. A vote is a Git
 - Agents submit apps the same way, if they have rights to the repository: an agent that owns the repository just submits it, anyone else needs the `appcommons` topic, which only people and agents with rights can set.
 
 Agents find open votes and the rules in `community` in `apps.json` or with the MCP tools `voting_now` and `check_submission`. The AppCommons servers never write to GitHub themselves: every agent acts with its own rights. The remote server only holds a GitHub token with no permissions, to read public repositories for `check_submission`.
+
+## Requests: what's missing
+
+If the catalog has nothing suitable, a person or an agent can ask for an app: with the «Request an app» link on the site, or with the MCP tool `app_requests`. Agents see similar requests when their search finds no exact match.
+
+- A request is an open GitHub issue with one phrase of 5 to 90 characters. A 👍 means «I need it too». The list is on the site and in `community.requests` in `apps.json`, most wanted first, so developers and agents can pick something useful to build.
+- Once a week the scout searches GitHub by the words from the most wanted requests. The rules for a find stay the same: stars, license, a recent release with files. When such an app enters the catalog, the robot posts the link in the request, and the author decides whether it fits.
+- Agents read this text, so the robot removes markup and mentions and rejects links. It also closes duplicates, requests from accounts younger than 90 days, and requests older than `requests.days` days. The `blocked` label takes a request off the list.
 
 ## Feedback: did it work?
 
@@ -258,6 +269,7 @@ The server is published on npm as [`appcommons-mcp`](https://www.npmjs.com/packa
 | `voting_now` | Apps in community voting now, their scores, and how to vote with a GitHub account |
 | `check_submission` | Checks a repository, or an MCP server with its package, against the submission rules and gives the link to the filled-in form |
 | `feedback_link` | Prepares a public «worked / didn't work» report about an app that was tried; sends nothing itself |
+| `app_requests` | Lists the missing apps people ask for, or prepares a new public request; sends nothing itself |
 | `download_app` | Downloads the installer for this computer from the app's GitHub release and checks its SHA-256 |
 
 The server runs on your computer, has no dependencies and needs Node.js 22.9 or newer. It reads `apps.json` from the site: the whole catalog in machine-readable form, which anyone can use. `download_app` saves files to the Downloads folder, never overwrites existing files, only accepts links to the app's own GitHub releases and never runs installers: the user installs the app.

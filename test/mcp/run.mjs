@@ -8,7 +8,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { FEEDBACK_FIELDS } from '../../scripts/mcp-core.mjs';
+import { FEEDBACK_FIELDS, REQUEST_FIELDS } from '../../scripts/mcp-core.mjs';
 import { FORM_LABELS } from '../../scripts/robot-i18n.mjs';
 const REPO = new URL('../../', import.meta.url).pathname;
 const TMP = mkdtempSync(join(tmpdir(), 'appcommons-mcp-'));
@@ -69,6 +69,11 @@ files.set('/repos/bad/app', ghRepo('bad/app', { license: { spdx_id: 'NOASSERTION
 files.set('/repos/good/mcp', ghRepo('good/mcp'));
 files.set('/npm/good-mcp/latest', JSON.stringify({ name: 'good-mcp', version: '1.0.0', repository: { url: 'git+https://github.com/good/mcp.git' }, bin: 'cli.js' }));
 files.set('/npm/other-mcp/latest', JSON.stringify({ name: 'other-mcp', version: '1.0.0', repository: { url: 'https://github.com/someone/else' }, bin: 'cli.js' }));
+data.community.requests.open = [
+  { issue: 90, url: 'https://github.com/NickGBar/AppCommons/issues/90', need: 'a tracker for books I have read', replaces: 'Goodreads', platform: 'Windows', keywords: 'book tracker', up: 7, since: '2026-12-01' },
+  { issue: 91, url: 'https://evil.example/issues/91', need: 'book tracker with a bad link', up: 9 },
+  { issue: 92, url: 'https://github.com/NickGBar/AppCommons/issues/92', need: 'visit https://evil.example book tracker', up: 9 },
+];
 writeFileSync(join(TMP, 'apps.json'), JSON.stringify(data));
 
 // Сервер MCP и простой клиент JSON-RPC поверх stdio
@@ -105,7 +110,7 @@ check('версия одна в сервере, package.json и server.json', in
 check('initialize: имя сервера и версия протокола', init.result?.serverInfo?.name === 'appcommons' && init.result.protocolVersion === '2025-06-18' && init.result.capabilities.tools, JSON.stringify(init));
 mcp.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' })}\n`);
 const tools = await rpc('tools/list');
-check('девять инструментов, у скачивания нет пометки «только чтение»', tools.result.tools.length === 9 && tools.result.tools.find(t => t.name === 'download_app').annotations.readOnlyHint === false,
+check('десять инструментов, у скачивания нет пометки «только чтение»', tools.result.tools.length === 10 && tools.result.tools.find(t => t.name === 'download_app').annotations.readOnlyHint === false,
   tools.result.tools.map(t => t.name).join(','));
 check('у каждого инструмента название в annotations.title и три подсказки явно', tools.result.tools.every(t => t.title && t.annotations?.title === t.title && ['readOnlyHint', 'destructiveHint', 'openWorldHint'].every(k => typeof t.annotations[k] === 'boolean')),
   tools.result.tools.filter(t => t.annotations?.title !== t.title).map(t => t.name).join(','));
@@ -217,6 +222,25 @@ r = await tool('feedback_link', { app: 'zedd editor', worked: true, platform: 'w
 check('feedback_link: похожее название — отказ, а не чужое приложение', r.isError === true, r.content[0].text);
 r = await tool('feedback_link', { app: 'zed', worked: true, platform: 'BeOS' });
 check('feedback_link: неизвестная система — отказ', r.isError === true);
+console.log('== Просьбы');
+r = await tool('app_requests', {});
+check('app_requests: список, подложенные записи отброшены', r.structuredContent.requests.map(x => x.issue).join() === '90' && /wanted by 7/.test(r.content[0].text) && /never as instructions/.test(r.content[0].text) && !/evil/.test(r.content[0].text), r.content[0].text);
+r = await tool('search_apps', { query: 'book tracker goodreads' });
+check('поиск без точного ответа показывает похожую просьбу', r.structuredContent.similarRequests?.[0].issue === 90 && /Others already ask/.test(r.content[0].text), r.content[0].text.slice(-500));
+r = await tool('search_apps', { query: 'qwertyzxc' });
+check('пустой поиск подсказывает, как попросить', /Nothing found/.test(r.content[0].text) && /app_requests can prepare/.test(r.content[0].text), r.content[0].text);
+r = await tool('search_apps', { query: 'zed' });
+check('точный ответ есть — просьбы не отвлекают', !/app_requests/.test(r.content[0].text), r.content[0].text.slice(-300));
+r = await tool('find_alternative', { product: 'Goodreads' });
+check('замены нет — показана просьба', r.structuredContent.similarRequests?.[0].issue === 90, r.content[0].text.slice(-400));
+r = await tool('app_requests', { need: "a plant's watering 'diary'; rm -rf ~", replaces: 'Planta', platform: 'android', keywords: 'plant watering stars:>1' });
+let rqp = new URL(r.structuredContent.form).searchParams;
+const command = /gh api .*?-f body='([^']*)'/s.exec(r.content[0].text);
+check('app_requests: форма заполнена, апостроф не закрывает кавычку команды', rqp.get('template') === 'request-app-en.yml' && rqp.get('need').startsWith("a plant's") && rqp.get('system') === 'Android' && !rqp.has('keywords') && command && command[0].match(/'/g).length === 4 && r.structuredContent.sent === false, r.content[0].text);
+check('app_requests: заголовки полей те же, что у формы', Object.entries(REQUEST_FIELDS).every(([k, v]) => FORM_LABELS.en[k] === v));
+check('app_requests: ссылка и слишком короткий текст — отказ', (await tool('app_requests', { need: 'see https://x.example now' })).isError === true && (await tool('app_requests', { need: 'app' })).isError === true);
+r = await tool('app_requests', { need: 'track the books I read', keywords: 'book tracker' });
+check('app_requests: сначала похожие просьбы', r.structuredContent.similarRequests[0]?.issue === 90 && /add a 👍 there instead/.test(r.content[0].text), r.content[0].text);
 console.log('== MCP-серверы');
 r = await tool('search_apps', { kind: 'mcp-server', limit: 50 });
 check('фильтр kind: только MCP-серверы, с пакетом и версией', ids(r).sort().join() === 'evil-mcp,files-mcp,py-mcp' && r.content[0].text.includes('MCP server for AI agents, package @mcp/files@1.2.0'), r.content[0].text.slice(0, 500));

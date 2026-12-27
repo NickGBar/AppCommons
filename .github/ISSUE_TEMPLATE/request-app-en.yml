@@ -1,0 +1,40 @@
+name: Request an app · English
+description: "Ask for an app the catalog doesn't have."
+title: "Request: "
+labels: ["request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your request goes on a public list that developers and AI agents see. Once a week the scout robot looks for apps that match the most wanted requests. If someone already asks for the same thing, add a 👍 to their request.
+
+        **The request is public:** GitHub shows your name. Don't include personal data.
+  - type: input
+    id: need
+    attributes:
+      label: "What is needed"
+      description: "One phrase, 5 to 90 characters, no links."
+      placeholder: "a tracker for books I have read"
+    validations:
+      required: true
+  - type: input
+    id: replaces
+    attributes:
+      label: "What it replaces"
+      description: "Optional. The paid product you want to replace."
+  - type: input
+    id: system
+    attributes:
+      label: "System"
+      description: "Optional: macOS, Windows, Linux, Android, iOS or web."
+  - type: input
+    id: keywords
+    attributes:
+      label: "Search words"
+      description: "Optional. Up to five English words the scout uses to search GitHub."
+      placeholder: "book tracker"
+  - type: textarea
+    id: more
+    attributes:
+      label: "Details"
+      description: "Optional. What the app should be able to do."

@@ -21,6 +21,7 @@ import { LANGS, createTranslator } from './translate.mjs';
 import { applyManifest, fetchManifest } from './manifest.mjs';
 import { catalogApps, findPackages } from './packages.mjs';
 import { appFinder, readFeedback, tallyFeedback } from './feedback.mjs';
+import { readRequest, requestKey } from './requests.mjs';
 import { accessKeys, accessText, readAccess } from './mcp-access.mjs';
 import { mcpEntry, packageFacts, packageProblems, parsePackage } from './mcp-package.mjs';
 
@@ -46,6 +47,7 @@ const LABELS = {
   feedback: ['BF5AF2', 'Отклик: заработало ли приложение'],
   // Ставит только робот: по этой метке он узнаёт проверенные отклики среди закрытых задач
   'feedback-counted': ['8E8E93', 'Отклик учтён'],
+  request: ['FFB340', 'Просьба: нужно такое приложение'],
   scout: ['5E5CE6', 'Находка робота-разведчика'],
   approved: ['64D2FF', 'Мейнтейнер одобрил: добавить находку в каталог, заявку в песочницу'],
 };
@@ -755,6 +757,12 @@ async function approvePick(issue, ctx, { auto = false, votes = null } = {}) {
     method: 'POST', body: { body: [auto && msg(lang, 'autoApproved', { days: rules.scout.autoApproveDays }), votes && msg('en', 'findAccepted', { tally: msg('en', 'tally', votes) }), msg(lang, 'picked', { url: `${siteURL()}${lang}/app/${own.id}/` })].filter(Boolean).join('\n\n') },
   }));
   await closeIssue(issue, 'completed');
+  // Разведчик искал по просьбе человека или агента: сообщаем туда, а решает, подошло ли, тот, кто просил
+  const request = Number(/<!-- appcommons-scout \{[^\n]*"request":(\d{1,9})\} -->/.exec(issue.body || '')?.[1]);
+  const asked = (ctx.catalog.requests || []).find(r => r.issue === request);
+  if (asked) {
+    await change(`#${request}: нашлось приложение ${own.id}`, () => gh(`/repos/${HOME}/issues/${request}/comments`, { method: 'POST', body: { body: msg(asked.lang, 'requestFound', { name: own.name, url: `${siteURL()}${asked.lang}/app/${own.id}/` }) } }));
+  }
   return true;
 }
 
@@ -794,6 +802,40 @@ async function collectFeedback(open, submissions, { site, catalog, candidates })
   return tallyFeedback(list);
 }
 
+// Просьбы «нужно такое приложение» остаются открытыми, пока нужны: в списке только проверенные, самые нужные первыми.
+async function collectRequests(open, { site, previous }) {
+  const known = new Set(previous.map(r => r.issue));
+  const byAuthor = new Map();
+  const seen = new Map();
+  const list = [];
+  const close = async (issue, text) => {
+    await change(`#${issue.number}: просьба закрыта`, () => gh(`/repos/${HOME}/issues/${issue.number}/comments`, { method: 'POST', body: { body: text } }));
+    await setLabels(issue, ['request']);
+    await closeIssue(issue, 'not_planned');
+  };
+  for (const issue of [...open].sort((a, b) => a.number - b.number)) {
+    const { form, lang } = parseForm(issue.body);
+    const { author, days } = { author: issue.user.login, days: rules.requests.days };
+    if (age(issue.created_at) > days) { await close(issue, msg(lang, 'requestExpired', { author, days })); continue; }
+    const request = readRequest(form, { osNames: site.osNames });
+    const mine = byAuthor.get(author) || 0;
+    const twin = !request.problem && seen.get(requestKey(request.need));
+    const reason = request.problem ? msg(lang, request.problem)
+      : twin ? msg(lang, 'requestDuplicate', { n: twin })
+      : mine >= rules.requests.perAuthor ? msg(lang, 'requestLimit', { n: rules.requests.perAuthor })
+      // Аккаунт проверяется один раз: возраст только растёт
+      : !known.has(issue.number) && !(await eligibleVoter(author)) ? msg(lang, 'requestAccount', { days: rules.voting.voterMinAgeDays }) : '';
+    if (reason) { await close(issue, msg(lang, 'requestSkipped', { author, reason })); continue; }
+    await setLabels(issue, ['request']);
+    byAuthor.set(author, mine + 1);
+    seen.set(requestKey(request.need), issue.number);
+    // Автор просьбы — уже один голос. Реакции читаем, только если они есть: счётчик приходит вместе с задачей
+    const up = 1 + (issue.reactions?.['+1'] ? (await countVotes(issue, new Date(issue.created_at))).up : 0);
+    list.push({ issue: issue.number, ...request, lang, up, since: new Date(issue.created_at).toISOString().slice(0, 10) });
+  }
+  return list.sort((a, b) => b.up - a.up || a.issue - b.issue).slice(0, 100);
+}
+
 const issueFields = (issue, extra) => ({ number: issue.number, author: issue.user.login, ...extra });
 
 async function main() {
@@ -811,6 +853,7 @@ async function main() {
   const reports = [];
   const scouted = [];
   const feedback = [];
+  const requests = [];
   for (const issue of open) {
     if (hasLabel(issue, 'blocked') || hasLabel(issue, 'update-vote')) continue;
     // Находки разведчика похожи на заявку по полям, но заявками не являются
@@ -818,6 +861,8 @@ async function main() {
     const { form } = parseForm(issue.body);
     if (hasLabel(issue, 'feedback') || ('app' in form && 'worked' in form)) {
       feedback.push(issue);
+    } else if (hasLabel(issue, 'request') || 'need' in form) {
+      requests.push(issue);
     } else if (hasLabel(issue, 'report') || ('repo' in form && 'reason' in form)) {
       await setLabels(issue, ['report']);
       reports.push(issue);
@@ -972,6 +1017,9 @@ async function main() {
   // 6а. Отклики: после перепроверки, чтобы не считать их для снятых приложений
   catalog.feedback = await collectFeedback(feedback, submissions, { site, catalog, candidates });
 
+  // 6б. Просьбы «нужно такое приложение»: список для сайта, агентов и разведчика
+  catalog.requests = await collectRequests(requests, { site, previous: catalog.requests || [] });
+
   // 7. Звёзды одним GraphQL-запросом на сотню репозиториев
   const repos = [...new Set([...site.repos, ...catalog.sandbox.map(a => a.repo), ...catalog.picks.map(a => a.repo)])];
   // Файлы релизов и пакетные менеджеры нужны только приложениям: MCP-сервер запускается из своего пакета
@@ -1045,6 +1093,7 @@ async function main() {
     candidates,
     hidden: catalog.hidden,
     feedback: catalog.feedback,
+    requests: catalog.requests,
   };
   if (JSON.stringify({ ...next, updated: null }) !== before) {
     next.updated = NOW.toISOString();

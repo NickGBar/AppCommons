@@ -797,6 +797,11 @@ button.pill-link:disabled { opacity: 0.5; cursor: progress; }
 .voting { display: flex; flex-direction: column; gap: 12px; }
 .voting-title { margin: 0; font: 600 17px/22px var(--font); }
 .published-title { margin: 0; }
+.requests { display: flex; flex-direction: column; gap: 8px; }
+.requests-list { margin: 4px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--gap); }
+.requests-list a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 14px 16px; border-radius: var(--radius); background: var(--surface); color: inherit; overflow-wrap: anywhere; }
+.requests-list a:hover { background: var(--surface-3); }
+.requests-meta { color: var(--fg-2); font-size: 13px; line-height: 18px; }
 .vote-meta { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--separator); }
 .vote-bar { display: block; height: 6px; overflow: hidden; border-radius: 3px; background: var(--surface-3); }
 .vote-bar b { display: block; height: 100%; border-radius: inherit; background: var(--warning); }
@@ -1176,6 +1181,7 @@ select.input option { background: var(--surface); color: var(--fg); }
           <ol class="rules-steps" id="rules-steps"></ol>
           <div class="rules-actions">
             <button class="rules-cta" type="button" data-submit-open aria-controls="submit" aria-expanded="false" data-i18n="rules.cta">Предложить приложение</button>
+            <a class="link-btn" id="request-link" href="https://github.com/NickGBar/AppCommons/issues/new?template=request-app.yml" target="_blank" rel="noopener" data-i18n="requests.cta">Попросить приложение</a>
             <a class="link-btn" href="https://github.com/NickGBar/AppCommons/blob/main/rules.json" target="_blank" rel="noopener" data-i18n="rules.all">Все правила</a>
           </div>
         </div>
@@ -1192,6 +1198,12 @@ select.input option { background: var(--surface); color: var(--fg); }
       </div>
       <h3 class="voting-title published-title wrap" id="published-title" data-i18n="sandbox.published" hidden>Опубликованные</h3>
       <div class="track" id="sandbox-track" role="list" tabindex="0" aria-label="Песочница" data-i18n-attr="aria-label:sandbox.title"></div>
+
+      <div class="requests wrap" id="requests" hidden>
+        <h3 class="voting-title" data-i18n="requests.title">Чего не хватает</h3>
+        <p class="shelf-sub" data-i18n="requests.sub">Приложения, которые просят люди и ИИ-агенты. Нужно то же самое — поставьте 👍 на GitHub, а если умеете делать приложения, выберите идею отсюда.</p>
+        <ul class="requests-list" id="requests-list"></ul>
+      </div>
 
       <div class="submit wrap" id="submit" hidden>
         <div class="submit-card" role="region" aria-labelledby="submit-title">
@@ -1460,6 +1472,10 @@ select.input option { background: var(--surface); color: var(--fg); }
  "voting.open": "без срока",
  "voting.today": "итоги сегодня",
  "voting.aria": "{name}: {up} из {needed} голосов",
+ "requests.title": "Чего не хватает",
+ "requests.sub": "Приложения, которые просят люди и ИИ-агенты. Нужно то же самое — поставьте 👍 на GitHub, а если умеете делать приложения, выберите идею отсюда.",
+ "requests.cta": "Попросить приложение",
+ "requests.replaces": "вместо {name}",
  "slot.title": "Здесь появится ваше приложение",
  "slot.textSome": "Расскажите о своём бесплатном приложении. Заявку проверит робот, а потом сообщество.",
  "slot.textEmpty": "Пока в песочнице пусто. Станьте первым: расскажите о своём бесплатном приложении.",
@@ -3157,7 +3173,11 @@ select.input option { background: var(--surface); color: var(--fg); }
     resultsTrack.innerHTML = found.map(cardHTML).join('');
     resultsTrack.hidden = !found.length;
     resultsEmpty.hidden = !!found.length;
-    resultsEmpty.textContent = found.length ? '' : t('results.empty', { example: catName.games });
+    resultsEmpty.textContent = found.length ? '' : `${t('results.empty', { example: catName.games })} `;
+    if (!found.length) {
+      const ask = Object.assign(document.createElement('a'), { className: 'link-btn', href: requestURL(query), target: '_blank', rel: 'noopener', textContent: t('requests.cta') });
+      resultsEmpty.append(ask);
+    }
     resultsTrack.scrollLeft = 0;
     tracks.get(resultsTrack)();
   };
@@ -3635,6 +3655,20 @@ select.input option { background: var(--surface); color: var(--fg); }
   const reportURL = app => `https://github.com/${HOME_REPO}/issues/new?${new URLSearchParams({ template: issueTemplate('report-app'), title: t('detail.reportTitle', { name: plainName(app) }), app_repo: app.repo })}`;
   // Отклик «заработало / не заработало»: форма на GitHub открывается уже заполненной, отправляет человек сам
   const feedbackURL = (app, answer) => `https://github.com/${HOME_REPO}/issues/new?${new URLSearchParams({ template: issueTemplate('feedback-app'), title: t('detail.feedbackTitle', { name: plainName(app) }), app: app.id, worked: t(`detail.${answer}`), ...(OS_CODE[PLATFORM.os] && { system: OS[OS_CODE[PLATFORM.os]] }) })}`;
+  // Просьба о приложении: форма на GitHub, из пустого поиска сюда приходит и сам запрос
+  const requestURL = need => `https://github.com/${HOME_REPO}/issues/new?${new URLSearchParams({ template: issueTemplate('request-app'), ...(need && { need: need.slice(0, 90) }) })}`;
+  let requests = [];
+  const renderRequests = () => {
+    document.getElementById('request-link').href = requestURL();
+    document.getElementById('requests').hidden = !requests.length;
+    document.getElementById('requests-list').innerHTML = requests.slice(0, 12).map(r => {
+      const meta = [r.replaces && t('requests.replaces', { name: esc(r.replaces) }), r.os && t(`os.${r.os}`), `${r.up} 👍`].filter(Boolean).join(' · ');
+      return `<li><a href="https://github.com/${HOME_REPO}/issues/${r.issue}" target="_blank" rel="noopener"><span>${esc(r.need)}</span><span class="requests-meta">${meta}</span></a></li>`;
+    }).join('');
+  };
+  const REQUEST_OS = { macos: 'm', windows: 'w', linux: 'l', android: 'a', ios: 'i', web: 'b' };
+  const sanitizeRequest = r => (r && Number.isInteger(r.issue) && typeof r.need === 'string' && r.need.trim()
+    ? { issue: r.issue, need: r.need.slice(0, 90), replaces: typeof r.replaces === 'string' ? r.replaces.slice(0, 40) : '', os: REQUEST_OS[r.os] || '', up: Number.isInteger(r.up) && r.up > 0 ? r.up : 1 } : null);
   const RULES = { minAgeDays: 7, votesNeeded: 3, voteDays: 14, downvoteWeight: 2, voterMinAgeDays: 90, topic: 'appcommons' };
   let candidates = [];
 
@@ -3738,6 +3772,7 @@ select.input option { background: var(--surface); color: var(--fg); }
     byId = Object.fromEntries(ALL.map(a => [a.id, a]));
     rebuildHaystack();
     candidates = (Array.isArray(data.candidates) ? data.candidates : []).map(sanitizeCandidate).filter(Boolean);
+    requests = (Array.isArray(data.requests) ? data.requests : []).map(sanitizeRequest).filter(Boolean);
     const updated = Date.parse(data.updated);
     if (!Number.isNaN(updated) && !auth.liveAt) {
       starsSource.kind = 'robot';
@@ -3747,6 +3782,7 @@ select.input option { background: var(--surface); color: var(--fg); }
     if (openId && (!byId[openId] || !visible(byId[openId]))) closeApp({ restore: false });
     renderRules();
     renderVoting();
+    renderRequests();
     refreshViews();
     if (!openId && (/^#app-/.test(location.hash) || pathRoute()?.id)) routeFromLocation();
   };
@@ -3768,6 +3804,7 @@ select.input option { background: var(--surface); color: var(--fg); }
     if (!openId && pathRoute()?.id) routeFromLocation();
   };
   renderRules();
+  renderRequests();
 
   /* ---------- Заявка в песочницу ---------- */
   // Заявка подаётся на GitHub: форма собирает поля и открывает issue form уже заполненной.
@@ -4058,6 +4095,7 @@ select.input option { background: var(--surface); color: var(--fg); }
     renderFooterStars();
     renderRules();
     renderVoting();
+    renderRequests();
     renderAccount();
     renderFormOptions();
     updateCount();

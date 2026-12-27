@@ -76,7 +76,7 @@ try {
   const names = listed.map(t => t.name);
   check('tools/list: у каждого инструмента annotations.title и все три подсказки', listed.every(t => t.title && t.annotations?.title === t.title && t.annotations.readOnlyHint === true && t.annotations.destructiveHint === false && t.annotations.openWorldHint === true));
   check('tools/list: описания не ссылаются на другие инструменты', listed.every(t => !listed.some(o => o !== t && new RegExp(`\\b${o.name}\\b`).test(t.description))), listed.map(t => t.name).join(','));
-  check('tools/list: общие инструменты, ссылки, search и fetch', ['search_apps', 'find_alternative', 'get_app', 'recent_updates', 'list_collections', 'get_download_links', 'search', 'fetch', 'voting_now', 'check_submission', 'feedback_link'].every(n => names.includes(n)), names.join(','));
+  check('tools/list: общие инструменты, ссылки, search и fetch', ['search_apps', 'find_alternative', 'get_app', 'recent_updates', 'list_collections', 'get_download_links', 'search', 'fetch', 'voting_now', 'check_submission', 'feedback_link', 'app_requests'].every(n => names.includes(n)), names.join(','));
   check('tools/list: download_app нет', !names.includes('download_app'));
   const voting = await tool('voting_now', {});
   let sub = await tool('check_submission', { repo: 'good/app' });

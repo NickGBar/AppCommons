@@ -164,6 +164,7 @@ createServer(async (req, res) => {
   if (req.method === 'POST' && p === '/__react') { const b = await readBody(req); (state.reactions[b.issue] ||= []).push({ content: b.content, user: { login: b.user }, created_at: b.at }); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__issue') { const b = await readBody(req); state.issues.push({ ...issue(b.number, b.login, b.title, b.body ?? (b.kind === 'report' ? report(b.repo) : form(b.form)), b.labels || []), ...(b.at && { created_at: b.at }) }); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__label') { const b = await readBody(req); findIssue(b.issue).labels.push({ name: b.name }); return json(res, 200, {}); }
+  if (req.method === 'POST' && p === '/__release') { const b = await readBody(req); state.releases[b.repo] = [rel(500 + Object.keys(state.releases).length, 'v1', true, b.names, b.at)]; return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__user') { const b = await readBody(req); state.users[b.login] = b.at; return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__patch') { const b = await readBody(req); Object.assign(findIssue(b.issue), b.patch); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__edit') { const b = await readBody(req); findIssue(b.issue).body = form(b.form); return json(res, 200, {}); }
@@ -218,7 +219,9 @@ createServer(async (req, res) => {
     const q = url.searchParams.get('q') || '';
     const topic = /topic:(\S+)/.exec(q)?.[1];
     const min = Number(/stars:>=(\d+)/.exec(q)?.[1] || 0);
-    return json(res, 200, { items: state.search.filter(r => r.topics.includes(topic) && r.stargazers_count >= min) });
+    // Без темы — поиск по словам просьбы: каждое слово должно быть в названии или описании
+    const words = q.split(' ').filter(w => !w.includes(':'));
+    return json(res, 200, { items: state.search.filter(r => (topic ? r.topics.includes(topic) : words.every(w => `${r.name} ${r.description}`.toLowerCase().includes(w))) && r.stargazers_count >= min) });
   }
   // --- issues ---
   if (p === `/repos/${HOME}/issues` && req.method === 'POST') {
@@ -230,7 +233,9 @@ createServer(async (req, res) => {
   if (p === `/repos/${HOME}/issues` && req.method === 'GET') {
     const st = url.searchParams.get('state');
     const label = url.searchParams.get('labels');
-    return list(state.issues.filter(i => (st === 'all' || i.state === st) && (!label || i.labels.some(l => l.name === label))));
+    // Как у GitHub: вместе с задачей приходит и число реакций
+    const withReactions = i => ({ ...i, reactions: { '+1': (state.reactions[i.number] || []).filter(r => r.content === '+1').length } });
+    return list(state.issues.filter(i => (st === 'all' || i.state === st) && (!label || i.labels.some(l => l.name === label))).map(withReactions));
   }
   if ((r = m(/^\/repos\/NickGBar\/AppCommons\/issues\/(\d+)\/comments$/))) {
     if (req.method === 'POST') { const b = await readBody(req); (state.comments[r[1]] ||= []).push({ id: nextComment++, user: { login: BOT }, body: b.body }); return json(res, 201, {}); }

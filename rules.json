@@ -41,6 +41,11 @@
   "feedback": {
     "days": 180
   },
+  "requests": {
+    "days": 180,
+    "perAuthor": 3,
+    "scoutPerRun": 2
+  },
   "limits": {
     "candidatesPerAuthor": 3
   },

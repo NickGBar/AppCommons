@@ -1,0 +1,40 @@
+name: Нужно приложение · Русский
+description: "Попросите приложение, которого нет в каталоге."
+title: "Нужно: "
+labels: ["request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Просьба попадёт в список на сайте, его видят разработчики и ИИ-агенты. Робот-разведчик раз в неделю ищет подходящие приложения по самым нужным просьбам. Если вам нужно то же, что просит кто-то другой, поставьте 👍 под его просьбой.
+
+        **Просьба публичная:** на GitHub будет видно ваше имя. Не пишите личных данных.
+  - type: input
+    id: need
+    attributes:
+      label: "Что нужно"
+      description: "Одной фразой, от 5 до 90 символов, без ссылок."
+      placeholder: "учёт прочитанных книг"
+    validations:
+      required: true
+  - type: input
+    id: replaces
+    attributes:
+      label: "Что заменяет"
+      description: "Необязательно. Платная программа, которой вы ищете замену."
+  - type: input
+    id: system
+    attributes:
+      label: "Система"
+      description: "Необязательно: macOS, Windows, Linux, Android, iOS или web."
+  - type: input
+    id: keywords
+    attributes:
+      label: "Слова для поиска"
+      description: "Необязательно. До пяти английских слов, по ним разведчик ищет на GitHub."
+      placeholder: "book tracker"
+  - type: textarea
+    id: more
+    attributes:
+      label: "Подробности"
+      description: "Необязательно. Что приложение должно уметь."

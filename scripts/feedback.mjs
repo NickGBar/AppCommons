@@ -8,15 +8,20 @@ const NO = new Set(['нет', 'не заработало', 'не работае�
 const OS_ALIASES = { mac: 'm', osx: 'm', 'os x': 'm', win: 'w' };
 export const OS_ID = { m: 'macos', w: 'windows', l: 'linux', a: 'android', i: 'ios', b: 'web' };
 
+// Система по названию на любом языке сайта; «Windows 11» и «macOS (Tahoe)» — тоже ответ
+export function osCode(text, osNames) {
+  const system = norm(text);
+  const word = system.split(/[\s,;/(]/)[0];
+  return osNames.get(system) || OS_ALIASES[system] || osNames.get(word) || OS_ALIASES[word] || '';
+}
+
 // form — поля задачи, osNames — названия систем на языках сайта. Возвращает отклик или ключ сообщения о проблеме
 export function readFeedback(form, { find, osNames }) {
   const found = find(form.app);
   if (found.problem) return { problem: found.problem };
   const answer = norm(form.worked);
   if (!YES.has(answer) && !NO.has(answer)) return { problem: 'feedbackAnswer' };
-  const system = norm(form.system);
-  const word = system.split(/[\s,;/(]/)[0]; // «Windows 11» и «macOS (Tahoe)» — тоже ответ
-  const os = osNames.get(system) || OS_ALIASES[system] || osNames.get(word) || OS_ALIASES[word];
+  const os = osCode(form.system, osNames);
   if (!os) return { problem: 'feedbackSystem' };
   const version = /^v?(\d[0-9A-Za-z.+_-]{0,39})$/i.exec(String(form.version || '').trim())?.[1] || '';
   return { key: found.key, authors: found.authors, worked: YES.has(answer), os: OS_ID[os], version };

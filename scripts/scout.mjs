@@ -4,6 +4,7 @@
 // и ставит метку approved, после чего робот (scripts/robot.mjs) добавляет приложение в каталог. Если мейнтейнер
 // ничего не сделал за rules.json → scout.autoApproveDays дней, робот одобряет находку сам.
 // Задача, закрытая без approved, значит «не подходит»: разведчик больше это приложение не предложит.
+// Сначала разведчик ищет по просьбам «нужно такое приложение» (catalog.json → requests), потом по темам. Пороги одни и те же.
 // Если в репозитории есть appcommons.json (scripts/manifest.mjs), поля карточки берутся из него, а не угадываются.
 //
 // Что ищем (rules.json → scout): репозитории с темами из списка, не меньше minStars звёзд, с релизом
@@ -19,6 +20,7 @@ import { fetchReleases, pickDownloads, releaseOrder } from './downloads.mjs';
 import { FORM_LABELS } from './robot-i18n.mjs';
 import { gh, ghAll, hasToken, requestCount } from './github.mjs';
 import { MANIFEST_FILE, fetchManifest } from './manifest.mjs';
+import { searchWords } from './request-text.mjs';
 import { CAT_GLYPH, colorFor, guessCategory, oneLine, prettyName } from './scout-text.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -49,6 +51,9 @@ async function change(description, action) {
   return action();
 }
 
+// Сколько приложений уже предложено по каждой просьбе
+const offered = new Map();
+
 // Что уже есть: каталог, песочница, находки, голосование и все задачи разведчика, открытые и закрытые
 async function knownRepos() {
   const html = await readFile(`${ROOT}index.html`, 'utf8');
@@ -62,11 +67,31 @@ async function knownRepos() {
   ].map(r => String(r).toLowerCase()));
   for (const issue of await ghAll(`/repos/${HOME}/issues?state=all&labels=scout`)) {
     const marked = new RegExp(`<!-- (?:${MARK}|${OLD_MARK}) (\\{.*?\\}) -->`).exec(issue.body || '')?.[1];
-    try { if (marked) known.add(String(JSON.parse(marked).repo).toLowerCase()); } catch { /* испорченная метка */ }
+    try {
+      const { repo, request } = marked ? JSON.parse(marked) : {};
+      if (repo) known.add(String(repo).toLowerCase());
+      if (request) offered.set(request, (offered.get(request) || 0) + 1);
+    } catch { /* испорченная метка */ }
     const field = new RegExp(`### ${FORM_LABELS.ru.repo}\\s+([^\\s]+)`).exec(issue.body || '')?.[1];
     if (field) known.add(field.replace(/^https?:\/\/github\.com\//, '').toLowerCase());
   }
   return known;
+}
+
+const fits = (repo, known) => !known.has(repo.full_name.toLowerCase()) && !repo.archived && !repo.fork && repo.description
+  && !NOT_APP.test(repo.description) && rules.repo.licenses.includes(repo.license?.spdx_id);
+
+// Просьбы людей и агентов: самые нужные первыми, не больше двух находок на одну. Порядок — по мнению поиска GitHub, а не по звёздам
+async function searchRequests(known) {
+  const catalog = JSON.parse(await readFile(`${ROOT}catalog.json`, 'utf8').catch(() => '{}'));
+  const requests = (catalog.requests || []).filter(r => searchWords(r.keywords) && (offered.get(r.issue) || 0) < 2).slice(0, 5);
+  const found = new Map();
+  for (const r of requests) {
+    const q = `${searchWords(r.keywords)} stars:>=${scout.minStars} archived:false fork:false is:public`;
+    const { data } = await gh(`/search/repositories?q=${encodeURIComponent(q)}&per_page=10`, { allow: [403, 422] });
+    for (const repo of data?.items || []) if (!found.has(repo.full_name) && fits(repo, known)) found.set(repo.full_name, { ...repo, request: r });
+  }
+  return [...found.values()];
 }
 
 async function search(known) {
@@ -76,9 +101,7 @@ async function search(known) {
     const { data } = await gh(`/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=50`, { allow: [403, 422] });
     for (const repo of data?.items || []) {
       const slug = repo.full_name;
-      if (found.has(slug) || known.has(slug.toLowerCase())) continue;
-      if (repo.archived || repo.fork || !repo.description || NOT_APP.test(repo.description)) continue;
-      if (!rules.repo.licenses.includes(repo.license?.spdx_id)) continue;
+      if (found.has(slug) || !fits(repo, known)) continue;
       found.set(slug, repo);
     }
   }
@@ -86,13 +109,15 @@ async function search(known) {
 }
 
 // Свежий релиз с готовыми файлами: иначе кнопке «Скачать» нечего отдать
-async function withFiles(repos) {
+async function withFiles(repos, limit = scout.perRun) {
   const list = repos.slice(0, scout.checkLimit);
   const releases = await fetchReleases(list.map(r => r.full_name), { count: 5 });
   const out = [];
   for (const repo of list) {
     const rel = releases.get(repo.full_name);
     const latest = releaseOrder(rel)[0];
+    // По одной просьбе — одно приложение за раз
+    if (repo.request && out.some(x => x.repo.request.issue === repo.request.issue)) continue;
     if (!latest || (NOW - new Date(latest.publishedAt)) / DAY > scout.releaseWithinDays) continue;
     const files = pickDownloads(rel);
     if (!Object.keys(files).length) continue;
@@ -100,7 +125,7 @@ async function withFiles(repos) {
     const own = await fetchManifest(gh, repo.full_name);
     if (own?.problems.length) console.warn(`${repo.full_name}: ${MANIFEST_FILE}: ${own.problems.join('; ')}`);
     out.push({ repo, latest, files, manifest: own?.manifest });
-    if (out.length >= scout.perRun) break;
+    if (out.length >= limit) break;
   }
   return out;
 }
@@ -116,7 +141,7 @@ function issueFor({ repo, latest, files, manifest }) {
   const fileList = Object.keys(OS_LABEL).filter(os => files[os]).map(os => `${OS_LABEL[os]}: \`${files[os].files[0].name}\``).join('<br>');
   const field = (label, value) => `### ${label}\n\n${value}`;
   const body = [
-    'Разведчик нашёл приложение, которое подходит под правила каталога.',
+    `Разведчик нашёл приложение, которое подходит под правила каталога.${repo.request ? ` Искал по просьбе #${repo.request.issue}: проверьте, что приложение о том же.` : ''}`,
     '',
     manifest
       ? `Поля ниже взяты из \`${MANIFEST_FILE}\` в репозитории: их заполнил автор. Чтобы добавить приложение на главную, поставьте метку \`approved\`. Если не подходит, просто закройте задачу: разведчик больше его не предложит.`
@@ -144,7 +169,7 @@ function issueFor({ repo, latest, files, manifest }) {
     field(L.glyph, CAT_GLYPH[cat]),
     field(L.color, colorFor(repo.full_name)),
     '',
-    `<!-- ${MARK} ${JSON.stringify({ repo: repo.full_name, stars: repo.stargazers_count })} -->`,
+    `<!-- ${MARK} ${JSON.stringify({ repo: repo.full_name, stars: repo.stargazers_count, ...(repo.request && { request: repo.request.issue }) })} -->`,
   ].join('\n').replace(/\n{3,}/g, '\n\n');
   return { title: `Находка: ${name} (${repo.full_name})`, body, cat, platforms };
 }
@@ -152,8 +177,12 @@ function issueFor({ repo, latest, files, manifest }) {
 async function main() {
   if (!hasToken) console.warn('Нет GITHUB_TOKEN: поиск GitHub без токена сильно ограничен.');
   const known = await knownRepos();
+  const asked = await searchRequests(known);
+  const byRequest = asked.length ? await withFiles(asked, Math.min(rules.requests?.scoutPerRun ?? 2, scout.perRun)) : [];
+  byRequest.forEach(x => known.add(x.repo.full_name.toLowerCase()));
   const repos = await search(known);
-  const picks = await withFiles(repos);
+  const left = scout.perRun - byRequest.length;
+  const picks = [...byRequest, ...(left > 0 ? await withFiles(repos, left) : [])];
   if (!picks.length) {
     console.log(`Новых находок нет. Просмотрено репозиториев: ${repos.length}, запросов к GitHub: ${requestCount()}.`);
     return;

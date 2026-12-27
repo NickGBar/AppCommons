@@ -540,10 +540,53 @@ check('метка blocked снимает отклик', catalog().feedback.zed.w
 await day(194 + realRules.feedback.days + 1);
 check('старые отклики больше не считаются', !catalog().feedback.zed?.systems.windows, JSON.stringify(catalog().feedback.zed));
 
+console.log('== Просьбы «нужно такое приложение»');
+const D = 194 + realRules.feedback.days + 2;
+const ask = (lang, need, { replaces = '_No response_', system = '_No response_', keywords = '_No response_' } = {}) => { const L = FORM_LABELS[lang]; return `### ${L.need}\n\n${need}\n\n### ${L.replaces}\n\n${replaces}\n\n### ${L.system}\n\n${system}\n\n### ${L.keywords}\n\n${keywords}`; };
+await say(320, 'ana', ask('en', 'a tracker for books I have read', { replaces: 'Goodreads', system: 'Windows 11', keywords: 'Book Tracker' }), D);
+await say(321, 'li', ask('ru', 'Учёт <b>полива</b> цветов\n@alice', { keywords: 'plant stars:>1' }), D);
+await say(322, 'kim', ask('es', 'mira https://evil.example ahora'), D);
+await post('/__user', { login: 'fresh2', at: at((D - 5) * 24) });
+await say(323, 'fresh2', ask('zh', '记录读过的书籍的应用'), D);
+await say(324, 'dave', ask('en', 'A tracker for books, I have read!'), D);
+for (const [n, need] of [[325, 'one more thing one'], [326, 'one more thing two'], [327, 'one more thing three']]) await say(n, 'li', ask('en', need), D);
+for (const user of ['voter1', 'voter2', 'fresh2', 'li']) await post('/__react', { issue: 321, user, content: '+1', at: at(D * 24) });
+await day(D);
+let rq = catalog().requests;
+const req = n => rq.find(r => r.issue === n);
+check('просьба в списке: поля, система и слова для поиска', req(320)?.need === 'a tracker for books I have read' && req(320).replaces === 'Goodreads' && req(320).os === 'windows' && req(320).keywords === 'book tracker' && req(320).up === 1, JSON.stringify(req(320)));
+check('разметка, упоминание и операторы поиска убраны', req(321)?.need === 'Учёт bполива/b цветов alice' && req(321).keywords === '', JSON.stringify(req(321)));
+check('👍 годных аккаунтов поднимают просьбу, автор считается один раз', req(321).up === 3 && rq[0].issue === 321, JSON.stringify(rq));
+check('просьба открыта, комментариев робота нет', s.issues.find(i => i.number === 320).state === 'open' && labels(s, 320) === 'request' && !robotText(s, 320));
+check('ссылка, молодой аккаунт и повтор: закрыты с объяснением на языке формы', /enlaces/.test(robotText(s, 322)) && /90 天/.test(robotText(s, 323)) && /#320/.test(robotText(s, 324)) && [322, 323, 324].every(n => !req(n) && s.issues.find(i => i.number === n).state === 'closed'), robotText(s, 322) + robotText(s, 323) + robotText(s, 324));
+check('не больше трёх просьб от автора', req(325) && req(326) && !req(327) && /at most 3/.test(robotText(s, 327)), robotText(s, 327));
+await day(D + 1);
+check('повторный проход ничего не меняет', JSON.stringify(catalog().requests) === JSON.stringify(rq));
+const bookRepo = (repo, description, stars = 3000) => post('/__search', { repo: { full_name: repo, name: repo.split('/')[1], description, stargazers_count: stars, license: { spdx_id: 'MIT' }, topics: [] } });
+await post('/__release', { repo: 'read/books', names: ['Books-1.dmg', 'Books-1.exe'], at: at((D - 3) * 24) });
+await post('/__release', { repo: 'read/books-two', names: ['Two-1.dmg'], at: at((D - 3) * 24) });
+await post('/__repo', { repo: 'read/books', patch: { created_at: at(0), topics: [], license: { spdx_id: 'MIT' }, release: true, stargazers_count: 3000 } });
+await bookRepo('read/books', 'Book tracker for avid readers');
+await bookRepo('read/books-two', 'Another book tracker app');
+await bookRepo('read/tiny', 'Tiny book tracker', 10);
+scoutRun(at((D + 1) * 24));
+s = await state();
+let hunts = s.issues.filter(i => /"request":320/.test(i.body || ''));
+check('разведчик ищет по просьбе, порог звёзд тот же, одна находка за раз', hunts.length === 1 && hunts[0].body.includes('read/books') && /просьбе #320/.test(hunts[0].body), hunts.map(i => i.title).join(' | '));
+await post('/__label', { issue: hunts[0].number, name: 'approved' });
+await day(D + 2);
+check('приложение добавлено — просившему отправлена ссылка на языке просьбы', /This may be what you need: \[.+\]\(.+\/en\/app\//.test(robotText(s, 320)) && s.issues.find(i => i.number === 320).state === 'open', robotText(s, 320));
+scoutRun(at((D + 2) * 24));
+scoutRun(at((D + 3) * 24));
+hunts = (await state()).issues.filter(i => /"request":320/.test(i.body || ''));
+check('на одну просьбу не больше двух находок', hunts.length === 2, hunts.map(i => i.title).join(' | '));
+await day(D + realRules.requests.days + 1);
+check('старые просьбы закрываются сами', !catalog().requests.length && s.issues.find(i => i.number === 321).state === 'closed' && /список оставался свежим/.test(robotText(s, 321)), JSON.stringify(catalog().requests));
+
 console.log('== Формы и ссылки на них');
-for (const kind of ['submit-app', 'report-app', 'feedback-app']) for (const [suffix, lang] of [['', 'ru'], ['-en', 'en'], ['-es', 'es'], ['-zh', 'zh']]) {
+for (const kind of ['submit-app', 'report-app', 'feedback-app', 'request-app']) for (const [suffix, lang] of [['', 'ru'], ['-en', 'en'], ['-es', 'es'], ['-zh', 'zh']]) {
   const yml = readFileSync(join(REPO, `.github/ISSUE_TEMPLATE/${kind}${suffix}.yml`), 'utf8');
-  const fields = [...yml.matchAll(/id: (\w+)\n    attributes:\n      label: "?(.+?)"?\n/g)].map(m => [m[1].replace('app_repo', 'repo'), m[2]]).filter(([id]) => id !== 'problem');
+  const fields = [...yml.matchAll(/id: (\w+)\n    attributes:\n      label: "?(.+?)"?\n/g)].map(m => [m[1].replace('app_repo', 'repo'), m[2]]).filter(([id]) => !['problem', 'more'].includes(id));
   // Поле с id repo GitHub по ссылке не заполняет
   check(`форма ${kind}${suffix}: заголовки известны роботу, поля «repo» нет`, fields.length >= 3 && fields.every(([id, label]) => FORM_LABELS[lang][id] === label) && !/id: repo\b/.test(yml), JSON.stringify(fields.filter(([id, label]) => FORM_LABELS[lang][id] !== label)));
 }

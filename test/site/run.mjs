@@ -93,6 +93,7 @@ try {
   withServers.sandbox = [...(withServers.sandbox || []), entry('sb-py-mcp', 'Py MCP', { registry: 'pypi', package: 'py-mcp', version: '0.4.0', sha256: 'c'.repeat(64), access: { version: '0.3.0', found: ['commands'] } })];
   const webApp = (id, web) => ({ ...entry(id, id), kind: undefined, os: 'b', web });
   withServers.sandbox.push(webApp('old-games', 'https://li.github.io/old-games/'), webApp('bad-web', 'https://x.example/"><script>alert(1)</script>'));
+  withServers.requests = [{ issue: 90, need: 'a tracker for books', replaces: '', os: 'windows', keywords: 'book tracker', lang: 'en', up: 3, since: '2026-12-01' }];
   withServers.feedback = { zed: { worked: 4, failed: 1, systems: { windows: { worked: 4, failed: 1 } }, version: '0.3.7', last: '2026-12-20', failures: [77] }, neovim: { worked: '<b>', failed: 0 } };
   writeFileSync(join(TMP, 'catalog.json'), JSON.stringify(withServers));
   const S = join(TMP, 's');
@@ -111,6 +112,8 @@ try {
   const rated = sData.apps.find(a => a.id === 'zed');
   check('отклики: число на странице, в Markdown и apps.json', read(S, 'ru/app/zed/index.html').includes('заработало у 4 из 5') && read(S, 'en/app/zed/index.md').includes('worked for 4 of 5') && rated.feedback.systems.Windows.failed === 1 && rated.feedback.failures[0].endsWith('/issues/77'), JSON.stringify(rated.feedback));
   check('отклики: негодных чисел нет, форма названа', !sData.apps.find(a => a.id === 'neovim').feedback && LANGS.every(l => /feedback-app(-\w+)?\.yml$/.test(sData.community.feedback.form[l])) && read(S, 'llms.txt').includes('feedback-app-en.yml'));
+  const wanted = sData.community.requests;
+  check('просьбы: список и формы в apps.json, форма в llms.txt', wanted.open.length === 1 && wanted.open[0].platform === 'Windows' && wanted.open[0].url.endsWith('/issues/90') && LANGS.every(l => /request-app(-\w+)?\.yml$/.test(wanted.form[l])) && read(S, 'llms.txt').includes('request-app-en.yml'), JSON.stringify(wanted));
   const count = (dir, l) => /id="stat-count">([^<]*)/.exec(read(dir, `${l}/index.html`))[1];
   check('счётчик приложений на главной серверы не считает', count(S, 'ru') === count(A, 'ru'), `${count(S, 'ru')} и ${count(A, 'ru')}`);
   check('подпись полки и llms.txt меняются, только когда серверы есть', read(S, 'en/index.html').includes('data-i18n="agents.subServers">Apps that ship') && read(S, 'llms.txt').includes('## MCP servers')

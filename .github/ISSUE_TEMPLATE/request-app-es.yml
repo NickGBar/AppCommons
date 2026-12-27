@@ -1,0 +1,40 @@
+name: Pedir una aplicación · Español
+description: "Pide una aplicación que no está en el catálogo."
+title: "Petición: "
+labels: ["request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tu petición aparece en una lista pública que ven desarrolladores y agentes de IA. Una vez por semana el robot explorador busca aplicaciones para las peticiones más solicitadas. Si alguien ya pide lo mismo, añade un 👍 a su petición.
+
+        **La petición es pública:** GitHub muestra tu nombre. No incluyas datos personales.
+  - type: input
+    id: need
+    attributes:
+      label: "Qué hace falta"
+      description: "Una frase de 5 a 90 caracteres, sin enlaces."
+      placeholder: "un registro de libros leídos"
+    validations:
+      required: true
+  - type: input
+    id: replaces
+    attributes:
+      label: "A qué sustituye"
+      description: "Opcional. El producto de pago que quieres sustituir."
+  - type: input
+    id: system
+    attributes:
+      label: "Sistema"
+      description: "Opcional: macOS, Windows, Linux, Android, iOS o web."
+  - type: input
+    id: keywords
+    attributes:
+      label: "Palabras de búsqueda"
+      description: "Opcional. Hasta cinco palabras en inglés que el explorador usará para buscar en GitHub."
+      placeholder: "book tracker"
+  - type: textarea
+    id: more
+    attributes:
+      label: "Más detalles"
+      description: "Opcional. Qué debería hacer la aplicación."

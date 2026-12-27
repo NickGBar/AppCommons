@@ -2,10 +2,10 @@
 
 // Заголовки полей из .github/ISSUE_TEMPLATE. Если меняете форму, поменяйте и здесь.
 export const FORM_LABELS = {
-  ru: { repo: 'Репозиторий', name: 'Название', category: 'Категория', desc: 'Коротко о приложении', about: 'Подробное описание', platforms: 'Платформы', glyph: 'Значок', color: 'Цвет значка', consents: 'Подтверждения', reason: 'Причина', details: 'Подробности', kind: 'Вид', package: 'Пакет', app: 'Приложение', worked: 'Заработало?', system: 'Система', version: 'Версия' },
-  en: { repo: 'Repository', name: 'Name', category: 'Category', desc: 'Short description', about: 'Full description', platforms: 'Platforms', glyph: 'Icon', color: 'Icon color', consents: 'Confirmations', reason: 'Reason', details: 'Details', kind: 'Kind', package: 'Package', app: 'App', worked: 'Did it work?', system: 'System', version: 'Version' },
-  es: { repo: 'Repositorio', name: 'Nombre', category: 'Categoría', desc: 'Descripción breve', about: 'Descripción completa', platforms: 'Plataformas', glyph: 'Icono', color: 'Color del icono', consents: 'Confirmaciones', reason: 'Motivo', details: 'Detalles', kind: 'Tipo', package: 'Paquete', app: 'Aplicación', worked: '¿Ha funcionado?', system: 'Sistema', version: 'Versión' },
-  zh: { repo: '仓库', name: '名称', category: '分类', desc: '简短介绍', about: '详细介绍', platforms: '平台', glyph: '图标', color: '图标颜色', consents: '确认事项', reason: '原因', details: '详细说明', kind: '类型', package: '软件包', app: '应用', worked: '能正常使用吗？', system: '系统', version: '版本' },
+  ru: { repo: 'Репозиторий', name: 'Название', category: 'Категория', desc: 'Коротко о приложении', about: 'Подробное описание', platforms: 'Платформы', glyph: 'Значок', color: 'Цвет значка', consents: 'Подтверждения', reason: 'Причина', details: 'Подробности', kind: 'Вид', package: 'Пакет', app: 'Приложение', worked: 'Заработало?', system: 'Система', version: 'Версия', need: 'Что нужно', replaces: 'Что заменяет', keywords: 'Слова для поиска' },
+  en: { repo: 'Repository', name: 'Name', category: 'Category', desc: 'Short description', about: 'Full description', platforms: 'Platforms', glyph: 'Icon', color: 'Icon color', consents: 'Confirmations', reason: 'Reason', details: 'Details', kind: 'Kind', package: 'Package', app: 'App', worked: 'Did it work?', system: 'System', version: 'Version', need: 'What is needed', replaces: 'What it replaces', keywords: 'Search words' },
+  es: { repo: 'Repositorio', name: 'Nombre', category: 'Categoría', desc: 'Descripción breve', about: 'Descripción completa', platforms: 'Plataformas', glyph: 'Icono', color: 'Color del icono', consents: 'Confirmaciones', reason: 'Motivo', details: 'Detalles', kind: 'Tipo', package: 'Paquete', app: 'Aplicación', worked: '¿Ha funcionado?', system: 'Sistema', version: 'Versión', need: 'Qué hace falta', replaces: 'A qué sustituye', keywords: 'Palabras de búsqueda' },
+  zh: { repo: '仓库', name: '名称', category: '分类', desc: '简短介绍', about: '详细介绍', platforms: '平台', glyph: '图标', color: '图标颜色', consents: '确认事项', reason: '原因', details: '详细说明', kind: '类型', package: '软件包', app: '应用', worked: '能正常使用吗？', system: '系统', version: '版本', need: '需要什么', replaces: '替代什么', keywords: '搜索词' },
 };
 
 const INTL = { ru: 'ru-RU', en: 'en-US', es: 'es-ES', zh: 'zh-CN' };
@@ -18,6 +18,14 @@ export const formatDate = (lang, date) =>
 
 const MESSAGES = {
   ru: {
+    requestNeed: () => `Опишите, что нужно, одной фразой от 5 до 90 символов.`,
+    requestLink: () => `Уберите ссылки из поля «Что нужно»: его читают ИИ-агенты, поэтому там только обычный текст.`,
+    requestAccount: ({ days }) => `Учитываются аккаунты GitHub старше ${days} дней.`,
+    requestLimit: ({ n }) => `У одного автора может быть не больше ${n} открытых просьб. Закройте ту, что уже не нужна.`,
+    requestDuplicate: ({ n }) => `Такая просьба уже есть: #${n}. Поставьте там 👍, так она поднимется выше.`,
+    requestSkipped: ({ author, reason }) => `@${author}, просьба не попала в список. ${reason}\n\nЕсли дело в полях, исправьте их через «Edit» и откройте задачу снова: робот проверит её ещё раз.`,
+    requestExpired: ({ author, days }) => `@${author}, прошло ${days} дней, и робот закрыл просьбу, чтобы список оставался свежим. Если приложение всё ещё нужно, создайте новую.`,
+    requestFound: ({ name, url }) => `Возможно, это то, что нужно: [${name}](${url}). Если подошло, закройте просьбу. Если нет, ничего не делайте: поиск продолжится.`,
     feedbackApp: () => `Не нашлось такого приложения. Укажите его id из адреса страницы, например zed, или репозиторий.`,
     feedbackWhich: () => `В этом репозитории несколько приложений. Укажите id нужного: он есть в адресе его страницы на сайте.`,
     feedbackAnswer: () => `На вопрос «Заработало?» нужен ответ «да» или «нет».`,
@@ -76,6 +84,14 @@ const MESSAGES = {
     autoApproved: ({ days }) => `🤖 **Одобрено автоматически.** За ${days} дн. находку никто не снял, а репозиторий по-прежнему подходит под правила разведчика.`,
   },
   en: {
+    requestNeed: () => `Describe what you need in one phrase of 5 to 90 characters.`,
+    requestLink: () => `Remove links from “What is needed”: AI agents read this field, so it holds plain text only.`,
+    requestAccount: ({ days }) => `Only GitHub accounts older than ${days} days count.`,
+    requestLimit: ({ n }) => `One author can have at most ${n} open requests. Close one you no longer need.`,
+    requestDuplicate: ({ n }) => `This request already exists: #${n}. Add a 👍 there to move it up.`,
+    requestSkipped: ({ author, reason }) => `@${author}, this request was not listed. ${reason}\n\nIf a field is wrong, fix it with “Edit” and reopen the issue: the robot will check it again.`,
+    requestExpired: ({ author, days }) => `@${author}, ${days} days have passed, so the robot closed this request to keep the list fresh. If you still need the app, open a new one.`,
+    requestFound: ({ name, url }) => `This may be what you need: [${name}](${url}). If it fits, close this request. If not, do nothing: the search goes on.`,
     feedbackApp: () => `There is no such app. Give its id from the page address, for example zed, or its repository.`,
     feedbackWhich: () => `This repository holds several apps. Give the id of the one you mean: it is in the address of its page on the site.`,
     feedbackAnswer: () => `Answer “yes” or “no” to “Did it work?”.`,
@@ -141,6 +157,14 @@ const MESSAGES = {
     autoApproved: ({ days }) => `🤖 **Approved automatically.** Nobody removed this find in ${days} days, and the repository still meets the scout's rules.`,
   },
   es: {
+    requestNeed: () => `Describe lo que necesitas en una frase de 5 a 90 caracteres.`,
+    requestLink: () => `Quita los enlaces de «Qué hace falta»: ese campo lo leen agentes de IA y solo admite texto.`,
+    requestAccount: ({ days }) => `Solo cuentan las cuentas de GitHub con más de ${days} días.`,
+    requestLimit: ({ n }) => `Un autor puede tener como máximo ${n} peticiones abiertas. Cierra la que ya no necesites.`,
+    requestDuplicate: ({ n }) => `Esta petición ya existe: #${n}. Añade allí un 👍 para que suba.`,
+    requestSkipped: ({ author, reason }) => `@${author}, esta petición no se ha incluido en la lista. ${reason}\n\nSi el error está en un campo, corrígelo con «Edit» y vuelve a abrir la issue: el robot la revisará otra vez.`,
+    requestExpired: ({ author, days }) => `@${author}, han pasado ${days} días y el robot ha cerrado la petición para mantener la lista al día. Si aún necesitas la aplicación, crea otra.`,
+    requestFound: ({ name, url }) => `Quizá sea lo que buscas: [${name}](${url}). Si te sirve, cierra la petición. Si no, no hagas nada: la búsqueda continúa.`,
     feedbackApp: () => `No existe esa aplicación. Indica su id, que aparece en la dirección de su página, por ejemplo zed, o su repositorio.`,
     feedbackWhich: () => `Este repositorio contiene varias aplicaciones. Indica el id de la que quieres: está en la dirección de su página.`,
     feedbackAnswer: () => `Responde «sí» o «no» a «¿Ha funcionado?».`,
@@ -196,6 +220,14 @@ const MESSAGES = {
     removed: ({ reasons }) => `La app se retiró de la publicación: ${reasons}`,
   },
   zh: {
+    requestNeed: () => `请用 5 到 90 个字符的一句话描述需求。`,
+    requestLink: () => `请删除“需要什么”中的链接：AI 智能体会读取该字段，只能填写纯文本。`,
+    requestAccount: ({ days }) => `只统计注册超过 ${days} 天的 GitHub 账号。`,
+    requestLimit: ({ n }) => `每位作者最多可有 ${n} 条未关闭的请求。请关闭不再需要的请求。`,
+    requestDuplicate: ({ n }) => `该请求已存在：#${n}。请在那里点 👍，让它排得更靠前。`,
+    requestSkipped: ({ author, reason }) => `@${author}，这条请求未列入列表。${reason}\n\n如果是字段有误，请用“Edit”修改后重新打开该 issue，机器人会再次检查。`,
+    requestExpired: ({ author, days }) => `@${author}，已过去 ${days} 天，机器人关闭了这条请求以保持列表最新。如果仍然需要，请重新提交。`,
+    requestFound: ({ name, url }) => `这可能正是你需要的：[${name}](${url})。如果合适，请关闭该请求；如果不合适，无需操作，搜索会继续。`,
     feedbackApp: () => `没有找到该应用。请填写页面地址中的 id（例如 zed）或其仓库。`,
     feedbackWhich: () => `该仓库包含多个应用。请填写所需应用的 id，可在其页面地址中找到。`,
     feedbackAnswer: () => `“能正常使用吗？”请回答“是”或“否”。`,

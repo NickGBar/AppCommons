@@ -1,0 +1,40 @@
+name: 请求应用 · 中文
+description: "请求目录中没有的应用。"
+title: "请求："
+labels: ["request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        你的请求会出现在公开列表中，开发者和 AI 智能体都能看到。侦察机器人每周会为最需要的请求寻找合适的应用。如果已有人提出相同请求，请在那里点 👍。
+
+        **请求是公开的：** GitHub 会显示你的用户名。请不要填写个人信息。
+  - type: input
+    id: need
+    attributes:
+      label: "需要什么"
+      description: "一句话，5 到 90 个字符，不含链接。"
+      placeholder: "记录读过的书"
+    validations:
+      required: true
+  - type: input
+    id: replaces
+    attributes:
+      label: "替代什么"
+      description: "选填。你想替代的付费产品。"
+  - type: input
+    id: system
+    attributes:
+      label: "系统"
+      description: "选填：macOS、Windows、Linux、Android、iOS 或 web。"
+  - type: input
+    id: keywords
+    attributes:
+      label: "搜索词"
+      description: "选填。最多五个英文单词，侦察机器人会用它们搜索 GitHub。"
+      placeholder: "book tracker"
+  - type: textarea
+    id: more
+    attributes:
+      label: "补充说明"
+      description: "选填。应用应具备哪些功能。"
