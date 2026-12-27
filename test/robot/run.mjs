@@ -7,6 +7,7 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { scanArchive } from '../../scripts/mcp-access.mjs';
 import { FORM_LABELS } from '../../scripts/robot-i18n.mjs';
 
 const DIR = new URL('.', import.meta.url).pathname;
@@ -313,6 +314,14 @@ const tarball = entries => gzipSync(Buffer.concat([...Object.entries(entries).ma
   head.write(`package/${name}`, 0); head.write(Buffer.byteLength(text).toString(8).padStart(11, '0'), 124); head.write('0', 156);
   return Buffer.concat([head, Buffer.from(text), Buffer.alloc((512 - Buffer.byteLength(text) % 512) % 512)]);
 }), Buffer.alloc(1024)]));
+const seesFiles = code => scanArchive(tarball({ 'cli.js': code })).found.includes('files');
+check('запись файлов: слово в комментарии и настройка outputFile не считаются', [
+  "// effective even on an overwrite (createWriteStream's mode is ignored)", '/* writeFile keeps the old mode */',
+  'htmlReporter({ outputFile })', 'requireOption(options.outputFile, "--output-file")', 'const outputJson = args.json;', 'open(path, "r")', 'openSync(path, "rb")'].every(code => !seesFiles(code)));
+check('запись файлов: вызовы, импорты и переименования видны', [
+  'await handle.writeFile(data)', '(0, x.writeFileSync)(f, d)', 'import { readFile, writeFile } from "fs/promises"', 'import { writeFile as w } from "fs"',
+  'const { appendFile: a } = require("fs")', 'fs["writeFileSync"](f, d)', 'const w = fs.createWriteStream; w(f)', '/* x */ fs.writeFileSync(f, d)',
+  'fse.outputFile(f, d)', 'const h = openSync(lock, "wx")', 'open(path, "r+")', 'open(path, mode="rb+")', 'import { outputJson } from "fs-extra"', 'const { outputFile: o } = require("fs-extra")'].every(seesFiles));
 const archive = tarball({ 'dist/index.js': "import { spawn } from 'node:child_process'; server.registerTool('rm', { annotations: { destructiveHint: true } });", 'README.md': 'fetch(', 'test/x.js': 'fetch("x")' });
 await post('/__archive', { path: '/npm/-/files.tgz', body: archive.toString('base64') });
 await post('/__npm', { name: '@mcp/files', patch: { dist: { tarball: `${M}/npm/-/files.tgz`, integrity: FILES_SUM = `sha512-${createHash('sha512').update(archive).digest('base64')}` } } });

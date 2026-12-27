@@ -27,7 +27,10 @@ const jsImport = names => new RegExp(`(?:from|require\\(|import\\(|import)\\s{0,
 const pyImport = names => new RegExp(`^[ \\t]{0,40}(?:import|from) (?:${names})(?![\\w])`, 'm');
 const SIGNS = {
   commands: [jsImport('child_process|execa|cross-spawn|node-pty|zx'), /\b(?:Bun\.spawn|Deno\.Command)\b/, pyImport('subprocess|pexpect|sh'), /\bos\.(?:system|popen|exec[lv]\w{0,3}|spawn\w{1,4})\(/, /\basyncio\.create_subprocess_/],
-  files: [/\b(?:writeFile|writeFileSync|appendFile|appendFileSync|createWriteStream|outputFile|outputJson)\b/, /\.write_(?:text|bytes)\(/, /\bopen\([^()\n]{1,200},\s{0,5}(?:mode\s{0,5}=\s{0,5})?["'][wax]b?\+?["']/],
+  // Имя с пробелом и словом после него или с «'s» — это рассказ в комментарии. Сами комментарии не вырезаем: так можно было бы
+  // спрятать настоящий код. outputFile бывает и просто настройкой, поэтому нужен вызов или импорт из fs-extra
+  files: [/\b(?:writeFile|writeFileSync|appendFile|appendFileSync|createWriteStream)\b(?!['’]s\b|[ \t]{1,5}(?!as\b)[a-z])/, /\boutput(?:File|Json)(?:Sync)?\s{0,3}\(/,
+    /\{[^{}]{0,300}\boutput(?:File|Json)(?:Sync)?\b[^{}]{0,300}\}\s{0,5}(?:from\s{0,5}|=\s{0,5}require\()["']fs-extra["']/, /\.write_(?:text|bytes)\(/, /\bopen(?:Sync)?\([^()\n]{1,200},\s{0,5}(?:mode\s{0,5}=\s{0,5})?["'](?:[wax][bx]?\+?b?|r\+b?|rb\+)["']/],
   network: [/\bfetch\(/, /\bnew WebSocket(?:Server)?\(/, jsImport('axios|undici|got|ky|ofetch|superagent|cross-fetch|node-fetch|ws|https?|http2|net|tls|dgram|socket\\.io-client'),
     pyImport('requests|httpx\\w{0,3}|aiohttp|urllib3|urllib\\.request|http\\.client|websockets?|socket|curl_cffi|pycurl'), /\burllib\.request\b/, /\.(?:AsyncClient|ClientSession)\(/, /\.(?:get|post)\(\s{0,20}f?["']https?:/],
   destructive: [flag('destructiveHint|destructive_hint', 'true|True|!0')],
