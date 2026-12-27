@@ -223,7 +223,7 @@ export function accessOf(mcp) {
 }
 const accessLine = a => a && `What the package files show: ${[
   a.found.length && a.found.map(key => ACCESS_TEXT[key]).join('; '),
-  a.unknown ? 'the main code is not in the package itself, so this is incomplete' : !a.found.length && 'no recognized code that runs programs, writes files or uses the network, which does not mean there is none',
+  a.unknown ? 'some of the code is compiled or not in the package itself, so this is incomplete' : !a.found.length && 'no recognized code that runs programs, writes files or uses the network, which does not mean there is none',
 ].filter(Boolean).join('; ')}. Read automatically without running the code; this is not a security review, and the server may do more, for example through its dependencies.`;
 
 export function serverOf(app) {

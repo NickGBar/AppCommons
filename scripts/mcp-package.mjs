@@ -81,22 +81,31 @@ async function npmFacts(name, repo, version) {
   };
 }
 
+// Файл PyPI, который ставится на компьютер: wheel, а если его нет, архив с исходниками. В них может лежать разный код,
+// поэтому сумма и проверка (scripts/mcp-access.mjs) относятся к одному и тому же файлу. sure: false — у пакета несколько
+// wheel или он собран под одну систему, и какой достанется пользователю, заранее не известно.
+export function pypiFile(urls) {
+  const files = (Array.isArray(urls) ? urls : []).filter(f => !f.yanked);
+  const wheels = files.filter(f => f.packagetype === 'bdist_wheel');
+  const file = wheels.find(f => /-none-any\.whl$/.test(f.filename || '')) || wheels[0] || files.find(f => f.packagetype === 'sdist') || files[0];
+  return { file, sure: wheels.length ? wheels.length === 1 && /-none-any\.whl$/.test(file.filename || '') : file?.packagetype === 'sdist' };
+}
+
 async function pypiFacts(name, repo, version) {
   const doc = await getJSON(`${PYPI}/pypi/${encodeURIComponent(name)}${version ? `/${encodeURIComponent(version)}` : ''}/json`);
   const info = doc?.info;
   if (!info?.version) return { missing: true };
-  const files = (Array.isArray(doc.urls) ? doc.urls : []).filter(f => !f.yanked);
+  const { file } = pypiFile(doc.urls);
   const text = [info.home_page, info.project_url, info.download_url, ...Object.values(info.project_urls || {})].filter(Boolean).join(' ');
-  const sdist = files.find(f => f.packagetype === 'sdist') || files[0];
   return {
     registry: 'pypi',
     package: info.name || name,
     version: String(info.version),
-    deprecated: Boolean(info.yanked) || !files.length,
+    deprecated: Boolean(info.yanked) || !file,
     linked: linksRepo(text.replace(/\.git(?=\s|$|#)/g, ''), repo),
     bin: '',
     runnable: true,
-    sha256: /^[0-9a-f]{64}$/.test(sdist?.digests?.sha256 || '') ? sdist.digests.sha256 : '',
+    sha256: /^[0-9a-f]{64}$/.test(file?.digests?.sha256 || '') ? file.digests.sha256 : '',
   };
 }
 

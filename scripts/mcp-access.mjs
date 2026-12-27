@@ -9,9 +9,9 @@
 
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { gunzipSync } from 'node:zlib';
+import { gunzipSync, inflateRawSync } from 'node:zlib';
 import { ACCESS } from './mcp-core.mjs';
-import { NPM_NAME, PYPI_NAME, VERSION, parsePackage } from './mcp-package.mjs';
+import { NPM_NAME, PYPI_NAME, VERSION, parsePackage, pypiFile } from './mcp-package.mjs';
 
 const NPM = (process.env.APPCOMMONS_NPM_URL || 'https://registry.npmjs.org').replace(/\/+$/, '');
 const PYPI = (process.env.APPCOMMONS_PYPI_URL || 'https://pypi.org').replace(/\/+$/, '');
@@ -39,45 +39,101 @@ const SIGNS = {
 // По чему видно, что инструменты описаны в самом пакете, а не в зависимости или отдельной программе
 const TOOLS = [/\.(?:registerTool|addTool|tool)\(/, /@\w{1,40}\.tool\b/, /\binputSchema["']?\s{0,5}[:=]/, /\bTool\(/, flag('readOnlyHint|read_only_hint', 'true|True|!0')];
 
-const SOURCE = /\.(?:[cm]?js|ts|py)$/i;
-const SKIP = /(?:^|\/)(?:node_modules|tests?|__tests__|spec|examples?|docs?|benchmarks?|scripts)\/|\.d\.ts$|\.(?:test|spec)\.\w+$|(?:^|\/)(?:test_[^/]*|conftest|setup)\.py$/i;
+// Читаем всё, что окажется на компьютере, вместе с scripts/ и тестами: код установки часто лежит именно там,
+// а пропущенная папка стала бы местом, где его прячут. Пропускаем только описания типов, они не выполняются
+const SOURCE = /(?<!\.d)\.(?:[cm]?[jt]s|py)$/i;
+const SHEBANG = /^#!.{0,100}\b(?:node|bun|deno|python)/;
+// Скомпилированный код прочитать нельзя
+const NATIVE = /\.(?:node|so(?:\.\d+)*|dylib|dll|pyd|exe|wasm|jar)$/i;
 
-// Файлы из tar: имя и содержимое. Длинные имена бывают в записях pax (x) и GNU (L)
+// Файлы из tar: имя и содержимое. Длинные имена бывают в записях pax (x) и GNU (L). Непонятная запись — ошибка:
+// лучше сказать «неизвестно», чем молча не дочитать архив
 export function* untar(buf) {
   const text = (from, to) => buf.toString('utf8', from, to).replace(/\0[\s\S]*$/, '');
   let long = '';
+  let paxSize = '';
   for (let i = 0; i + 512 <= buf.length;) {
-    const size = parseInt(text(i + 124, i + 136).trim() || '0', 8);
-    if (!text(i, i + 100) || !(size >= 0)) return;
+    // Пустой блок — ещё не конец: распаковщики читают и то, что после него
+    if (buf.subarray(i, i + 512).every(byte => byte === 0)) { i += 512; continue; }
+    const digits = text(i + 124, i + 136).trim();
     const type = buf[i + 156] ? String.fromCharCode(buf[i + 156]) : '0';
+    // Размер из записи pax относится к следующему файлу и важнее указанного в самом файле
+    const size = paxSize && !'xgL'.includes(type) ? Number(paxSize) : parseInt(digits || '0', 8);
+    if (!text(i, i + 100) || !/^[0-7]*$/.test(digits) || i + 512 + size > buf.length) throw new Error('непонятная запись в tar');
     const data = buf.subarray(i + 512, i + 512 + size);
-    if (type === 'x') long = /(?:^|\n)\d+ path=([^\n]*)\n/.exec(data.toString('utf8'))?.[1] || '';
-    else if (type === 'L') long = data.toString('utf8').replace(/\0[\s\S]*$/, '');
+    if (type === 'x' || type === 'g') {
+      const pax = data.toString('utf8');
+      if (type === 'g' && /(?:^|\n)\d+ (?:path|size)=/.test(pax)) throw new Error('непонятная запись pax');
+      if (type === 'x') {
+        long = /(?:^|\n)\d+ path=([^\n]*)\n/.exec(pax)?.[1] || '';
+        paxSize = /(?:^|\n)\d+ size=(\d{1,12})\n/.exec(pax)?.[1] || '';
+      }
+    } else if (type === 'L') long = data.toString('utf8').replace(/\0[\s\S]*$/, '');
     else {
       const prefix = text(i + 345, i + 500);
-      if (type === '0') yield { name: long || (prefix ? `${prefix}/` : '') + text(i, i + 100), data };
+      if (type === '0' || type === '7') yield { name: long || (prefix ? `${prefix}/` : '') + text(i, i + 100), data };
       long = '';
+      paxSize = '';
     }
     i += 512 + Math.ceil(size / 512) * 512;
   }
 }
 
-// Что найдено в архиве пакета. unknown — инструменты в нём не описаны, основной код где-то ещё
+// Файлы из zip (wheel) по оглавлению в конце архива: по нему же их достаёт pip
+export function* unzip(buf) {
+  const end = buf.lastIndexOf(Buffer.from('PK\x05\x06', 'latin1'));
+  if (end < 0 || end + 22 > buf.length) throw new Error('у zip нет оглавления');
+  const count = buf.readUInt16LE(end + 10);
+  // Начало считаем от конца, как Python: перед архивом могут стоять лишние байты
+  let at = end - buf.readUInt32LE(end + 12);
+  const shift = at - buf.readUInt32LE(end + 16);
+  if (count === 0xffff || at < 0 || shift < 0) throw new Error('непонятное оглавление zip');
+  let total = 0;
+  for (let n = 0; n < count; n++) {
+    if (at + 46 > end || buf.readUInt32LE(at) !== 0x02014b50) throw new Error('непонятная запись в zip');
+    const [method, packed, size] = [buf.readUInt16LE(at + 10), buf.readUInt32LE(at + 20), buf.readUInt32LE(at + 24)];
+    const [nameLength, extra, comment] = [28, 30, 32].map(offset => buf.readUInt16LE(at + offset));
+    const local = buf.readUInt32LE(at + 42) + shift;
+    const name = buf.toString('utf8', at + 46, at + 46 + nameLength);
+    at += 46 + nameLength + extra + comment;
+    if (name.endsWith('/')) continue;
+    total += size;
+    if (total > MAX_UNPACKED || local + 30 > buf.length || buf.readUInt32LE(local) !== 0x04034b50 || ![0, 8].includes(method)) throw new Error('непонятная запись в zip');
+    const from = local + 30 + buf.readUInt16LE(local + 26) + buf.readUInt16LE(local + 28);
+    const raw = buf.subarray(from, from + packed);
+    yield { name, data: method ? inflateRawSync(raw, { maxOutputLength: Math.max(size, 1) }) : raw };
+  }
+}
+
+// Команды, которые npm сам выполняет при установке. binding.gyp без них тоже запускает сборку
+const runsOnInstall = text => {
+  try {
+    const { scripts } = JSON.parse(text);
+    return ['preinstall', 'install', 'postinstall'].some(name => scripts?.[name]);
+  } catch { return false; }
+};
+
+// Что найдено в архиве пакета. unknown — видно не всё: инструменты описаны где-то ещё, есть скомпилированный код
+// или исходников слишком много
 export function scanArchive(archive) {
   const found = new Set();
   let tools = false;
+  let hidden = false;
   let read = 0;
-  for (const { name, data } of untar(gunzipSync(archive, { maxOutputLength: MAX_UNPACKED }))) {
-    // Верхняя папка архива (package/ или имя-версия/) к делу не относится
-    const path = name.replace(/^[^/]*\//, '');
-    if (!SOURCE.test(path) || SKIP.test(path)) continue;
+  const zip = archive.toString('latin1', 0, 2) === 'PK';
+  for (const { name, data } of zip ? unzip(archive) : untar(gunzipSync(archive, { maxOutputLength: MAX_UNPACKED }))) {
+    // У tar верхняя папка архива (package/ или имя-версия/) к делу не относится
+    const path = zip ? name : name.replace(/^[^/]*\//, '');
+    if (!zip && (path === 'binding.gyp' || (path === 'package.json' && runsOnInstall(data.toString('utf8'))))) found.add('commands');
+    if (NATIVE.test(path)) hidden = true;
+    if (!SOURCE.test(path) && !SHEBANG.test(data.toString('latin1', 0, 128))) continue;
     read += data.length;
-    if (read > MAX_SOURCE) break;
+    if (read > MAX_SOURCE) { hidden = true; break; }
     const text = data.toString('utf8');
     for (const [key, signs] of Object.entries(SIGNS)) if (!found.has(key) && signs.some(re => re.test(text))) found.add(key);
     tools ||= TOOLS.some(re => re.test(text));
   }
-  return { found: ACCESS.filter(key => found.has(key)), ...(!tools && { unknown: true }) };
+  return { found: ACCESS.filter(key => found.has(key)), ...((!tools || hidden) && { unknown: true }) };
 }
 
 async function json(url) {
@@ -106,13 +162,15 @@ export async function readAccess({ registry, package: name, version, integrity, 
   let url;
   let algorithm = 'sha256';
   let sum = sha256;
+  let sure = true;
   if (registry === 'npm') {
     url = (await json(`${NPM}/${name.replace('/', '%2F')}/${version}`)).dist?.tarball;
     algorithm = 'sha512';
     sum = integrity && Buffer.from(integrity.slice('sha512-'.length), 'base64').toString('hex');
   } else {
-    const files = (await json(`${PYPI}/pypi/${encodeURIComponent(name)}/${encodeURIComponent(version)}/json`)).urls || [];
-    url = files.find(f => f.packagetype === 'sdist' && /\.tar\.gz$/.test(f.filename || f.url))?.url;
+    const pick = pypiFile((await json(`${PYPI}/pypi/${encodeURIComponent(name)}/${encodeURIComponent(version)}/json`)).urls);
+    sure = pick.sure;
+    url = pick.file?.url;
   }
   // Архив берём только у самого реестра и только с известной контрольной суммой
   if (!sum || !url?.startsWith(`${registry === 'npm' ? NPM : FILES}/`)) return unknown;
@@ -123,7 +181,7 @@ export async function readAccess({ registry, package: name, version, integrity, 
     return unknown;
   }
   try {
-    return { version, ...scanArchive(archive) };
+    return { version, ...scanArchive(archive), ...(!sure && { unknown: true }) };
   } catch (error) {
     console.warn(`${registry}:${name} ${version}: архив не прочитан: ${error.message}`);
     return unknown;

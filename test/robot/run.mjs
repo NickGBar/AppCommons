@@ -6,8 +6,9 @@ import { createHash } from 'node:crypto';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { gzipSync } from 'node:zlib';
+import { deflateRawSync, gunzipSync, gzipSync } from 'node:zlib';
 import { scanArchive } from '../../scripts/mcp-access.mjs';
+import { pypiFile } from '../../scripts/mcp-package.mjs';
 import { FORM_LABELS } from '../../scripts/robot-i18n.mjs';
 
 const DIR = new URL('.', import.meta.url).pathname;
@@ -322,6 +323,44 @@ check('запись файлов: вызовы, импорты и переиме
   'await handle.writeFile(data)', '(0, x.writeFileSync)(f, d)', 'import { readFile, writeFile } from "fs/promises"', 'import { writeFile as w } from "fs"',
   'const { appendFile: a } = require("fs")', 'fs["writeFileSync"](f, d)', 'const w = fs.createWriteStream; w(f)', '/* x */ fs.writeFileSync(f, d)',
   'fse.outputFile(f, d)', 'const h = openSync(lock, "wx")', 'open(path, "r+")', 'open(path, mode="rb+")', 'import { outputJson } from "fs-extra"', 'const { outputFile: o } = require("fs-extra")'].every(seesFiles));
+// Wheel из PyPI — это zip: файлы и оглавление в конце
+const wheel = entries => {
+  const parts = [];
+  const index = [];
+  let at = 0;
+  for (const [name, text] of Object.entries(entries)) {
+    const data = deflateRawSync(Buffer.from(text));
+    const local = Buffer.alloc(30);
+    local.writeUInt32LE(0x04034b50, 0); local.writeUInt16LE(8, 8); local.writeUInt16LE(name.length, 26);
+    const entry = Buffer.alloc(46);
+    entry.writeUInt32LE(0x02014b50, 0); entry.writeUInt16LE(8, 10); entry.writeUInt32LE(data.length, 20); entry.writeUInt32LE(Buffer.byteLength(text), 24); entry.writeUInt16LE(name.length, 28); entry.writeUInt32LE(at, 42);
+    parts.push(local, Buffer.from(name), data); index.push(entry, Buffer.from(name));
+    at += 30 + name.length + data.length;
+  }
+  const list = Buffer.concat(index);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(Object.keys(entries).length, 8); end.writeUInt16LE(Object.keys(entries).length, 10); end.writeUInt32LE(list.length, 12); end.writeUInt32LE(at, 16);
+  return Buffer.concat([...parts, list, end]);
+};
+const TOOL = "server.registerTool('x', {});";
+const scan = (entries, pack = tarball) => JSON.stringify(scanArchive(pack(entries)));
+const throws = run => { try { run(); return false; } catch { return true; } };
+check('код в scripts/, test/ и node_modules/ не пропускается', ['scripts/a.mjs', 'test/a.js', 'examples/a.ts', 'node_modules/b/a.cjs', 'lib/a.mts'].every(name => scan({ 'cli.js': TOOL, [name]: 'fetch(u)' }) === '{"found":["network"]}'));
+check('описания типов не код, а файл без расширения с #!node — код', scan({ 'cli.js': TOOL, 'a.d.ts': 'writeFile(f)', 'README.md': 'fetch(u)' }) === '{"found":[]}' && scan({ 'cli.js': TOOL, 'bin/run': '#!/usr/bin/env node\nfetch(u)' }) === '{"found":["network"]}');
+check('команда при установке — запуск программ, обычные скрипты нет', scan({ 'cli.js': TOOL, 'package.json': '{"scripts":{"postinstall":"node x"}}' }) === '{"found":["commands"]}' && scan({ 'cli.js': TOOL, 'binding.gyp': '{}' }) === '{"found":["commands"]}' && scan({ 'cli.js': TOOL, 'package.json': '{"scripts":{"test":"node x","prepare":"tsc"}}' }) === '{"found":[]}');
+check('скомпилированный код — видно не всё', scan({ 'cli.js': TOOL, 'build/a.node': 'x' }) === '{"found":[],"unknown":true}');
+check('wheel из PyPI читается', scan({ 'srv/a.py': '@mcp.tool\ndef x(): pass', 'srv/tests/b.py': 'import subprocess' }, wheel) === '{"found":["commands"]}');
+const plain = gunzipSync(tarball({ 'cli.js': TOOL }));
+check('код после пустого блока tar виден', JSON.stringify(scanArchive(gzipSync(Buffer.concat([plain, gunzipSync(tarball({ 'b.js': 'fetch(u)' }))])))) === '{"found":["network"]}');
+const block = (name, type, size, text) => { const head = Buffer.alloc(512); head.write(name, 0); head.write(size.toString(8).padStart(11, '0'), 124); head.write(type, 156); const body = Buffer.alloc(Math.ceil(text.length / 512) * 512); body.write(text); return Buffer.concat([head, body]); };
+const CODE = `${TOOL} fetch(u)`;
+const pax = `30 path=package/long/name.js\n${`11 size=${CODE.length}\n`}`;
+check('длинное имя и размер из записи pax', JSON.stringify(scanArchive(gzipSync(Buffer.concat([block('PaxHeader', 'x', pax.length, pax), block('package/short', '0', 0, CODE)])))) === '{"found":["network"]}');
+check('обрезанный архив — ошибка, а не «ничего не найдено»', throws(() => scanArchive(gzipSync(plain.subarray(0, 520)))) && throws(() => scanArchive(wheel({ 'a.py': 'x' }).subarray(0, -10))));
+const file = (packagetype, filename, yanked = false) => ({ packagetype, filename, yanked });
+const [src, pure, mac] = [file('sdist', 'a-1.tar.gz'), file('bdist_wheel', 'a-1-py3-none-any.whl'), file('bdist_wheel', 'a-1-cp312-cp312-macosx_11_0_arm64.whl')];
+check('PyPI: проверяется тот файл, который ставится', [[[src, pure], pure, true], [[src], src, true], [[src, mac, pure], pure, false], [[src, mac], mac, false], [[{ ...pure, yanked: true }, src], src, true]]
+  .every(([urls, want, sure]) => { const got = pypiFile(urls); return got.file.filename === want.filename && got.sure === sure; }) && !pypiFile([]).file);
 const archive = tarball({ 'dist/index.js': "import { spawn } from 'node:child_process'; server.registerTool('rm', { annotations: { destructiveHint: true } });", 'README.md': 'fetch(', 'test/x.js': 'fetch("x")' });
 await post('/__archive', { path: '/npm/-/files.tgz', body: archive.toString('base64') });
 await post('/__npm', { name: '@mcp/files', patch: { dist: { tarball: `${M}/npm/-/files.tgz`, integrity: FILES_SUM = `sha512-${createHash('sha512').update(archive).digest('base64')}` } } });
@@ -343,7 +382,7 @@ s = await state();
 c = catalog();
 const filesPub = c.sandbox.find(a => a.repo === 'mcp/files-mcp');
 check('#70 опубликован как MCP-сервер с точной версией', filesPub?.kind === 'mcp-server' && filesPub.mcp?.package === '@mcp/files' && filesPub.mcp.version === '1.2.0' && filesPub.mcp.bin === 'mcp-files' && filesPub.mcp.integrity === FILES_SUM, JSON.stringify(filesPub));
-check('права сервера прочитаны из архива: запуск программ и пометка автора, без тестов и README', JSON.stringify(filesPub?.mcp?.access) === '{"version":"1.2.0","found":["commands","destructive"]}', JSON.stringify(filesPub?.mcp?.access));
+check('права сервера прочитаны из архива: запуск программ, пометка автора и сеть в тестах, без README', JSON.stringify(filesPub?.mcp?.access) === '{"version":"1.2.0","found":["commands","destructive","network"]}', JSON.stringify(filesPub?.mcp?.access));
 check('архива с известной суммой нет — права неизвестны, а не «ничего нет»', c.picks.find(a => a.repo === 'mcp/py-mcp')?.mcp?.access?.unknown === true, JSON.stringify(c.picks.find(a => a.repo === 'mcp/py-mcp')?.mcp));
 check('версия пакета обновлена при перепроверке', c.picks.find(a => a.repo === 'mcp/py-mcp')?.mcp?.version === '0.4.0', JSON.stringify(c.picks.find(a => a.repo === 'mcp/py-mcp')?.mcp));
 await post('/__fail-packages', { on: true });

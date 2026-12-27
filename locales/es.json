@@ -298,7 +298,7 @@
     "server.access.files": "El código escribe archivos.",
     "server.access.network": "El código usa la red.",
     "server.access.none": "El robot no reconoció código que ejecute programas, escriba archivos o use la red. Eso no significa que no lo haya.",
-    "server.access.unknown": "El código principal del servidor no está en el propio paquete, así que la lista está incompleta.",
+    "server.access.unknown": "Parte del código está compilada o no está en el propio paquete, así que la lista está incompleta.",
     "server.access.note": "El robot leyó los archivos de la versión {version} sin ejecutarlos. No es una revisión de seguridad: el servidor puede hacer cosas que no figuran aquí, por ejemplo a través de sus dependencias.",
     "server.safety": "El servidor se ejecuta con tus permisos: puede leer archivos, usar la red y cambiar datos. AppCommons no ha revisado su código; míralo antes de conectarlo.",
     "server.more": "Más servidores MCP",
