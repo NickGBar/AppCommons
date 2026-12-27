@@ -295,9 +295,10 @@ npm run worker:deploy
 
 ### Try it on Glama
 
+[![NickGBar/AppCommons MCP server](https://glama.ai/mcp/servers/NickGBar/AppCommons/badges/score.svg)](https://glama.ai/mcp/servers/NickGBar/AppCommons)
 [![AppCommons MCP connector on Glama](https://glama.ai/mcp/connectors/io.github.NickGBar/appcommons/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.NickGBar/appcommons)
 
-The remote server is listed in the [Glama MCP directory](https://glama.ai/mcp/connectors/io.github.NickGBar/appcommons). There you can browse its tools and their quality scores, check that it's up, and try every tool in your browser with the [MCP Inspector](https://glama.ai/mcp/inspector) before connecting it anywhere.
+The [Glama MCP directory](https://glama.ai/mcp/servers/NickGBar/AppCommons) lists both the server you run yourself and the [remote one](https://glama.ai/mcp/connectors/io.github.NickGBar/appcommons). There you can browse its tools and their quality scores, check that it's up, and try every tool in your browser with the [MCP Inspector](https://glama.ai/mcp/inspector) before connecting it anywhere.
 
 ### Without MCP: llms.txt and Markdown pages
 

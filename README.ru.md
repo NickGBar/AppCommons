@@ -295,9 +295,10 @@ npm run worker:deploy
 
 ### Попробовать на Glama
 
+[![MCP-сервер NickGBar/AppCommons](https://glama.ai/mcp/servers/NickGBar/AppCommons/badges/score.svg)](https://glama.ai/mcp/servers/NickGBar/AppCommons)
 [![Коннектор AppCommons в Glama](https://glama.ai/mcp/connectors/io.github.NickGBar/appcommons/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.NickGBar/appcommons)
 
-Удалённый сервер есть в [каталоге MCP Glama](https://glama.ai/mcp/connectors/io.github.NickGBar/appcommons). Там видны его инструменты и их оценки качества, работает ли сервер прямо сейчас, а в [MCP Inspector](https://glama.ai/mcp/inspector) любой инструмент можно попробовать в браузере, ещё ничего никуда не подключая.
+В [каталоге MCP Glama](https://glama.ai/mcp/servers/NickGBar/AppCommons) есть и сервер для своего компьютера, и [удалённый](https://glama.ai/mcp/connectors/io.github.NickGBar/appcommons). Там видны его инструменты и их оценки качества, работает ли сервер прямо сейчас, а в [MCP Inspector](https://glama.ai/mcp/inspector) любой инструмент можно попробовать в браузере, ещё ничего никуда не подключая.
 
 ### Без MCP: llms.txt и Markdown-страницы
 
