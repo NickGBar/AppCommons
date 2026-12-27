@@ -12,7 +12,7 @@ body:
 
         Подаёте MCP-сервер для ИИ-агентов? Укажите вид `mcp-server` и пакет в npm или PyPI, который ссылается на этот репозиторий. Релиз тогда не нужен.
   - type: input
-    id: repo
+    id: app_repo
     attributes:
       label: Репозиторий
       description: Владелец и название, например octocat/my-app, или ссылка на github.com.

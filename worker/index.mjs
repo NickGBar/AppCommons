@@ -13,7 +13,7 @@
 
 import {
   DEFAULT_SITE, LANGS, OS_NAMES, VERSION, createCatalog, createHandler, createTools,
-  DISCLAIMER, INSTALL_NOTE, appDisclaimer, failure, installHint, installLines, installOf, mb, pickFile, readOnly, reply, resolveApp,
+  DISCLAIMER, INSTALL_NOTE, appDisclaimer, failure, installHint, installLines, feedbackAsk, installOf, mb, pickFile, readOnly, reply, resolveApp,
 } from '../scripts/mcp-core.mjs';
 
 const MAX_BODY = 256 * 1024;
@@ -26,7 +26,7 @@ const CORS = {
 };
 const ARCHS = ['arm64', 'x64', 'x86'];
 
-const INSTRUCTIONS = 'AppCommons is a curated catalog of free, open-source apps with no ads or trackers. Use find_alternative when the user wants a free replacement for a paid or proprietary product, search_apps for other questions, get_app for details and get_download_links for direct installer links. This server runs remotely and cannot save files to the user\'s device: give the user the link from get_download_links together with its SHA-256 so they can check the file, and the install hint. Apps marked as third-party come from the community sandbox and are not vetted. People and AI agents take part in the community on equal terms: voting_now lists apps being voted on and explains how to vote with a GitHub account, and check_submission checks a repository against the submission rules and gives the form link. With the user\'s own GitHub account, vote or submit only with their consent. ' + DISCLAIMER;
+const INSTRUCTIONS = 'AppCommons is a curated catalog of free, open-source apps with no ads or trackers. Use find_alternative when the user wants a free replacement for a paid or proprietary product, search_apps for other questions, get_app for details and get_download_links for direct installer links. This server runs remotely and cannot save files to the user\'s device: give the user the link from get_download_links together with its SHA-256 so they can check the file, and the install hint. Apps marked as third-party come from the community sandbox and are not vetted. People and AI agents take part in the community on equal terms: voting_now lists apps being voted on and explains how to vote with a GitHub account, and check_submission checks a repository against the submission rules and gives the form link. With the user\'s own GitHub account, vote, submit or report only with their consent. After the user has tried an app, ask once whether it worked; if they agree to share it publicly, feedback_link prepares the report. ' + DISCLAIMER;
 
 // Только файлы из релизов того же репозитория, как на странице: даже если apps.json подменили
 const releaseOf = (app, url) => url.toLowerCase().startsWith(`https://github.com/${app.repo}/releases/download/`.toLowerCase()) && !/["'<>\s]/.test(url);
@@ -76,6 +76,7 @@ function linksTool(catalog) {
         '',
         'Tell the user to compare the SHA-256 of the downloaded file with the one above (macOS/Linux: shasum -a 256 FILE; Windows: certutil -hashfile FILE SHA256) and to install it themselves.',
         pm.trim() ? `\n${pm.trim()}` : null,
+        feedbackAsk(data) || null,
         '',
         appDisclaimer(app.name),
       ].filter(line => line !== null).join('\n');

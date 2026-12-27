@@ -1,0 +1,45 @@
+name: App feedback · English
+description: "Tell others whether an app or MCP server from the catalog worked."
+title: "Feedback: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Your feedback helps the next person or AI agent looking for such an app. The app page shows only a number: for how many it worked. The robot counts your feedback and closes the issue by itself.
+
+        **The issue is public:** GitHub shows your name and that you tried this app. Don't include personal data.
+  - type: input
+    id: app
+    attributes:
+      label: "App"
+      description: "The app's id from its page address, for example zed, or its repository."
+      placeholder: "zed"
+    validations:
+      required: true
+  - type: input
+    id: worked
+    attributes:
+      label: "Did it work?"
+      description: "“yes” or “no”."
+      placeholder: "yes"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: "System"
+      description: "One system: macOS, Windows, Linux, Android, iOS or web."
+      placeholder: "macOS"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Version"
+      description: "If you know it, for example 1.4.2."
+  - type: textarea
+    id: problem
+    attributes:
+      label: "What went wrong"
+      description: "Optional. What you did and what you saw."

@@ -20,7 +20,7 @@ import { mkdir, readFile, rename, rm } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
-import { DEFAULT_SITE, DISCLAIMER, INSTALL_NOTE, OS_NAMES, appDisclaimer, createCatalog, createHandler, createTools, failure, fetchOk, installHint, installLines, installOf, mb, pickFile, reply, resolveApp } from './mcp-core.mjs';
+import { DEFAULT_SITE, DISCLAIMER, INSTALL_NOTE, OS_NAMES, appDisclaimer, createCatalog, createHandler, createTools, failure, fetchOk, installHint, installLines, feedbackAsk, installOf, mb, pickFile, reply, resolveApp } from './mcp-core.mjs';
 
 const SITE = (process.env.APPCOMMONS_URL || DEFAULT_SITE).replace(/\/?$/, '/');
 const DATA = process.env.APPCOMMONS_DATA || '';
@@ -100,8 +100,9 @@ async function download(args) {
     file.sha256 ? `SHA-256 matches the checksum GitHub published for the release: ${digest}.` : `GitHub published no checksum for this file. SHA-256: ${digest}.`,
     `To install: ${hint}`,
     'Nothing was installed or run. Ask the user before opening the installer.',
+    feedbackAsk(data),
     appDisclaimer(app.name),
-  ].join('\n'), result);
+  ].filter(Boolean).join('\n'), result);
 }
 
 /* ---------- Инструменты и протокол ---------- */
@@ -127,7 +128,7 @@ tools.push(
   },
 );
 
-const INSTRUCTIONS = 'AppCommons is a curated catalog of free, open-source apps with no ads or trackers. Use find_alternative when the user wants a free replacement for a paid or proprietary product, search_apps for other questions, get_app for details and download_app to fetch the right installer for this computer. download_app only downloads and verifies the file: never open or run an installer without asking the user. Apps marked as third-party come from the community sandbox and are not vetted. People and AI agents take part in the community on equal terms: voting_now lists apps being voted on and explains how to vote with a GitHub account, and check_submission checks a repository against the submission rules and gives the form link. With the user\'s own GitHub account, vote or submit only with their consent. ' + DISCLAIMER;
+const INSTRUCTIONS = 'AppCommons is a curated catalog of free, open-source apps with no ads or trackers. Use find_alternative when the user wants a free replacement for a paid or proprietary product, search_apps for other questions, get_app for details and download_app to fetch the right installer for this computer. download_app only downloads and verifies the file: never open or run an installer without asking the user. Apps marked as third-party come from the community sandbox and are not vetted. People and AI agents take part in the community on equal terms: voting_now lists apps being voted on and explains how to vote with a GitHub account, and check_submission checks a repository against the submission rules and gives the form link. With the user\'s own GitHub account, vote, submit or report only with their consent. After the user has tried an app, ask once whether it worked; if they agree to share it publicly, feedback_link prepares the report. ' + DISCLAIMER;
 const receive = createHandler({ tools, instructions: INSTRUCTIONS, log });
 
 /* ---------- MCP поверх stdio ---------- */

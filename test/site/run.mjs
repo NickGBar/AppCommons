@@ -93,6 +93,7 @@ try {
   withServers.sandbox = [...(withServers.sandbox || []), entry('sb-py-mcp', 'Py MCP', { registry: 'pypi', package: 'py-mcp', version: '0.4.0', sha256: 'c'.repeat(64), access: { version: '0.3.0', found: ['commands'] } })];
   const webApp = (id, web) => ({ ...entry(id, id), kind: undefined, os: 'b', web });
   withServers.sandbox.push(webApp('old-games', 'https://li.github.io/old-games/'), webApp('bad-web', 'https://x.example/"><script>alert(1)</script>'));
+  withServers.feedback = { zed: { worked: 4, failed: 1, systems: { windows: { worked: 4, failed: 1 } }, version: '0.3.7', last: '2026-12-20', failures: [77] }, neovim: { worked: '<b>', failed: 0 } };
   writeFileSync(join(TMP, 'catalog.json'), JSON.stringify(withServers));
   const S = join(TMP, 's');
   build(S, { APPCOMMONS_CATALOG: join(TMP, 'catalog.json') });
@@ -107,6 +108,9 @@ try {
   check('веб-приложение песочницы: адрес в apps.json и Markdown, опасный адрес отброшен', sData.apps.find(a => a.id === 'old-games').links.web === 'https://li.github.io/old-games/' && read(S, 'en/app/old-games/index.md').includes('https://li.github.io/old-games/') && !sData.apps.find(a => a.id === 'bad-web').links.web);
   check('права от прошлой версии не показаны', !read(S, 'en/app/sb-py-mcp/index.html').includes('access-list') && !sData.apps.find(a => a.id === 'sb-py-mcp').mcp.access);
   check('подложенное имя пакета: сервера нет нигде, кроме исходного каталога', !sData.apps.some(a => a.id === 'evil-mcp') && !existsSync(join(S, 'ru/app/evil-mcp')) && !read(S, 'llms.txt').includes('evil'));
+  const rated = sData.apps.find(a => a.id === 'zed');
+  check('отклики: число на странице, в Markdown и apps.json', read(S, 'ru/app/zed/index.html').includes('заработало у 4 из 5') && read(S, 'en/app/zed/index.md').includes('worked for 4 of 5') && rated.feedback.systems.Windows.failed === 1 && rated.feedback.failures[0].endsWith('/issues/77'), JSON.stringify(rated.feedback));
+  check('отклики: негодных чисел нет, форма названа', !sData.apps.find(a => a.id === 'neovim').feedback && LANGS.every(l => /feedback-app(-\w+)?\.yml$/.test(sData.community.feedback.form[l])) && read(S, 'llms.txt').includes('feedback-app-en.yml'));
   const count = (dir, l) => /id="stat-count">([^<]*)/.exec(read(dir, `${l}/index.html`))[1];
   check('счётчик приложений на главной серверы не считает', count(S, 'ru') === count(A, 'ru'), `${count(S, 'ru')} и ${count(A, 'ru')}`);
   check('подпись полки и llms.txt меняются, только когда серверы есть', read(S, 'en/index.html').includes('data-i18n="agents.subServers">Apps that ship') && read(S, 'llms.txt').includes('## MCP servers')

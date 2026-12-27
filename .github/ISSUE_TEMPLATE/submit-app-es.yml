@@ -12,7 +12,7 @@ body:
 
         ¿Envías un servidor MCP para agentes de IA? Indica el tipo `mcp-server` y su paquete de npm o PyPI, que debe enlazar a este repositorio. En ese caso no hace falta una release.
   - type: input
-    id: repo
+    id: app_repo
     attributes:
       label: Repositorio
       description: Propietario y nombre, por ejemplo octocat/my-app, o un enlace de github.com.

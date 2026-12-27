@@ -1,0 +1,45 @@
+name: Opinión sobre una aplicación · Español
+description: "Cuenta si una aplicación o un servidor MCP del catálogo ha funcionado."
+title: "Opinión: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tu respuesta ayuda a la siguiente persona o agente de IA que busque una aplicación así. En su página solo aparece un número: a cuántos les ha funcionado. El robot cuenta la respuesta y cierra la issue.
+
+        **La issue es pública:** GitHub muestra tu nombre y que has probado esta aplicación. No incluyas datos personales.
+  - type: input
+    id: app
+    attributes:
+      label: "Aplicación"
+      description: "El id de la aplicación, que está en la dirección de su página, por ejemplo zed, o su repositorio."
+      placeholder: "zed"
+    validations:
+      required: true
+  - type: input
+    id: worked
+    attributes:
+      label: "¿Ha funcionado?"
+      description: "«sí» o «no»."
+      placeholder: "sí"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: "Sistema"
+      description: "Un sistema: macOS, Windows, Linux, Android, iOS o web."
+      placeholder: "macOS"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Versión"
+      description: "Si la conoces, por ejemplo 1.4.2."
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Qué ha fallado"
+      description: "Opcional. Qué hiciste y qué viste."

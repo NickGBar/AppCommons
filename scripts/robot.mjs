@@ -20,6 +20,7 @@ import { gh, ghAll, graphqlRepos, hasToken, requestCount } from './github.mjs';
 import { LANGS, createTranslator } from './translate.mjs';
 import { applyManifest, fetchManifest } from './manifest.mjs';
 import { catalogApps, findPackages } from './packages.mjs';
+import { appFinder, readFeedback, tallyFeedback } from './feedback.mjs';
 import { accessKeys, accessText, readAccess } from './mcp-access.mjs';
 import { mcpEntry, packageFacts, packageProblems, parsePackage } from './mcp-package.mjs';
 
@@ -42,6 +43,9 @@ const LABELS = {
   rejected: ['8E8E93', 'Не набрала голосов'],
   blocked: ['1C1C1E', 'Снято мейнтейнером'],
   report: ['FF9F0A', 'Жалоба на приложение'],
+  feedback: ['BF5AF2', 'Отклик: заработало ли приложение'],
+  // Ставит только робот: по этой метке он узнаёт проверенные отклики среди закрытых задач
+  'feedback-counted': ['8E8E93', 'Отклик учтён'],
   scout: ['5E5CE6', 'Находка робота-разведчика'],
   approved: ['64D2FF', 'Мейнтейнер одобрил: добавить находку в каталог, заявку в песочницу'],
 };
@@ -140,6 +144,8 @@ async function loadSite() {
   const names = (entries) => new Map(entries.filter(([name]) => name).map(([name, value]) => [norm(name), value]));
   return {
     repos: [...new Set([...html.matchAll(/repo: '([^']+)', stars: \d+, lic:/g)].map(m => m[1]))],
+    // Приложения из index.html: отклики называют их по id, названию или репозиторию
+    apps: [...html.matchAll(/\{ id: '([a-z0-9-]+)', name: '((?:[^'\\]|\\.)*)', cat: '[a-z]+', repo: '([^']+)'/g)].map(m => ({ id: m[1], name: m[2].replace(/\\(.)/g, '$1'), repo: m[3] })),
     ids: new Set([...html.matchAll(/\{ id: '([a-z0-9-]+)', name:/g)].map(m => m[1])),
     // Находки, переведённые вручную (PICK_RU в index.html и picks в locales/*.json)
     pickRu: new Set([.../const PICK_RU = \{([\s\S]*?)\n  \};/.exec(html)?.[1].matchAll(/^\s+"([a-z0-9-]+)": \{/gm) || []].map(m => m[1])),
@@ -754,6 +760,40 @@ async function approvePick(issue, ctx, { auto = false, votes = null } = {}) {
 
 /* ---------- Основной проход ---------- */
 
+// Отклики «заработало / не заработало»: новые проверяются и закрываются, учтённые пересчитываются из закрытых задач.
+// В каталог идут только числа, версия и номера задач: ни имён, ни чужого текста.
+async function collectFeedback(open, submissions, { site, catalog, candidates }) {
+  const byIssue = new Map(submissions.map(i => [i.number, i.user.login]));
+  const find = appFinder([...site.apps, ...catalog.sandbox, ...catalog.picks], candidates.map(c => ({ repo: c.repo, author: byIssue.get(c.issue) })), parseRepo);
+  const read = issue => {
+    const result = readFeedback(parseForm(issue.body).form, { find, osNames: site.osNames });
+    return !result.problem && result.authors.includes(issue.user.login.toLowerCase()) ? { problem: 'feedbackAuthor' } : result;
+  };
+  const counted = new Map();
+  for (const issue of open) {
+    let { problem } = read(issue);
+    if (!problem && !(await eligibleVoter(issue.user.login))) problem = 'feedbackAccount';
+    if (problem) {
+      const { lang } = parseForm(issue.body);
+      const reason = msg(lang, problem, { days: rules.voting.voterMinAgeDays });
+      await change(`#${issue.number}: отклик не учтён`, () => gh(`/repos/${HOME}/issues/${issue.number}/comments`, { method: 'POST', body: { body: msg(lang, 'feedbackSkipped', { author: issue.user.login, reason }) } }));
+      await setLabels(issue, ['feedback'], ['feedback-counted']);
+      await closeIssue(issue, 'not_planned');
+      continue;
+    }
+    await setLabels(issue, ['feedback', 'feedback-counted']);
+    await closeIssue(issue, 'completed');
+    counted.set(issue.number, issue);
+  }
+  for (const issue of await ghAll(`/repos/${HOME}/issues?state=closed&labels=feedback-counted&since=${new Date(NOW - rules.feedback.days * DAY).toISOString()}`)) counted.set(issue.number, issue);
+  const list = [...counted.values()]
+    .filter(issue => !hasLabel(issue, 'blocked') && age(issue.created_at) <= rules.feedback.days)
+    .map(issue => ({ ...read(issue), login: issue.user.login, at: issue.created_at, issue: issue.number }))
+    .filter(f => !f.problem)
+    .map(({ authors, ...f }) => f);
+  return tallyFeedback(list);
+}
+
 const issueFields = (issue, extra) => ({ number: issue.number, author: issue.user.login, ...extra });
 
 async function main() {
@@ -770,12 +810,15 @@ async function main() {
   const submissions = [];
   const reports = [];
   const scouted = [];
+  const feedback = [];
   for (const issue of open) {
     if (hasLabel(issue, 'blocked') || hasLabel(issue, 'update-vote')) continue;
     // Находки разведчика похожи на заявку по полям, но заявками не являются
     if (hasLabel(issue, 'scout')) { scouted.push(issue); continue; }
     const { form } = parseForm(issue.body);
-    if (hasLabel(issue, 'report') || ('repo' in form && 'reason' in form)) {
+    if (hasLabel(issue, 'feedback') || ('app' in form && 'worked' in form)) {
+      feedback.push(issue);
+    } else if (hasLabel(issue, 'report') || ('repo' in form && 'reason' in form)) {
       await setLabels(issue, ['report']);
       reports.push(issue);
     } else if (hasLabel(issue, 'submission') || ('repo' in form && 'consents' in form)) {
@@ -926,6 +969,9 @@ async function main() {
     .map(([repo, people]) => ({ repo, reports: people.size }));
   const hidden = new Set(catalog.hidden.map(h => h.repo));
 
+  // 6а. Отклики: после перепроверки, чтобы не считать их для снятых приложений
+  catalog.feedback = await collectFeedback(feedback, submissions, { site, catalog, candidates });
+
   // 7. Звёзды одним GraphQL-запросом на сотню репозиториев
   const repos = [...new Set([...site.repos, ...catalog.sandbox.map(a => a.repo), ...catalog.picks.map(a => a.repo)])];
   // Файлы релизов и пакетные менеджеры нужны только приложениям: MCP-сервер запускается из своего пакета
@@ -998,6 +1044,7 @@ async function main() {
     picks: catalog.picks,
     candidates,
     hidden: catalog.hidden,
+    feedback: catalog.feedback,
   };
   if (JSON.stringify({ ...next, updated: null }) !== before) {
     next.updated = NOW.toISOString();

@@ -38,6 +38,9 @@
   "reports": {
     "toHide": 3
   },
+  "feedback": {
+    "days": 180
+  },
   "limits": {
     "candidatesPerAuthor": 3
   },

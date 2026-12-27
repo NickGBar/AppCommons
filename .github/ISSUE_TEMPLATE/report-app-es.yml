@@ -8,7 +8,7 @@ body:
       value: |
         Cuando una app acumula tantas denuncias abiertas como indica [rules.json](https://github.com/NickGBar/AppCommons/blob/main/rules.json), el robot la oculta automáticamente hasta que un mantenedor lo revise. Solo cuentan las denuncias de cuentas distintas con más de 90 días de antigüedad.
   - type: input
-    id: repo
+    id: app_repo
     attributes:
       label: Repositorio
       description: El repositorio de la app, por ejemplo octocat/my-app.

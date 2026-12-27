@@ -1,0 +1,45 @@
+name: 应用反馈 · 中文
+description: "告诉大家目录中的应用或 MCP 服务器能否正常使用。"
+title: "反馈："
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        你的反馈能帮助下一个寻找此类应用的人或 AI 智能体。应用页面只显示数字：有多少人能正常使用。机器人会统计反馈并自动关闭 issue。
+
+        **该 issue 是公开的：** GitHub 会显示你的用户名以及你试用过该应用。请不要填写个人信息。
+  - type: input
+    id: app
+    attributes:
+      label: "应用"
+      description: "页面地址中的应用 id（例如 zed）或其仓库。"
+      placeholder: "zed"
+    validations:
+      required: true
+  - type: input
+    id: worked
+    attributes:
+      label: "能正常使用吗？"
+      description: "“是”或“否”。"
+      placeholder: "是"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: "系统"
+      description: "一个系统：macOS、Windows、Linux、Android、iOS 或 web。"
+      placeholder: "macOS"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "版本"
+      description: "如果知道，例如 1.4.2。"
+  - type: textarea
+    id: problem
+    attributes:
+      label: "哪里出了问题"
+      description: "选填。你做了什么，看到了什么。"

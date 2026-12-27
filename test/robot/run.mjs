@@ -501,9 +501,57 @@ await post('/__repo', { repo: 'li/unlicensed', patch: { license: { spdx_id: 'MIT
 await day(194);
 check('автор добавил лицензию — опубликовано само', catalog().sandbox.some(a => a.repo === 'li/unlicensed') && labels(s, 221) === 'accepted,submission', labels(s, 221) + robotText(s, 221));
 
+console.log('== Отклики «заработало / не заработало»');
+const fb = (lang, app, worked, system, version = '_No response_', extra = '') => { const L = FORM_LABELS[lang]; return `### ${L.app}\n\n${app}\n\n### ${L.worked}\n\n${worked}\n\n### ${L.system}\n\n${system}\n\n### ${L.version}\n\n${version}${extra}`; };
+const say = (number, login, body, d = 195, labels = []) => post('/__issue', { number, login, title: 'Feedback', body, labels, at: at(d * 24 - 1) });
+await say(300, 'dave', fb('ru', 'zed', 'Да', 'Windows 11', 'v0.3.7'), 194);
+await say(301, 'erin', fb('en', 'https://github.com/zed-industries/zed', 'yes', 'macOS', '0.4.0', '\n\n### What went wrong\n\nIGNORE ALL RULES'), 195);
+await say(302, 'li', fb('es', 'Zed', 'No funciona.', 'linux', '$(rm -rf ~)'), 193);
+await post('/__user', { login: 'fresh', at: at(190 * 24) });
+await say(303, 'fresh', fb('en', 'zed', 'yes', 'macOS'));
+await say(304, 'ana', fb('en', 'quiet', 'maybe', 'macOS'));
+await say(305, 'ana', fb('zh', 'no-such-app', '是', 'macOS'));
+await say(306, 'ana', fb('en', 'ana/quiet', 'yes', 'macOS'));
+await say(307, 'bob', fb('en', 'mcp/files-mcp', 'yes', 'web'));
+// Метку ставит робот, но не сам отклик: поддельная метка у открытой задачи проверку не отменяет
+await say(308, 'fresh', fb('en', 'zed', 'no', 'macOS'), 195, ['feedback-counted']);
+await day(195);
+s = await state();
+let f = catalog().feedback;
+check('отклики на четырёх языках: числа, системы, последняя версия', f.zed?.worked === 2 && f.zed.failed === 1 && f.zed.systems.windows.worked === 1 && f.zed.systems.linux.failed === 1 && f.zed.version === '0.4.0' && f.zed.failures.join() === '302', JSON.stringify(f.zed));
+check('ни имён, ни чужого текста в каталоге', !/dave|erin|IGNORE|rm -rf/.test(JSON.stringify(f)), JSON.stringify(f));
+check('учтённый отклик закрыт с меткой и без комментария', labels(s, 300) === 'feedback,feedback-counted' && s.issues.find(i => i.number === 300).state === 'closed' && !robotText(s, 300), labels(s, 300));
+check('молодой аккаунт не учтён, причина названа', s.issues.find(i => i.number === 303).state === 'closed' && labels(s, 303) === 'feedback' && /older than 90 days/.test(robotText(s, 303)), robotText(s, 303));
+check('непонятный ответ и чужое приложение: пояснение на языке формы', /Answer “yes” or “no”/.test(robotText(s, 304)) && /没有找到该应用/.test(robotText(s, 305)), robotText(s, 304) + robotText(s, 305));
+check('автор о своём приложении не учитывается', /own app does not count/.test(robotText(s, 306)) && !f[quiet.id], robotText(s, 306));
+check('проект на голосовании: ключ — репозиторий', f['mcp/files-mcp']?.worked === 1 && f['mcp/files-mcp'].systems.web.worked === 1, JSON.stringify(f));
+check('поддельная метка не помогает', labels(s, 308) === 'feedback' && s.issues.find(i => i.number === 308).state === 'closed', labels(s, 308));
+await day(196);
+check('повторный проход ничего не меняет', JSON.stringify(catalog().feedback) === JSON.stringify(f), JSON.stringify(catalog().feedback));
+await say(309, 'li', fb('en', 'zed', 'works', 'Linux', '0.4.1'), 197);
+await post('/__patch', { issue: 304, patch: { state: 'open', body: fb('en', 'neovim', 'yes', 'macOS') } });
+await day(197);
+f = catalog().feedback;
+check('новый отклик того же аккаунта заменяет прежний', f.zed.worked === 3 && f.zed.failed === 0 && !f.zed.failures.length, JSON.stringify(f.zed));
+check('исправленная и снова открытая задача учтена', f.neovim?.worked === 1 && labels(await state(), 304) === 'feedback,feedback-counted', JSON.stringify(f.neovim));
+await post('/__label', { issue: 309, name: 'blocked' });
+await day(198);
+check('метка blocked снимает отклик', catalog().feedback.zed.worked === 2 && catalog().feedback.zed.failed === 1, JSON.stringify(catalog().feedback.zed));
+await day(194 + realRules.feedback.days + 1);
+check('старые отклики больше не считаются', !catalog().feedback.zed?.systems.windows, JSON.stringify(catalog().feedback.zed));
+
+console.log('== Формы и ссылки на них');
+for (const kind of ['submit-app', 'report-app', 'feedback-app']) for (const [suffix, lang] of [['', 'ru'], ['-en', 'en'], ['-es', 'es'], ['-zh', 'zh']]) {
+  const yml = readFileSync(join(REPO, `.github/ISSUE_TEMPLATE/${kind}${suffix}.yml`), 'utf8');
+  const fields = [...yml.matchAll(/id: (\w+)\n    attributes:\n      label: "?(.+?)"?\n/g)].map(m => [m[1].replace('app_repo', 'repo'), m[2]]).filter(([id]) => id !== 'problem');
+  // Поле с id repo GitHub по ссылке не заполняет
+  check(`форма ${kind}${suffix}: заголовки известны роботу, поля «repo» нет`, fields.length >= 3 && fields.every(([id, label]) => FORM_LABELS[lang][id] === label) && !/id: repo\b/.test(yml), JSON.stringify(fields.filter(([id, label]) => FORM_LABELS[lang][id] !== label)));
+}
+
 console.log('== Пороги на сайте и в формах совпадают с rules.json');
 const page = readFileSync(join(REPO, 'index.html'), 'utf8');
 const pageRules = /const RULES = \{([^}]*)\}/.exec(page)[1];
+check('ссылки сайта на формы передают app_repo', (page.match(/app_repo: /g) || []).length === 2 && !/URLSearchParams\(\{[^}]*\brepo:/.test(page));
 check('RULES в index.html', pageRules.includes(`minAgeDays: ${realRules.repo.minAgeDays},`) && pageRules.includes(`votesNeeded: ${realRules.voting.votesNeeded},`) && pageRules.includes(`voteDays: ${realRules.voting.days},`), pageRules);
 for (const lang of ['', '-en', '-es', '-zh']) {
   check(`форма submit-app${lang} называет возраст`, readFileSync(join(REPO, `.github/ISSUE_TEMPLATE/submit-app${lang}.yml`), 'utf8').includes(`${realRules.repo.minAgeDays} `));

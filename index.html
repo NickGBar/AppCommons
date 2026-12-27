@@ -487,6 +487,8 @@ a.tile:hover .stack-item { background: var(--hover); }
 .info dd { margin: 0; min-width: 0; text-align: right; overflow-wrap: anywhere; }
 .info a { color: var(--accent); }
 .info a:hover { text-decoration: underline; }
+.feedback-ask { margin: 6px 0 0; font-size: 15px; line-height: 20px; }
+.feedback-ask a { white-space: nowrap; }
 .report-link { align-self: flex-start; margin-top: 6px; font-size: 15px; line-height: 20px; }
 
 /* Ссылки-подложки: вся карточка открывает страницу приложения */
@@ -1640,6 +1642,12 @@ select.input option { background: var(--surface); color: var(--fg); }
  "detail.moreCat": "Ещё в категории «{cat}»",
  "detail.report": "Пожаловаться на приложение",
  "detail.reportTitle": "Жалоба: {name}",
+ "detail.feedbackAsk": "Уже пробовали?",
+ "detail.feedbackYes": "Заработало",
+ "detail.feedbackNo": "Не заработало",
+ "detail.feedbackTitle": "Отклик: {name}",
+ "detail.yes": "да",
+ "detail.no": "нет",
  "fact.rating": "Рейтинг",
  "fact.stars": "Звёзды GitHub",
  "fact.starsNow": "только что",
@@ -1665,6 +1673,8 @@ select.input option { background: var(--surface); color: var(--fg); }
  "info.platformsNone": "Не указаны",
  "info.price": "Цена",
  "info.free": "Бесплатно",
+ "info.feedback": "Отклики",
+ "info.feedbackValue": "заработало у {worked} из {total}",
  "info.ads": "Реклама и трекеры",
  "info.adsNo": "Нет",
  "info.adsUnchecked": "Не проверялось",
@@ -2301,6 +2311,8 @@ select.input option { background: var(--surface); color: var(--fg); }
     flatpak: /^[A-Za-z][A-Za-z0-9_-]*(\.[A-Za-z0-9_-]+){2,}$/,
   };
   let PACKAGES = new Map();
+  // Отклики «заработало / не заработало»: id приложения → { worked, total }, считает робот
+  let FEEDBACK = new Map();
   const sanitizePackages = raw => {
     const out = new Map();
     if (!raw || typeof raw !== 'object') return out;
@@ -3338,8 +3350,10 @@ select.input option { background: var(--surface); color: var(--fg); }
             ${infoRow(t('info.stars'), fmtInt.format(app.stars))}
             ${server ? infoRow(t('info.package'), outLink(server.page, `${server.package} ${server.version}`)) : infoRow(t('info.platforms'), platforms)}
             ${infoRow(t('info.price'), t('info.free'))}
+            ${FEEDBACK.has(app.id) ? infoRow(t('info.feedback'), t('info.feedbackValue', FEEDBACK.get(app.id))) : ''}
             ${infoRow(t('info.ads'), t(third || server ? 'info.adsUnchecked' : 'info.adsNo'))}
           </dl>
+          <p class="feedback-ask">${t('detail.feedbackAsk')} <a class="link-btn" href="${feedbackURL(app, 'yes')}" target="_blank" rel="noopener">${t('detail.feedbackYes')}</a> · <a class="link-btn" href="${feedbackURL(app, 'no')}" target="_blank" rel="noopener">${t('detail.feedbackNo')}</a></p>
           <a class="link-btn report-link" href="${reportURL(app)}" target="_blank" rel="noopener">${t('detail.report')}</a>
         </section>
       </div>
@@ -3618,7 +3632,9 @@ select.input option { background: var(--surface); color: var(--fg); }
   };
   renderMcpTile();
   const issueTemplate = base => `${base}${lang === 'ru' ? '' : `-${lang}`}.yml`;
-  const reportURL = app => `https://github.com/${HOME_REPO}/issues/new?${new URLSearchParams({ template: issueTemplate('report-app'), title: t('detail.reportTitle', { name: plainName(app) }), repo: app.repo })}`;
+  const reportURL = app => `https://github.com/${HOME_REPO}/issues/new?${new URLSearchParams({ template: issueTemplate('report-app'), title: t('detail.reportTitle', { name: plainName(app) }), app_repo: app.repo })}`;
+  // Отклик «заработало / не заработало»: форма на GitHub открывается уже заполненной, отправляет человек сам
+  const feedbackURL = (app, answer) => `https://github.com/${HOME_REPO}/issues/new?${new URLSearchParams({ template: issueTemplate('feedback-app'), title: t('detail.feedbackTitle', { name: plainName(app) }), app: app.id, worked: t(`detail.${answer}`), ...(OS_CODE[PLATFORM.os] && { system: OS[OS_CODE[PLATFORM.os]] }) })}`;
   const RULES = { minAgeDays: 7, votesNeeded: 3, voteDays: 14, downvoteWeight: 2, voterMinAgeDays: 90, topic: 'appcommons' };
   let candidates = [];
 
@@ -3709,6 +3725,9 @@ select.input option { background: var(--surface); color: var(--fg); }
     hiddenRepos = new Set((Array.isArray(data.hidden) ? data.hidden : []).map(h => String(h?.repo || '').toLowerCase()).filter(Boolean));
     DOWNLOADS = sanitizeDownloads(data.downloads);
     PACKAGES = sanitizePackages(data.packages);
+    FEEDBACK = new Map(Object.entries(data.feedback && typeof data.feedback === 'object' ? data.feedback : {})
+      .filter(([, f]) => Number.isInteger(f?.worked) && Number.isInteger(f.failed) && f.worked >= 0 && f.failed >= 0 && f.worked + f.failed > 0)
+      .map(([id, f]) => [id, { worked: f.worked, total: f.worked + f.failed }]));
     downloadsReady = true;
     const forPeople = list => (Array.isArray(list) ? list : []).filter(a => a && (!a.kind || a.kind === 'app'));
     const picks = forPeople(data.picks).map(p => ({ ...p, picked: true }));
@@ -3924,7 +3943,8 @@ select.input option { background: var(--surface); color: var(--fg); }
     const params = new URLSearchParams({
       template: issueTemplate('submit-app'),
       title: t('submit.issueTitle', { name: field('f-name').value.trim() }),
-      repo: parseRepo(field('f-repo').value),
+      // Не «repo»: поле с таким id GitHub по ссылке не заполняет
+      app_repo: parseRepo(field('f-repo').value),
       name: field('f-name').value.trim(),
       category: field('f-cat').value,
       desc: field('f-desc').value.trim(),

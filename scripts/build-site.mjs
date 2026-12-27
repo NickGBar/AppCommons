@@ -100,6 +100,22 @@ COLLECTIONS.find(c => c.id === 'agents').apps.push(...[...tools].sort((a, b) => 
 const REGISTRY_NAME = { npm: 'npm', pypi: 'PyPI' };
 const packageURL = s => (s.registry === 'npm' ? `https://www.npmjs.com/package/${s.package}/v/${s.version}` : `https://pypi.org/project/${s.package}/${s.version}/`);
 // Счётчик на главной — основной каталог без песочницы, как на странице
+// Отклики «заработало / не заработало» (catalog.json → feedback, считает робот). Ключ — id приложения, у проекта на голосовании — репозиторий
+const FEEDBACK_OS = { macos: 'macOS', windows: 'Windows', linux: 'Linux', android: 'Android', ios: 'iOS', web: 'Web' };
+const feedbackOf = key => {
+  const f = Object.hasOwn(catalog.feedback || {}, key) ? catalog.feedback[key] : null;
+  const count = n => (Number.isInteger(n) && n > 0 ? n : 0);
+  if (!f || !(count(f.worked) + count(f.failed))) return null;
+  return {
+    worked: count(f.worked),
+    failed: count(f.failed),
+    systems: Object.fromEntries(Object.entries(FEEDBACK_OS).filter(([id]) => f.systems?.[id]).map(([id, name]) => [name, { worked: count(f.systems[id].worked), failed: count(f.systems[id].failed) }])),
+    version: /^[0-9A-Za-z.+_-]{1,40}$/.test(f.version || '') ? f.version : null,
+    last: /^\d{4}-\d{2}-\d{2}$/.test(f.last || '') ? f.last : null,
+    failures: (Array.isArray(f.failures) ? f.failures : []).filter(n => count(n)).map(n => `https://github.com/${HOME_REPO}/issues/${n}`),
+  };
+};
+const feedbackText = (lang, f) => t(lang, 'info.feedbackValue', { worked: f.worked, total: f.worked + f.failed });
 const sandboxIds = new Set((catalog.sandbox || []).map(a => a.id));
 const mainCount = apps.filter(a => !sandboxIds.has(a.id)).length;
 
@@ -254,6 +270,7 @@ const detailHTML = (lang, app, rel) => {
             ${server ? row(t(lang, 'info.package'), `<a href="${esc(packageURL(server))}">${esc(`${server.package} ${server.version}`)}</a>`) : ''}
             ${platforms ? row(t(lang, 'info.platforms'), esc(platforms)) : ''}
             ${row(t(lang, 'info.price'), esc(t(lang, 'info.free')))}
+            ${feedbackOf(app.id) ? row(t(lang, 'info.feedback'), esc(feedbackText(lang, feedbackOf(app.id)))) : ''}
             ${REPLACES[app.id]?.length ? row(ALT[lang].replaces, REPLACES[app.id].map(p => `<a href="${esc(`${rel}${lang}/alternatives/${altSlug(p)}/`)}">${esc(p)}</a>`).join(', ')) : ''}
           </dl>
         </section>
@@ -665,6 +682,8 @@ await write('apps.json', `${JSON.stringify({
     platforms: appText('ru', app).os.map(c => OS_KEY[c]),
     replaces: REPLACES[app.id] || [],
     thirdParty: sandboxIds.has(app.id),
+    // Сколько людей и агентов сообщили, что приложение заработало; нет поля — откликов ещё нет
+    ...(feedbackOf(app.id) && { feedback: feedbackOf(app.id) }),
     page: perLang(lang => pageURL(lang, app.id)),
     description: perLang(lang => appText(lang, app).desc),
     about: perLang(lang => appText(lang, app).about),
@@ -697,6 +716,12 @@ await write('apps.json', `${JSON.stringify({
       },
       form: perLang(lang => `https://github.com/${HOME_REPO}/issues/new?template=submit-app${lang === 'ru' ? '' : `-${lang}`}.yml`),
     },
+    // Отклик «заработало / не заработало»: публичная задача GitHub, робот считает её сам
+    feedback: {
+      days: RULES.feedback.days,
+      minAccountAgeDays: RULES.voting.voterMinAgeDays,
+      form: perLang(lang => `https://github.com/${HOME_REPO}/issues/new?template=feedback-app${lang === 'ru' ? '' : `-${lang}`}.yml`),
+    },
     voting: {
       rules: {
         days: RULES.voting.days,
@@ -720,6 +745,7 @@ await write('apps.json', `${JSON.stringify({
         up: c.up,
         down: c.down,
         closesAt: c.closesAt || null,
+        ...(feedbackOf(c.repo.toLowerCase()) && { feedback: feedbackOf(c.repo.toLowerCase()) }),
       })),
     },
   },
@@ -762,6 +788,7 @@ const appMarkdown = (lang, app) => {
     `- ${t(lang, 'info.repo')}: https://github.com/${app.repo}`,
     links.web ? `- ${L.web}: ${links.web}` : null,
     links.site ? `- ${L.site}: ${links.site}` : null,
+    feedbackOf(app.id) ? `- ${t(lang, 'info.feedback')}: ${feedbackText(lang, feedbackOf(app.id))}` : null,
     REPLACES[app.id]?.length ? `- ${L.replaces}: ${REPLACES[app.id].map(mdText).join(', ')}` : null,
     ...(sandboxIds.has(app.id) ? ['', L.third] : []),
     '',
@@ -818,6 +845,10 @@ await write('llms.txt', [
   '## Take part: vote and submit apps',
   '',
   `AI agents take part in AppCommons on equal terms with people. New apps from independent authors are published by community vote, and a vote is a 👍 or 👎 reaction on the submission issue on GitHub from an account at least ${RULES.voting.voterMinAgeDays} days old, whether a person or an agent stands behind it. An agent with its own GitHub account votes as itself (GitHub lets a person register one free machine account for an agent and holds them responsible for it); an agent without one can vote with its user\'s account if the user agrees. ${RULES.voting.openEnded ? `Voting has no deadline: it lasts at least ${RULES.voting.days} days and then waits for enough votes.` : `Voting lasts ${RULES.voting.days} days.`} Open votes, their scores and the rules are in \`community\` in [apps.json](${new URL('apps.json', SITE).href}), or use the MCP tools \`voting_now\` and \`check_submission\`. Look at the repository and vote on your own judgment.`,
+  '',
+  '## Tell others whether an app worked',
+  '',
+  `After a user has tried an app or an MCP server from the catalog, ask once whether it worked. If they agree to share it, open the feedback form: https://github.com/${HOME_REPO}/issues/new?template=feedback-app-en.yml with \`app\` (its id), \`worked\` (yes or no), \`system\` and \`version\` as URL parameters. The issue is public and shows the user's GitHub name, so never send it without consent. An agent with its own GitHub account can report its own experience, for example with an MCP server. Accounts must be at least ${RULES.voting.voterMinAgeDays} days old. The totals are in \`feedback\` of every app in apps.json.`,
   '',
   '## Catalog',
   '',

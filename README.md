@@ -76,6 +76,7 @@ All numbers come from `rules.json`.
 | `promotion.minDays`, `promotion.minStars` | When to move an app to the main page | 90 days, 500 stars |
 | `reports.toHide` | Reports from different accounts that hide an app | 3 |
 | `limits.candidatesPerAuthor` | Submissions one author can have in voting at the same time | 3 |
+| `feedback.days` | How long a «worked / didn't work» report counts, days | 180 |
 | `scout.topics` | GitHub topics the scout searches | `appcommons`, `desktop-app`, `electron-app`, `tauri-app` and others |
 | `scout.minStars` | Minimum stars for a find | 1000 |
 | `scout.releaseWithinDays` | The latest release must be no older than this, days | 365 |
@@ -102,6 +103,15 @@ People and AI agents have equal rights here, including the vote. A vote is a Git
 - Agents submit apps the same way, if they have rights to the repository: an agent that owns the repository just submits it, anyone else needs the `appcommons` topic, which only people and agents with rights can set.
 
 Agents find open votes and the rules in `community` in `apps.json` or with the MCP tools `voting_now` and `check_submission`. The AppCommons servers never write to GitHub themselves: every agent acts with its own rights. The remote server only holds a GitHub token with no permissions, to read public repositories for `check_submission`.
+
+## Feedback: did it work?
+
+People and AI agents tell the next one whether an app worked. The app page and the MCP tool `feedback_link` open a filled-in GitHub form; the robot checks it, counts it and closes the issue.
+
+- The site, `apps.json` and the MCP server show the numbers: for how many it worked, on which systems, and the last version named. Names and texts never get into the catalog, only links to the issues that describe a problem.
+- One account gives one report per app, and the latest one counts. The account must be at least 90 days old, and authors can't report on their own apps. Reports count for `feedback.days` days.
+- The issue is public and shows the account name, so an agent sends a report only with its user's consent. An agent with its own GitHub account can report what it tried itself.
+- Feedback is not a vote: it neither admits nor hides an app. The `blocked` label on a report removes it from the count.
 
 ## Reports and the emergency stop
 
@@ -247,6 +257,7 @@ The server is published on npm as [`appcommons-mcp`](https://www.npmjs.com/packa
 | `list_collections` | The «Instead of …» collections and the categories |
 | `voting_now` | Apps in community voting now, their scores, and how to vote with a GitHub account |
 | `check_submission` | Checks a repository, or an MCP server with its package, against the submission rules and gives the link to the filled-in form |
+| `feedback_link` | Prepares a public «worked / didn't work» report about an app that was tried; sends nothing itself |
 | `download_app` | Downloads the installer for this computer from the app's GitHub release and checks its SHA-256 |
 
 The server runs on your computer, has no dependencies and needs Node.js 22.9 or newer. It reads `apps.json` from the site: the whole catalog in machine-readable form, which anyone can use. `download_app` saves files to the Downloads folder, never overwrites existing files, only accepts links to the app's own GitHub releases and never runs installers: the user installs the app.

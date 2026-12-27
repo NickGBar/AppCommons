@@ -1,0 +1,45 @@
+name: Отклик о приложении · Русский
+description: "Заработало ли приложение или MCP-сервер из каталога."
+title: "Отклик: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ваш отклик поможет следующему, кто ищет такое приложение: и людям, и ИИ-агентам. На странице приложения появится только число: у скольких заработало. Робот учтёт отклик и сам закроет задачу.
+
+        **Задача публичная:** на GitHub будет видно ваше имя и то, что вы пробовали это приложение. Не пишите личных данных.
+  - type: input
+    id: app
+    attributes:
+      label: "Приложение"
+      description: "Id приложения из адреса его страницы, например zed, или репозиторий."
+      placeholder: "zed"
+    validations:
+      required: true
+  - type: input
+    id: worked
+    attributes:
+      label: "Заработало?"
+      description: "«да» или «нет»."
+      placeholder: "да"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: "Система"
+      description: "Одна система: macOS, Windows, Linux, Android, iOS или web."
+      placeholder: "macOS"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Версия"
+      description: "Если знаете, например 1.4.2."
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Что пошло не так"
+      description: "Необязательно. Что вы делали и что увидели."

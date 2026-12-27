@@ -12,7 +12,7 @@ body:
 
         要提交面向 AI 智能体的 MCP 服务器？请将类型填为 `mcp-server`，并填写 npm 或 PyPI 软件包，该软件包必须链接到此仓库。这种情况下不需要发布版本。
   - type: input
-    id: repo
+    id: app_repo
     attributes:
       label: 仓库
       description: 所有者和名称，例如 octocat/my-app，或 github.com 链接。

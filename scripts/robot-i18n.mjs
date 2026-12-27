@@ -2,10 +2,10 @@
 
 // Заголовки полей из .github/ISSUE_TEMPLATE. Если меняете форму, поменяйте и здесь.
 export const FORM_LABELS = {
-  ru: { repo: 'Репозиторий', name: 'Название', category: 'Категория', desc: 'Коротко о приложении', about: 'Подробное описание', platforms: 'Платформы', glyph: 'Значок', color: 'Цвет значка', consents: 'Подтверждения', reason: 'Причина', details: 'Подробности', kind: 'Вид', package: 'Пакет' },
-  en: { repo: 'Repository', name: 'Name', category: 'Category', desc: 'Short description', about: 'Full description', platforms: 'Platforms', glyph: 'Icon', color: 'Icon color', consents: 'Confirmations', reason: 'Reason', details: 'Details', kind: 'Kind', package: 'Package' },
-  es: { repo: 'Repositorio', name: 'Nombre', category: 'Categoría', desc: 'Descripción breve', about: 'Descripción completa', platforms: 'Plataformas', glyph: 'Icono', color: 'Color del icono', consents: 'Confirmaciones', reason: 'Motivo', details: 'Detalles', kind: 'Tipo', package: 'Paquete' },
-  zh: { repo: '仓库', name: '名称', category: '分类', desc: '简短介绍', about: '详细介绍', platforms: '平台', glyph: '图标', color: '图标颜色', consents: '确认事项', reason: '原因', details: '详细说明', kind: '类型', package: '软件包' },
+  ru: { repo: 'Репозиторий', name: 'Название', category: 'Категория', desc: 'Коротко о приложении', about: 'Подробное описание', platforms: 'Платформы', glyph: 'Значок', color: 'Цвет значка', consents: 'Подтверждения', reason: 'Причина', details: 'Подробности', kind: 'Вид', package: 'Пакет', app: 'Приложение', worked: 'Заработало?', system: 'Система', version: 'Версия' },
+  en: { repo: 'Repository', name: 'Name', category: 'Category', desc: 'Short description', about: 'Full description', platforms: 'Platforms', glyph: 'Icon', color: 'Icon color', consents: 'Confirmations', reason: 'Reason', details: 'Details', kind: 'Kind', package: 'Package', app: 'App', worked: 'Did it work?', system: 'System', version: 'Version' },
+  es: { repo: 'Repositorio', name: 'Nombre', category: 'Categoría', desc: 'Descripción breve', about: 'Descripción completa', platforms: 'Plataformas', glyph: 'Icono', color: 'Color del icono', consents: 'Confirmaciones', reason: 'Motivo', details: 'Detalles', kind: 'Tipo', package: 'Paquete', app: 'Aplicación', worked: '¿Ha funcionado?', system: 'Sistema', version: 'Versión' },
+  zh: { repo: '仓库', name: '名称', category: '分类', desc: '简短介绍', about: '详细介绍', platforms: '平台', glyph: '图标', color: '图标颜色', consents: '确认事项', reason: '原因', details: '详细说明', kind: '类型', package: '软件包', app: '应用', worked: '能正常使用吗？', system: '系统', version: '版本' },
 };
 
 const INTL = { ru: 'ru-RU', en: 'en-US', es: 'es-ES', zh: 'zh-CN' };
@@ -18,6 +18,13 @@ export const formatDate = (lang, date) =>
 
 const MESSAGES = {
   ru: {
+    feedbackApp: () => `Не нашлось такого приложения. Укажите его id из адреса страницы, например zed, или репозиторий.`,
+    feedbackWhich: () => `В этом репозитории несколько приложений. Укажите id нужного: он есть в адресе его страницы на сайте.`,
+    feedbackAnswer: () => `На вопрос «Заработало?» нужен ответ «да» или «нет».`,
+    feedbackSystem: () => `Укажите одну систему: macOS, Windows, Linux, Android, iOS или web.`,
+    feedbackAccount: ({ days }) => `Учитываются аккаунты GitHub старше ${days} дней.`,
+    feedbackAuthor: () => `Отклик автора о своём приложении не учитывается.`,
+    feedbackSkipped: ({ author, reason }) => `@${author}, отклик не учтён. ${reason}\n\nЕсли дело в полях, исправьте их через «Edit» и откройте задачу снова: робот проверит её ещё раз.`,
     repoFormat: () => 'Укажите репозиторий как владелец/название, например octocat/my-app.',
     nameLength: () => 'Название должно быть от 2 до 40 символов.',
     descLength: () => 'Короткое описание должно быть от 10 до 90 символов.',
@@ -69,6 +76,13 @@ const MESSAGES = {
     autoApproved: ({ days }) => `🤖 **Одобрено автоматически.** За ${days} дн. находку никто не снял, а репозиторий по-прежнему подходит под правила разведчика.`,
   },
   en: {
+    feedbackApp: () => `There is no such app. Give its id from the page address, for example zed, or its repository.`,
+    feedbackWhich: () => `This repository holds several apps. Give the id of the one you mean: it is in the address of its page on the site.`,
+    feedbackAnswer: () => `Answer “yes” or “no” to “Did it work?”.`,
+    feedbackSystem: () => `Name one system: macOS, Windows, Linux, Android, iOS or web.`,
+    feedbackAccount: ({ days }) => `Only GitHub accounts older than ${days} days count.`,
+    feedbackAuthor: () => `An author’s feedback on their own app does not count.`,
+    feedbackSkipped: ({ author, reason }) => `@${author}, this feedback was not counted. ${reason}\n\nIf a field is wrong, fix it with “Edit” and reopen the issue: the robot will check it again.`,
     repoFormat: () => 'Enter the repository as owner/name, for example octocat/my-app.',
     nameLength: () => 'The name must be 2 to 40 characters long.',
     descLength: () => 'The short description must be 10 to 90 characters long.',
@@ -127,6 +141,13 @@ const MESSAGES = {
     autoApproved: ({ days }) => `🤖 **Approved automatically.** Nobody removed this find in ${days} days, and the repository still meets the scout's rules.`,
   },
   es: {
+    feedbackApp: () => `No existe esa aplicación. Indica su id, que aparece en la dirección de su página, por ejemplo zed, o su repositorio.`,
+    feedbackWhich: () => `Este repositorio contiene varias aplicaciones. Indica el id de la que quieres: está en la dirección de su página.`,
+    feedbackAnswer: () => `Responde «sí» o «no» a «¿Ha funcionado?».`,
+    feedbackSystem: () => `Indica un sistema: macOS, Windows, Linux, Android, iOS o web.`,
+    feedbackAccount: ({ days }) => `Solo cuentan las cuentas de GitHub con más de ${days} días.`,
+    feedbackAuthor: () => `La opinión del autor sobre su propia aplicación no cuenta.`,
+    feedbackSkipped: ({ author, reason }) => `@${author}, esta respuesta no se ha contado. ${reason}\n\nSi el error está en un campo, corrígelo con «Edit» y vuelve a abrir la issue: el robot la revisará otra vez.`,
     repoFormat: () => 'Indica el repositorio como propietario/nombre, por ejemplo octocat/my-app.',
     nameLength: () => 'El nombre debe tener entre 2 y 40 caracteres.',
     descLength: () => 'La descripción breve debe tener entre 10 y 90 caracteres.',
@@ -175,6 +196,13 @@ const MESSAGES = {
     removed: ({ reasons }) => `La app se retiró de la publicación: ${reasons}`,
   },
   zh: {
+    feedbackApp: () => `没有找到该应用。请填写页面地址中的 id（例如 zed）或其仓库。`,
+    feedbackWhich: () => `该仓库包含多个应用。请填写所需应用的 id，可在其页面地址中找到。`,
+    feedbackAnswer: () => `“能正常使用吗？”请回答“是”或“否”。`,
+    feedbackSystem: () => `请填写一个系统：macOS、Windows、Linux、Android、iOS 或 web。`,
+    feedbackAccount: ({ days }) => `只统计注册超过 ${days} 天的 GitHub 账号。`,
+    feedbackAuthor: () => `作者对自己应用的反馈不计入统计。`,
+    feedbackSkipped: ({ author, reason }) => `@${author}，这条反馈未被统计。${reason}\n\n如果是字段有误，请用“Edit”修改后重新打开该 issue，机器人会再次检查。`,
     repoFormat: () => '请按 所有者/名称 的格式填写仓库，例如 octocat/my-app。',
     nameLength: () => '名称长度应为 2 到 40 个字符。',
     descLength: () => '简短介绍的长度应为 10 到 90 个字符。',

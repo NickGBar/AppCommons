@@ -76,7 +76,7 @@ try {
   const names = listed.map(t => t.name);
   check('tools/list: у каждого инструмента annotations.title и все три подсказки', listed.every(t => t.title && t.annotations?.title === t.title && t.annotations.readOnlyHint === true && t.annotations.destructiveHint === false && t.annotations.openWorldHint === true));
   check('tools/list: описания не ссылаются на другие инструменты', listed.every(t => !listed.some(o => o !== t && new RegExp(`\\b${o.name}\\b`).test(t.description))), listed.map(t => t.name).join(','));
-  check('tools/list: общие инструменты, ссылки, search и fetch', ['search_apps', 'find_alternative', 'get_app', 'recent_updates', 'list_collections', 'get_download_links', 'search', 'fetch', 'voting_now', 'check_submission'].every(n => names.includes(n)), names.join(','));
+  check('tools/list: общие инструменты, ссылки, search и fetch', ['search_apps', 'find_alternative', 'get_app', 'recent_updates', 'list_collections', 'get_download_links', 'search', 'fetch', 'voting_now', 'check_submission', 'feedback_link'].every(n => names.includes(n)), names.join(','));
   check('tools/list: download_app нет', !names.includes('download_app'));
   const voting = await tool('voting_now', {});
   let sub = await tool('check_submission', { repo: 'good/app' });
@@ -98,6 +98,7 @@ try {
   check('get_download_links: одна система', one.structuredContent.links.length === 1 && one.structuredContent.links[0].platform === os);
   check('инструкции: весь каталог «AS IS»', /"AS IS"/.test(init.result?.instructions) && /not responsible/.test(init.result.instructions));
   check('get_download_links: дисклеймер в тексте и в данных', /third-party software/.test(one.content[0].text) && /"AS IS"/.test(one.structuredContent.disclaimer));
+  check('get_download_links: просьба об отклике', /feedback_link prepares the report/.test(one.content[0].text), one.content[0].text.slice(-600));
   check('get_download_links: SHA-256 в тексте', one.structuredContent.links[0].sha256 ? one.content[0].text.includes(one.structuredContent.links[0].sha256) : true);
   const linux = await tool('get_download_links', { app: flat.id, platform: 'linux' });
   check('get_download_links: команда менеджера пакетов для своей системы', linux.content[0].text.includes('flatpak install flathub org.test.App') && linux.structuredContent.install.length === 1, linux.content[0].text.slice(-700));

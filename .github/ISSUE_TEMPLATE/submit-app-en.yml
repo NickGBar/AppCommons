@@ -12,7 +12,7 @@ body:
 
         Submitting an MCP server for AI agents? Set the kind to `mcp-server` and give its npm or PyPI package, which must link to this repository. You don't need a release then.
   - type: input
-    id: repo
+    id: app_repo
     attributes:
       label: Repository
       description: Owner and name, for example octocat/my-app, or a github.com link.

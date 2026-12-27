@@ -162,8 +162,10 @@ createServer(async (req, res) => {
   if (p === '/__state') return json(res, 200, { ...state, log });
   if (req.method === 'POST' && p === '/__fail-releases') { state.failReleases = (await readBody(req)).on; return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__react') { const b = await readBody(req); (state.reactions[b.issue] ||= []).push({ content: b.content, user: { login: b.user }, created_at: b.at }); return json(res, 200, {}); }
-  if (req.method === 'POST' && p === '/__issue') { const b = await readBody(req); state.issues.push(issue(b.number, b.login, b.title, b.body ?? (b.kind === 'report' ? report(b.repo) : form(b.form)), b.labels || [])); return json(res, 200, {}); }
+  if (req.method === 'POST' && p === '/__issue') { const b = await readBody(req); state.issues.push({ ...issue(b.number, b.login, b.title, b.body ?? (b.kind === 'report' ? report(b.repo) : form(b.form)), b.labels || []), ...(b.at && { created_at: b.at }) }); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__label') { const b = await readBody(req); findIssue(b.issue).labels.push({ name: b.name }); return json(res, 200, {}); }
+  if (req.method === 'POST' && p === '/__user') { const b = await readBody(req); state.users[b.login] = b.at; return json(res, 200, {}); }
+  if (req.method === 'POST' && p === '/__patch') { const b = await readBody(req); Object.assign(findIssue(b.issue), b.patch); return json(res, 200, {}); }
   if (req.method === 'POST' && p === '/__edit') { const b = await readBody(req); findIssue(b.issue).body = form(b.form); return json(res, 200, {}); }
   // История до переименования VibeMarket → AppCommons: служебные метки робота и разведчика со старым именем
   if (req.method === 'POST' && p === '/__legacy-marks') {
