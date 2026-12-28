@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-28T12:20:18.205Z",
+  "updated": "2026-12-28T12:21:38.873Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -24,7 +24,7 @@
     "balena-io/etcher": 35008,
     "bitwarden/clients": 14556,
     "blender/blender": 24497,
-    "cjpais/Handy": 44127,
+    "cjpais/Handy": 44128,
     "Comfy-Org/ComfyUI": 153545,
     "dbeaver/dbeaver": 52830,
     "ente/ente": 31412,
@@ -55,7 +55,7 @@
     "Kong/insomnia": 40241,
     "laurent22/joplin": 57862,
     "LibreOffice/core": 4852,
-    "localsend/localsend": 106864,
+    "localsend/localsend": 106865,
     "logseq/logseq": 46112,
     "luanti-org/luanti": 14028,
     "mattermost/desktop": 2296,
@@ -8009,7 +8009,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 44127,
+      "stars": 44128,
       "glyph": "note",
       "c": [
         "#4AA8FF",
