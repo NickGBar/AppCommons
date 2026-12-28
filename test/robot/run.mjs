@@ -348,6 +348,8 @@ const throws = run => { try { run(); return false; } catch { return true; } };
 check('код в scripts/, test/ и node_modules/ не пропускается', ['scripts/a.mjs', 'test/a.js', 'examples/a.ts', 'node_modules/b/a.cjs', 'lib/a.mts'].every(name => scan({ 'cli.js': TOOL, [name]: 'fetch(u)' }) === '{"found":["network"]}'));
 check('описания типов не код, а файл без расширения с #!node — код', scan({ 'cli.js': TOOL, 'a.d.ts': 'writeFile(f)', 'README.md': 'fetch(u)' }) === '{"found":[]}' && scan({ 'cli.js': TOOL, 'bin/run': '#!/usr/bin/env node\nfetch(u)' }) === '{"found":["network"]}');
 check('команда при установке — запуск программ, обычные скрипты нет', scan({ 'cli.js': TOOL, 'package.json': '{"scripts":{"postinstall":"node x"}}' }) === '{"found":["commands"]}' && scan({ 'cli.js': TOOL, 'binding.gyp': '{}' }) === '{"found":["commands"]}' && scan({ 'cli.js': TOOL, 'package.json': '{"scripts":{"test":"node x","prepare":"tsc"}}' }) === '{"found":[]}');
+check('fetch( в Python — не сеть, а в JavaScript и рядом с сетевой библиотекой сеть видна', scan({ 'a.py': '@mcp.tool\nrows = await conn.fetch(sql)' }) === '{"found":[]}' && scan({ 'cli.js': TOOL, 'bin/run': '#!/usr/bin/env python3\nrows = conn.fetch(sql)' }) === '{"found":[]}'
+  && scan({ 'a.py': '@mcp.tool\nimport httpx\nfetch(u)' }) === '{"found":["network"]}' && scan({ 'cli.js': `${TOOL} fetch(u)` }) === '{"found":["network"]}');
 check('скомпилированный код — видно не всё', scan({ 'cli.js': TOOL, 'build/a.node': 'x' }) === '{"found":[],"unknown":true}');
 check('wheel из PyPI читается', scan({ 'srv/a.py': '@mcp.tool\ndef x(): pass', 'srv/tests/b.py': 'import subprocess' }, wheel) === '{"found":["commands"]}');
 const plain = gunzipSync(tarball({ 'cli.js': TOOL }));

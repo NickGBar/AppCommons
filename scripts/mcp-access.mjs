@@ -25,13 +25,15 @@ const MAX_SOURCE = 40e6;
 const flag = (names, values) => new RegExp(`\\b(?:${names})["']?\\s{0,20}[:=]\\s{0,20}(?:${values})(?![\\w])`);
 const jsImport = names => new RegExp(`(?:from|require\\(|import\\(|import)\\s{0,5}["'](?:node:)?(?:${names})["'/]`);
 const pyImport = names => new RegExp(`^[ \\t]{0,40}(?:import|from) (?:${names})(?![\\w])`, 'm');
+// Встроенная функция есть только в JavaScript. В Python fetch( — чей-то метод, например запрос к базе данных
+const FETCH = /\bfetch\(/;
 const SIGNS = {
   commands: [jsImport('child_process|execa|cross-spawn|node-pty|zx'), /\b(?:Bun\.spawn|Deno\.Command)\b/, pyImport('subprocess|pexpect|sh'), /\bos\.(?:system|popen|exec[lv]\w{0,3}|spawn\w{1,4})\(/, /\basyncio\.create_subprocess_/],
   // Имя с пробелом и словом после него или с «'s» — это рассказ в комментарии. Сами комментарии не вырезаем: так можно было бы
   // спрятать настоящий код. outputFile бывает и просто настройкой, поэтому нужен вызов или импорт из fs-extra
   files: [/\b(?:writeFile|writeFileSync|appendFile|appendFileSync|createWriteStream)\b(?!['’]s\b|[ \t]{1,5}(?!as\b)[a-z])/, /\boutput(?:File|Json)(?:Sync)?\s{0,3}\(/,
     /\{[^{}]{0,300}\boutput(?:File|Json)(?:Sync)?\b[^{}]{0,300}\}\s{0,5}(?:from\s{0,5}|=\s{0,5}require\()["']fs-extra["']/, /\.write_(?:text|bytes)\(/, /\bopen(?:Sync)?\([^()\n]{1,200},\s{0,5}(?:mode\s{0,5}=\s{0,5})?["'](?:[wax][bx]?\+?b?|r\+b?|rb\+)["']/],
-  network: [/\bfetch\(/, /\bnew WebSocket(?:Server)?\(/, jsImport('axios|undici|got|ky|ofetch|superagent|cross-fetch|node-fetch|ws|https?|http2|net|tls|dgram|socket\\.io-client'),
+  network: [FETCH, /\bnew WebSocket(?:Server)?\(/, jsImport('axios|undici|got|ky|ofetch|superagent|cross-fetch|node-fetch|ws|https?|http2|net|tls|dgram|socket\\.io-client'),
     pyImport('requests|httpx\\w{0,3}|aiohttp|urllib3|urllib\\.request|http\\.client|websockets?|socket|curl_cffi|pycurl'), /\burllib\.request\b/, /\.(?:AsyncClient|ClientSession)\(/, /\.(?:get|post)\(\s{0,20}f?["']https?:/],
   destructive: [flag('destructiveHint|destructive_hint', 'true|True|!0')],
   changes: [flag('readOnlyHint|read_only_hint', 'false|False|!1')],
@@ -126,11 +128,13 @@ export function scanArchive(archive) {
     const path = zip ? name : name.replace(/^[^/]*\//, '');
     if (!zip && (path === 'binding.gyp' || (path === 'package.json' && runsOnInstall(data.toString('utf8'))))) found.add('commands');
     if (NATIVE.test(path)) hidden = true;
-    if (!SOURCE.test(path) && !SHEBANG.test(data.toString('latin1', 0, 128))) continue;
+    const start = data.toString('latin1', 0, 128);
+    if (!SOURCE.test(path) && !SHEBANG.test(start)) continue;
+    const python = /\.py$/i.test(path) || (!SOURCE.test(path) && /^#!.*python/.test(start));
     read += data.length;
     if (read > MAX_SOURCE) { hidden = true; break; }
     const text = data.toString('utf8');
-    for (const [key, signs] of Object.entries(SIGNS)) if (!found.has(key) && signs.some(re => re.test(text))) found.add(key);
+    for (const [key, signs] of Object.entries(SIGNS)) if (!found.has(key) && signs.some(re => !(python && re === FETCH) && re.test(text))) found.add(key);
     tools ||= TOOLS.some(re => re.test(text));
   }
   return { found: ACCESS.filter(key => found.has(key)), ...((!tools || hidden) && { unknown: true }) };
