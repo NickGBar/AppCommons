@@ -93,6 +93,7 @@ check('Bitwarden: только релизы desktop-v', names('bitwarden/clients
 check('бета-релизы берутся только у разрешённых в rules.json', names('FreeTubeApp/FreeTube', 'mac') === 'freetube-1-beta-mac-arm64.dmg' && !dl['zed-industries/zed'], JSON.stringify(dl['FreeTubeApp/FreeTube']) + JSON.stringify(dl['zed-industries/zed']));
 check('APK без процессора в имени считается универсальным', (dl['immich-app/immich']?.android?.files || []).some(f => f.name === 'app-release.apk' && f.arch === 'any') && !names('immich-app/immich', 'android').includes('armeabi'), JSON.stringify(dl['immich-app/immich']));
 check('установщик Windows без процессора рядом с x64 считается 32-битным', (dl['notepad-plus-plus/notepad-plus-plus']?.win?.files || []).find(f => f.name === 'npp.8.Installer.exe')?.arch === 'x86', JSON.stringify(dl['notepad-plus-plus/notepad-plus-plus']));
+check('дополнения и справка отдельным пакетом не попадают в «Скачать»', names('LibreOffice/core', 'mac') === 'Office-arm.dmg' && names('LibreOffice/core', 'win') === 'Office_x64.exe' && names('LibreOffice/core', 'linux') === 'office_amd64.deb,office.x86_64.rpm', JSON.stringify(dl['LibreOffice/core']));
 check('Mullvad: Android и компьютеры из разных релизов, бета пропущена', dl['mullvad/mullvadvpn-app']?.android?.tag === 'android/2' && dl['mullvad/mullvadvpn-app']?.mac?.tag === '2026.1', JSON.stringify(dl['mullvad/mullvadvpn-app']));
 
 console.log('== Голоса');

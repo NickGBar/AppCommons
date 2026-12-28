@@ -18,6 +18,7 @@ const SKIP = new RegExp([
   String.raw`\.pkg\.tar`, // пакет Arch Linux, ставится через pacman
   String.raw`sha\d*sums?|checksums?|\.sig\b|\.asc\b`,
   String.raw`(^|[-_. ])(src|source|sources|symbols?|debug|dbgsym|pdbs?|dsyms?|headers|sdk|headless|bwrap|devel|static|musl|nightly|test|tests|templates?|export|webview2|plugin)([-_. ]|$)`,
+  String.raw`(^|[-_. ])(add-?ons?|help)([-_. ]|$)`, // дополнения и справка отдельным пакетом, как у ONLYOFFICE
   String.raw`(cli|server)([-_. ]|$)`, // HandBrakeCLI, zed-remote-server
   String.raw`freebsd|openbsd|netbsd|solaris|illumos|haiku`,
 ].join('|'));

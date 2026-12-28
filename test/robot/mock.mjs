@@ -121,6 +121,8 @@ const state = {
     'immich-app/immich': [rel(42, 'v3', true, ['app-arm64-v8a-release.apk', 'app-release.apk', 'app-x86_64-release.apk', 'app-armeabi-v7a-release.apk'])],
     // Размеры по порядку: 1, 2, 3 МБ. 32-битный установщик меньше x64, общий для всех процессоров — того же размера
     'notepad-plus-plus/notepad-plus-plus': [rel(44, 'v8', true, ['npp.8.Installer.exe', 'npp.8.Installer.x64.exe', 'npp.8.Installer.arm64.exe'])],
+    // Набор файлов как у ONLYOFFICE: рядом с программой лежат дополнения и справка
+    'LibreOffice/core': [rel(45, 'v10', true, ['addon-mac-arm.zip', 'addon-win-x64.zip', 'Office-arm.dmg', 'Office_x64.exe', 'office-help_all.deb', 'office_amd64.deb', 'office-help.noarch.rpm', 'office.x86_64.rpm'])],
     'neo/notes': [rel(31, 'v2', true, ['Notes-2.dmg', 'Notes-Setup-2.exe', 'notes-2.AppImage', 'checksums.txt'])],
     'dev/clip': [rel(34, 'v1.4', true, ['Clip-1.4.dmg'], new Date(T0 + 17 * DAY).toISOString())],
     'old/editor': [rel(32, 'v1', true, ['Editor-1.dmg'], ago(800))],
