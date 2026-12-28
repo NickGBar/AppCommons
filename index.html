@@ -1584,7 +1584,7 @@ select.input option { background: var(--surface); color: var(--fg); }
  "get.siteTitle": "Загрузка на сайте {host}",
  "get.repoTitle": "Готовых файлов для вашей системы нет, инструкции на GitHub",
  "dl.title": "Загрузка",
- "dl.lead": "Файлы скачиваются напрямую из релизов {repo} на GitHub. Робот AppCommons проверяет новые версии каждый час.",
+ "dl.lead": "Файлы скачиваются напрямую из релизов {repo} на GitHub. Робот AppCommons проверяет новые версии несколько раз в день.",
  "dl.version": "{tag}, {date}",
  "dl.yours": "Для вашего компьютера",
  "dl.copy": "Скопировать SHA-256",
@@ -2313,7 +2313,7 @@ select.input option { background: var(--surface); color: var(--fg); }
   const fileLabel = (os, file) => [archLabel(os, file.arch), KIND_LABEL[file.kind]].filter(Boolean).join(' · ');
   const hostOf = url => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return url; } };
 
-  // Файлы из catalog.json, ключ — репозиторий в нижнем регистре. Робот обновляет их раз в час.
+  // Файлы из catalog.json, ключ — репозиторий в нижнем регистре. Робот обновляет их несколько раз в день.
   let DOWNLOADS = new Map();
   let downloadsReady = false;
   const releasesOf = app => DOWNLOADS.get(app.repo.toLowerCase());

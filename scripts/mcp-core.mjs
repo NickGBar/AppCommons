@@ -6,7 +6,7 @@ import { packageFacts, packageProblems, parsePackage } from './mcp-package.mjs';
 import { pickFile } from './pick-file.mjs';
 import { cleanRequest, searchWords } from './request-text.mjs';
 
-export const VERSION = '0.5.0';
+export const VERSION = '0.6.0';
 export const DEFAULT_SITE = 'https://nickgbar.github.io/AppCommons/';
 export const LANGS = ['ru', 'en', 'es', 'zh'];
 export const OS_NAMES = { mac: 'macOS', win: 'Windows', linux: 'Linux', android: 'Android' };

@@ -1,6 +1,6 @@
 {
   "name": "appcommons-mcp",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "MCP server for AppCommons: find free open-source replacements for paid apps and download verified installers",
   "keywords": [
     "mcp",
@@ -30,6 +30,8 @@
   "files": [
     "scripts/mcp.mjs",
     "scripts/mcp-core.mjs",
+    "scripts/mcp-package.mjs",
+    "scripts/request-text.mjs",
     "scripts/pick-file.mjs",
     "scripts/downloads.mjs",
     "scripts/github.mjs"

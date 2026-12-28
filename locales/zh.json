@@ -230,7 +230,7 @@
     "get.siteTitle": "从 {host} 下载",
     "get.repoTitle": "没有适用于你系统的现成文件，安装说明见 GitHub",
     "dl.title": "下载",
-    "dl.lead": "文件直接从 GitHub 上 {repo} 的发布页下载。AppCommons 机器人每小时检查一次新版本。",
+    "dl.lead": "文件直接从 GitHub 上 {repo} 的发布页下载。AppCommons 机器人每天多次检查新版本。",
     "dl.version": "{tag}，{date}",
     "dl.yours": "适合你的电脑",
     "dl.copy": "复制 SHA-256",

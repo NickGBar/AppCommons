@@ -239,7 +239,7 @@
     "get.siteTitle": "Download from {host}",
     "get.repoTitle": "No ready-made files for your system, instructions on GitHub",
     "dl.title": "Download",
-    "dl.lead": "Files download straight from the {repo} releases on GitHub. The AppCommons robot checks for new versions every hour.",
+    "dl.lead": "Files download straight from the {repo} releases on GitHub. The AppCommons robot checks for new versions several times a day.",
     "dl.version": "{tag}, {date}",
     "dl.yours": "For your computer",
     "dl.copy": "Copy SHA-256",

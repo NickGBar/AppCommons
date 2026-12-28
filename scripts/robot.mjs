@@ -922,7 +922,7 @@ async function main() {
     } else if (await autoApprovable(issue)) {
       console.log(`#${issue.number}: одобрено автоматически`);
       await setLabels(issue, ['approved']);
-      // Поля задачи не прошли проверку: метка invalid, чтобы не повторять попытку каждый час
+      // Поля задачи не прошли проверку: метка invalid, чтобы не повторять попытку каждый запуск
       if ((await approvePick(issue, ctx, { auto: true })) === false) await setLabels(issue, ['invalid']);
     }
   }
@@ -983,7 +983,7 @@ async function main() {
   }
 
   // 5а. Перевод находок на языки сайта (scripts/translate.mjs). Только если задан ANTHROPIC_API_KEY.
-  // Неудачную попытку повторяем через неделю, чтобы не платить за один и тот же отказ каждый час.
+  // Неудачную попытку повторяем через неделю, чтобы не платить за один и тот же отказ каждый запуск.
   const translate = await createTranslator();
   if (translate) {
     const waiting = catalog.picks.filter(app => !app.i18n && !site.pickRu.has(app.id) && LANGS.some(lang => !app.authorText?.[lang])

@@ -564,7 +564,7 @@ const productMarkdown = (lang, product) => {
 
 const urls = [{ loc: SITE.href, alt: alternates() }];
 // Отпечаток смысла каждой страницы для IndexNow (scripts/indexnow.mjs): поисковикам сообщаем только о страницах,
-// у которых поменялся текст, файлы или состав. Звёзды меняются каждый час и в отпечаток не входят.
+// у которых поменялся текст, файлы или состав. Звёзды меняются постоянно и в отпечаток не входят.
 const FINGERPRINTS = {};
 const fingerprint = (url, value) => { FINGERPRINTS[url] = hash(JSON.stringify(value)); };
 for (const lang of LANGS) {

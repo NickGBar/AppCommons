@@ -15,7 +15,7 @@
       "interface": {
         "displayName": "AppCommons",
         "shortDescription": "Free open-source app finder",
-        "longDescription": "AppCommons is a free, ad-free catalog of open-source apps for macOS, Windows, Linux and Android. Ask for a replacement for Photoshop, Notion, Microsoft Office, 1Password or another paid product, and it finds free, open-source apps that do the same job, with their license, platforms and GitHub stars.\n\nFor any app you get direct download links to the installers from the app's own GitHub releases, with file size and the SHA-256 checksum, picked for your system and processor. Where the app is in Homebrew, winget, Scoop or Flathub, you also get the one-line install command, checked to belong to the real app.\n\nYou can browse curated collections (instead of Adobe, Google, Microsoft or subscriptions; apps that work with AI agents), filter by category and platform, and see which apps released updates recently.\n\nThe plugin is read-only: it needs no account or keys, never downloads or installs anything itself, and keeps no data. It only knows the apps in the AppCommons catalog, which is updated automatically every hour; it can't buy, license or crack paid software.",
+        "longDescription": "AppCommons is a free, ad-free catalog of open-source apps for macOS, Windows, Linux and Android. Ask for a replacement for Photoshop, Notion, Microsoft Office, 1Password or another paid product, and it finds free, open-source apps that do the same job, with their license, platforms and GitHub stars.\n\nFor any app you get direct download links to the installers from the app's own GitHub releases, with file size and the SHA-256 checksum, picked for your system and processor. Where the app is in Homebrew, winget, Scoop or Flathub, you also get the one-line install command, checked to belong to the real app.\n\nYou can browse curated collections (instead of Adobe, Google, Microsoft or subscriptions; apps that work with AI agents), filter by category and platform, and see which apps released updates recently. It also shows which missing apps people ask for.\n\nThe plugin is read-only: it needs no account or keys, never downloads or installs anything itself, and keeps no data. To report whether an app worked or to ask for a missing one, it only prepares a link to a public GitHub form that you check and send yourself. It only knows the apps in the AppCommons catalog, which is updated automatically several times a day; it can't buy, license or crack paid software.",
         "developerName": "NickGBar",
         "category": "Productivity",
         "capabilities": ["Find free alternatives", "Search open-source apps", "Get download links", "Get install commands", "Browse collections", "Track new releases"],
@@ -88,7 +88,7 @@
         "commerce_description": "The plugin sells nothing and processes no payments. Every app in the catalog is free and open source."
       },
       "publication": {
-        "release_notes": "Initial release: find free, open-source alternatives, search the catalog, download links with SHA-256 checksums, install commands for Homebrew, winget, Scoop and Flathub, collections and recent releases."
+        "release_notes": "New: a link to a filled-in public form to report whether an app worked, and a list of missing apps people ask for, with a way to add a request. Clearer tool descriptions. The plugin is still read-only and sends nothing itself."
       }
     }
   }

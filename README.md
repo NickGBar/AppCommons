@@ -51,7 +51,7 @@ The market runs without a server and without day-to-day moderators. The site is 
 
 1. The author publishes a release and submits from the GitHub account that owns the repository. If the repository belongs to an organization or another account, it needs the `appcommons` topic: only people with rights to a repository can set its topics, so nobody can submit someone else's project. A web app can do without a release if the repository has a website or GitHub Pages.
 2. In the Sandbox section the author clicks «Submit an app» and fills in the form. It opens an already filled-in submission on GitHub in the site's language; the author ticks three confirmations and submits it.
-3. The robot checks the submission within a few minutes and replies with a comment in the language of the form. If something is wrong, the author fixes the submission or the repository. The robot rechecks open submissions about once an hour, and when a repository is too young it names the date the condition will be met.
+3. The robot checks the submission within a few minutes and replies with a comment in the language of the form. If something is wrong, the author fixes the submission or the repository. The robot rechecks open submissions several times a day, and when a repository is too young it names the date the condition will be met.
 4. The community votes 👍 or 👎 on the submission. Voting has no deadline: after the first 14 days it is decided as soon as there are enough 👍, or 3 or more 👎 without a pass. Until then the submission stays on the site's «Voting now» shelf.
    A maintainer can admit an app without a vote with the `approved` label; the same checks apply, and if something is missing, the robot tells the author and publishes the app once it is fixed. MCP servers always need a vote.
 5. If there are enough votes, the robot adds the app to the sandbox, closes the submission and republishes the site.
@@ -134,7 +134,7 @@ People and AI agents tell the next one whether an app worked. The app page and t
 
 The Get button downloads the app with one click, straight from the project's GitHub releases.
 
-1. **The robot sorts the files.** Every hour it reads the latest releases of every app and sorts the files by name (`scripts/downloads.mjs`). The extension gives the system: `.dmg` is macOS, `.msi` and `.exe` are Windows, `.AppImage` and `.deb` are Linux, `.apk` is Android. Words in the name give the processor: `arm64` and `aarch64`, `x64` and `x86_64`, `universal`. Checksums, signatures, server and command-line builds are dropped. Installers come before archives. The result goes to `catalog.json` with the size and SHA-256 of every file.
+1. **The robot sorts the files.** Several times a day it reads the latest releases of every app and sorts the files by name (`scripts/downloads.mjs`). The extension gives the system: `.dmg` is macOS, `.msi` and `.exe` are Windows, `.AppImage` and `.deb` are Linux, `.apk` is Android. Words in the name give the processor: `arm64` and `aarch64`, `x64` and `x86_64`, `universal`. Checksums, signatures, server and command-line builds are dropped. Installers come before archives. The result goes to `catalog.json` with the size and SHA-256 of every file.
 2. **The page picks a file.** The browser reports the system, and Chrome and Edge also report the processor. Safari and Firefox don't, so a Mac gets the universal or Apple Silicon build with an Intel link next to it, and Windows gets x64.
 3. **The button says what it will do.** «Get» downloads the file. «Open» opens the web version. «Website» and «GitHub» lead to the project's download page when its releases have no ready-made files. The app page lists every file by system with its size and SHA-256.
 
@@ -232,7 +232,7 @@ People ask search engines and AI assistants things like «a free alternative to 
 
 ### IndexNow: Bing and Yandex find out right away
 
-ChatGPT search relies mostly on Bing, and Alice on Yandex. Both support [IndexNow](https://www.indexnow.org): after every deploy `scripts/indexnow.mjs` tells them which pages are new or changed, so new pages reach AI assistants in days instead of months. No accounts are needed: the key file in the root of the site (`83ea3efa41cb102f21fa0be9c7f98ffa.txt`) proves the notification comes from the owner. The build stores a fingerprint of each page's meaning in `indexnow.json` (text, files and links, not the stars that change every hour), and the deploy compares it with the fingerprints of the site that is still live. A failed notification doesn't stop the deploy.
+ChatGPT search relies mostly on Bing, and Alice on Yandex. Both support [IndexNow](https://www.indexnow.org): after every deploy `scripts/indexnow.mjs` tells them which pages are new or changed, so new pages reach AI assistants in days instead of months. No accounts are needed: the key file in the root of the site (`83ea3efa41cb102f21fa0be9c7f98ffa.txt`) proves the notification comes from the owner. The build stores a fingerprint of each page's meaning in `indexnow.json` (text, files and links, not the stars that change all the time), and the deploy compares it with the fingerprints of the site that is still live. A failed notification doesn't stop the deploy.
 
 To get the whole site into Bing, add it in [Bing Webmaster Tools](https://www.bing.com/webmasters): it can import the site from Google Search Console in one click.
 
@@ -279,7 +279,7 @@ The server runs on your computer, has no dependencies and needs Node.js 22.9 or 
 Clients that can't start programs on your computer connect to MCP servers by URL. For them the same server runs on Cloudflare Workers: `worker/index.mjs`, built from the same code as the local one (`scripts/mcp-core.mjs`). Address: `https://appcommons-mcp.nickgbar.workers.dev/mcp`, Streamable HTTP, no sign-in.
 
 - **claude.ai**: Settings → Connectors → Add custom connector, paste the address.
-- **ChatGPT**: turn on Developer mode in the settings, add a connector with the address and no authentication.
+- **ChatGPT**: find AppCommons in the plugin directory and connect it. No address or account is needed.
 - **Claude Code** without Node.js: `claude mcp add --transport http appcommons https://appcommons-mcp.nickgbar.workers.dev/mcp`.
 
 It has the same tools except `download_app`: a remote server can't save files on your computer, so `get_download_links` gives direct links to the app's GitHub releases with sizes, SHA-256 and install hints instead, plus the package manager command for the same system. `search` and `fetch` return the catalog in the format ChatGPT search expects. The server only reads the public `apps.json`: no keys, accounts or storage. The free Cloudflare plan allows 100,000 requests a day.
@@ -359,7 +359,7 @@ One-time setup:
 2. Open **Settings → Pages** in the repository and set **Source** to **GitHub Actions**.
 3. Open **Actions → Робот AppCommons → Run workflow**, or wait for the next scheduled run.
 
-The robot runs every hour, on every Issues event, on every push to `main`, and manually. Runs are queued one at a time. If a run drops out of the queue, the next scheduled run catches up: the robot re-reads all open submissions every time.
+The robot runs several times a day on a schedule (the cron is hourly, but GitHub often starts scheduled runs hours late), on every Issues event, on every push to `main`, and manually. Runs are queued one at a time. If a run drops out of the queue, the next scheduled run catches up: the robot re-reads all open submissions every time.
 
 GitHub disables schedules in public repositories after 60 days without activity. The robot commits `catalog.json` whenever star counts change, so a live catalog always has activity.
 

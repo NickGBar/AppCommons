@@ -248,7 +248,7 @@
     "get.siteTitle": "Descarga en {host}",
     "get.repoTitle": "No hay archivos listos para tu sistema, instrucciones en GitHub",
     "dl.title": "Descarga",
-    "dl.lead": "Los archivos se descargan directamente de las versiones de {repo} en GitHub. El robot de AppCommons busca versiones nuevas cada hora.",
+    "dl.lead": "Los archivos se descargan directamente de las versiones de {repo} en GitHub. El robot de AppCommons busca versiones nuevas varias veces al día.",
     "dl.version": "{tag}, {date}",
     "dl.yours": "Para tu equipo",
     "dl.copy": "Copiar SHA-256",
