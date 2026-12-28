@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-27T22:23:58.106Z",
+  "updated": "2026-12-28T02:53:00.393Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -13,98 +13,98 @@
     "reportsToHide": 3
   },
   "stars": {
-    "00-Evan/shattered-pixel-dungeon": 7021,
-    "ActivityWatch/activitywatch": 20237,
-    "amir1376/ab-download-manager": 20096,
-    "ankitects/anki": 33765,
-    "Anuken/Mindustry": 30255,
-    "AppFlowy-IO/AppFlowy": 80992,
+    "00-Evan/shattered-pixel-dungeon": 7023,
+    "ActivityWatch/activitywatch": 20242,
+    "amir1376/ab-download-manager": 20102,
+    "ankitects/anki": 33769,
+    "Anuken/Mindustry": 30257,
+    "AppFlowy-IO/AppFlowy": 81002,
     "audacity/audacity": 19486,
-    "AUTOMATIC1111/stable-diffusion-webui": 165534,
-    "balena-io/etcher": 34996,
-    "bitwarden/clients": 14548,
-    "blender/blender": 24459,
-    "cjpais/Handy": 44079,
-    "Comfy-Org/ComfyUI": 153427,
-    "dbeaver/dbeaver": 52824,
-    "ente/ente": 31400,
-    "excalidraw/excalidraw": 138204,
-    "eythaann/Seelen-UI": 19242,
-    "flameshot-org/flameshot": 32032,
-    "flet-dev/flet": 17654,
+    "AUTOMATIC1111/stable-diffusion-webui": 165535,
+    "balena-io/etcher": 35001,
+    "bitwarden/clients": 14549,
+    "blender/blender": 24465,
+    "cjpais/Handy": 44098,
+    "Comfy-Org/ComfyUI": 153450,
+    "dbeaver/dbeaver": 52826,
+    "ente/ente": 31406,
+    "excalidraw/excalidraw": 138217,
+    "eythaann/Seelen-UI": 19244,
+    "flameshot-org/flameshot": 32033,
+    "flet-dev/flet": 17656,
     "Foundry376/Mailspring": 18151,
-    "FreeTubeApp/FreeTube": 22810,
-    "ggml-org/llama.cpp": 140978,
-    "ggml-org/whisper.cpp": 56514,
+    "FreeTubeApp/FreeTube": 22812,
+    "ggml-org/llama.cpp": 140994,
+    "ggml-org/whisper.cpp": 56520,
     "GNOME/gimp": 6694,
-    "godotengine/godot": 123009,
-    "GopeedLab/gopeed": 30572,
-    "GyulyVGC/sniffnet": 44290,
-    "HandBrake/HandBrake": 25601,
-    "HeliBorg/HeliBoard": 6948,
-    "immich-app/immich": 124471,
-    "ImranR98/Obtainium": 23167,
+    "godotengine/godot": 123021,
+    "GopeedLab/gopeed": 30580,
+    "GyulyVGC/sniffnet": 44296,
+    "HandBrake/HandBrake": 25607,
+    "HeliBorg/HeliBoard": 6954,
+    "immich-app/immich": 124502,
+    "ImranR98/Obtainium": 23176,
     "inkscape/inkscape": 4238,
-    "janhq/jan": 46925,
-    "jellyfin/jellyfin": 60996,
-    "jesseduffield/lazygit": 84754,
-    "jgraph/drawio-desktop": 64637,
+    "janhq/jan": 46928,
+    "jellyfin/jellyfin": 61003,
+    "jesseduffield/lazygit": 84755,
+    "jgraph/drawio-desktop": 64639,
     "jitsi/jitsi-meet-electron": 1642,
-    "KDE/krita": 11082,
-    "keepassxreboot/keepassxc": 30906,
-    "Kong/insomnia": 40238,
-    "laurent22/joplin": 57848,
+    "KDE/krita": 11083,
+    "keepassxreboot/keepassxc": 30911,
+    "Kong/insomnia": 40240,
+    "laurent22/joplin": 57853,
     "LibreOffice/core": 4850,
-    "localsend/localsend": 106712,
-    "logseq/logseq": 46105,
-    "luanti-org/luanti": 14029,
+    "localsend/localsend": 106741,
+    "logseq/logseq": 46106,
+    "luanti-org/luanti": 14028,
     "mattermost/desktop": 2296,
-    "MetrolistGroup/Metrolist": 16788,
-    "micro-editor/micro": 30160,
-    "mltframework/shotcut": 16074,
-    "MonitorControl/MonitorControl": 35105,
-    "moonlight-stream/moonlight-qt": 20548,
-    "mpv-player/mpv": 38818,
-    "mullvad/mullvadvpn-app": 7981,
-    "neovim/neovim": 104619,
+    "MetrolistGroup/Metrolist": 16798,
+    "micro-editor/micro": 30162,
+    "mltframework/shotcut": 16075,
+    "MonitorControl/MonitorControl": 35106,
+    "moonlight-stream/moonlight-qt": 20550,
+    "mpv-player/mpv": 38823,
+    "mullvad/mullvadvpn-app": 7983,
+    "neovim/neovim": 104621,
     "Nicoskin/LightBox": 0,
-    "nomic-ai/gpt4all": 77339,
-    "notepad-plus-plus/notepad-plus-plus": 30276,
+    "nomic-ai/gpt4all": 77338,
+    "notepad-plus-plus/notepad-plus-plus": 30278,
     "nukeop/nuclear": 19232,
-    "obsproject/obs-studio": 81843,
+    "obsproject/obs-studio": 81853,
     "OlegChe77/GTA6Timer": 0,
-    "ollama/ollama": 191618,
-    "OpenTTD/OpenTTD": 8636,
-    "organicmaps/organicmaps": 16471,
+    "ollama/ollama": 191645,
+    "OpenTTD/OpenTTD": 8637,
+    "organicmaps/organicmaps": 16475,
     "pear-devs/pear-desktop": 34311,
-    "penpot/penpot": 63838,
+    "penpot/penpot": 63846,
     "PintaProject/Pinta": 4212,
     "posoxAI/posoxAI": 0,
-    "readest/readest": 27845,
-    "rizinorg/cutter": 20447,
+    "readest/readest": 27853,
+    "rizinorg/cutter": 20451,
     "signalapp/Signal-Desktop": 16868,
-    "storytold/designcraft": 5678,
-    "storytold/effectcraft": 10232,
-    "storytold/filmcraft": 20412,
-    "storytold/lightcraft": 17340,
-    "storytold/pdfcraft": 24665,
-    "storytold/photocraft": 86319,
-    "storytold/vectorcraft": 12798,
-    "super-productivity/super-productivity": 24972,
+    "storytold/designcraft": 5679,
+    "storytold/effectcraft": 10237,
+    "storytold/filmcraft": 20417,
+    "storytold/lightcraft": 17349,
+    "storytold/pdfcraft": 24683,
+    "storytold/photocraft": 86348,
+    "storytold/vectorcraft": 12803,
+    "super-productivity/super-productivity": 24975,
     "supertuxkart/stk-code": 5554,
-    "sxyazi/yazi": 44346,
-    "syncthing/syncthing": 92238,
-    "t8y2/dbx": 34702,
-    "tauri-apps/tauri": 114302,
-    "TeamNewPipe/NewPipe": 41662,
-    "thunderbird/thunderbird-android": 14466,
-    "TriliumNext/Trilium": 39724,
-    "ungoogled-software/ungoogled-chromium": 28592,
+    "sxyazi/yazi": 44351,
+    "syncthing/syncthing": 92246,
+    "t8y2/dbx": 34728,
+    "tauri-apps/tauri": 114306,
+    "TeamNewPipe/NewPipe": 41671,
+    "thunderbird/thunderbird-android": 14467,
+    "TriliumNext/Trilium": 39725,
+    "ungoogled-software/ungoogled-chromium": 28594,
     "videolan/vlc": 20979,
-    "VSCodium/vscodium": 34636,
-    "wesnoth/wesnoth": 7047,
+    "VSCodium/vscodium": 34637,
+    "wesnoth/wesnoth": 7048,
     "yorukot/superfile": 24290,
-    "zed-industries/zed": 97710
+    "zed-industries/zed": 97721
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -4153,79 +4153,79 @@
     },
     "nukeop/nuclear": {
       "mac": {
-        "tag": "player@1.59.0",
-        "date": "2026-12-13T01:33:30Z",
-        "page": "https://github.com/nukeop/nuclear/releases/tag/player%401.59.0",
+        "tag": "player@1.59.1",
+        "date": "2026-12-28T01:06:52Z",
+        "page": "https://github.com/nukeop/nuclear/releases/tag/player%401.59.1",
         "files": [
           {
             "arch": "x64",
             "kind": "dmg",
-            "name": "Nuclear_1.59.0_x64.dmg",
-            "size": 25290258,
-            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.0/Nuclear_1.59.0_x64.dmg",
-            "sha256": "d7f9f841423cf24107231221fd6eb525e724f1c7ad8a20ee7808969d8b898aa7"
+            "name": "Nuclear_1.59.1_x64.dmg",
+            "size": 25295099,
+            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.1/Nuclear_1.59.1_x64.dmg",
+            "sha256": "819ff3572f09d4c89e0894da985c29c4ff0b92bf06297f5bdea9f6cfce8882ae"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
-            "name": "Nuclear_1.59.0_aarch64.dmg",
-            "size": 24083448,
-            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.0/Nuclear_1.59.0_aarch64.dmg",
-            "sha256": "2b51a57401538faa648d8a1efc061f919e03a1436d2f1573dd56c07e874e38c8"
+            "name": "Nuclear_1.59.1_aarch64.dmg",
+            "size": 24071556,
+            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.1/Nuclear_1.59.1_aarch64.dmg",
+            "sha256": "265fc22948e33d3556a55a841e90a0cbd9e2be18bc5e486191b50443ec6100dd"
           }
         ]
       },
       "win": {
-        "tag": "player@1.59.0",
-        "date": "2026-12-13T01:33:30Z",
-        "page": "https://github.com/nukeop/nuclear/releases/tag/player%401.59.0",
+        "tag": "player@1.59.1",
+        "date": "2026-12-28T01:06:52Z",
+        "page": "https://github.com/nukeop/nuclear/releases/tag/player%401.59.1",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "Nuclear_1.59.0_x64-setup.exe",
-            "size": 16355824,
-            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.0/Nuclear_1.59.0_x64-setup.exe",
-            "sha256": "c08190b9b8d80dc0fe1ad93b8a9251d99b4d033cd52dcd3b6300e26201c75f39"
+            "name": "Nuclear_1.59.1_x64-setup.exe",
+            "size": 16413701,
+            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.1/Nuclear_1.59.1_x64-setup.exe",
+            "sha256": "393b158e59414c5fe59b74a7e5638eb1cb8ff8529b527fb365fb36f4f820a87d"
           },
           {
             "arch": "x64",
             "kind": "msi",
-            "name": "Nuclear_1.59.0_x64_en-US.msi",
-            "size": 21692416,
-            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.0/Nuclear_1.59.0_x64_en-US.msi",
-            "sha256": "0c241f311849831c584a4e12c2ad39733c7b4da5ff0ada74cb7edc5e72f7a37c"
+            "name": "Nuclear_1.59.1_x64_en-US.msi",
+            "size": 21721088,
+            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.1/Nuclear_1.59.1_x64_en-US.msi",
+            "sha256": "1f5836c4c5153b25657358a7138ae3709d38898266ec8cb7c4257576f6a87103"
           }
         ]
       },
       "linux": {
-        "tag": "player@1.59.0",
-        "date": "2026-12-13T01:33:30Z",
-        "page": "https://github.com/nukeop/nuclear/releases/tag/player%401.59.0",
+        "tag": "player@1.59.1",
+        "date": "2026-12-28T01:06:52Z",
+        "page": "https://github.com/nukeop/nuclear/releases/tag/player%401.59.1",
         "files": [
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "Nuclear_1.59.0_amd64.AppImage",
-            "size": 158005752,
-            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.0/Nuclear_1.59.0_amd64.AppImage",
-            "sha256": "f8e8af562a1fa48e38f5448bc1eaf3d5fe327fba33088c35aca624a726a0570f"
+            "name": "Nuclear_1.59.1_amd64.AppImage",
+            "size": 157985272,
+            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.1/Nuclear_1.59.1_amd64.AppImage",
+            "sha256": "730049bf992260a78060af7551442cf3d6dbd45be57085e268c5b46ea60116ef"
           },
           {
             "arch": "x64",
             "kind": "deb",
-            "name": "Nuclear_1.59.0_amd64.deb",
-            "size": 25157432,
-            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.0/Nuclear_1.59.0_amd64.deb",
-            "sha256": "4a784bfff80b3e37a76c33f4b1205271e1830a83b3dba6ff6d2e567a326e8532"
+            "name": "Nuclear_1.59.1_amd64.deb",
+            "size": 25159392,
+            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.1/Nuclear_1.59.1_amd64.deb",
+            "sha256": "bccc94d2d82f664baccefa9c1a0c24dc50a29af2268e4ff6d370bcb78b59ef44"
           },
           {
             "arch": "x64",
             "kind": "rpm",
-            "name": "Nuclear-1.59.0-1.x86_64.rpm",
-            "size": 25162801,
-            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.0/Nuclear-1.59.0-1.x86_64.rpm",
-            "sha256": "0789fa718b11afd9671dc6f6f4ace276c303ad1182c5d41c94f5b7e111ee080b"
+            "name": "Nuclear-1.59.1-1.x86_64.rpm",
+            "size": 25165391,
+            "url": "https://github.com/nukeop/nuclear/releases/download/player%401.59.1/Nuclear-1.59.1-1.x86_64.rpm",
+            "sha256": "a2e4b72dc3824bf2a50474535be92ed56b375fbdf60074427e9c10c999fd2a04"
           }
         ]
       }
@@ -7606,7 +7606,7 @@
       }
     }
   },
-  "packagesChecked": "2026-12-27T02:38:47.016Z",
+  "packagesChecked": "2026-12-28T02:53:00.393Z",
   "sandbox": [
     {
       "id": "sb-posoxai",
@@ -7686,7 +7686,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52824,
+      "stars": 52826,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7697,7 +7697,7 @@
       "os": "mwl",
       "issue": 5,
       "addedAt": "2026-10-26T15:15:07.055Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "ab-download-manager",
@@ -7705,7 +7705,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 20096,
+      "stars": 20102,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7716,7 +7716,7 @@
       "os": "mwla",
       "issue": 41,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "activitywatch",
@@ -7724,7 +7724,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20237,
+      "stars": 20242,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7735,7 +7735,7 @@
       "os": "mwl",
       "issue": 40,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "readest",
@@ -7743,7 +7743,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27845,
+      "stars": 27853,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7754,7 +7754,7 @@
       "os": "mwla",
       "issue": 32,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "gopeed",
@@ -7762,7 +7762,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 30572,
+      "stars": 30580,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7773,7 +7773,7 @@
       "os": "mwla",
       "issue": 29,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "flameshot",
@@ -7781,7 +7781,7 @@
       "cat": "work",
       "repo": "flameshot-org/flameshot",
       "lic": "GPL-3.0",
-      "stars": 32032,
+      "stars": 32033,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7792,7 +7792,7 @@
       "os": "mwl",
       "issue": 22,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "monitorcontrol",
@@ -7800,7 +7800,7 @@
       "cat": "work",
       "repo": "MonitorControl/MonitorControl",
       "lic": "MIT",
-      "stars": 35105,
+      "stars": 35106,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7811,7 +7811,7 @@
       "os": "m",
       "issue": 20,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "etcher",
@@ -7819,7 +7819,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 34996,
+      "stars": 35001,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7830,7 +7830,7 @@
       "os": "mwl",
       "issue": 19,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "trilium",
@@ -7838,7 +7838,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39724,
+      "stars": 39725,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7849,7 +7849,7 @@
       "os": "mwl",
       "issue": 17,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "insomnia",
@@ -7857,7 +7857,7 @@
       "cat": "dev",
       "repo": "Kong/insomnia",
       "lic": "Apache-2.0",
-      "stars": 40238,
+      "stars": 40240,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7868,7 +7868,7 @@
       "os": "mwl",
       "issue": 16,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "sniffnet",
@@ -7876,7 +7876,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 44290,
+      "stars": 44296,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7887,7 +7887,7 @@
       "os": "mwl",
       "issue": 14,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "moonlight-qt",
@@ -7895,7 +7895,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20548,
+      "stars": 20550,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7906,7 +7906,7 @@
       "os": "mwl",
       "issue": 39,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "cutter",
@@ -7914,7 +7914,7 @@
       "cat": "dev",
       "repo": "rizinorg/cutter",
       "lic": "GPL-3.0",
-      "stars": 20447,
+      "stars": 20451,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7925,7 +7925,7 @@
       "os": "mwl",
       "issue": 38,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "superfile",
@@ -7944,7 +7944,7 @@
       "os": "mwl",
       "issue": 35,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "micro",
@@ -7952,7 +7952,7 @@
       "cat": "dev",
       "repo": "micro-editor/micro",
       "lic": "MIT",
-      "stars": 30160,
+      "stars": 30162,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7963,7 +7963,7 @@
       "os": "mwl",
       "issue": 24,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "dbx",
@@ -7971,7 +7971,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 34702,
+      "stars": 34728,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7982,7 +7982,7 @@
       "os": "mwl",
       "issue": 23,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "pear",
@@ -8001,7 +8001,7 @@
       "os": "mwl",
       "issue": 21,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "handy",
@@ -8009,7 +8009,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 44079,
+      "stars": 44098,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8020,7 +8020,7 @@
       "os": "mwl",
       "issue": 18,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "yazi",
@@ -8028,7 +8028,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44346,
+      "stars": 44351,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8039,7 +8039,7 @@
       "os": "mwl",
       "issue": 13,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-27T02:38:47.016Z"
+      "checkedAt": "2026-12-28T02:53:00.393Z"
     },
     {
       "id": "metrolist",
@@ -8047,7 +8047,7 @@
       "cat": "media",
       "repo": "MetrolistGroup/Metrolist",
       "lic": "GPL-3.0",
-      "stars": 16788,
+      "stars": 16798,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8066,7 +8066,7 @@
       "cat": "work",
       "repo": "flet-dev/flet",
       "lic": "Apache-2.0",
-      "stars": 17654,
+      "stars": 17656,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8104,7 +8104,7 @@
       "cat": "work",
       "repo": "eythaann/Seelen-UI",
       "lic": "AGPL-3.0",
-      "stars": 19242,
+      "stars": 19244,
       "glyph": "note",
       "c": [
         "#4AA8FF",
