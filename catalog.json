@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-28T12:45:20.642Z",
+  "updated": "2026-12-28T22:35:41.832Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -13,98 +13,102 @@
     "reportsToHide": 3
   },
   "stars": {
-    "00-Evan/shattered-pixel-dungeon": 7026,
-    "ActivityWatch/activitywatch": 20262,
-    "amir1376/ab-download-manager": 20109,
-    "ankitects/anki": 33781,
-    "Anuken/Mindustry": 30261,
-    "AppFlowy-IO/AppFlowy": 81011,
-    "audacity/audacity": 19490,
-    "AUTOMATIC1111/stable-diffusion-webui": 165538,
-    "balena-io/etcher": 35009,
-    "bitwarden/clients": 14557,
-    "blender/blender": 24498,
-    "cjpais/Handy": 44131,
-    "Comfy-Org/ComfyUI": 153545,
-    "dbeaver/dbeaver": 52830,
-    "ente/ente": 31412,
-    "excalidraw/excalidraw": 138237,
-    "eythaann/Seelen-UI": 19256,
-    "flameshot-org/flameshot": 32030,
+    "00-Evan/shattered-pixel-dungeon": 7024,
+    "ActivityWatch/activitywatch": 20266,
+    "amir1376/ab-download-manager": 20118,
+    "ankitects/anki": 33790,
+    "Anuken/Mindustry": 30265,
+    "AppFlowy-IO/AppFlowy": 81035,
+    "audacity/audacity": 19492,
+    "AUTOMATIC1111/stable-diffusion-webui": 165539,
+    "balena-io/etcher": 35018,
+    "bitwarden/clients": 14560,
+    "blender/blender": 24527,
+    "cjpais/Handy": 44184,
+    "Comfy-Org/ComfyUI": 153622,
+    "dbeaver/dbeaver": 52831,
+    "electerm/electerm": 15998,
+    "ente/ente": 31423,
+    "excalidraw/excalidraw": 138264,
+    "eythaann/Seelen-UI": 19270,
+    "flameshot-org/flameshot": 32031,
     "flet-dev/flet": 17657,
-    "Foundry376/Mailspring": 18152,
-    "FreeTubeApp/FreeTube": 22811,
-    "ggml-org/llama.cpp": 141038,
-    "ggml-org/whisper.cpp": 56534,
-    "GNOME/gimp": 6694,
-    "godotengine/godot": 123053,
-    "GopeedLab/gopeed": 30598,
-    "GyulyVGC/sniffnet": 44310,
-    "HandBrake/HandBrake": 25614,
-    "HeliBorg/HeliBoard": 6962,
-    "immich-app/immich": 124583,
-    "ImranR98/Obtainium": 23193,
-    "inkscape/inkscape": 4237,
-    "janhq/jan": 46932,
-    "jellyfin/jellyfin": 61022,
-    "jesseduffield/lazygit": 84764,
-    "jgraph/drawio-desktop": 64648,
+    "Foundry376/Mailspring": 18153,
+    "FreeTubeApp/FreeTube": 22816,
+    "gelenmedya/rustyfiles": 25453,
+    "ggml-org/llama.cpp": 141089,
+    "ggml-org/whisper.cpp": 56550,
+    "GNOME/gimp": 6696,
+    "godotengine/godot": 123094,
+    "GopeedLab/gopeed": 30611,
+    "GyulyVGC/sniffnet": 44315,
+    "HandBrake/HandBrake": 25621,
+    "HeliBorg/HeliBoard": 6965,
+    "immich-app/immich": 124650,
+    "ImranR98/Obtainium": 23217,
+    "inkscape/inkscape": 4239,
+    "janhq/jan": 46938,
+    "jellyfin/jellyfin": 61040,
+    "jesseduffield/lazygit": 84783,
+    "jgraph/drawio-desktop": 64649,
     "jitsi/jitsi-meet-electron": 1642,
-    "KDE/krita": 11085,
-    "keepassxreboot/keepassxc": 30921,
-    "Kong/insomnia": 40241,
-    "laurent22/joplin": 57862,
-    "LibreOffice/core": 4852,
-    "localsend/localsend": 106875,
-    "logseq/logseq": 46111,
-    "luanti-org/luanti": 14028,
+    "KDE/krita": 11091,
+    "keepassxreboot/keepassxc": 30926,
+    "Kong/insomnia": 40239,
+    "l0ng-ai/openidea": 17569,
+    "laurent22/joplin": 57868,
+    "LibreOffice/core": 4855,
+    "localsend/localsend": 106966,
+    "logseq/logseq": 46114,
+    "luanti-org/luanti": 14027,
     "mattermost/desktop": 2296,
-    "MetrolistGroup/Metrolist": 16807,
-    "micro-editor/micro": 30167,
-    "mltframework/shotcut": 16079,
-    "MonitorControl/MonitorControl": 35108,
-    "moonlight-stream/moonlight-qt": 20561,
-    "mpv-player/mpv": 38833,
-    "mullvad/mullvadvpn-app": 7984,
-    "neovim/neovim": 104630,
+    "MetrolistGroup/Metrolist": 16826,
+    "micro-editor/micro": 30172,
+    "mltframework/shotcut": 16082,
+    "MonitorControl/MonitorControl": 35111,
+    "moonlight-stream/moonlight-qt": 20577,
+    "mpv-player/mpv": 38841,
+    "mullvad/mullvadvpn-app": 7985,
+    "neovim/neovim": 104632,
     "Nicoskin/LightBox": 0,
-    "nomic-ai/gpt4all": 77337,
-    "notepad-plus-plus/notepad-plus-plus": 30283,
-    "nukeop/nuclear": 19233,
-    "obsproject/obs-studio": 81882,
+    "nomic-ai/gpt4all": 77336,
+    "notepad-plus-plus/notepad-plus-plus": 30287,
+    "nukeop/nuclear": 19235,
+    "obsproject/obs-studio": 81896,
     "OlegChe77/GTA6Timer": 0,
-    "ollama/ollama": 191692,
-    "OpenTTD/OpenTTD": 8638,
-    "organicmaps/organicmaps": 16480,
-    "pear-devs/pear-desktop": 34312,
-    "penpot/penpot": 63858,
-    "PintaProject/Pinta": 4214,
+    "ollama/ollama": 191747,
+    "OpenTTD/OpenTTD": 8641,
+    "organicmaps/organicmaps": 16491,
+    "pear-devs/pear-desktop": 34315,
+    "penpot/penpot": 63871,
+    "PintaProject/Pinta": 4215,
     "posoxAI/posoxAI": 0,
-    "readest/readest": 27873,
-    "rizinorg/cutter": 20453,
-    "signalapp/Signal-Desktop": 16868,
-    "storytold/designcraft": 5681,
-    "storytold/effectcraft": 10246,
-    "storytold/filmcraft": 20432,
-    "storytold/lightcraft": 17377,
-    "storytold/pdfcraft": 24741,
-    "storytold/photocraft": 86442,
-    "storytold/vectorcraft": 12806,
-    "super-productivity/super-productivity": 24983,
-    "supertuxkart/stk-code": 5554,
-    "sxyazi/yazi": 44362,
-    "syncthing/syncthing": 92265,
-    "t8y2/dbx": 34818,
-    "tauri-apps/tauri": 114320,
-    "TeamNewPipe/NewPipe": 41682,
-    "thunderbird/thunderbird-android": 14468,
-    "TriliumNext/Trilium": 39731,
-    "ungoogled-software/ungoogled-chromium": 28597,
-    "videolan/vlc": 20988,
-    "VSCodium/vscodium": 34637,
-    "wesnoth/wesnoth": 7049,
-    "yorukot/superfile": 24294,
-    "zed-industries/zed": 97735
+    "readest/readest": 27889,
+    "rizinorg/cutter": 20467,
+    "signalapp/Signal-Desktop": 16869,
+    "storytold/designcraft": 5686,
+    "storytold/effectcraft": 10258,
+    "storytold/filmcraft": 20448,
+    "storytold/lightcraft": 17403,
+    "storytold/pdfcraft": 24787,
+    "storytold/photocraft": 86525,
+    "storytold/vectorcraft": 12818,
+    "super-productivity/super-productivity": 25000,
+    "supertuxkart/stk-code": 5555,
+    "sxyazi/yazi": 44367,
+    "syncthing/syncthing": 92279,
+    "t8y2/dbx": 34848,
+    "tauri-apps/tauri": 114333,
+    "TeamNewPipe/NewPipe": 41690,
+    "thunderbird/thunderbird-android": 14471,
+    "TriliumNext/Trilium": 39742,
+    "ungoogled-software/ungoogled-chromium": 28599,
+    "v2rayA/v2rayA": 16010,
+    "videolan/vlc": 20998,
+    "VSCodium/vscodium": 34640,
+    "wesnoth/wesnoth": 7050,
+    "yorukot/superfile": 24296,
+    "zed-industries/zed": 97752
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -1166,6 +1170,125 @@
         ]
       }
     },
+    "electerm/electerm": {
+      "mac": {
+        "tag": "v7.0.6",
+        "date": "2026-12-28T01:45:58Z",
+        "page": "https://github.com/electerm/electerm/releases/tag/v7.0.6",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "dmg",
+            "name": "electerm-7.0.6-mac-x64.dmg",
+            "size": 129597382,
+            "url": "https://github.com/electerm/electerm/releases/download/v7.0.6/electerm-7.0.6-mac-x64.dmg",
+            "sha256": "7f091af1c367019af3943f5cec5f120792f89a3a73d1bb88204225337763d503"
+          },
+          {
+            "arch": "arm64",
+            "kind": "dmg",
+            "name": "electerm-7.0.6-mac-arm64.dmg",
+            "size": 124290611,
+            "url": "https://github.com/electerm/electerm/releases/download/v7.0.6/electerm-7.0.6-mac-arm64.dmg",
+            "sha256": "15298ee7dc35da5c4e756ec6e100efc06d62f651399b781eda458126b8eae4d3"
+          },
+          {
+            "arch": "x64",
+            "kind": "dmg",
+            "name": "electerm-7.0.6-mac10-x64.dmg",
+            "size": 96210853,
+            "url": "https://github.com/electerm/electerm/releases/download/v7.0.6/electerm-7.0.6-mac10-x64.dmg",
+            "sha256": "61478aab05483d8ea19de1ba213d2fad140eef490e2cefe3966d03eaae9226c3"
+          }
+        ]
+      },
+      "win": {
+        "tag": "v7.0.6",
+        "date": "2026-12-28T01:45:58Z",
+        "page": "https://github.com/electerm/electerm/releases/tag/v7.0.6",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "exe",
+            "name": "electerm-7.0.6-win-x64-installer.exe",
+            "size": 118385130,
+            "url": "https://github.com/electerm/electerm/releases/download/v7.0.6/electerm-7.0.6-win-x64-installer.exe",
+            "sha256": "c3ee733069e67914ee4cff22777b76e4c7c4c8f823bb44d8839d1c70af6efce1"
+          },
+          {
+            "arch": "arm64",
+            "kind": "exe",
+            "name": "electerm-7.0.6-win-arm64-installer.exe",
+            "size": 112843339,
+            "url": "https://github.com/electerm/electerm/releases/download/v7.0.6/electerm-7.0.6-win-arm64-installer.exe",
+            "sha256": "568a4bec94917ddb4502ca54d3be974dd9428e670d6b4744805e53226f8b5bae"
+          },
+          {
+            "arch": "x64",
+            "kind": "msix",
+            "name": "electerm-7.0.6-win-x64.appx",
+            "size": 173100924,
+            "url": "https://github.com/electerm/electerm/releases/download/v7.0.6/electerm-7.0.6-win-x64.appx",
+            "sha256": "3ede26a76008c6540b19247bf623293fca07ae26e33d4e647dff58334376ea5d"
+          }
+        ]
+      },
+      "linux": {
+        "tag": "v7.0.6",
+        "date": "2026-12-28T01:45:58Z",
+        "page": "https://github.com/electerm/electerm/releases/tag/v7.0.6",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "appimage",
+            "name": "electerm-7.0.6-linux-x86_64.AppImage",
+            "size": 131044971,
+            "url": "https://github.com/electerm/electerm/releases/download/v7.0.6/electerm-7.0.6-linux-x86_64.AppImage",
+            "sha256": "5319d40598864eec97a766a017bb119a1babda0c2b92c0f47485809dfefe59f9"
+          },
+          {
+            "arch": "arm64",
+            "kind": "appimage",
+            "name": "electerm-7.0.6-linux-arm64.AppImage",
+            "size": 100005074,
+            "url": "https://github.com/electerm/electerm/releases/download/v7.0.6/electerm-7.0.6-linux-arm64.AppImage",
+            "sha256": "a3a475221008fd81690445087cd8642323ada55f42c3cf142a2a7777b60a7453"
+          },
+          {
+            "arch": "x64",
+            "kind": "deb",
+            "name": "electerm-7.0.6-linux-amd64.deb",
+            "size": 103458928,
+            "url": "https://github.com/electerm/electerm/releases/download/v7.0.6/electerm-7.0.6-linux-amd64.deb",
+            "sha256": "3ec08cc9ecc2cfe7d8de574e72d150184a87a97783b492330733c107c2fc29f8"
+          },
+          {
+            "arch": "arm64",
+            "kind": "deb",
+            "name": "electerm-7.0.6-linux-arm64.deb",
+            "size": 72811952,
+            "url": "https://github.com/electerm/electerm/releases/download/v7.0.6/electerm-7.0.6-linux-arm64.deb",
+            "sha256": "d35dc0714001b4a0fcb70ec909e8f63d1385df80aad75b2296199158b02b83b5"
+          },
+          {
+            "arch": "x64",
+            "kind": "rpm",
+            "name": "electerm-7.0.6-linux-x86_64.rpm",
+            "size": 92422069,
+            "url": "https://github.com/electerm/electerm/releases/download/v7.0.6/electerm-7.0.6-linux-x86_64.rpm",
+            "sha256": "e9e888af07617a69235b4336652850b5901c1aa20f47cff81e36a8d7caf6b058"
+          },
+          {
+            "arch": "arm64",
+            "kind": "rpm",
+            "name": "electerm-7.0.6-linux-aarch64.rpm",
+            "size": 64595965,
+            "url": "https://github.com/electerm/electerm/releases/download/v7.0.6/electerm-7.0.6-linux-aarch64.rpm",
+            "sha256": "c08596d54c59141e5d71d99f57fc5480d3bc76457b811a11699fcf6a5ff94862"
+          }
+        ]
+      }
+    },
     "ente/ente": {
       "mac": {
         "tag": "auth-v4.4.27",
@@ -1685,6 +1808,133 @@
             "size": 85448072,
             "url": "https://github.com/FreeTubeApp/FreeTube/releases/download/v0.26.1-beta/freetube-0.26.1-beta.arm64.rpm",
             "sha256": "597c42e914e98ee6bf0db268640511877e1c747cad39470c540bd96132b6f1e2"
+          }
+        ]
+      }
+    },
+    "gelenmedya/rustyfiles": {
+      "mac": {
+        "tag": "v1.3.5",
+        "date": "2026-12-28T08:03:19Z",
+        "page": "https://github.com/gelenmedya/rustyfiles/releases/tag/v1.3.5",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "dmg",
+            "name": "rustyfiles-mac.dmg",
+            "size": 22954400,
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-mac.dmg",
+            "sha256": "5d96e4262d9853b3aa594ea08cb69fc6297093b9869c040b706127a2e25a4980"
+          },
+          {
+            "arch": "arm64",
+            "kind": "dmg",
+            "name": "rustyfiles-mac-arm64.dmg",
+            "size": 22954400,
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-mac-arm64.dmg",
+            "sha256": "5d96e4262d9853b3aa594ea08cb69fc6297093b9869c040b706127a2e25a4980"
+          },
+          {
+            "arch": "any",
+            "kind": "zip",
+            "name": "rustyfiles-osx-Portable.zip",
+            "size": 22429737,
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-osx-Portable.zip",
+            "sha256": "5b4f48082ee8520fbf0df78859fddd498f37af7fd581cc0a5c0518212a33b1cf"
+          }
+        ]
+      },
+      "win": {
+        "tag": "v1.3.5",
+        "date": "2026-12-28T08:03:19Z",
+        "page": "https://github.com/gelenmedya/rustyfiles/releases/tag/v1.3.5",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "exe",
+            "name": "rustyfiles-win-Setup.exe",
+            "size": 56845794,
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-win-Setup.exe",
+            "sha256": "a5d15f64d6b2fc692d145aa2e6d9f44713c93ccb385b381b142581f406d195a9"
+          },
+          {
+            "arch": "arm64",
+            "kind": "exe",
+            "name": "rustyfiles-win-arm64-Setup.exe",
+            "size": 53914645,
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-win-arm64-Setup.exe",
+            "sha256": "ccf721dde36ea1439a7e3ced134186744ce6f2509a11329c6baa7e9617746599"
+          },
+          {
+            "arch": "x64",
+            "kind": "zip",
+            "name": "rustyfiles-win-Portable.zip",
+            "size": 47558847,
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-win-Portable.zip",
+            "sha256": "36dd7a4bacb038250134dc4ae70440381e5509d9f772e8ca731f799dfd6b97da"
+          },
+          {
+            "arch": "arm64",
+            "kind": "zip",
+            "name": "rustyfiles-win-arm64-Portable.zip",
+            "size": 46233839,
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-win-arm64-Portable.zip",
+            "sha256": "c75165cb80381c3c2fbc170d4e1815e11a19cc6afee1710a924da7678f4a16aa"
+          }
+        ]
+      },
+      "linux": {
+        "tag": "v1.3.5",
+        "date": "2026-12-28T08:03:19Z",
+        "page": "https://github.com/gelenmedya/rustyfiles/releases/tag/v1.3.5",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "appimage",
+            "name": "rustyfiles-linux-x86_64.AppImage",
+            "size": 37497336,
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-linux-x86_64.AppImage",
+            "sha256": "fd18258de50565f97e1404b0da839b9158c31ed64d4e78282a43f6ff250cd618"
+          },
+          {
+            "arch": "arm64",
+            "kind": "appimage",
+            "name": "rustyfiles-linux-aarch64.AppImage",
+            "size": 35949064,
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-linux-aarch64.AppImage",
+            "sha256": "3c122c14bcad5bb6bbff34bfdbc95ea300fb0b5945ba1f43af4cb03aea230aad"
+          },
+          {
+            "arch": "x64",
+            "kind": "deb",
+            "name": "rustyfiles-linux-x86_64.deb",
+            "size": 28677476,
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-linux-x86_64.deb",
+            "sha256": "db07a72e9d6dbcc4235c48d9936bae36d86751d081bd61a80353f4bd919c5f89"
+          },
+          {
+            "arch": "arm64",
+            "kind": "deb",
+            "name": "rustyfiles-linux-aarch64.deb",
+            "size": 26151876,
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-linux-aarch64.deb",
+            "sha256": "cb28b99da30ce46f3d4a1b4cc05db7b4e1a117b4cd4e839d821c3772fb19ef6b"
+          },
+          {
+            "arch": "x64",
+            "kind": "rpm",
+            "name": "rustyfiles-linux-x86_64.rpm",
+            "size": 39800822,
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-linux-x86_64.rpm",
+            "sha256": "c7c0367dce735abfcb53945698672590d19b49d4dc67dee609d91197ac94f607"
+          },
+          {
+            "arch": "arm64",
+            "kind": "rpm",
+            "name": "rustyfiles-linux-aarch64.rpm",
+            "size": 38225122,
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.5/rustyfiles-linux-aarch64.rpm",
+            "sha256": "fa4a2c0f786bec9a1026f0228ebb956d4078eb2f848d4f9089b5361daf30c2bd"
           }
         ]
       }
@@ -2820,6 +3070,125 @@
             "size": 416889349,
             "url": "https://github.com/Kong/insomnia/releases/download/core%4013.5.0/Insomnia.Core-13.5.0.rpm",
             "sha256": "accebe2cddebe927b725837437b6dac779440894bbc4828c2f29a99d93625c2f"
+          }
+        ]
+      }
+    },
+    "l0ng-ai/openidea": {
+      "mac": {
+        "tag": "v0.1.63",
+        "date": "2026-12-24T23:03:51Z",
+        "page": "https://github.com/l0ng-ai/openidea/releases/tag/v0.1.63",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "dmg",
+            "name": "OpenIDEA_0.1.63_x64.dmg",
+            "size": 123942586,
+            "url": "https://github.com/l0ng-ai/openidea/releases/download/v0.1.63/OpenIDEA_0.1.63_x64.dmg",
+            "sha256": "772917efa1bc6a70b3a52a5b4ebe75f4ff5d0178c11b93888ab0d1069873b13f"
+          },
+          {
+            "arch": "arm64",
+            "kind": "dmg",
+            "name": "OpenIDEA_0.1.63_aarch64.dmg",
+            "size": 112068120,
+            "url": "https://github.com/l0ng-ai/openidea/releases/download/v0.1.63/OpenIDEA_0.1.63_aarch64.dmg",
+            "sha256": "7efab6afa02dede5c2c5fde85a47ebe4a9d9a124d2a8df16042b94bd9c30850b"
+          }
+        ]
+      },
+      "win": {
+        "tag": "v0.1.63",
+        "date": "2026-12-24T23:03:51Z",
+        "page": "https://github.com/l0ng-ai/openidea/releases/tag/v0.1.63",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "exe",
+            "name": "OpenIDEA_0.1.63_x64-setup.exe",
+            "size": 89412700,
+            "url": "https://github.com/l0ng-ai/openidea/releases/download/v0.1.63/OpenIDEA_0.1.63_x64-setup.exe",
+            "sha256": "1ebd5041abb132c99a86f8f89b7301d16736a0c6d25bbce7788db8e235052343"
+          },
+          {
+            "arch": "arm64",
+            "kind": "exe",
+            "name": "OpenIDEA_0.1.63_arm64-setup.exe",
+            "size": 79365014,
+            "url": "https://github.com/l0ng-ai/openidea/releases/download/v0.1.63/OpenIDEA_0.1.63_arm64-setup.exe",
+            "sha256": "06586b677a21005b7d15de58c49d61c1c1d8547b2d4265f10919aded523f85a0"
+          },
+          {
+            "arch": "x64",
+            "kind": "msi",
+            "name": "OpenIDEA_0.1.63_x64_en-US.msi",
+            "size": 126717952,
+            "url": "https://github.com/l0ng-ai/openidea/releases/download/v0.1.63/OpenIDEA_0.1.63_x64_en-US.msi",
+            "sha256": "6c2b1ecca5b9e5bed029f796c1700d96c997325169908928090f573d76b9480e"
+          },
+          {
+            "arch": "arm64",
+            "kind": "msi",
+            "name": "OpenIDEA_0.1.63_arm64_en-US.msi",
+            "size": 117202944,
+            "url": "https://github.com/l0ng-ai/openidea/releases/download/v0.1.63/OpenIDEA_0.1.63_arm64_en-US.msi",
+            "sha256": "04db42607bcff45b1ab8f17794109c97a2ba05e043f73775f51201efcbcd8df3"
+          }
+        ]
+      },
+      "linux": {
+        "tag": "v0.1.63",
+        "date": "2026-12-24T23:03:51Z",
+        "page": "https://github.com/l0ng-ai/openidea/releases/tag/v0.1.63",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "appimage",
+            "name": "OpenIDEA_0.1.63_amd64.AppImage",
+            "size": 191465976,
+            "url": "https://github.com/l0ng-ai/openidea/releases/download/v0.1.63/OpenIDEA_0.1.63_amd64.AppImage",
+            "sha256": "2e735d5fd081dd1c5f5896fd9caaecbc09ad4115f77bee462c141d1ddba2918c"
+          },
+          {
+            "arch": "arm64",
+            "kind": "appimage",
+            "name": "OpenIDEA_0.1.63_aarch64.AppImage",
+            "size": 185055752,
+            "url": "https://github.com/l0ng-ai/openidea/releases/download/v0.1.63/OpenIDEA_0.1.63_aarch64.AppImage",
+            "sha256": "97da90ea86e34d18dd30faf3a711c15d9fdacb66751918bd3212532414111970"
+          },
+          {
+            "arch": "x64",
+            "kind": "deb",
+            "name": "OpenIDEA_0.1.63_amd64.deb",
+            "size": 127029716,
+            "url": "https://github.com/l0ng-ai/openidea/releases/download/v0.1.63/OpenIDEA_0.1.63_amd64.deb",
+            "sha256": "873c9236d6f0f5695ccb57795be092bd26a37bebaef7bb0243363eb0f8b3b63b"
+          },
+          {
+            "arch": "arm64",
+            "kind": "deb",
+            "name": "OpenIDEA_0.1.63_arm64.deb",
+            "size": 122932806,
+            "url": "https://github.com/l0ng-ai/openidea/releases/download/v0.1.63/OpenIDEA_0.1.63_arm64.deb",
+            "sha256": "52c191ff3e78d17594e0a8ad7701f846adff6e6d9a5543365ecb643c95f8c23c"
+          },
+          {
+            "arch": "x64",
+            "kind": "rpm",
+            "name": "OpenIDEA-0.1.63-1.x86_64.rpm",
+            "size": 127039915,
+            "url": "https://github.com/l0ng-ai/openidea/releases/download/v0.1.63/OpenIDEA-0.1.63-1.x86_64.rpm",
+            "sha256": "811847572479ccb2f51f70492576dfda18d9a087c661b6d53843fc5721635d18"
+          },
+          {
+            "arch": "arm64",
+            "kind": "rpm",
+            "name": "OpenIDEA-0.1.63-1.aarch64.rpm",
+            "size": 122938120,
+            "url": "https://github.com/l0ng-ai/openidea/releases/download/v0.1.63/OpenIDEA-0.1.63-1.aarch64.rpm",
+            "sha256": "ded060ed914b1e8096efdb1fc1e1166ea2e2be5b449878c5c489f84a59951872"
           }
         ]
       }
@@ -6109,6 +6478,133 @@
         ]
       }
     },
+    "v2rayA/v2rayA": {
+      "win": {
+        "tag": "v2.5.18",
+        "date": "2026-12-17T12:18:11Z",
+        "page": "https://github.com/v2rayA/v2rayA/releases/tag/v2.5.18",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "exe",
+            "name": "v2raya_core_windows_x64_2.5.18.exe",
+            "size": 35821056,
+            "url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_windows_x64_2.5.18.exe",
+            "sha256": "d2ad24d864dc88cd7c74c503efa81611c0bdd575bf702be8ff835cabbf0c09c0"
+          },
+          {
+            "arch": "arm64",
+            "kind": "exe",
+            "name": "v2raya_core_windows_arm64_2.5.18.exe",
+            "size": 32870912,
+            "url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_windows_arm64_2.5.18.exe",
+            "sha256": "046eb6e6c3bd0db0a8e105015a95e3e122982522f72a9b62708ecaaac9121e6f"
+          },
+          {
+            "arch": "x64",
+            "kind": "exe",
+            "name": "v2raya_windows_x64_2.5.18.exe",
+            "size": 29221888,
+            "url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_windows_x64_2.5.18.exe",
+            "sha256": "9ffb8932e64ebb1940b7002c6423747b1eb6d76c87212a557f3142d9363bcb8e"
+          },
+          {
+            "arch": "arm64",
+            "kind": "exe",
+            "name": "v2raya_windows_arm64_2.5.18.exe",
+            "size": 27190784,
+            "url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_windows_arm64_2.5.18.exe",
+            "sha256": "c61c11cde2a0e64e9a93a6a4ca80190955d1d11bfbcb6219d113f91b49fdd996"
+          }
+        ]
+      },
+      "linux": {
+        "tag": "v2.5.18",
+        "date": "2026-12-17T12:18:11Z",
+        "page": "https://github.com/v2rayA/v2rayA/releases/tag/v2.5.18",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "deb",
+            "name": "installer_debian_x64_2.5.18.deb",
+            "size": 33162550,
+            "url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_debian_x64_2.5.18.deb",
+            "sha256": "7903c6d27b3a8c9fe44120bc28d2fbdeebfcef382f99d48ac562323650f61cbe"
+          },
+          {
+            "arch": "x86",
+            "kind": "deb",
+            "name": "installer_debian_x86_2.5.18.deb",
+            "size": 31834102,
+            "url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_debian_x86_2.5.18.deb",
+            "sha256": "c6c9b6b81b42675787a0ac96edd882f7330cbe7cf78c9f02cc964ffe671942be"
+          },
+          {
+            "arch": "arm64",
+            "kind": "deb",
+            "name": "installer_debian_arm64_2.5.18.deb",
+            "size": 30835802,
+            "url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_debian_arm64_2.5.18.deb",
+            "sha256": "74cee6bbed16625e730740e55e7a5b1dfc9a051fb7501ffbb2fa6621ab91150e"
+          },
+          {
+            "arch": "x64",
+            "kind": "rpm",
+            "name": "installer_redhat_x64_2.5.18.rpm",
+            "size": 34314270,
+            "url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_redhat_x64_2.5.18.rpm",
+            "sha256": "fc5f442b322f05907e196673f41c53489b486e34eb63228459b9518ffbd666dc"
+          },
+          {
+            "arch": "x86",
+            "kind": "rpm",
+            "name": "installer_redhat_x86_2.5.18.rpm",
+            "size": 32876028,
+            "url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_redhat_x86_2.5.18.rpm",
+            "sha256": "d658cb2e178635e2106dadc6be11f6b0598fa17842c2f9431e311d2c080c1a33"
+          },
+          {
+            "arch": "arm64",
+            "kind": "rpm",
+            "name": "installer_redhat_arm64_2.5.18.rpm",
+            "size": 31870269,
+            "url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_redhat_arm64_2.5.18.rpm",
+            "sha256": "db1b810951847d0d0aa512aed772a69a4a587ff814fc9a951faaa2e586712544"
+          }
+        ]
+      },
+      "android": {
+        "tag": "v2.5.18",
+        "date": "2026-12-17T12:18:11Z",
+        "page": "https://github.com/v2rayA/v2rayA/releases/tag/v2.5.18",
+        "files": [
+          {
+            "arch": "x64",
+            "kind": "apk",
+            "name": "installer_alpine_x64_2.5.18.apk",
+            "size": 34784813,
+            "url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_alpine_x64_2.5.18.apk",
+            "sha256": "408e3a3fa31ceed8a3fa114c1ee60b4bfa0e1dc897f7fda1b11e3aed572fa031"
+          },
+          {
+            "arch": "x86",
+            "kind": "apk",
+            "name": "installer_alpine_x86_2.5.18.apk",
+            "size": 33398194,
+            "url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_alpine_x86_2.5.18.apk",
+            "sha256": "6ea9676a562b49e8fd9f3d13f6216724d8e1d35df374ef4bc2235cc8072adde2"
+          },
+          {
+            "arch": "arm64",
+            "kind": "apk",
+            "name": "installer_alpine_arm64_2.5.18.apk",
+            "size": 32382406,
+            "url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_alpine_arm64_2.5.18.apk",
+            "sha256": "8089373b5bfa9a7c7417b906689d38e4834e24bd85f15d6064bd5490375eb0f1"
+          }
+        ]
+      }
+    },
     "VSCodium/vscodium": {
       "mac": {
         "tag": "1.143.17232",
@@ -7629,7 +8125,7 @@
       "lang": "ru",
       "votes": 0,
       "addedAt": "2026-12-26T18:05:52.679Z",
-      "checkedAt": "2026-12-27T19:56:31.903Z",
+      "checkedAt": "2026-12-28T22:35:41.832Z",
       "promoted": false
     },
     {
@@ -7652,7 +8148,7 @@
       "lang": "ru",
       "votes": 0,
       "addedAt": "2026-12-26T18:05:52.679Z",
-      "checkedAt": "2026-12-27T19:56:31.903Z",
+      "checkedAt": "2026-12-28T22:35:41.832Z",
       "promoted": false
     },
     {
@@ -7675,7 +8171,7 @@
       "lang": "ru",
       "votes": 0,
       "addedAt": "2026-12-26T18:05:52.679Z",
-      "checkedAt": "2026-12-27T19:56:31.903Z",
+      "checkedAt": "2026-12-28T22:35:41.832Z",
       "promoted": false
     }
   ],
@@ -7686,7 +8182,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52830,
+      "stars": 52831,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7705,7 +8201,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 20109,
+      "stars": 20118,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7724,7 +8220,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20262,
+      "stars": 20266,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7743,7 +8239,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27873,
+      "stars": 27889,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7762,7 +8258,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 30598,
+      "stars": 30611,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7781,7 +8277,7 @@
       "cat": "work",
       "repo": "flameshot-org/flameshot",
       "lic": "GPL-3.0",
-      "stars": 32030,
+      "stars": 32031,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7800,7 +8296,7 @@
       "cat": "work",
       "repo": "MonitorControl/MonitorControl",
       "lic": "MIT",
-      "stars": 35108,
+      "stars": 35111,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7819,7 +8315,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 35009,
+      "stars": 35018,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7838,7 +8334,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39731,
+      "stars": 39742,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7857,7 +8353,7 @@
       "cat": "dev",
       "repo": "Kong/insomnia",
       "lic": "Apache-2.0",
-      "stars": 40241,
+      "stars": 40239,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7876,7 +8372,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 44310,
+      "stars": 44315,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7895,7 +8391,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20561,
+      "stars": 20577,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -7914,7 +8410,7 @@
       "cat": "dev",
       "repo": "rizinorg/cutter",
       "lic": "GPL-3.0",
-      "stars": 20453,
+      "stars": 20467,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -7933,7 +8429,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24294,
+      "stars": 24296,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7952,7 +8448,7 @@
       "cat": "dev",
       "repo": "micro-editor/micro",
       "lic": "MIT",
-      "stars": 30167,
+      "stars": 30172,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7971,7 +8467,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 34818,
+      "stars": 34848,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -7990,7 +8486,7 @@
       "cat": "media",
       "repo": "pear-devs/pear-desktop",
       "lic": "MIT",
-      "stars": 34312,
+      "stars": 34315,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8009,7 +8505,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 44131,
+      "stars": 44184,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8028,7 +8524,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44362,
+      "stars": 44367,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8047,7 +8543,7 @@
       "cat": "media",
       "repo": "MetrolistGroup/Metrolist",
       "lic": "GPL-3.0",
-      "stars": 16807,
+      "stars": 16826,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8058,7 +8554,7 @@
       "os": "mwla",
       "issue": 46,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-27T19:56:31.903Z"
+      "checkedAt": "2026-12-28T22:35:41.832Z"
     },
     {
       "id": "flet",
@@ -8077,7 +8573,7 @@
       "os": "mwl",
       "issue": 45,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-27T19:56:31.903Z"
+      "checkedAt": "2026-12-28T22:35:41.832Z"
     },
     {
       "id": "mailspring",
@@ -8085,7 +8581,7 @@
       "cat": "work",
       "repo": "Foundry376/Mailspring",
       "lic": "GPL-3.0",
-      "stars": 18152,
+      "stars": 18153,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8096,7 +8592,7 @@
       "os": "mwl",
       "issue": 44,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-27T19:56:31.903Z"
+      "checkedAt": "2026-12-28T22:35:41.832Z"
     },
     {
       "id": "seelen-ui",
@@ -8104,7 +8600,7 @@
       "cat": "work",
       "repo": "eythaann/Seelen-UI",
       "lic": "AGPL-3.0",
-      "stars": 19256,
+      "stars": 19270,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8115,7 +8611,7 @@
       "os": "w",
       "issue": 43,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-27T19:56:31.903Z"
+      "checkedAt": "2026-12-28T22:35:41.832Z"
     },
     {
       "id": "nuclear",
@@ -8123,7 +8619,7 @@
       "cat": "media",
       "repo": "nukeop/nuclear",
       "lic": "AGPL-3.0",
-      "stars": 19233,
+      "stars": 19235,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8134,7 +8630,83 @@
       "os": "mwl",
       "issue": 42,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-27T19:56:31.903Z"
+      "checkedAt": "2026-12-28T22:35:41.832Z"
+    },
+    {
+      "id": "electerm",
+      "name": "Electerm",
+      "cat": "dev",
+      "repo": "electerm/electerm",
+      "lic": "MIT",
+      "stars": 15998,
+      "glyph": "code",
+      "c": [
+        "#4AA8FF",
+        "#0A5BD6"
+      ],
+      "desc": "Free and open-sourced terminal/ssh/sftp/ftp/telnet/serialport/RDP/VNC/Spice…",
+      "about": "Free and open-sourced terminal/ssh/sftp/ftp/telnet/serialport/RDP/VNC/Spice client(Linux, Mac, Windows, Android, HarmonyOS, iOS)",
+      "os": "mwl",
+      "issue": 51,
+      "addedAt": "2026-12-28T22:35:41.832Z",
+      "checkedAt": "2026-12-28T22:35:41.832Z"
+    },
+    {
+      "id": "v2raya",
+      "name": "v2rayA",
+      "cat": "privacy",
+      "repo": "v2rayA/v2rayA",
+      "lic": "AGPL-3.0",
+      "stars": 16010,
+      "glyph": "shield",
+      "c": [
+        "#4AA8FF",
+        "#0A5BD6"
+      ],
+      "desc": "A web client for its own Xray-based core with global transparent proxy on Linux, Windows…",
+      "about": "A web client for its own Xray-based core with global transparent proxy on Linux, Windows and macOS.",
+      "os": "wla",
+      "issue": 50,
+      "addedAt": "2026-12-28T22:35:41.832Z",
+      "checkedAt": "2026-12-28T22:35:41.832Z"
+    },
+    {
+      "id": "openidea",
+      "name": "Openidea",
+      "cat": "dev",
+      "repo": "l0ng-ai/openidea",
+      "lic": "Apache-2.0",
+      "stars": 17569,
+      "glyph": "code",
+      "c": [
+        "#4AA8FF",
+        "#0A5BD6"
+      ],
+      "desc": "The IDE you know, rebuilt in Rust. IntelliJ IDEA–style keymap, tool windows and…",
+      "about": "The IDE you know, rebuilt in Rust. IntelliJ IDEA–style keymap, tool windows and search-everywhere in a fast native app: editor, code insight, debugger, Git, terminal, database and HTTP clients for 60+ languages.",
+      "os": "mwl",
+      "issue": 49,
+      "addedAt": "2026-12-28T22:35:41.832Z",
+      "checkedAt": "2026-12-28T22:35:41.832Z"
+    },
+    {
+      "id": "rustyfiles",
+      "name": "Rustyfiles",
+      "cat": "work",
+      "repo": "gelenmedya/rustyfiles",
+      "lic": "MIT",
+      "stars": 25453,
+      "glyph": "note",
+      "c": [
+        "#4AA8FF",
+        "#0A5BD6"
+      ],
+      "desc": "A fast file manager for Windows and macOS that never freezes: tabs, dual panes, archives…",
+      "about": "A fast file manager for Windows and macOS that never freezes: tabs, dual panes, archives as folders, Quick Look-style previews. A File Explorer and Finder alternative written in Rust.",
+      "os": "mwl",
+      "issue": 48,
+      "addedAt": "2026-12-28T22:35:41.832Z",
+      "checkedAt": "2026-12-28T22:35:41.832Z"
     }
   ],
   "candidates": [],
