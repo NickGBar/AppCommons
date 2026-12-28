@@ -60,6 +60,14 @@ const ranked = (apps, query, data) => apps.map(a => [a, score(a, termsOf(query),
 
 // Другие написания системы: у get_download_links свои короткие имена (mac, win), модели их путают
 const PLATFORM_ALIASES = { mac: 'macos', osx: 'macos', darwin: 'macos', win: 'windows', win32: 'windows', win64: 'windows' };
+// Обратная сторона: «windows» или «macOS» → короткое имя, под которым лежат файлы (mac, win, linux, android).
+// null — такой системы нет, и честнее сказать об этом, чем «файла нет»
+export function osOf(platform) {
+  const key = norm(platform).trim();
+  const name = PLATFORMS[PLATFORM_ALIASES[key] || key];
+  return Object.keys(OS_NAMES).find(os => OS_NAMES[os] === name) || null;
+}
+export const unknownOs = platform => failure(`No installer files are listed for "${String(platform).slice(0, 40)}". Set platform to one of: ${Object.keys(OS_NAMES).join(', ')}.`);
 const onPlatform = (app, platform) => {
   if (!platform) return true;
   const key = norm(platform);

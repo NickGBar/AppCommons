@@ -13,7 +13,7 @@
 
 import {
   DEFAULT_SITE, LANGS, OS_NAMES, VERSION, createCatalog, createHandler, createTools,
-  DISCLAIMER, INSTALL_NOTE, appDisclaimer, failure, installHint, installLines, feedbackAsk, installOf, mb, pickFile, readOnly, reply, resolveApp,
+  DISCLAIMER, INSTALL_NOTE, appDisclaimer, failure, installHint, installLines, feedbackAsk, installOf, mb, osOf, pickFile, readOnly, reply, resolveApp, unknownOs,
 } from '../scripts/mcp-core.mjs';
 
 const MAX_BODY = 256 * 1024;
@@ -50,7 +50,9 @@ function linksTool(catalog) {
       const data = await catalog();
       const app = resolveApp(data, args.app || '');
       if (!app) return failure(`No app matches "${args.app}". Try search_apps first.`);
-      const systems = args.platform ? [args.platform] : Object.keys(app.downloads || {});
+      const target = args.platform ? osOf(args.platform) : null;
+      if (args.platform && !target) return unknownOs(args.platform);
+      const systems = target ? [target] : Object.keys(app.downloads || {});
       const links = systems.flatMap(os => {
         const release = app.downloads?.[os];
         const file = pickFile(release, os, args.arch || null);
@@ -61,13 +63,12 @@ function linksTool(catalog) {
         }];
       });
       // Команды менеджеров пакетов для той же системы: агент может предложить их вместо ручной установки
-      const install = installOf(app, args.platform ? OS_NAMES[args.platform] : null);
+      const install = installOf(app, target ? OS_NAMES[target] : null);
       const pm = install.length ? `\n\nOr install with one command:\n${installLines(install).join('\n')}\n${INSTALL_NOTE}` : '';
       if (!links.length) {
         const where = app.links.web ? `It runs in the browser: ${app.links.web}` : app.links.site ? `The project offers downloads on its website: ${app.links.site}`
           : `See the repository: ${app.links.repo}`;
-        const target = args.platform ? ` for ${OS_NAMES[args.platform] || args.platform}` : '';
-        return reply(`${app.name} has no ready-made file${target} in its GitHub releases. ${where}${pm}`, { app: app.id, links: [], install });
+        return reply(`${app.name} has no ready-made file${target ? ` for ${OS_NAMES[target]}` : ''} in its GitHub releases. ${where}${pm}`, { app: app.id, links: [], install });
       }
       const text = [
         `${app.name}: direct links from ${app.links.repo}/releases`,

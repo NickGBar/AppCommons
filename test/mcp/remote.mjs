@@ -100,6 +100,14 @@ try {
   check('get_download_links: дисклеймер в тексте и в данных', /third-party software/.test(one.content[0].text) && /"AS IS"/.test(one.structuredContent.disclaimer));
   check('get_download_links: просьба об отклике', /feedback_link prepares the report/.test(one.content[0].text), one.content[0].text.slice(-600));
   check('get_download_links: SHA-256 в тексте', one.structuredContent.links[0].sha256 ? one.content[0].text.includes(one.structuredContent.links[0].sha256) : true);
+  const winApp = data.apps.find(a => a.id !== 'neovim' && a.downloads?.win && a.downloads?.mac);
+  for (const [short, names] of [['win', ['windows', 'Windows', 'win32']], ['mac', ['macos', 'macOS', 'darwin']]]) {
+    const want = JSON.stringify(await tool('get_download_links', { app: winApp.id, platform: short }));
+    const got = await Promise.all(names.map(async platform => JSON.stringify(await tool('get_download_links', { app: winApp.id, platform }))));
+    check(`get_download_links: ${names.join(', ')} — то же, что ${short}`, want.includes('sha256') && got.every(g => g === want), got.join('\n').slice(0, 400));
+  }
+  const noOs = await tool('get_download_links', { app: winApp.id, platform: 'ios' });
+  check('get_download_links: чужая система — ошибка со списком, а не «файла нет»', noOs.isError === true && /one of: mac, win, linux, android/.test(noOs.content[0].text), noOs.content[0].text);
   const linux = await tool('get_download_links', { app: flat.id, platform: 'linux' });
   check('get_download_links: команда менеджера пакетов для своей системы', linux.content[0].text.includes('flatpak install flathub org.test.App') && linux.structuredContent.install.length === 1, linux.content[0].text.slice(-700));
   const mac = await tool('get_download_links', { app: flat.id, platform: 'mac' });

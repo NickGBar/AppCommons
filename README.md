@@ -88,7 +88,7 @@ All numbers come from `rules.json`.
 | `scout.skip` | Repositories the scout never suggests | none |
 | `kinds.mcp-server.registries` | Package registries accepted for MCP servers | npm, PyPI |
 | `kinds.mcp-server.updateRetryDays` | Days before a rejected server update can be voted on again | 90 |
-| `kinds.mcp-server.scout.enabled` | Whether the scout looks for MCP servers | no |
+| `kinds.mcp-server.scout.enabled` | Whether the scout looks for MCP servers | yes |
 | `kinds.mcp-server.scout.minStars` | Minimum stars for a server | 200 |
 | `kinds.mcp-server.scout.updatedWithinDays` | The registry entry must be updated within this many days | 180 |
 | `kinds.mcp-server.scout.perRun`, `maxOpen` | New servers per run, and finds in voting at the same time | 5, 10 |
@@ -171,7 +171,7 @@ An approved find is removed with the `blocked` label, and the daily re-check app
 
 ### MCP servers
 
-A second scout, `scripts/scout-mcp.mjs`, reads the official [MCP Registry](https://registry.modelcontextprotocol.io) and suggests MCP servers for AI agents. It is off until `kinds.mcp-server.scout.enabled` is `true`. A server must:
+A second scout, `scripts/scout-mcp.mjs`, reads the official [MCP Registry](https://registry.modelcontextprotocol.io) and suggests MCP servers for AI agents. It runs weekly; `kinds.mcp-server.scout.enabled` turns it off. A server must:
 - have a public GitHub repository, not a fork or an archive, with a license from `repo.licenses` and at least `minStars` stars;
 - have an npm or PyPI package that links back to that repository;
 - start on the user's computer without required keys or arguments, so that the ready-made command works.

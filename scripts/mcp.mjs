@@ -20,7 +20,7 @@ import { mkdir, readFile, rename, rm } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { extname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
-import { DEFAULT_SITE, DISCLAIMER, INSTALL_NOTE, OS_NAMES, appDisclaimer, createCatalog, createHandler, createTools, failure, fetchOk, installHint, installLines, feedbackAsk, installOf, mb, pickFile, reply, resolveApp } from './mcp-core.mjs';
+import { DEFAULT_SITE, DISCLAIMER, INSTALL_NOTE, OS_NAMES, appDisclaimer, createCatalog, createHandler, createTools, failure, fetchOk, installHint, installLines, feedbackAsk, installOf, mb, osOf, pickFile, reply, resolveApp, unknownOs } from './mcp-core.mjs';
 
 const SITE = (process.env.APPCOMMONS_URL || DEFAULT_SITE).replace(/\/?$/, '/');
 const DATA = process.env.APPCOMMONS_DATA || '';
@@ -50,7 +50,8 @@ async function download(args) {
   const data = await catalog();
   const app = resolveApp(data, args.app || '');
   if (!app) return failure(`No app matches "${args.app}". Try search_apps first.`);
-  const os = args.platform || HERE.os;
+  const os = args.platform ? osOf(args.platform) : HERE.os;
+  if (args.platform && !os) return unknownOs(args.platform);
   const arch = args.arch || (os === HERE.os ? HERE.arch : null);
   const release = app.downloads?.[os];
   const file = pickFile(release, os, arch);

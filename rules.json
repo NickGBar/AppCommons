@@ -15,7 +15,7 @@
       "requirePackage": true,
       "updateRetryDays": 90,
       "scout": {
-        "enabled": false,
+        "enabled": true,
         "perRun": 5,
         "maxOpen": 10,
         "minStars": 200,

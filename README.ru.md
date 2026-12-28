@@ -88,7 +88,7 @@
 | `scout.skip` | Репозитории, которые разведчик не предлагает | нет |
 | `kinds.mcp-server.registries` | Реестры пакетов, из которых принимаются MCP-серверы | npm, PyPI |
 | `kinds.mcp-server.updateRetryDays` | Через сколько дней после отказа за обновление сервера можно голосовать снова | 90 |
-| `kinds.mcp-server.scout.enabled` | Ищет ли разведчик MCP-серверы | нет |
+| `kinds.mcp-server.scout.enabled` | Ищет ли разведчик MCP-серверы | да |
 | `kinds.mcp-server.scout.minStars` | Сколько звёзд нужно серверу | 200 |
 | `kinds.mcp-server.scout.updatedWithinDays` | Запись в реестре обновлялась не раньше, дней назад | 180 |
 | `kinds.mcp-server.scout.perRun`, `maxOpen` | Новых серверов за запуск и находок на голосовании одновременно | 5, 10 |
@@ -171,7 +171,7 @@
 
 ### MCP-серверы
 
-Второй разведчик, `scripts/scout-mcp.mjs`, читает официальный [реестр MCP](https://registry.modelcontextprotocol.io) и предлагает MCP-серверы для ИИ-агентов. Он выключен, пока `kinds.mcp-server.scout.enabled` не равно `true`. У сервера должны быть:
+Второй разведчик, `scripts/scout-mcp.mjs`, читает официальный [реестр MCP](https://registry.modelcontextprotocol.io) и предлагает MCP-серверы для ИИ-агентов. Он работает раз в неделю, выключается в `kinds.mcp-server.scout.enabled`. У сервера должны быть:
 - публичный репозиторий на GitHub, не форк и не архив, с лицензией из `repo.licenses` и не меньше чем `minStars` звёздами;
 - пакет в npm или PyPI, который ссылается на этот репозиторий;
 - запуск на компьютере пользователя без обязательных ключей и аргументов, чтобы готовая команда сработала.

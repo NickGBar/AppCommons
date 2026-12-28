@@ -274,6 +274,10 @@ r = await tool('download_app', { app: 'lazygit', platform: 'linux', arch: 'x64',
 check('ссылка не на релизы этого репозитория — отказ', r.isError && /Refusing/.test(r.content[0].text) && !readdirSync(SAVE).some(f => f.startsWith('lazygit')), r.content[0].text);
 r = await tool('download_app', { app: 'excalidraw', platform: 'mac', directory: SAVE });
 check('нет файла — ссылка на веб-версию', !r.isError && r.content[0].text.includes('https://excalidraw.com'), r.content[0].text);
+r = await tool('download_app', { app: 'excalidraw', platform: 'macOS', directory: SAVE });
+check('полное имя системы понятно', !r.isError && /no ready-made file for macOS/.test(r.content[0].text), r.content[0].text);
+r = await tool('download_app', { app: 'zed', platform: 'BeOS', directory: SAVE });
+check('неизвестная система — ошибка со списком', r.isError && /one of: mac, win, linux, android/.test(r.content[0].text), r.content[0].text);
 r = await tool('download_app', { app: 'no-such-app-xyz', directory: SAVE });
 check('неизвестное приложение — понятная ошибка', r.isError, JSON.stringify(r));
 
