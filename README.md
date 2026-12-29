@@ -92,7 +92,7 @@ All numbers come from `rules.json`.
 | `kinds.mcp-server.scout.minStars` | Minimum stars for a server | 200 |
 | `kinds.mcp-server.scout.updatedWithinDays` | The registry entry must be updated within this many days | 180 |
 | `kinds.mcp-server.scout.perRun`, `maxOpen` | New servers per run, and finds in voting at the same time | 5, 10 |
-| `kinds.mcp-server.scout.skip` | Repositories the server scout never suggests | none |
+| `kinds.mcp-server.scout.skip` | Repositories the server scout never suggests | `ccxt/ccxt` (trades on crypto exchanges) |
 
 Votes from the submission author, from accounts younger than the threshold, votes cast before voting started, and a 👍 together with a 👎 from the same person don't count. If the author changes the repository in the submission, voting starts over.
 

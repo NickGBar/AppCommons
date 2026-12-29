@@ -20,7 +20,7 @@
         "maxOpen": 10,
         "minStars": 200,
         "updatedWithinDays": 180,
-        "skip": []
+        "skip": ["ccxt/ccxt"]
       }
     }
   },
