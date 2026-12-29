@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-29T04:40:16.373Z",
+  "updated": "2026-12-29T13:37:40.431Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -13,102 +13,102 @@
     "reportsToHide": 3
   },
   "stars": {
-    "00-Evan/shattered-pixel-dungeon": 7025,
-    "ActivityWatch/activitywatch": 20270,
-    "amir1376/ab-download-manager": 20123,
-    "ankitects/anki": 33794,
-    "Anuken/Mindustry": 30269,
-    "AppFlowy-IO/AppFlowy": 81049,
-    "audacity/audacity": 19495,
-    "AUTOMATIC1111/stable-diffusion-webui": 165537,
-    "balena-io/etcher": 35023,
-    "bitwarden/clients": 14563,
-    "blender/blender": 24542,
-    "cjpais/Handy": 44210,
-    "Comfy-Org/ComfyUI": 153659,
-    "dbeaver/dbeaver": 52833,
-    "electerm/electerm": 16001,
-    "ente/ente": 31428,
-    "excalidraw/excalidraw": 138275,
-    "eythaann/Seelen-UI": 19280,
-    "flameshot-org/flameshot": 32033,
-    "flet-dev/flet": 17658,
+    "00-Evan/shattered-pixel-dungeon": 7027,
+    "ActivityWatch/activitywatch": 20272,
+    "amir1376/ab-download-manager": 20127,
+    "ankitects/anki": 33801,
+    "Anuken/Mindustry": 30277,
+    "AppFlowy-IO/AppFlowy": 81059,
+    "audacity/audacity": 19501,
+    "AUTOMATIC1111/stable-diffusion-webui": 165547,
+    "balena-io/etcher": 35026,
+    "bitwarden/clients": 14566,
+    "blender/blender": 24571,
+    "cjpais/Handy": 44253,
+    "Comfy-Org/ComfyUI": 153741,
+    "dbeaver/dbeaver": 52839,
+    "electerm/electerm": 16003,
+    "ente/ente": 31448,
+    "excalidraw/excalidraw": 138296,
+    "eythaann/Seelen-UI": 19307,
+    "flameshot-org/flameshot": 32036,
+    "flet-dev/flet": 17661,
     "Foundry376/Mailspring": 18154,
-    "FreeTubeApp/FreeTube": 22819,
-    "gelenmedya/rustyfiles": 25681,
-    "ggml-org/llama.cpp": 141118,
-    "ggml-org/whisper.cpp": 56552,
+    "FreeTubeApp/FreeTube": 22820,
+    "gelenmedya/rustyfiles": 26058,
+    "ggml-org/llama.cpp": 141156,
+    "ggml-org/whisper.cpp": 56565,
     "GNOME/gimp": 6696,
-    "godotengine/godot": 123110,
-    "GopeedLab/gopeed": 30622,
-    "GyulyVGC/sniffnet": 44329,
-    "HandBrake/HandBrake": 25630,
-    "HeliBorg/HeliBoard": 6967,
-    "immich-app/immich": 124680,
-    "ImranR98/Obtainium": 23231,
-    "inkscape/inkscape": 4240,
+    "godotengine/godot": 123154,
+    "GopeedLab/gopeed": 30641,
+    "GyulyVGC/sniffnet": 44368,
+    "HandBrake/HandBrake": 25640,
+    "HeliBorg/HeliBoard": 6969,
+    "immich-app/immich": 124718,
+    "ImranR98/Obtainium": 23249,
+    "inkscape/inkscape": 4244,
     "janhq/jan": 46942,
-    "jellyfin/jellyfin": 61048,
-    "jesseduffield/lazygit": 84788,
-    "jgraph/drawio-desktop": 64655,
+    "jellyfin/jellyfin": 61066,
+    "jesseduffield/lazygit": 84799,
+    "jgraph/drawio-desktop": 64659,
     "jitsi/jitsi-meet-electron": 1642,
-    "KDE/krita": 11092,
-    "keepassxreboot/keepassxc": 30928,
-    "Kong/insomnia": 40240,
-    "l0ng-ai/openidea": 17689,
-    "laurent22/joplin": 57870,
-    "LibreOffice/core": 4855,
-    "localsend/localsend": 107014,
-    "logseq/logseq": 46114,
+    "KDE/krita": 11093,
+    "keepassxreboot/keepassxc": 30938,
+    "Kong/insomnia": 40242,
+    "l0ng-ai/openidea": 17843,
+    "laurent22/joplin": 57877,
+    "LibreOffice/core": 4856,
+    "localsend/localsend": 107134,
+    "logseq/logseq": 46115,
     "luanti-org/luanti": 14028,
     "mattermost/desktop": 2296,
-    "MetrolistGroup/Metrolist": 16835,
-    "micro-editor/micro": 30173,
-    "mltframework/shotcut": 16084,
-    "MonitorControl/MonitorControl": 35112,
-    "moonlight-stream/moonlight-qt": 20584,
-    "mpv-player/mpv": 38845,
-    "mullvad/mullvadvpn-app": 7986,
-    "neovim/neovim": 104639,
+    "MetrolistGroup/Metrolist": 16856,
+    "micro-editor/micro": 30172,
+    "mltframework/shotcut": 16095,
+    "MonitorControl/MonitorControl": 35115,
+    "moonlight-stream/moonlight-qt": 20595,
+    "mpv-player/mpv": 38858,
+    "mullvad/mullvadvpn-app": 7984,
+    "neovim/neovim": 104644,
     "Nicoskin/LightBox": 0,
-    "nomic-ai/gpt4all": 77336,
-    "notepad-plus-plus/notepad-plus-plus": 30292,
-    "nukeop/nuclear": 19236,
-    "obsproject/obs-studio": 81922,
+    "nomic-ai/gpt4all": 77337,
+    "notepad-plus-plus/notepad-plus-plus": 30298,
+    "nukeop/nuclear": 19240,
+    "obsproject/obs-studio": 81945,
     "OlegChe77/GTA6Timer": 0,
-    "ollama/ollama": 191772,
-    "OpenTTD/OpenTTD": 8642,
-    "organicmaps/organicmaps": 16493,
+    "ollama/ollama": 191819,
+    "OpenTTD/OpenTTD": 8643,
+    "organicmaps/organicmaps": 16496,
     "pear-devs/pear-desktop": 34316,
-    "penpot/penpot": 63889,
-    "PintaProject/Pinta": 4216,
+    "penpot/penpot": 63905,
+    "PintaProject/Pinta": 4217,
     "posoxAI/posoxAI": 0,
-    "readest/readest": 27897,
-    "rizinorg/cutter": 20477,
-    "signalapp/Signal-Desktop": 16869,
-    "storytold/designcraft": 5688,
-    "storytold/effectcraft": 10264,
-    "storytold/filmcraft": 20461,
-    "storytold/lightcraft": 17414,
-    "storytold/pdfcraft": 24822,
-    "storytold/photocraft": 86593,
-    "storytold/vectorcraft": 12822,
-    "super-productivity/super-productivity": 25006,
-    "supertuxkart/stk-code": 5557,
-    "sxyazi/yazi": 44370,
-    "syncthing/syncthing": 92286,
-    "t8y2/dbx": 34919,
-    "tauri-apps/tauri": 114339,
-    "TeamNewPipe/NewPipe": 41691,
-    "thunderbird/thunderbird-android": 14471,
-    "TriliumNext/Trilium": 39747,
-    "ungoogled-software/ungoogled-chromium": 28603,
+    "readest/readest": 27912,
+    "rizinorg/cutter": 20483,
+    "signalapp/Signal-Desktop": 16871,
+    "storytold/designcraft": 5691,
+    "storytold/effectcraft": 10270,
+    "storytold/filmcraft": 20484,
+    "storytold/lightcraft": 17433,
+    "storytold/pdfcraft": 24870,
+    "storytold/photocraft": 86693,
+    "storytold/vectorcraft": 12823,
+    "super-productivity/super-productivity": 25019,
+    "supertuxkart/stk-code": 5561,
+    "sxyazi/yazi": 44379,
+    "syncthing/syncthing": 92307,
+    "t8y2/dbx": 34992,
+    "tauri-apps/tauri": 114351,
+    "TeamNewPipe/NewPipe": 41699,
+    "thunderbird/thunderbird-android": 14474,
+    "TriliumNext/Trilium": 39762,
+    "ungoogled-software/ungoogled-chromium": 28606,
     "v2rayA/v2rayA": 16009,
-    "videolan/vlc": 21000,
-    "VSCodium/vscodium": 34641,
+    "videolan/vlc": 21005,
+    "VSCodium/vscodium": 34647,
     "wesnoth/wesnoth": 7052,
     "yorukot/superfile": 24297,
-    "zed-industries/zed": 97778
+    "zed-industries/zed": 97810
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -5489,111 +5489,127 @@
     },
     "storytold/photocraft": {
       "mac": {
-        "tag": "v0.24.6",
-        "date": "2026-12-10T22:33:27Z",
-        "page": "https://github.com/storytold/photocraft/releases/tag/v0.24.6",
+        "tag": "v0.25.0",
+        "date": "2026-12-28T19:49:04Z",
+        "page": "https://github.com/storytold/photocraft/releases/tag/v0.25.0",
         "files": [
           {
             "arch": "universal",
             "kind": "dmg",
-            "name": "photocraft-0.24.6-macos-universal.dmg",
-            "size": 412383061,
-            "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-macos-universal.dmg",
-            "sha256": "27374a348493300059273cac4b8f62ddc2d732b946b90bec42820eb6f80f2117"
+            "name": "photocraft-0.25.0-macos-universal.dmg",
+            "size": 509764308,
+            "url": "https://github.com/storytold/photocraft/releases/download/v0.25.0/photocraft-0.25.0-macos-universal.dmg",
+            "sha256": "d12736c12a3a2b8b6631437cef6f0317d7451f70b9eac14d2d82d95f8fe93c37"
+          },
+          {
+            "arch": "x64",
+            "kind": "dmg",
+            "name": "photocraft-0.25.0-macos-x86_64.dmg",
+            "size": 264106487,
+            "url": "https://github.com/storytold/photocraft/releases/download/v0.25.0/photocraft-0.25.0-macos-x86_64.dmg",
+            "sha256": "22da84c5a68903c1c6c8bbc9852ccb199d5334d2550bdaef97c9bdcdb0630f37"
+          },
+          {
+            "arch": "arm64",
+            "kind": "dmg",
+            "name": "photocraft-0.25.0-macos-aarch64.dmg",
+            "size": 247581633,
+            "url": "https://github.com/storytold/photocraft/releases/download/v0.25.0/photocraft-0.25.0-macos-aarch64.dmg",
+            "sha256": "eaced14c5063d93c93af92d82c4db2bf275cbe3f98300e6314f5a36d2c1d91f0"
           }
         ]
       },
       "win": {
-        "tag": "v0.24.6",
-        "date": "2026-12-10T22:33:27Z",
-        "page": "https://github.com/storytold/photocraft/releases/tag/v0.24.6",
+        "tag": "v0.25.0",
+        "date": "2026-12-28T19:49:04Z",
+        "page": "https://github.com/storytold/photocraft/releases/tag/v0.25.0",
         "files": [
           {
             "arch": "x64",
             "kind": "msi",
-            "name": "photocraft-0.24.6-windows-x64.msi",
-            "size": 171552768,
-            "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-windows-x64.msi",
-            "sha256": "9a0b652b1088ef3a6f1b3fcea9db8c91bb4d6c5fa9e8a688c9e87dcbd150653d"
+            "name": "photocraft-0.25.0-windows-x64.msi",
+            "size": 212623360,
+            "url": "https://github.com/storytold/photocraft/releases/download/v0.25.0/photocraft-0.25.0-windows-x64.msi",
+            "sha256": "6f893ff4bafd72846dca072de77ca591c735fa98b4657253c86a5a323b708ca9"
           },
           {
             "arch": "arm64",
             "kind": "msi",
-            "name": "photocraft-0.24.6-windows-arm64.msi",
-            "size": 160559104,
-            "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-windows-arm64.msi",
-            "sha256": "dbc6fc31dd8e71fce5534af49cfb7a5b1ff531a250776840d3044e04a85e1415"
+            "name": "photocraft-0.25.0-windows-arm64.msi",
+            "size": 198537216,
+            "url": "https://github.com/storytold/photocraft/releases/download/v0.25.0/photocraft-0.25.0-windows-arm64.msi",
+            "sha256": "63b571578f8c9b093f453c0a9f205c93f23222defb466749a8d411b8d0c3b403"
           },
           {
             "arch": "x64",
             "kind": "zip",
-            "name": "photocraft-0.24.6-windows-x64-portable.zip",
-            "size": 216408913,
-            "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-windows-x64-portable.zip",
-            "sha256": "1ea07afe59fc0e750f3d6bc529fce1834fe36f7985e214e160e84cbe6300b5eb"
+            "name": "photocraft-0.25.0-windows-x64-portable.zip",
+            "size": 270937956,
+            "url": "https://github.com/storytold/photocraft/releases/download/v0.25.0/photocraft-0.25.0-windows-x64-portable.zip",
+            "sha256": "02b8f66fe19fbb1f60e7d2754c1edd085d89cc8b0b275e1d56b384235621b9e5"
           },
           {
             "arch": "arm64",
             "kind": "zip",
-            "name": "photocraft-0.24.6-windows-arm64-portable.zip",
-            "size": 205355284,
-            "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-windows-arm64-portable.zip",
-            "sha256": "4097142edec8c9ac410a45528dcce4f19daaa99efde74b0f4d66ce4d2c6618cd"
+            "name": "photocraft-0.25.0-windows-arm64-portable.zip",
+            "size": 257016068,
+            "url": "https://github.com/storytold/photocraft/releases/download/v0.25.0/photocraft-0.25.0-windows-arm64-portable.zip",
+            "sha256": "990072fb0c353d342f52153d981f74e5cd97db89eac7570be5fde97f7f90a7d4"
           }
         ]
       },
       "linux": {
-        "tag": "v0.24.6",
-        "date": "2026-12-10T22:33:27Z",
-        "page": "https://github.com/storytold/photocraft/releases/tag/v0.24.6",
+        "tag": "v0.25.0",
+        "date": "2026-12-28T19:49:04Z",
+        "page": "https://github.com/storytold/photocraft/releases/tag/v0.25.0",
         "files": [
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "photocraft-0.24.6-linux-x86_64.AppImage",
-            "size": 194345464,
-            "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-x86_64.AppImage",
-            "sha256": "997155e6c0eeec84b90011f5d2e409414d730b9e62dc17b203ffb18edcb899fa"
+            "name": "photocraft-0.25.0-linux-x86_64.AppImage",
+            "size": 239184376,
+            "url": "https://github.com/storytold/photocraft/releases/download/v0.25.0/photocraft-0.25.0-linux-x86_64.AppImage",
+            "sha256": "0df75b78da252b2f184d140d2aef1b9c392330105d2296c39889fabb0663d3db"
           },
           {
             "arch": "arm64",
             "kind": "appimage",
-            "name": "photocraft-0.24.6-linux-aarch64.AppImage",
-            "size": 186853896,
-            "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-aarch64.AppImage",
-            "sha256": "8a06033d0af3b3415565b05b4faa531b386301dc3454eb9b68e73825f921f840"
+            "name": "photocraft-0.25.0-linux-aarch64.AppImage",
+            "size": 231299592,
+            "url": "https://github.com/storytold/photocraft/releases/download/v0.25.0/photocraft-0.25.0-linux-aarch64.AppImage",
+            "sha256": "084f72297f5b5dea5f55642f0640642eeca042f76a7e3341c200db9b86b5e6dc"
           },
           {
             "arch": "x64",
             "kind": "deb",
-            "name": "photocraft-0.24.6-linux-x86_64.deb",
-            "size": 211910114,
-            "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-x86_64.deb",
-            "sha256": "56588294050866c4918ef84c8b50f19002ee9f34f5e8e85d787da04f6b72e1c2"
+            "name": "photocraft-0.25.0-linux-x86_64.deb",
+            "size": 262199576,
+            "url": "https://github.com/storytold/photocraft/releases/download/v0.25.0/photocraft-0.25.0-linux-x86_64.deb",
+            "sha256": "bcc4da6d04f95f13eb0d93c876d2f1d6ca083bd0c3be47fa90985684534e4eec"
           },
           {
             "arch": "arm64",
             "kind": "deb",
-            "name": "photocraft-0.24.6-linux-aarch64.deb",
-            "size": 206071094,
-            "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-aarch64.deb",
-            "sha256": "4a870d51c53feead93eafb32f92f919fcea83ad28442661f7be0c4cf006f5369"
+            "name": "photocraft-0.25.0-linux-aarch64.deb",
+            "size": 256286598,
+            "url": "https://github.com/storytold/photocraft/releases/download/v0.25.0/photocraft-0.25.0-linux-aarch64.deb",
+            "sha256": "e03ce6d551c681e62c2d73ca03047dce8d9ed7ee789476c4fe4b82365f04aaf9"
           },
           {
             "arch": "x64",
             "kind": "rpm",
-            "name": "photocraft-0.24.6-linux-x86_64.rpm",
-            "size": 210467180,
-            "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-x86_64.rpm",
-            "sha256": "dd301449ace49f33c42809b027ee782f1cd8aa770047279d40b40cdb7b742cdd"
+            "name": "photocraft-0.25.0-linux-x86_64.rpm",
+            "size": 260392104,
+            "url": "https://github.com/storytold/photocraft/releases/download/v0.25.0/photocraft-0.25.0-linux-x86_64.rpm",
+            "sha256": "0cf4d76b8454dc2d0d194aff26699ea2ad1dd85da908a179d3c2bb4d2cec914f"
           },
           {
             "arch": "arm64",
             "kind": "rpm",
-            "name": "photocraft-0.24.6-linux-aarch64.rpm",
-            "size": 204150857,
-            "url": "https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-aarch64.rpm",
-            "sha256": "41aac68659aabee76a243612d1fdf7fe0206a384a2ee355275a66c36ea1c6507"
+            "name": "photocraft-0.25.0-linux-aarch64.rpm",
+            "size": 253839477,
+            "url": "https://github.com/storytold/photocraft/releases/download/v0.25.0/photocraft-0.25.0-linux-aarch64.rpm",
+            "sha256": "4d6f79a74d09ae28e6edd183e036678fc77668a192cc58ec3ba7c0af8bafc347"
           }
         ]
       }
@@ -6153,119 +6169,135 @@
     },
     "t8y2/dbx": {
       "mac": {
-        "tag": "agents-v0.2.181",
-        "date": "2026-12-29T02:52:30Z",
-        "page": "https://github.com/t8y2/dbx/releases/tag/agents-v0.2.181",
+        "tag": "v0.6.86",
+        "date": "2026-12-29T04:07:46Z",
+        "page": "https://github.com/t8y2/dbx/releases/tag/v0.6.86",
         "files": [
           {
             "arch": "x64",
-            "kind": "zip",
-            "name": "dbx-agents-offline-macos-x64.zip",
-            "size": 735518746,
-            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.181/dbx-agents-offline-macos-x64.zip",
-            "sha256": "e44a16e443ef0f38c5caad19cd82e40375507a6b6fa2cc78778ae71132ca4fa5"
-          },
-          {
-            "arch": "arm64",
-            "kind": "zip",
-            "name": "dbx-agents-offline-macos-aarch64.zip",
-            "size": 727650572,
-            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.181/dbx-agents-offline-macos-aarch64.zip",
-            "sha256": "45ba7e0839f28676dea183c28a5fd31bfdf4fcecd8780ff6fedb2dc518d06927"
+            "kind": "dmg",
+            "name": "DBX_0.6.86-beta.20261229.1_x64.dmg",
+            "size": 54932327,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.86/DBX_0.6.86-beta.20261229.1_x64.dmg",
+            "sha256": "c1ac3db1973024c5db5537480acc583165952b13a7c4004ef1c9a49ef8b4c8ec"
           },
           {
             "arch": "x64",
-            "kind": "tar",
-            "name": "dbx-jre-21-macos-x64.tar.zst",
-            "size": 34297451,
-            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.181/dbx-jre-21-macos-x64.tar.zst",
-            "sha256": "bc08c20d66d8845a80fea86c01054bb0d5d856e60d8b5c6d6402e5fc48cf8471"
+            "kind": "dmg",
+            "name": "DBX_0.6.86_x64.dmg",
+            "size": 54932327,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.86/DBX_0.6.86_x64.dmg",
+            "sha256": "c1ac3db1973024c5db5537480acc583165952b13a7c4004ef1c9a49ef8b4c8ec"
           },
           {
             "arch": "arm64",
-            "kind": "tar",
-            "name": "dbx-jre-21-macos-aarch64.tar.zst",
-            "size": 33257472,
-            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.181/dbx-jre-21-macos-aarch64.tar.zst",
-            "sha256": "3c947433733c0058e3a0821f4a47f38253d219314ee52eee59765f27274034d8"
+            "kind": "dmg",
+            "name": "DBX_0.6.86-beta.20261229.1_arm64.dmg",
+            "size": 49435752,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.86/DBX_0.6.86-beta.20261229.1_arm64.dmg",
+            "sha256": "a57cfe555b26a650222809eae7a6cc7e121477b862edd1d2333517c50c8d0b2d"
+          },
+          {
+            "arch": "arm64",
+            "kind": "dmg",
+            "name": "DBX_0.6.86_arm64.dmg",
+            "size": 49435752,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.86/DBX_0.6.86_arm64.dmg",
+            "sha256": "a57cfe555b26a650222809eae7a6cc7e121477b862edd1d2333517c50c8d0b2d"
           }
         ]
       },
       "win": {
-        "tag": "agents-v0.2.181",
-        "date": "2026-12-29T02:52:30Z",
-        "page": "https://github.com/t8y2/dbx/releases/tag/agents-v0.2.181",
+        "tag": "v0.6.86",
+        "date": "2026-12-29T04:07:46Z",
+        "page": "https://github.com/t8y2/dbx/releases/tag/v0.6.86",
         "files": [
           {
             "arch": "x64",
-            "kind": "zip",
-            "name": "dbx-agents-offline-windows-x64.zip",
-            "size": 738209292,
-            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.181/dbx-agents-offline-windows-x64.zip",
-            "sha256": "df453a6309c7e4191ddc5417454653e57adb35832025cee4089af7be35cb8617"
+            "kind": "exe",
+            "name": "DBX_0.6.86_x64-offline-setup.exe",
+            "size": 336868448,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.86/DBX_0.6.86_x64-offline-setup.exe",
+            "sha256": "0b6cdf5b4d6313dab4eb1f3c09670bcc1023505ce16519e69cf00001179d8aef"
+          },
+          {
+            "arch": "x64",
+            "kind": "exe",
+            "name": "DBX_0.6.86_x64-win7-server2008r2-offline-setup.exe",
+            "size": 191442560,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.86/DBX_0.6.86_x64-win7-server2008r2-offline-setup.exe",
+            "sha256": "c1d3b009ae908a95b9026ab006cf414262034b9c5733e827cd03d2babc7d9f60"
           },
           {
             "arch": "arm64",
-            "kind": "zip",
-            "name": "dbx-agents-offline-windows-aarch64.zip",
-            "size": 723965796,
-            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.181/dbx-agents-offline-windows-aarch64.zip",
-            "sha256": "51b45f4a1ef22d7ffa68e52a9cb7e80c4a1c5fb6646fc57e52b9cfc2056d3121"
+            "kind": "exe",
+            "name": "DBX_0.6.86-beta.20261229.1_arm64-setup.exe",
+            "size": 34884904,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.86/DBX_0.6.86-beta.20261229.1_arm64-setup.exe",
+            "sha256": "b70624836024db1ec4446a37ecd1367f7ceefd83fb51dd2059e4a7666a475c2e"
+          },
+          {
+            "arch": "arm64",
+            "kind": "exe",
+            "name": "DBX_0.6.86_arm64-setup.exe",
+            "size": 34884904,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.86/DBX_0.6.86_arm64-setup.exe",
+            "sha256": "b70624836024db1ec4446a37ecd1367f7ceefd83fb51dd2059e4a7666a475c2e"
           }
         ]
       },
       "linux": {
-        "tag": "agents-v0.2.181",
-        "date": "2026-12-29T02:52:30Z",
-        "page": "https://github.com/t8y2/dbx/releases/tag/agents-v0.2.181",
+        "tag": "v0.6.86",
+        "date": "2026-12-29T04:07:46Z",
+        "page": "https://github.com/t8y2/dbx/releases/tag/v0.6.86",
         "files": [
           {
             "arch": "x64",
-            "kind": "tar",
-            "name": "dbx-jre-21-linux-x64.tar.zst",
-            "size": 36575022,
-            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.181/dbx-jre-21-linux-x64.tar.zst",
-            "sha256": "e6c47ee89ac8a0472673208616e1d12939f0c1af1ec4ae8eea543fd95329305e"
-          },
-          {
-            "arch": "arm64",
-            "kind": "tar",
-            "name": "dbx-jre-21-linux-aarch64.tar.zst",
-            "size": 36196710,
-            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.181/dbx-jre-21-linux-aarch64.tar.zst",
-            "sha256": "b0880fa5864e99cea1252cd1cde683d28d436a6d7be7c22d19d038110bf91679"
+            "kind": "appimage",
+            "name": "DBX_0.6.86-beta.20261229.1_amd64.AppImage",
+            "size": 128047608,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.86/DBX_0.6.86-beta.20261229.1_amd64.AppImage",
+            "sha256": "b6e43e1b2edb84e14b1c1898cde2a1a2e9c66fb1780d42fabb660406326e98e0"
           },
           {
             "arch": "x64",
-            "kind": "tar",
-            "name": "dbx-agent-duckdb-2-0.1.4-linux-x64.tar.zst",
-            "size": 10003468,
-            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.181/dbx-agent-duckdb-2-0.1.4-linux-x64.tar.zst",
-            "sha256": "7e08d30e100a11e06b5a0d1d9deea60426e5a947b42d31dfbd193ad2c47f405f"
+            "kind": "appimage",
+            "name": "DBX_0.6.86_amd64.AppImage",
+            "size": 128047608,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.86/DBX_0.6.86_amd64.AppImage",
+            "sha256": "b6e43e1b2edb84e14b1c1898cde2a1a2e9c66fb1780d42fabb660406326e98e0"
           },
           {
             "arch": "arm64",
-            "kind": "tar",
-            "name": "dbx-agent-duckdb-2-0.1.4-linux-aarch64.tar.zst",
-            "size": 9377286,
-            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.181/dbx-agent-duckdb-2-0.1.4-linux-aarch64.tar.zst",
-            "sha256": "8e5df1ccf731e12aaef77056d7521ebd62b0b3c1b381d87b7db1583ab5610175"
+            "kind": "appimage",
+            "name": "DBX_0.6.86-beta.20261229.1_arm64.AppImage",
+            "size": 124545544,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.86/DBX_0.6.86-beta.20261229.1_arm64.AppImage",
+            "sha256": "c865b28e3645834ec5e72dc90532cdbb211869b363d85ad5bf1cdd279b3e83fd"
+          },
+          {
+            "arch": "arm64",
+            "kind": "appimage",
+            "name": "DBX_0.6.86_arm64.AppImage",
+            "size": 124545544,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.86/DBX_0.6.86_arm64.AppImage",
+            "sha256": "c865b28e3645834ec5e72dc90532cdbb211869b363d85ad5bf1cdd279b3e83fd"
           },
           {
             "arch": "x64",
-            "kind": "tar",
-            "name": "dbx-agent-duckdb-0.1.51-linux-x64.tar.zst",
-            "size": 7023332,
-            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.181/dbx-agent-duckdb-0.1.51-linux-x64.tar.zst",
-            "sha256": "cc62155fc4f6cfeaa43b4bb678a8939f0b18fe144bdaa242e0e889ff06de11ea"
+            "kind": "deb",
+            "name": "DBX_0.6.86-beta.20261229.1_amd64.deb",
+            "size": 54072300,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.86/DBX_0.6.86-beta.20261229.1_amd64.deb",
+            "sha256": "98b18cee037fccf3d7cc03e08ffb9e37e99fa4e9c5dd524f8750de78121baab3"
           },
           {
             "arch": "arm64",
-            "kind": "tar",
-            "name": "dbx-agent-duckdb-0.1.51-linux-aarch64.tar.zst",
-            "size": 6547370,
-            "url": "https://github.com/t8y2/dbx/releases/download/agents-v0.2.181/dbx-agent-duckdb-0.1.51-linux-aarch64.tar.zst",
-            "sha256": "13f8fec13e372d4c0033498a0e93e7a0180e0cbb1809466349f5564b50e2bc1d"
+            "kind": "deb",
+            "name": "DBX_0.6.86-beta.20261229.1_arm64.deb",
+            "size": 52274138,
+            "url": "https://github.com/t8y2/dbx/releases/download/v0.6.86/DBX_0.6.86-beta.20261229.1_arm64.deb",
+            "sha256": "619737a0143cc3ec11847cab3955d131a03bb2013c5524cc01b0119ab2074501"
           }
         ]
       }
@@ -8197,7 +8229,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52833,
+      "stars": 52839,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8216,7 +8248,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 20123,
+      "stars": 20127,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8235,7 +8267,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20270,
+      "stars": 20272,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8254,7 +8286,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27897,
+      "stars": 27912,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8273,7 +8305,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 30622,
+      "stars": 30641,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8292,7 +8324,7 @@
       "cat": "work",
       "repo": "flameshot-org/flameshot",
       "lic": "GPL-3.0",
-      "stars": 32033,
+      "stars": 32036,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8311,7 +8343,7 @@
       "cat": "work",
       "repo": "MonitorControl/MonitorControl",
       "lic": "MIT",
-      "stars": 35112,
+      "stars": 35115,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8330,7 +8362,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 35023,
+      "stars": 35026,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8349,7 +8381,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39747,
+      "stars": 39762,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8368,7 +8400,7 @@
       "cat": "dev",
       "repo": "Kong/insomnia",
       "lic": "Apache-2.0",
-      "stars": 40240,
+      "stars": 40242,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8387,7 +8419,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 44329,
+      "stars": 44368,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -8406,7 +8438,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20584,
+      "stars": 20595,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8425,7 +8457,7 @@
       "cat": "dev",
       "repo": "rizinorg/cutter",
       "lic": "GPL-3.0",
-      "stars": 20477,
+      "stars": 20483,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -8463,7 +8495,7 @@
       "cat": "dev",
       "repo": "micro-editor/micro",
       "lic": "MIT",
-      "stars": 30173,
+      "stars": 30172,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8482,7 +8514,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 34919,
+      "stars": 34992,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8520,7 +8552,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 44210,
+      "stars": 44253,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8539,7 +8571,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44370,
+      "stars": 44379,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8558,7 +8590,7 @@
       "cat": "media",
       "repo": "MetrolistGroup/Metrolist",
       "lic": "GPL-3.0",
-      "stars": 16835,
+      "stars": 16856,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8577,7 +8609,7 @@
       "cat": "work",
       "repo": "flet-dev/flet",
       "lic": "Apache-2.0",
-      "stars": 17658,
+      "stars": 17661,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8615,7 +8647,7 @@
       "cat": "work",
       "repo": "eythaann/Seelen-UI",
       "lic": "AGPL-3.0",
-      "stars": 19280,
+      "stars": 19307,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8634,7 +8666,7 @@
       "cat": "media",
       "repo": "nukeop/nuclear",
       "lic": "AGPL-3.0",
-      "stars": 19236,
+      "stars": 19240,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8653,7 +8685,7 @@
       "cat": "dev",
       "repo": "electerm/electerm",
       "lic": "MIT",
-      "stars": 16001,
+      "stars": 16003,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8691,7 +8723,7 @@
       "cat": "dev",
       "repo": "l0ng-ai/openidea",
       "lic": "Apache-2.0",
-      "stars": 17689,
+      "stars": 17843,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8710,7 +8742,7 @@
       "cat": "work",
       "repo": "gelenmedya/rustyfiles",
       "lic": "MIT",
-      "stars": 25681,
+      "stars": 26058,
       "glyph": "note",
       "c": [
         "#4AA8FF",
