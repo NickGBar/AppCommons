@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-30T17:43:15.744Z",
+  "updated": "2026-12-30T23:41:52.306Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -13,102 +13,102 @@
     "reportsToHide": 3
   },
   "stars": {
-    "00-Evan/shattered-pixel-dungeon": 7031,
-    "ActivityWatch/activitywatch": 20289,
-    "amir1376/ab-download-manager": 20151,
-    "ankitects/anki": 33817,
-    "Anuken/Mindustry": 30289,
-    "AppFlowy-IO/AppFlowy": 81093,
-    "audacity/audacity": 19513,
-    "AUTOMATIC1111/stable-diffusion-webui": 165536,
+    "00-Evan/shattered-pixel-dungeon": 7032,
+    "ActivityWatch/activitywatch": 20294,
+    "amir1376/ab-download-manager": 20155,
+    "ankitects/anki": 33820,
+    "Anuken/Mindustry": 30290,
+    "AppFlowy-IO/AppFlowy": 81105,
+    "audacity/audacity": 19514,
+    "AUTOMATIC1111/stable-diffusion-webui": 165537,
     "balena-io/etcher": 35037,
     "bitwarden/clients": 14575,
-    "blender/blender": 24648,
-    "cjpais/Handy": 44371,
-    "Comfy-Org/ComfyUI": 153958,
-    "dbeaver/dbeaver": 52857,
-    "electerm/electerm": 16016,
-    "ente/ente": 31477,
-    "excalidraw/excalidraw": 138348,
-    "eythaann/Seelen-UI": 19362,
-    "flameshot-org/flameshot": 32044,
+    "blender/blender": 24653,
+    "cjpais/Handy": 44394,
+    "Comfy-Org/ComfyUI": 153991,
+    "dbeaver/dbeaver": 52861,
+    "electerm/electerm": 16017,
+    "ente/ente": 31485,
+    "excalidraw/excalidraw": 138360,
+    "eythaann/Seelen-UI": 19367,
+    "flameshot-org/flameshot": 32046,
     "flet-dev/flet": 17662,
-    "Foundry376/Mailspring": 18158,
+    "Foundry376/Mailspring": 18160,
     "FreeTubeApp/FreeTube": 22837,
-    "gelenmedya/rustyfiles": 27322,
-    "ggml-org/llama.cpp": 141311,
-    "ggml-org/whisper.cpp": 56591,
-    "GNOME/gimp": 6696,
-    "godotengine/godot": 123234,
-    "GopeedLab/gopeed": 30695,
-    "GyulyVGC/sniffnet": 44445,
-    "HandBrake/HandBrake": 25659,
-    "HeliBorg/HeliBoard": 6977,
-    "immich-app/immich": 124842,
-    "ImranR98/Obtainium": 23295,
+    "gelenmedya/rustyfiles": 27540,
+    "ggml-org/llama.cpp": 141338,
+    "ggml-org/whisper.cpp": 56601,
+    "GNOME/gimp": 6697,
+    "godotengine/godot": 123248,
+    "GopeedLab/gopeed": 30700,
+    "GyulyVGC/sniffnet": 44460,
+    "HandBrake/HandBrake": 25664,
+    "HeliBorg/HeliBoard": 6981,
+    "immich-app/immich": 124875,
+    "ImranR98/Obtainium": 23307,
     "inkscape/inkscape": 4248,
-    "janhq/jan": 46965,
-    "jellyfin/jellyfin": 61133,
-    "jesseduffield/lazygit": 84854,
-    "jgraph/drawio-desktop": 64678,
+    "janhq/jan": 46969,
+    "jellyfin/jellyfin": 61151,
+    "jesseduffield/lazygit": 84866,
+    "jgraph/drawio-desktop": 64680,
     "jitsi/jitsi-meet-electron": 1642,
-    "KDE/krita": 11109,
-    "keepassxreboot/keepassxc": 30976,
-    "Kong/insomnia": 40241,
-    "l0ng-ai/openidea": 18123,
-    "laurent22/joplin": 57889,
+    "KDE/krita": 11111,
+    "keepassxreboot/keepassxc": 30985,
+    "Kong/insomnia": 40242,
+    "l0ng-ai/openidea": 18132,
+    "laurent22/joplin": 57892,
     "LibreOffice/core": 4867,
-    "localsend/localsend": 107401,
-    "logseq/logseq": 46106,
+    "localsend/localsend": 107437,
+    "logseq/logseq": 46108,
     "luanti-org/luanti": 14035,
     "mattermost/desktop": 2297,
-    "MetrolistGroup/Metrolist": 16919,
-    "micro-editor/micro": 30174,
+    "MetrolistGroup/Metrolist": 16941,
+    "micro-editor/micro": 30175,
     "mltframework/shotcut": 16110,
-    "MonitorControl/MonitorControl": 35122,
-    "moonlight-stream/moonlight-qt": 20620,
-    "mpv-player/mpv": 38890,
+    "MonitorControl/MonitorControl": 35125,
+    "moonlight-stream/moonlight-qt": 20623,
+    "mpv-player/mpv": 38896,
     "mullvad/mullvadvpn-app": 7987,
-    "neovim/neovim": 104672,
+    "neovim/neovim": 104684,
     "Nicoskin/LightBox": 0,
     "nomic-ai/gpt4all": 77333,
-    "notepad-plus-plus/notepad-plus-plus": 30317,
-    "nukeop/nuclear": 19246,
-    "obsproject/obs-studio": 82005,
+    "notepad-plus-plus/notepad-plus-plus": 30319,
+    "nukeop/nuclear": 19249,
+    "obsproject/obs-studio": 82023,
     "OlegChe77/GTA6Timer": 0,
-    "ollama/ollama": 191949,
-    "OpenTTD/OpenTTD": 8642,
-    "organicmaps/organicmaps": 16516,
+    "ollama/ollama": 191973,
+    "OpenTTD/OpenTTD": 8644,
+    "organicmaps/organicmaps": 16522,
     "pear-devs/pear-desktop": 34318,
-    "penpot/penpot": 63949,
+    "penpot/penpot": 63959,
     "PintaProject/Pinta": 4218,
     "posoxAI/posoxAI": 0,
-    "readest/readest": 27953,
-    "rizinorg/cutter": 20487,
-    "signalapp/Signal-Desktop": 16867,
-    "storytold/designcraft": 5698,
-    "storytold/effectcraft": 10309,
-    "storytold/filmcraft": 20548,
-    "storytold/lightcraft": 17479,
-    "storytold/pdfcraft": 25006,
-    "storytold/photocraft": 86941,
-    "storytold/vectorcraft": 12838,
-    "super-productivity/super-productivity": 25041,
+    "readest/readest": 27959,
+    "rizinorg/cutter": 20489,
+    "signalapp/Signal-Desktop": 16868,
+    "storytold/designcraft": 5701,
+    "storytold/effectcraft": 10315,
+    "storytold/filmcraft": 20557,
+    "storytold/lightcraft": 17488,
+    "storytold/pdfcraft": 25020,
+    "storytold/photocraft": 86967,
+    "storytold/vectorcraft": 12841,
+    "super-productivity/super-productivity": 25048,
     "supertuxkart/stk-code": 5566,
-    "sxyazi/yazi": 44397,
-    "syncthing/syncthing": 92338,
-    "t8y2/dbx": 35281,
-    "tauri-apps/tauri": 114386,
-    "TeamNewPipe/NewPipe": 41725,
+    "sxyazi/yazi": 44403,
+    "syncthing/syncthing": 92347,
+    "t8y2/dbx": 35288,
+    "tauri-apps/tauri": 114398,
+    "TeamNewPipe/NewPipe": 41729,
     "thunderbird/thunderbird-android": 14486,
-    "TriliumNext/Trilium": 39773,
-    "ungoogled-software/ungoogled-chromium": 28616,
+    "TriliumNext/Trilium": 39780,
+    "ungoogled-software/ungoogled-chromium": 28618,
     "v2rayA/v2rayA": 16013,
-    "videolan/vlc": 21018,
-    "VSCodium/vscodium": 34653,
+    "videolan/vlc": 21019,
+    "VSCodium/vscodium": 34655,
     "wesnoth/wesnoth": 7056,
-    "yorukot/superfile": 24304,
-    "zed-industries/zed": 97903
+    "yorukot/superfile": 24306,
+    "zed-industries/zed": 97910
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -1521,87 +1521,87 @@
     },
     "flet-dev/flet": {
       "mac": {
-        "tag": "v1.2.2",
-        "date": "2026-12-27T17:38:02Z",
-        "page": "https://github.com/flet-dev/flet/releases/tag/v1.2.2",
+        "tag": "v1.2.3",
+        "date": "2026-12-30T19:16:47Z",
+        "page": "https://github.com/flet-dev/flet/releases/tag/v1.2.3",
         "files": [
           {
             "arch": "any",
             "kind": "tar",
             "name": "flet-macos.tar.gz",
-            "size": 59458549,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.2/flet-macos.tar.gz",
-            "sha256": "a770bc92559d0e44a8143fc32c8b292a7bc614218832c0af08b0f95b7f5c450e"
+            "size": 59460218,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.3/flet-macos.tar.gz",
+            "sha256": "f9feb1874081f67fd31a5de7b1f12f98dabe217752160e66b96111fc11058eee"
           }
         ]
       },
       "win": {
-        "tag": "v1.2.2",
-        "date": "2026-12-27T17:38:02Z",
-        "page": "https://github.com/flet-dev/flet/releases/tag/v1.2.2",
+        "tag": "v1.2.3",
+        "date": "2026-12-30T19:16:47Z",
+        "page": "https://github.com/flet-dev/flet/releases/tag/v1.2.3",
         "files": [
           {
             "arch": "x64",
             "kind": "zip",
             "name": "flet-windows.zip",
-            "size": 45078933,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.2/flet-windows.zip",
-            "sha256": "416e881434a648d1ca2153a1bac81739f7fa10e907d455e2c62cd89e54de4fb1"
+            "size": 45086906,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.3/flet-windows.zip",
+            "sha256": "ab02df21099f25d16026d29c6cd9a57660570270a0d4bcc5d41c2a174f2d7331"
           }
         ]
       },
       "linux": {
-        "tag": "v1.2.2",
-        "date": "2026-12-27T17:38:02Z",
-        "page": "https://github.com/flet-dev/flet/releases/tag/v1.2.2",
+        "tag": "v1.2.3",
+        "date": "2026-12-30T19:16:47Z",
+        "page": "https://github.com/flet-dev/flet/releases/tag/v1.2.3",
         "files": [
           {
             "arch": "x64",
             "kind": "tar",
             "name": "flet-linux-ubuntu24.04-amd64.tar.gz",
-            "size": 24059524,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.2/flet-linux-ubuntu24.04-amd64.tar.gz",
-            "sha256": "8982eec58ab1adfc0f13eafb0432b7c24ec52b04827c3111f617a5e66fa589d9"
+            "size": 24058065,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.3/flet-linux-ubuntu24.04-amd64.tar.gz",
+            "sha256": "5d088937a1a384ef9a7f8d4107062f07100790b38d141fea6b59b6789545b214"
           },
           {
             "arch": "x64",
             "kind": "tar",
             "name": "flet-linux-debian12-amd64.tar.gz",
-            "size": 20974112,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.2/flet-linux-debian12-amd64.tar.gz",
-            "sha256": "8c65f587632447ec1117ac4eeb47c574a8437fb3344660d5357b2a2e6a40add6"
+            "size": 20977110,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.3/flet-linux-debian12-amd64.tar.gz",
+            "sha256": "dae63328a86a0f38f8b4068da6ff5c80cc7cc67091b6487742cbf2121fd282c9"
           },
           {
             "arch": "x64",
             "kind": "tar",
             "name": "flet-linux-ubuntu22.04-amd64.tar.gz",
-            "size": 20962390,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.2/flet-linux-ubuntu22.04-amd64.tar.gz",
-            "sha256": "4ab8fcf19fd1bbb95ffd34f5dfce38c0156e2775b2037bb92571537d0712f985"
-          },
-          {
-            "arch": "arm64",
-            "kind": "tar",
-            "name": "flet-linux-ubuntu24.04-arm64.tar.gz",
-            "size": 20503626,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.2/flet-linux-ubuntu24.04-arm64.tar.gz",
-            "sha256": "8f74c7f8c89c7852752eb9cc4a497bbf12d0385c2d36dbf681e3508a94951282"
+            "size": 20967509,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.3/flet-linux-ubuntu22.04-amd64.tar.gz",
+            "sha256": "4a4aa69a00f3220fd2dd6abe46a8b30702fa9dd681128b349d2ce95d82c7f482"
           },
           {
             "arch": "arm64",
             "kind": "tar",
             "name": "flet-linux-debian12-arm64.tar.gz",
-            "size": 20503619,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.2/flet-linux-debian12-arm64.tar.gz",
-            "sha256": "218512967113957acaf9bbf6a9e679a3745f8cba28b37fcdd47912ffae88a9c9"
+            "size": 20507389,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.3/flet-linux-debian12-arm64.tar.gz",
+            "sha256": "7069b68fd0ed1a0e9e7b4e02eba4835b52cecef3f2a927eca99707567380cb5f"
+          },
+          {
+            "arch": "arm64",
+            "kind": "tar",
+            "name": "flet-linux-ubuntu24.04-arm64.tar.gz",
+            "size": 20505022,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.3/flet-linux-ubuntu24.04-arm64.tar.gz",
+            "sha256": "332b6a61d3cc24e91e5bb6cd2e39e651c4df99a45caf4ece32cbf8c0ee8e7bd0"
           },
           {
             "arch": "arm64",
             "kind": "tar",
             "name": "flet-linux-ubuntu22.04-arm64.tar.gz",
-            "size": 20486778,
-            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.2/flet-linux-ubuntu22.04-arm64.tar.gz",
-            "sha256": "6336e26ac9ad86078dbeedbfb8732bcf555e6a994d7f6af79be8ddc42f2030c1"
+            "size": 20487330,
+            "url": "https://github.com/flet-dev/flet/releases/download/v1.2.3/flet-linux-ubuntu22.04-arm64.tar.gz",
+            "sha256": "38b5481f7efce04721185cc82722455095c19d99f1fe9e96d20d485953e65e05"
           }
         ]
       }
@@ -4919,126 +4919,126 @@
     },
     "readest/readest": {
       "mac": {
-        "tag": "v0.12.26",
-        "date": "2026-11-26T18:33:38Z",
-        "page": "https://github.com/readest/readest/releases/tag/v0.12.26",
+        "tag": "v0.12.36",
+        "date": "2026-12-30T20:36:51Z",
+        "page": "https://github.com/readest/readest/releases/tag/v0.12.36",
         "files": [
           {
             "arch": "universal",
             "kind": "dmg",
-            "name": "Readest_0.12.26_universal.dmg",
-            "size": 72439899,
-            "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_universal.dmg",
-            "sha256": "18057053f5f4c243ad4dc1417536a4dce840e1ac71119f7f36f468b564c36437"
+            "name": "Readest_0.12.36_universal.dmg",
+            "size": 82481154,
+            "url": "https://github.com/readest/readest/releases/download/v0.12.36/Readest_0.12.36_universal.dmg",
+            "sha256": "57f31344839b3934af7abcda9b7ad558c493dfe3a005ab848992860630019880"
           }
         ]
       },
       "win": {
-        "tag": "v0.12.26",
-        "date": "2026-11-26T18:33:38Z",
-        "page": "https://github.com/readest/readest/releases/tag/v0.12.26",
+        "tag": "v0.12.36",
+        "date": "2026-12-30T20:36:51Z",
+        "page": "https://github.com/readest/readest/releases/tag/v0.12.36",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "Readest_0.12.26_x64-setup.exe",
-            "size": 63027807,
-            "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_x64-setup.exe",
-            "sha256": "589808032b97b8fac7107adbf69d02476d361df220baabd410d530b854aebdb8"
+            "name": "Readest_0.12.36_x64-setup.exe",
+            "size": 72183853,
+            "url": "https://github.com/readest/readest/releases/download/v0.12.36/Readest_0.12.36_x64-setup.exe",
+            "sha256": "5358fb7fe1d50de9c44ae4f1a3eacf4e60745abf2de1915bf02890608ed22de2"
           },
           {
             "arch": "arm64",
             "kind": "exe",
-            "name": "Readest_0.12.26_arm64-setup.exe",
-            "size": 61923325,
-            "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_arm64-setup.exe",
-            "sha256": "29a11be38a7d3e2fff23ed8decb96fbdd9d67499d201a9888e71e814136ef922"
+            "name": "Readest_0.12.36_arm64-setup.exe",
+            "size": 70392315,
+            "url": "https://github.com/readest/readest/releases/download/v0.12.36/Readest_0.12.36_arm64-setup.exe",
+            "sha256": "6efd26ddb85ed15bded3255f9878eacd3278e739e3ca5b03efe85547ab1b3860"
           },
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "Readest_0.12.26_x64-portable.exe",
-            "size": 98821632,
-            "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_x64-portable.exe",
-            "sha256": "b8027d0f5bad087478f6839c4bf3fc82639b7ad5b101eaf219d396201f02c359"
+            "name": "Readest_0.12.36_x64-portable.exe",
+            "size": 112303104,
+            "url": "https://github.com/readest/readest/releases/download/v0.12.36/Readest_0.12.36_x64-portable.exe",
+            "sha256": "7992daf3c6142bdce2047a894f94e18fe045047a0ad80b51cab48a92054f70a4"
           },
           {
             "arch": "arm64",
             "kind": "exe",
-            "name": "Readest_0.12.26_arm64-portable.exe",
-            "size": 89328640,
-            "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_arm64-portable.exe",
-            "sha256": "4c4bbfef8fe5c98a8e1844ff1383ac73fb0b092861ecd2ad7b4e3c516fcf9ddf"
+            "name": "Readest_0.12.36_arm64-portable.exe",
+            "size": 102234624,
+            "url": "https://github.com/readest/readest/releases/download/v0.12.36/Readest_0.12.36_arm64-portable.exe",
+            "sha256": "7f94bf0c3c8be6f37f4169d7e0a641522590f3278b43f3af262f07466d0fe5e7"
           }
         ]
       },
       "linux": {
-        "tag": "v0.12.26",
-        "date": "2026-11-26T18:33:38Z",
-        "page": "https://github.com/readest/readest/releases/tag/v0.12.26",
+        "tag": "v0.12.36",
+        "date": "2026-12-30T20:36:51Z",
+        "page": "https://github.com/readest/readest/releases/tag/v0.12.36",
         "files": [
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "Readest_0.12.26_amd64.AppImage",
-            "size": 212385975,
-            "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_amd64.AppImage",
-            "sha256": "52e36a5c8c38ed4d37e593a78da6825f3231a55db1fcdbd2564c1107ac86a25a"
+            "name": "Readest_0.12.36_amd64.AppImage",
+            "size": 216045987,
+            "url": "https://github.com/readest/readest/releases/download/v0.12.36/Readest_0.12.36_amd64.AppImage",
+            "sha256": "143a4b329406a58f2bbce3ddf9836f085c6c32fdba54f2791901d22f3c84ffb9"
           },
           {
             "arch": "arm64",
             "kind": "appimage",
-            "name": "Readest_0.12.26_aarch64.AppImage",
-            "size": 204311068,
-            "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_aarch64.AppImage",
-            "sha256": "b8def68869bbc8c6511e2b3f61338e6ca6951d74e2c8313230b95d1f8b750c35"
+            "name": "Readest_0.12.36_aarch64.AppImage",
+            "size": 208142030,
+            "url": "https://github.com/readest/readest/releases/download/v0.12.36/Readest_0.12.36_aarch64.AppImage",
+            "sha256": "1eda22ab116a6ae1e58fa5af6ec7fa3e574ceddebb52829d62494e58a9028dd9"
           },
           {
             "arch": "arm64",
             "kind": "deb",
-            "name": "Readest_0.12.26_arm64.deb",
-            "size": 183605926,
-            "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_arm64.deb",
-            "sha256": "8bce0340de13638937278d8fac23e677feef59665d6e5ab809b1fa8dbf16665a"
+            "name": "Readest_0.12.36_arm64.deb",
+            "size": 188668596,
+            "url": "https://github.com/readest/readest/releases/download/v0.12.36/Readest_0.12.36_arm64.deb",
+            "sha256": "43992f22d480d17ab976db5e73a54afd85d6892d481e04c5d8af716f3ee62c2d"
           },
           {
             "arch": "x64",
             "kind": "deb",
-            "name": "Readest_0.12.26_amd64.deb",
-            "size": 180399550,
-            "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_amd64.deb",
-            "sha256": "467d8ff87115dd9b5385da7818e3a3dbaa04c2fd29d8bfc5c2e98cad258fa464"
+            "name": "Readest_0.12.36_amd64.deb",
+            "size": 185494190,
+            "url": "https://github.com/readest/readest/releases/download/v0.12.36/Readest_0.12.36_amd64.deb",
+            "sha256": "4a27f43a08a1af29b1f9d127e820299b6029aed2610c775eb6763fd9b1b68ad6"
           },
           {
             "arch": "x64",
             "kind": "rpm",
-            "name": "Readest-0.12.26-1.x86_64.rpm",
-            "size": 143497639,
-            "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest-0.12.26-1.x86_64.rpm",
-            "sha256": "7a6b717603f9689a16943ecebb5c983ffb8e5e9c2f01f58ae6303aabce40ca34"
+            "name": "Readest-0.12.36-1.x86_64.rpm",
+            "size": 147502941,
+            "url": "https://github.com/readest/readest/releases/download/v0.12.36/Readest-0.12.36-1.x86_64.rpm",
+            "sha256": "bb7f0c160c14c137ec75f1d826ee1c7798188c21dcf25503e6aeb0fe09e408f1"
           },
           {
             "arch": "arm64",
             "kind": "rpm",
-            "name": "Readest-0.12.26-1.aarch64.rpm",
-            "size": 142036713,
-            "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest-0.12.26-1.aarch64.rpm",
-            "sha256": "ed785ed1312e44f2e4836a001209f97da081f476ce99e0e7c11a15f3c11cd729"
+            "name": "Readest-0.12.36-1.aarch64.rpm",
+            "size": 146003405,
+            "url": "https://github.com/readest/readest/releases/download/v0.12.36/Readest-0.12.36-1.aarch64.rpm",
+            "sha256": "08a4f895164f654b6e552c35e5dd5fe185bd7c9ef923d002088fc08d63bf6a6b"
           }
         ]
       },
       "android": {
-        "tag": "v0.12.26",
-        "date": "2026-11-26T18:33:38Z",
-        "page": "https://github.com/readest/readest/releases/tag/v0.12.26",
+        "tag": "v0.12.36",
+        "date": "2026-12-30T20:36:51Z",
+        "page": "https://github.com/readest/readest/releases/tag/v0.12.36",
         "files": [
           {
             "arch": "arm64",
             "kind": "apk",
-            "name": "Readest_0.12.26_arm64.apk",
-            "size": 58217484,
-            "url": "https://github.com/readest/readest/releases/download/v0.12.26/Readest_0.12.26_arm64.apk",
-            "sha256": "0f96183468d4704b4598e71e1d51944c6baf027b822669da89b38f7f788dc458"
+            "name": "Readest_0.12.36_arm64.apk",
+            "size": 76891759,
+            "url": "https://github.com/readest/readest/releases/download/v0.12.36/Readest_0.12.36_arm64.apk",
+            "sha256": "7b5aca0be6e4a6fa02e8553eb5672b8af1834eb25e5e0b5ad400f8c7d44f975c"
           }
         ]
       }
@@ -5727,134 +5727,134 @@
     },
     "super-productivity/super-productivity": {
       "mac": {
-        "tag": "v20.4.0",
-        "date": "2026-12-18T18:39:45Z",
-        "page": "https://github.com/super-productivity/super-productivity/releases/tag/v20.4.0",
+        "tag": "v21.0.0",
+        "date": "2026-12-30T19:47:48Z",
+        "page": "https://github.com/super-productivity/super-productivity/releases/tag/v21.0.0",
         "files": [
           {
             "arch": "universal",
             "kind": "dmg",
             "name": "superProductivity-universal.dmg",
-            "size": 250240297,
-            "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.4.0/superProductivity-universal.dmg",
-            "sha256": "e71ef79938180fc047d5b96f956100c6d8298286762e49dc69cd6a4ab153e021"
+            "size": 250620820,
+            "url": "https://github.com/super-productivity/super-productivity/releases/download/v21.0.0/superProductivity-universal.dmg",
+            "sha256": "ff70408b54896de3b97145eb25a0bf10a1d24bdedbb540d9188acc8cd3393465"
           },
           {
             "arch": "x64",
             "kind": "dmg",
             "name": "superProductivity-x64.dmg",
-            "size": 153894225,
-            "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.4.0/superProductivity-x64.dmg",
-            "sha256": "c60834fb206c69b7b3dee851cdd865a73faa0c4b6cd2e3dd40144cf3a1d51a88"
+            "size": 154280622,
+            "url": "https://github.com/super-productivity/super-productivity/releases/download/v21.0.0/superProductivity-x64.dmg",
+            "sha256": "b306e76baffe0753f9552611ed21ea5e54b8496e644e97dbe6098934d2752860"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
             "name": "superProductivity-arm64.dmg",
-            "size": 148568921,
-            "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.4.0/superProductivity-arm64.dmg",
-            "sha256": "b18c923e4253a509e6bafff8910dc13874ead8d5c7dff60c447efe9feb251041"
+            "size": 148972733,
+            "url": "https://github.com/super-productivity/super-productivity/releases/download/v21.0.0/superProductivity-arm64.dmg",
+            "sha256": "e92e1cf843e0c617ff2b91ff2ac8c9edeef716b4038e2e24431edfcfc3ae843a"
           }
         ]
       },
       "win": {
-        "tag": "v20.4.0",
-        "date": "2026-12-18T18:39:45Z",
-        "page": "https://github.com/super-productivity/super-productivity/releases/tag/v20.4.0",
+        "tag": "v21.0.0",
+        "date": "2026-12-30T19:47:48Z",
+        "page": "https://github.com/super-productivity/super-productivity/releases/tag/v21.0.0",
         "files": [
           {
             "arch": "any",
             "kind": "exe",
             "name": "Super-Productivity-Setup.exe",
-            "size": 261322672,
-            "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.4.0/Super-Productivity-Setup.exe",
-            "sha256": "4529ebca3da3c184c0ac2d5154a10c0bf81dee017b75ccb53817694c5712ba9e"
+            "size": 261933752,
+            "url": "https://github.com/super-productivity/super-productivity/releases/download/v21.0.0/Super-Productivity-Setup.exe",
+            "sha256": "427fdd2d8fd4bc8402d2f39595986cb2ceb67ecc45ba22e90e48910355737d51"
           },
           {
             "arch": "arm64",
             "kind": "exe",
             "name": "Super-Productivity-Setup-arm64.exe",
-            "size": 261322672,
-            "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.4.0/Super-Productivity-Setup-arm64.exe",
-            "sha256": "4529ebca3da3c184c0ac2d5154a10c0bf81dee017b75ccb53817694c5712ba9e"
+            "size": 261933752,
+            "url": "https://github.com/super-productivity/super-productivity/releases/download/v21.0.0/Super-Productivity-Setup-arm64.exe",
+            "sha256": "427fdd2d8fd4bc8402d2f39595986cb2ceb67ecc45ba22e90e48910355737d51"
           },
           {
             "arch": "x64",
             "kind": "exe",
             "name": "Super-Productivity-Setup-x64.exe",
-            "size": 261322672,
-            "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.4.0/Super-Productivity-Setup-x64.exe",
-            "sha256": "4529ebca3da3c184c0ac2d5154a10c0bf81dee017b75ccb53817694c5712ba9e"
+            "size": 261933752,
+            "url": "https://github.com/super-productivity/super-productivity/releases/download/v21.0.0/Super-Productivity-Setup-x64.exe",
+            "sha256": "427fdd2d8fd4bc8402d2f39595986cb2ceb67ecc45ba22e90e48910355737d51"
           },
           {
             "arch": "arm64",
             "kind": "exe",
             "name": "superProductivity-arm64.exe",
-            "size": 261084000,
-            "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.4.0/superProductivity-arm64.exe",
-            "sha256": "b37016db47aea5d02f4ab7ade315bf1c67bb6aabfd3c8851afbef92227d3c12a"
+            "size": 261695072,
+            "url": "https://github.com/super-productivity/super-productivity/releases/download/v21.0.0/superProductivity-arm64.exe",
+            "sha256": "ff12a3ae6e785a993350df904bb4850f90bfe2dee12c1d83ad08bfb4c7e6b423"
           },
           {
             "arch": "x64",
             "kind": "exe",
             "name": "superProductivity-x64.exe",
-            "size": 261084000,
-            "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.4.0/superProductivity-x64.exe",
-            "sha256": "b37016db47aea5d02f4ab7ade315bf1c67bb6aabfd3c8851afbef92227d3c12a"
+            "size": 261695072,
+            "url": "https://github.com/super-productivity/super-productivity/releases/download/v21.0.0/superProductivity-x64.exe",
+            "sha256": "ff12a3ae6e785a993350df904bb4850f90bfe2dee12c1d83ad08bfb4c7e6b423"
           },
           {
             "arch": "any",
             "kind": "exe",
             "name": "superProductivity.exe",
-            "size": 261084000,
-            "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.4.0/superProductivity.exe",
-            "sha256": "b37016db47aea5d02f4ab7ade315bf1c67bb6aabfd3c8851afbef92227d3c12a"
+            "size": 261695072,
+            "url": "https://github.com/super-productivity/super-productivity/releases/download/v21.0.0/superProductivity.exe",
+            "sha256": "ff12a3ae6e785a993350df904bb4850f90bfe2dee12c1d83ad08bfb4c7e6b423"
           }
         ]
       },
       "linux": {
-        "tag": "v20.4.0",
-        "date": "2026-12-18T18:39:45Z",
-        "page": "https://github.com/super-productivity/super-productivity/releases/tag/v20.4.0",
+        "tag": "v21.0.0",
+        "date": "2026-12-30T19:47:48Z",
+        "page": "https://github.com/super-productivity/super-productivity/releases/tag/v21.0.0",
         "files": [
           {
             "arch": "x64",
             "kind": "appimage",
             "name": "superProductivity-x86_64.AppImage",
-            "size": 142575030,
-            "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.4.0/superProductivity-x86_64.AppImage",
-            "sha256": "e88aaffdbb12cfff6bcb7aec3ce01c1918422b5cf601aded636c701fda239025"
+            "size": 143030548,
+            "url": "https://github.com/super-productivity/super-productivity/releases/download/v21.0.0/superProductivity-x86_64.AppImage",
+            "sha256": "caf601196a5855e5d68d2eb908a3eb7707c60881848e428f1fd3625180ec8940"
           },
           {
             "arch": "x64",
             "kind": "deb",
             "name": "superProductivity-amd64.deb",
-            "size": 114672868,
-            "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.4.0/superProductivity-amd64.deb",
-            "sha256": "9c61c6eae916fcfd23cd1247d0f7a0a4a660ebd5b8ab9bf1e3712a41dd8a34c3"
+            "size": 115092372,
+            "url": "https://github.com/super-productivity/super-productivity/releases/download/v21.0.0/superProductivity-amd64.deb",
+            "sha256": "489b0150f0bb521dda4656c6fb583f0a0527ed637e4f67c61b940ffa72262e85"
           },
           {
             "arch": "x64",
             "kind": "rpm",
             "name": "superProductivity-x86_64.rpm",
-            "size": 101058028,
-            "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.4.0/superProductivity-x86_64.rpm",
-            "sha256": "156ed230f8be71b5b3203acb2bc576b116726b647c742a670026af8c06f09308"
+            "size": 101356836,
+            "url": "https://github.com/super-productivity/super-productivity/releases/download/v21.0.0/superProductivity-x86_64.rpm",
+            "sha256": "4a9199559fd49f0fe9c605774c7d83af8035a0b29e631971cc7efc2f74f29abd"
           }
         ]
       },
       "android": {
-        "tag": "v20.4.0",
-        "date": "2026-12-18T18:39:45Z",
-        "page": "https://github.com/super-productivity/super-productivity/releases/tag/v20.4.0",
+        "tag": "v21.0.0",
+        "date": "2026-12-30T19:47:48Z",
+        "page": "https://github.com/super-productivity/super-productivity/releases/tag/v21.0.0",
         "files": [
           {
             "arch": "any",
             "kind": "apk",
             "name": "app-play-release.apk",
-            "size": 19163929,
-            "url": "https://github.com/super-productivity/super-productivity/releases/download/v20.4.0/app-play-release.apk",
-            "sha256": "b628704d300bf6bb3b0439c6e178c28567e035292f70367279465c4c8f980ccf"
+            "size": 19612667,
+            "url": "https://github.com/super-productivity/super-productivity/releases/download/v21.0.0/app-play-release.apk",
+            "sha256": "12a8257411e07d8d03df715d4a50723bf643627b4eb78b45779d8ef334e50459"
           }
         ]
       }
@@ -6304,25 +6304,17 @@
     },
     "TeamNewPipe/NewPipe": {
       "android": {
-        "tag": "v0.29.3",
-        "date": "2026-11-10T09:52:10Z",
-        "page": "https://github.com/TeamNewPipe/NewPipe/releases/tag/v0.29.3",
+        "tag": "v0.29.4",
+        "date": "2026-12-30T20:58:57Z",
+        "page": "https://github.com/TeamNewPipe/NewPipe/releases/tag/v0.29.4",
         "files": [
           {
             "arch": "any",
             "kind": "apk",
-            "name": "NewPipe_v0.29.3.apk",
-            "size": 16980865,
-            "url": "https://github.com/TeamNewPipe/NewPipe/releases/download/v0.29.3/NewPipe_v0.29.3.apk",
-            "sha256": "0ab2b9b5103bd3173cb4540f9a2fe660d93a44ac17254e7d13b26d1d8f012192"
-          },
-          {
-            "arch": "any",
-            "kind": "apk",
-            "name": "NewPipe_v0.29.3_apksigner31.apk",
-            "size": 16980865,
-            "url": "https://github.com/TeamNewPipe/NewPipe/releases/download/v0.29.3/NewPipe_v0.29.3_apksigner31.apk",
-            "sha256": "0ab2b9b5103bd3173cb4540f9a2fe660d93a44ac17254e7d13b26d1d8f012192"
+            "name": "NewPipe_v0.29.4.apk",
+            "size": 17554749,
+            "url": "https://github.com/TeamNewPipe/NewPipe/releases/download/v0.29.4/NewPipe_v0.29.4.apk",
+            "sha256": "def06224f5d0fbd8381e99bf5099dc2d8981fd358c91ea320834abc46538e0c6"
           }
         ]
       }
@@ -8229,7 +8221,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52857,
+      "stars": 52861,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8248,7 +8240,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 20151,
+      "stars": 20155,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8267,7 +8259,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20289,
+      "stars": 20294,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8286,7 +8278,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27953,
+      "stars": 27959,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8305,7 +8297,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 30695,
+      "stars": 30700,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8324,7 +8316,7 @@
       "cat": "work",
       "repo": "flameshot-org/flameshot",
       "lic": "GPL-3.0",
-      "stars": 32044,
+      "stars": 32046,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8343,7 +8335,7 @@
       "cat": "work",
       "repo": "MonitorControl/MonitorControl",
       "lic": "MIT",
-      "stars": 35122,
+      "stars": 35125,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8381,7 +8373,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39773,
+      "stars": 39780,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8400,7 +8392,7 @@
       "cat": "dev",
       "repo": "Kong/insomnia",
       "lic": "Apache-2.0",
-      "stars": 40241,
+      "stars": 40242,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8419,7 +8411,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 44445,
+      "stars": 44460,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -8438,7 +8430,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20620,
+      "stars": 20623,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8457,7 +8449,7 @@
       "cat": "dev",
       "repo": "rizinorg/cutter",
       "lic": "GPL-3.0",
-      "stars": 20487,
+      "stars": 20489,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -8476,7 +8468,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24304,
+      "stars": 24306,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8495,7 +8487,7 @@
       "cat": "dev",
       "repo": "micro-editor/micro",
       "lic": "MIT",
-      "stars": 30174,
+      "stars": 30175,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8514,7 +8506,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 35281,
+      "stars": 35288,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8552,7 +8544,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 44371,
+      "stars": 44394,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8571,7 +8563,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44397,
+      "stars": 44403,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8590,7 +8582,7 @@
       "cat": "media",
       "repo": "MetrolistGroup/Metrolist",
       "lic": "GPL-3.0",
-      "stars": 16919,
+      "stars": 16941,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8628,7 +8620,7 @@
       "cat": "work",
       "repo": "Foundry376/Mailspring",
       "lic": "GPL-3.0",
-      "stars": 18158,
+      "stars": 18160,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8647,7 +8639,7 @@
       "cat": "work",
       "repo": "eythaann/Seelen-UI",
       "lic": "AGPL-3.0",
-      "stars": 19362,
+      "stars": 19367,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8666,7 +8658,7 @@
       "cat": "media",
       "repo": "nukeop/nuclear",
       "lic": "AGPL-3.0",
-      "stars": 19246,
+      "stars": 19249,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8685,7 +8677,7 @@
       "cat": "dev",
       "repo": "electerm/electerm",
       "lic": "MIT",
-      "stars": 16016,
+      "stars": 16017,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8723,7 +8715,7 @@
       "cat": "dev",
       "repo": "l0ng-ai/openidea",
       "lic": "Apache-2.0",
-      "stars": 18123,
+      "stars": 18132,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8742,7 +8734,7 @@
       "cat": "work",
       "repo": "gelenmedya/rustyfiles",
       "lic": "MIT",
-      "stars": 27322,
+      "stars": 27540,
       "glyph": "note",
       "c": [
         "#4AA8FF",
