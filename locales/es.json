@@ -321,6 +321,8 @@
     "detail.moreSandbox": "Más en el sandbox",
     "detail.moreCat": "Más en «{cat}»",
     "detail.report": "Denunciar esta app",
+    "detail.badge": "¿Eres el autor? Insignia para el README",
+    "detail.badgeNote": "Pega la línea en tu README y la insignia llevará a esta página. Es opcional y no influye ni en el puesto en el catálogo ni en la votación. No lleva contadores.",
     "detail.reportTitle": "Denuncia: {name}",
     "detail.feedbackAsk": "¿Ya la has probado?",
     "detail.feedbackYes": "Ha funcionado",

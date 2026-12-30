@@ -292,6 +292,8 @@ if (existsSync(`${ROOT}rules.json`)) await cp(`${ROOT}rules.json`, `${OUT}rules.
 for (const dir of ['locales', 'screens']) if (existsSync(`${ROOT}${dir}`)) await cp(`${ROOT}${dir}`, `${OUT}${dir}`, { recursive: true });
 // Значок проекта: на него ссылается server.json в MCP Registry
 if (existsSync(`${ROOT}media/icon.png`)) await cp(`${ROOT}media/icon.png`, `${OUT}icon.png`);
+// Значок «Available on AppCommons» для README авторов. Адрес менять нельзя: на него ссылаются чужие репозитории
+if (existsSync(`${ROOT}badge.svg`)) await cp(`${ROOT}badge.svg`, `${OUT}badge.svg`);
 // Схема appcommons.json по постоянному адресу: на неё ссылаются файлы авторов и редакторы кода
 // Политика конфиденциальности и условия использования по постоянным адресам privacy/ и terms/: на них ссылаются каталоги ИИ-коннекторов и расширение
 for (const page of ['privacy', 'terms']) if (existsSync(`${ROOT}${page}.html`)) await cp(`${ROOT}${page}.html`, `${OUT}${page}/index.html`);
@@ -877,6 +879,7 @@ await write('llms.txt', [
   `- [Site](${pageURL('en')}): the market itself`,
   `- [npm package ${pkg.name}](https://www.npmjs.com/package/${pkg.name}), also in the official MCP Registry as \`${pkg.mcpName}\``,
   `- [appcommons.json](${new URL('schema/appcommons.v1.json', SITE).href}): an open format for app authors. A \`appcommons.json\` in the root of a GitHub repository describes the app (name, category, platforms, descriptions in several languages); AppCommons reads it daily, and any other catalog can too`,
+  `- README badge for app authors (optional, no tracking, no effect on ranking or voting): \`[![Available on AppCommons](${new URL('badge.svg', SITE).href})](${SITE.href}en/app/{id}/)\` with the app's id from apps.json`,
   `- [MCP server](https://github.com/${pkg.repository?.url?.match(/github\.com\/([^/]+\/[^/.]+)/)?.[1] || 'NickGBar/AppCommons'}#for-ai-agents-mcp): search, free replacements and verified downloads for Claude Code, Claude Desktop and Cursor`,
   '',
   `## Free alternatives to paid apps`,

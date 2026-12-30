@@ -490,6 +490,11 @@ a.tile:hover .stack-item { background: var(--hover); }
 .feedback-ask { margin: 6px 0 0; font-size: 15px; line-height: 20px; }
 .feedback-ask a { white-space: nowrap; }
 .report-link { align-self: flex-start; margin-top: 6px; font-size: 15px; line-height: 20px; }
+.badge-box { min-width: 0; font-size: 15px; line-height: 20px; }
+.badge-box summary { width: fit-content; cursor: pointer; color: var(--accent); }
+.badge-box summary:hover { text-decoration: underline; }
+.badge-box img { display: block; margin: 14px 0 12px; }
+.badge-box .agent-note { margin-top: 10px; }
 
 /* Ссылки-подложки: вся карточка открывает страницу приложения */
 .app-link::after, .chart-link::after, .lockup-link::after { content: ""; position: absolute; inset: 0; z-index: 0; }
@@ -1657,6 +1662,8 @@ select.input option { background: var(--surface); color: var(--fg); }
  "detail.moreSandbox": "Ещё в песочнице",
  "detail.moreCat": "Ещё в категории «{cat}»",
  "detail.report": "Пожаловаться на приложение",
+ "detail.badge": "Вы автор? Значок для README",
+ "detail.badgeNote": "Вставьте строку в README, и значок приведёт на эту страницу. Он необязателен и не влияет ни на место в каталоге, ни на голосование. Счётчиков в нём нет.",
  "detail.reportTitle": "Жалоба: {name}",
  "detail.feedbackAsk": "Уже пробовали?",
  "detail.feedbackYes": "Заработало",
@@ -3304,6 +3311,17 @@ select.input option { background: var(--surface); color: var(--fg); }
   const warnIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.2 2.6 17.6a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5V14M12 17.2h.01"/></svg>';
   const noticeHTML = (title, text) => `<div class="notice" role="note">${warnIcon}<p class="notice-title">${title}</p><p class="notice-text">${text}</p></div>`;
 
+  // Значок «Available on AppCommons» для README автора. Ссылка ведёт на английскую страницу: README чаще всего на английском
+  const badgeMarkdown = app => {
+    const site = PAGES ? ROOT_URL.href : 'https://nickgbar.github.io/AppCommons/';
+    return `[![Available on AppCommons](${site}badge.svg)](${site}en/app/${app.id}/)`;
+  };
+  const badgeHTML = app => `<details class="badge-box"><summary>${esc(t('detail.badge'))}</summary>
+            <img src="${esc(siteURL('badge.svg'))}" width="184" height="20" alt="Available on AppCommons" loading="lazy">
+            ${cmdHTML(badgeMarkdown(app))}
+            <p class="agent-note">${esc(t('detail.badgeNote'))}</p>
+          </details>`;
+
   const renderDetail = (app, backLabel) => {
     const third = Boolean(app.thirdParty);
     const server = app.server;
@@ -3375,6 +3393,7 @@ select.input option { background: var(--surface); color: var(--fg); }
           </dl>
           <p class="feedback-ask">${t('detail.feedbackAsk')} <a class="link-btn" href="${feedbackURL(app, 'yes')}" target="_blank" rel="noopener">${t('detail.feedbackYes')}</a> · <a class="link-btn" href="${feedbackURL(app, 'no')}" target="_blank" rel="noopener">${t('detail.feedbackNo')}</a></p>
           <a class="link-btn report-link" href="${reportURL(app)}" target="_blank" rel="noopener">${t('detail.report')}</a>
+          ${badgeHTML(app)}
         </section>
       </div>
       ${server ? '' : downloadsHTML(app) + agentHTML(app)}

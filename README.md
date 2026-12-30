@@ -210,6 +210,18 @@ An app's author can describe the app with a `appcommons.json` file in the root o
 
 With the `appcommons` topic on the repository the scout finds the app by itself (it still needs at least `scout.minStars` stars, a recent release with ready-made files and an open license). The robot re-reads the file once a day for every app in `catalog.json`, finds and sandbox apps alike, so the author updates the card by editing the file. A broken file leaves the card as it was; a deleted file removes the author's texts. The author's texts win over the robot's translation; a hand-written translation in `index.html` and `locales/` wins over both.
 
+### README badge for authors
+
+[![Available on AppCommons](badge.svg)](https://nickgbar.github.io/AppCommons/en/)
+
+An author whose app is in the catalog can put this badge in the app's README. The app page has a ready line under «Are you the author? README badge»:
+
+```markdown
+[![Available on AppCommons](https://nickgbar.github.io/AppCommons/badge.svg)](https://nickgbar.github.io/AppCommons/en/app/YOUR-APP/)
+```
+
+The badge is optional and affects neither ranking nor voting. It is a static file without counters. It only says that the app is listed; it is not a security check.
+
 ### Translating finds
 
 A find's description comes from GitHub, usually in English. The robot can translate it into all four site languages right away (`scripts/translate.mjs`): it sends the name and both descriptions to the Claude API and saves the answer to `catalog.json` → `i18n`. The page, the app pages and the MCP servers then show the text in the visitor's language.

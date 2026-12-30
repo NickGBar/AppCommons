@@ -385,6 +385,7 @@ const server = createServer(async (req, res) => {
     const route = `${req.method} ${url.pathname}`;
     if (route === 'GET /' || route === 'GET /index.html') return await sendPage(req, res);
     if (route === 'GET /catalog.json') return await sendCatalog(res);
+    if (route === 'GET /badge.svg') { res.writeHead(200, { 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=3600' }); return res.end(await readFile(join(ROOT, 'badge.svg'))); }
     const locale = /^\/locales\/([a-z]{2})\.json$/.exec(url.pathname);
     if (req.method === 'GET' && locale) return await sendLocale(res, locale[1]);
     if (route === 'GET /auth/login') return login(req, res, url);

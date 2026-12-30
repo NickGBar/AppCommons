@@ -312,6 +312,8 @@
     "detail.moreSandbox": "More in the sandbox",
     "detail.moreCat": "More in «{cat}»",
     "detail.report": "Report this app",
+    "detail.badge": "Are you the author? README badge",
+    "detail.badgeNote": "Paste the line into your README and the badge will lead to this page. It is optional and affects neither your place in the catalog nor the voting. It has no counters.",
     "detail.reportTitle": "Report: {name}",
     "detail.feedbackAsk": "Tried it already?",
     "detail.feedbackYes": "It worked",

@@ -303,6 +303,8 @@
     "detail.moreSandbox": "沙盒中的更多应用",
     "detail.moreCat": "“{cat}”中的更多应用",
     "detail.report": "举报此应用",
+    "detail.badge": "你是作者吗？README 徽章",
+    "detail.badgeNote": "把这一行粘贴到 README，徽章就会链接到本页面。徽章是可选的，不影响目录排名，也不影响投票，并且不含任何计数器。",
     "detail.reportTitle": "举报：{name}",
     "detail.feedbackAsk": "已经试过了吗？",
     "detail.feedbackYes": "能用",

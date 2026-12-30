@@ -72,6 +72,14 @@ try {
   const md = read(A, 'en/alternatives/adobe-photoshop/index.md');
   check('Markdown страницы замены: ответ, файлы и SHA-256', md.startsWith('# Free alternatives to Adobe Photoshop') && /SHA-256 [0-9a-f]{64}/.test(md));
 
+  // Значок для README авторов: адрес постоянный, строка в llms.txt и на странице одинаковая
+  const badge = read(A, 'badge.svg');
+  check('значок: SVG без скриптов и внешних адресов', badge.startsWith('<svg ') && !/<script|<image|href=|url\((?!#)/i.test(badge) && [...badge.matchAll(/https?:\/\/[^"\s]+/g)].every(m => m[0] === 'http://www.w3.org/2000/svg'));
+  check('значок: строка для README в llms.txt', llms.includes(`[![Available on AppCommons](${SITE}badge.svg)](${SITE}en/app/{id}/)`));
+  const line = /const badgeMarkdown = app => \{[\s\S]*?\n {2}\};/.exec(readFileSync(join(REPO, 'index.html'), 'utf8'))?.[0];
+  const markdown = line && new Function('PAGES', 'ROOT_URL', `${line}; return badgeMarkdown({ id: 'zed' });`)(true, new URL(SITE));
+  check('значок: строка на странице ведёт на картинку и существующую страницу', markdown === `[![Available on AppCommons](${SITE}badge.svg)](${SITE}en/app/zed/)` && existsSync(fileOf(A, `${SITE}en/app/zed/`)), markdown);
+
   const sitemap = read(A, 'sitemap.xml');
   const locs = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]));
   check('sitemap.xml: страницы замен и списки', products.every(p => locs.has(`${SITE}en/alternatives/${slug(p)}/`)) && LANGS.every(l => locs.has(`${SITE}${l}/alternatives/`)));
