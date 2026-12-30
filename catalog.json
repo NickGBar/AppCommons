@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-29T21:16:07.434Z",
+  "updated": "2026-12-30T01:57:02.190Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -14,101 +14,101 @@
   },
   "stars": {
     "00-Evan/shattered-pixel-dungeon": 7026,
-    "ActivityWatch/activitywatch": 20276,
-    "amir1376/ab-download-manager": 20135,
-    "ankitects/anki": 33808,
-    "Anuken/Mindustry": 30279,
-    "AppFlowy-IO/AppFlowy": 81069,
-    "audacity/audacity": 19505,
-    "AUTOMATIC1111/stable-diffusion-webui": 165534,
-    "balena-io/etcher": 35032,
-    "bitwarden/clients": 14568,
-    "blender/blender": 24589,
-    "cjpais/Handy": 44290,
-    "Comfy-Org/ComfyUI": 153800,
-    "dbeaver/dbeaver": 52845,
+    "ActivityWatch/activitywatch": 20278,
+    "amir1376/ab-download-manager": 20137,
+    "ankitects/anki": 33807,
+    "Anuken/Mindustry": 30281,
+    "AppFlowy-IO/AppFlowy": 81073,
+    "audacity/audacity": 19506,
+    "AUTOMATIC1111/stable-diffusion-webui": 165535,
+    "balena-io/etcher": 35033,
+    "bitwarden/clients": 14567,
+    "blender/blender": 24603,
+    "cjpais/Handy": 44306,
+    "Comfy-Org/ComfyUI": 153828,
+    "dbeaver/dbeaver": 52847,
     "electerm/electerm": 16006,
-    "ente/ente": 31452,
-    "excalidraw/excalidraw": 138301,
-    "eythaann/Seelen-UI": 19318,
-    "flameshot-org/flameshot": 32040,
+    "ente/ente": 31458,
+    "excalidraw/excalidraw": 138315,
+    "eythaann/Seelen-UI": 19326,
+    "flameshot-org/flameshot": 32039,
     "flet-dev/flet": 17661,
     "Foundry376/Mailspring": 18157,
-    "FreeTubeApp/FreeTube": 22825,
-    "gelenmedya/rustyfiles": 26432,
-    "ggml-org/llama.cpp": 141196,
-    "ggml-org/whisper.cpp": 56564,
+    "FreeTubeApp/FreeTube": 22827,
+    "gelenmedya/rustyfiles": 26599,
+    "ggml-org/llama.cpp": 141217,
+    "ggml-org/whisper.cpp": 56575,
     "GNOME/gimp": 6695,
-    "godotengine/godot": 123165,
-    "GopeedLab/gopeed": 30647,
-    "GyulyVGC/sniffnet": 44383,
-    "HandBrake/HandBrake": 25649,
-    "HeliBorg/HeliBoard": 6972,
-    "immich-app/immich": 124748,
-    "ImranR98/Obtainium": 23258,
-    "inkscape/inkscape": 4246,
-    "janhq/jan": 46949,
-    "jellyfin/jellyfin": 61086,
-    "jesseduffield/lazygit": 84808,
-    "jgraph/drawio-desktop": 64661,
+    "godotengine/godot": 123175,
+    "GopeedLab/gopeed": 30653,
+    "GyulyVGC/sniffnet": 44392,
+    "HandBrake/HandBrake": 25652,
+    "HeliBorg/HeliBoard": 6974,
+    "immich-app/immich": 124763,
+    "ImranR98/Obtainium": 23270,
+    "inkscape/inkscape": 4247,
+    "janhq/jan": 46953,
+    "jellyfin/jellyfin": 61095,
+    "jesseduffield/lazygit": 84818,
+    "jgraph/drawio-desktop": 64664,
     "jitsi/jitsi-meet-electron": 1642,
-    "KDE/krita": 11097,
-    "keepassxreboot/keepassxc": 30944,
-    "Kong/insomnia": 40241,
-    "l0ng-ai/openidea": 17862,
-    "laurent22/joplin": 57879,
-    "LibreOffice/core": 4858,
-    "localsend/localsend": 107198,
+    "KDE/krita": 11098,
+    "keepassxreboot/keepassxc": 30950,
+    "Kong/insomnia": 40242,
+    "l0ng-ai/openidea": 17891,
+    "laurent22/joplin": 57880,
+    "LibreOffice/core": 4859,
+    "localsend/localsend": 107221,
     "logseq/logseq": 46105,
     "luanti-org/luanti": 14029,
-    "mattermost/desktop": 2296,
-    "MetrolistGroup/Metrolist": 16873,
+    "mattermost/desktop": 2297,
+    "MetrolistGroup/Metrolist": 16882,
     "micro-editor/micro": 30174,
-    "mltframework/shotcut": 16099,
+    "mltframework/shotcut": 16100,
     "MonitorControl/MonitorControl": 35116,
     "moonlight-stream/moonlight-qt": 20602,
-    "mpv-player/mpv": 38868,
+    "mpv-player/mpv": 38870,
     "mullvad/mullvadvpn-app": 7984,
-    "neovim/neovim": 104642,
+    "neovim/neovim": 104644,
     "Nicoskin/LightBox": 0,
     "nomic-ai/gpt4all": 77334,
-    "notepad-plus-plus/notepad-plus-plus": 30302,
-    "nukeop/nuclear": 19242,
-    "obsproject/obs-studio": 81942,
+    "notepad-plus-plus/notepad-plus-plus": 30306,
+    "nukeop/nuclear": 19243,
+    "obsproject/obs-studio": 81951,
     "OlegChe77/GTA6Timer": 0,
-    "ollama/ollama": 191859,
+    "ollama/ollama": 191878,
     "OpenTTD/OpenTTD": 8643,
-    "organicmaps/organicmaps": 16502,
-    "pear-devs/pear-desktop": 34316,
-    "penpot/penpot": 63916,
+    "organicmaps/organicmaps": 16505,
+    "pear-devs/pear-desktop": 34317,
+    "penpot/penpot": 63925,
     "PintaProject/Pinta": 4218,
     "posoxAI/posoxAI": 0,
-    "readest/readest": 27919,
+    "readest/readest": 27925,
     "rizinorg/cutter": 20484,
     "signalapp/Signal-Desktop": 16867,
-    "storytold/designcraft": 5694,
-    "storytold/effectcraft": 10283,
-    "storytold/filmcraft": 20505,
-    "storytold/lightcraft": 17446,
-    "storytold/pdfcraft": 24910,
-    "storytold/photocraft": 86748,
-    "storytold/vectorcraft": 12829,
-    "super-productivity/super-productivity": 25029,
-    "supertuxkart/stk-code": 5563,
-    "sxyazi/yazi": 44383,
-    "syncthing/syncthing": 92301,
-    "t8y2/dbx": 35012,
-    "tauri-apps/tauri": 114355,
-    "TeamNewPipe/NewPipe": 41705,
-    "thunderbird/thunderbird-android": 14475,
+    "storytold/designcraft": 5697,
+    "storytold/effectcraft": 10295,
+    "storytold/filmcraft": 20517,
+    "storytold/lightcraft": 17453,
+    "storytold/pdfcraft": 24929,
+    "storytold/photocraft": 86765,
+    "storytold/vectorcraft": 12834,
+    "super-productivity/super-productivity": 25032,
+    "supertuxkart/stk-code": 5562,
+    "sxyazi/yazi": 44387,
+    "syncthing/syncthing": 92305,
+    "t8y2/dbx": 35037,
+    "tauri-apps/tauri": 114364,
+    "TeamNewPipe/NewPipe": 41706,
+    "thunderbird/thunderbird-android": 14477,
     "TriliumNext/Trilium": 39762,
-    "ungoogled-software/ungoogled-chromium": 28609,
-    "v2rayA/v2rayA": 16011,
-    "videolan/vlc": 21005,
-    "VSCodium/vscodium": 34644,
-    "wesnoth/wesnoth": 7052,
-    "yorukot/superfile": 24296,
-    "zed-industries/zed": 97828
+    "ungoogled-software/ungoogled-chromium": 28611,
+    "v2rayA/v2rayA": 16012,
+    "videolan/vlc": 21009,
+    "VSCodium/vscodium": 34647,
+    "wesnoth/wesnoth": 7053,
+    "yorukot/superfile": 24300,
+    "zed-industries/zed": 97839
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -4601,71 +4601,71 @@
     },
     "obsproject/obs-studio": {
       "mac": {
-        "tag": "33.0.3",
-        "date": "2026-11-22T02:06:35Z",
-        "page": "https://github.com/obsproject/obs-studio/releases/tag/33.0.3",
+        "tag": "33.1.0",
+        "date": "2026-12-29T23:13:14Z",
+        "page": "https://github.com/obsproject/obs-studio/releases/tag/33.1.0",
         "files": [
           {
             "arch": "x64",
             "kind": "dmg",
-            "name": "OBS-Studio-33.0.3-macOS-Intel.dmg",
-            "size": 221815078,
-            "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-macOS-Intel.dmg",
-            "sha256": "45269723d1265563524cb3d635fe090a0b0e1104e3a2eb02ee5355bd16742903"
+            "name": "OBS-Studio-33.1.0-macOS-Intel.dmg",
+            "size": 221952406,
+            "url": "https://github.com/obsproject/obs-studio/releases/download/33.1.0/OBS-Studio-33.1.0-macOS-Intel.dmg",
+            "sha256": "44f0ffbff2dab3c8f77360498943d6fcb7c608a9f501298dc10e55727794dfa3"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
-            "name": "OBS-Studio-33.0.3-macOS-Apple.dmg",
-            "size": 209590030,
-            "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-macOS-Apple.dmg",
-            "sha256": "92212873b6f84c54285203cac3f846590ac00dfad76b312cf266100ff5edf0c8"
+            "name": "OBS-Studio-33.1.0-macOS-Apple.dmg",
+            "size": 209749838,
+            "url": "https://github.com/obsproject/obs-studio/releases/download/33.1.0/OBS-Studio-33.1.0-macOS-Apple.dmg",
+            "sha256": "c881f919b9f5e44f5021828828f519ee7d08f4a1b3bf86a42c5495f306aa33a2"
           }
         ]
       },
       "win": {
-        "tag": "33.0.3",
-        "date": "2026-11-22T02:06:35Z",
-        "page": "https://github.com/obsproject/obs-studio/releases/tag/33.0.3",
+        "tag": "33.1.0",
+        "date": "2026-12-29T23:13:14Z",
+        "page": "https://github.com/obsproject/obs-studio/releases/tag/33.1.0",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "OBS-Studio-33.0.3-Windows-x64-Installer.exe",
-            "size": 193809816,
-            "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-x64-Installer.exe",
-            "sha256": "700be33c01468c2a1e43820bbcc49ba914f570f0f82250022bb680fba43b2a67"
+            "name": "OBS-Studio-33.1.0-Windows-x64-Installer.exe",
+            "size": 194166512,
+            "url": "https://github.com/obsproject/obs-studio/releases/download/33.1.0/OBS-Studio-33.1.0-Windows-x64-Installer.exe",
+            "sha256": "dd4ad6c5de5ed5ed0883d96b7eb537dae3184b99e873c8d705895b7530d1171d"
           },
           {
             "arch": "x64",
             "kind": "zip",
-            "name": "OBS-Studio-33.0.3-Windows-x64.zip",
-            "size": 235774237,
-            "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-x64.zip",
-            "sha256": "18a68c325adbda6f6082d5281021a8d1e35a6432842800618e8690b71925c107"
+            "name": "OBS-Studio-33.1.0-Windows-x64.zip",
+            "size": 236405068,
+            "url": "https://github.com/obsproject/obs-studio/releases/download/33.1.0/OBS-Studio-33.1.0-Windows-x64.zip",
+            "sha256": "1b2d33a68e3177683ea16e317952d6174628b396e4470c2ecbec28ba7bd87824"
           },
           {
             "arch": "arm64",
             "kind": "zip",
-            "name": "OBS-Studio-33.0.3-Windows-arm64.zip",
-            "size": 210119591,
-            "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Windows-arm64.zip",
-            "sha256": "be4796536a182f2c04c719b6edd7aa704ea4c083d5e511913d380ccfea00facf"
+            "name": "OBS-Studio-33.1.0-Windows-arm64.zip",
+            "size": 210385929,
+            "url": "https://github.com/obsproject/obs-studio/releases/download/33.1.0/OBS-Studio-33.1.0-Windows-arm64.zip",
+            "sha256": "3a026c3446782092f916feedebadbe3304a9615a66f178c57e818085e6854b09"
           }
         ]
       },
       "linux": {
-        "tag": "33.0.3",
-        "date": "2026-11-22T02:06:35Z",
-        "page": "https://github.com/obsproject/obs-studio/releases/tag/33.0.3",
+        "tag": "33.1.0",
+        "date": "2026-12-29T23:13:14Z",
+        "page": "https://github.com/obsproject/obs-studio/releases/tag/33.1.0",
         "files": [
           {
             "arch": "x64",
             "kind": "deb",
-            "name": "OBS-Studio-33.0.3-Ubuntu-26.04-x86_64.deb",
-            "size": 159285850,
-            "url": "https://github.com/obsproject/obs-studio/releases/download/33.0.3/OBS-Studio-33.0.3-Ubuntu-26.04-x86_64.deb",
-            "sha256": "5056f517efafcf720047fb3848e5c04398ddbd9caea548f5e2024ed32c97689a"
+            "name": "OBS-Studio-33.1.0-Ubuntu-26.04-x86_64.deb",
+            "size": 159574206,
+            "url": "https://github.com/obsproject/obs-studio/releases/download/33.1.0/OBS-Studio-33.1.0-Ubuntu-26.04-x86_64.deb",
+            "sha256": "39f6de18a2729d8b38f4a61ca764091aadeb482b75d23c8b7922bc949e6f7b7a"
           }
         ]
       }
@@ -8172,7 +8172,7 @@
       "lang": "ru",
       "votes": 0,
       "addedAt": "2026-12-26T18:05:52.679Z",
-      "checkedAt": "2026-12-28T22:35:41.832Z",
+      "checkedAt": "2026-12-30T01:57:02.190Z",
       "promoted": false
     },
     {
@@ -8195,7 +8195,7 @@
       "lang": "ru",
       "votes": 0,
       "addedAt": "2026-12-26T18:05:52.679Z",
-      "checkedAt": "2026-12-28T22:35:41.832Z",
+      "checkedAt": "2026-12-30T01:57:02.190Z",
       "promoted": false
     },
     {
@@ -8218,7 +8218,7 @@
       "lang": "ru",
       "votes": 0,
       "addedAt": "2026-12-26T18:05:52.679Z",
-      "checkedAt": "2026-12-28T22:35:41.832Z",
+      "checkedAt": "2026-12-30T01:57:02.190Z",
       "promoted": false
     }
   ],
@@ -8229,7 +8229,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52845,
+      "stars": 52847,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8248,7 +8248,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 20135,
+      "stars": 20137,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8267,7 +8267,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20276,
+      "stars": 20278,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8286,7 +8286,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27919,
+      "stars": 27925,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8305,7 +8305,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 30647,
+      "stars": 30653,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8324,7 +8324,7 @@
       "cat": "work",
       "repo": "flameshot-org/flameshot",
       "lic": "GPL-3.0",
-      "stars": 32040,
+      "stars": 32039,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8362,7 +8362,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 35032,
+      "stars": 35033,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8400,7 +8400,7 @@
       "cat": "dev",
       "repo": "Kong/insomnia",
       "lic": "Apache-2.0",
-      "stars": 40241,
+      "stars": 40242,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8419,7 +8419,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 44383,
+      "stars": 44392,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -8476,7 +8476,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24296,
+      "stars": 24300,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8514,7 +8514,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 35012,
+      "stars": 35037,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8533,7 +8533,7 @@
       "cat": "media",
       "repo": "pear-devs/pear-desktop",
       "lic": "MIT",
-      "stars": 34316,
+      "stars": 34317,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8552,7 +8552,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 44290,
+      "stars": 44306,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8571,7 +8571,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44383,
+      "stars": 44387,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8590,7 +8590,7 @@
       "cat": "media",
       "repo": "MetrolistGroup/Metrolist",
       "lic": "GPL-3.0",
-      "stars": 16873,
+      "stars": 16882,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8601,7 +8601,7 @@
       "os": "mwla",
       "issue": 46,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-28T22:35:41.832Z"
+      "checkedAt": "2026-12-30T01:57:02.190Z"
     },
     {
       "id": "flet",
@@ -8620,7 +8620,7 @@
       "os": "mwl",
       "issue": 45,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-28T22:35:41.832Z"
+      "checkedAt": "2026-12-30T01:57:02.190Z"
     },
     {
       "id": "mailspring",
@@ -8639,7 +8639,7 @@
       "os": "mwl",
       "issue": 44,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-28T22:35:41.832Z"
+      "checkedAt": "2026-12-30T01:57:02.190Z"
     },
     {
       "id": "seelen-ui",
@@ -8647,7 +8647,7 @@
       "cat": "work",
       "repo": "eythaann/Seelen-UI",
       "lic": "AGPL-3.0",
-      "stars": 19318,
+      "stars": 19326,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8658,7 +8658,7 @@
       "os": "w",
       "issue": 43,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-28T22:35:41.832Z"
+      "checkedAt": "2026-12-30T01:57:02.190Z"
     },
     {
       "id": "nuclear",
@@ -8666,7 +8666,7 @@
       "cat": "media",
       "repo": "nukeop/nuclear",
       "lic": "AGPL-3.0",
-      "stars": 19242,
+      "stars": 19243,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8677,7 +8677,7 @@
       "os": "mwl",
       "issue": 42,
       "addedAt": "2026-12-22T09:02:36.094Z",
-      "checkedAt": "2026-12-28T22:35:41.832Z"
+      "checkedAt": "2026-12-30T01:57:02.190Z"
     },
     {
       "id": "electerm",
@@ -8696,7 +8696,7 @@
       "os": "mwl",
       "issue": 51,
       "addedAt": "2026-12-28T22:35:41.832Z",
-      "checkedAt": "2026-12-28T22:35:41.832Z"
+      "checkedAt": "2026-12-30T01:57:02.190Z"
     },
     {
       "id": "v2raya",
@@ -8704,7 +8704,7 @@
       "cat": "privacy",
       "repo": "v2rayA/v2rayA",
       "lic": "AGPL-3.0",
-      "stars": 16011,
+      "stars": 16012,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -8715,7 +8715,7 @@
       "os": "wla",
       "issue": 50,
       "addedAt": "2026-12-28T22:35:41.832Z",
-      "checkedAt": "2026-12-28T22:35:41.832Z"
+      "checkedAt": "2026-12-30T01:57:02.190Z"
     },
     {
       "id": "openidea",
@@ -8723,7 +8723,7 @@
       "cat": "dev",
       "repo": "l0ng-ai/openidea",
       "lic": "Apache-2.0",
-      "stars": 17862,
+      "stars": 17891,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8734,7 +8734,7 @@
       "os": "mwl",
       "issue": 49,
       "addedAt": "2026-12-28T22:35:41.832Z",
-      "checkedAt": "2026-12-28T22:35:41.832Z"
+      "checkedAt": "2026-12-30T01:57:02.190Z"
     },
     {
       "id": "rustyfiles",
@@ -8742,7 +8742,7 @@
       "cat": "work",
       "repo": "gelenmedya/rustyfiles",
       "lic": "MIT",
-      "stars": 26432,
+      "stars": 26599,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8753,7 +8753,7 @@
       "os": "mwl",
       "issue": 48,
       "addedAt": "2026-12-28T22:35:41.832Z",
-      "checkedAt": "2026-12-28T22:35:41.832Z"
+      "checkedAt": "2026-12-30T01:57:02.190Z"
     }
   ],
   "candidates": [],
