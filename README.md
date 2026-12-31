@@ -54,7 +54,7 @@ The market runs without a server and without day-to-day moderators. The site is 
 3. The robot checks the submission within a few minutes and replies with a comment in the language of the form. If something is wrong, the author fixes the submission or the repository. The robot rechecks open submissions several times a day, and when a repository is too young it names the date the condition will be met.
 4. The community votes 👍 or 👎 on the submission. Voting has no deadline: after the first 14 days it is decided as soon as there are enough 👍, or 3 or more 👎 without a pass. Until then the submission stays on the site's «Voting now» shelf.
    A maintainer can admit an app without a vote with the `approved` label; the same checks apply, and if something is missing, the robot tells the author and publishes the app once it is fixed. MCP servers always need a vote.
-5. If there are enough votes, the robot adds the app to the sandbox, closes the submission and republishes the site.
+5. If there are enough votes, the robot adds the app to the sandbox, closes the submission and republishes the site. Its comment gives the author a link to the app page and a ready [README badge](#readme-badge-for-authors) line.
 6. After 90 days, an app with 500 stars and no reports is moved to its regular category on the main page. It keeps its «Third-party» badge.
 
 All numbers come from `rules.json`.

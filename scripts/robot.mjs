@@ -460,7 +460,7 @@ async function admit(issue, ctx) {
     return true;
   }
   const entry = publish(issue, app, lang, 0, ctx);
-  await writeComment(issue, comment, msg(lang, 'accepted', { tally: '' }), { ...own, status: 'accepted' });
+  await writeComment(issue, comment, publishedText(lang, '', entry), { ...own, status: 'accepted' });
   await change(`#${issue.number}: опубликовано по решению мейнтейнера`, () => gh(`/repos/${HOME}/issues/${issue.number}/comments`, { method: 'POST', body: { body: msg(lang, 'admitted', { author: issue.user.login, url: `${siteURL()}${lang}/app/${entry.id}/` }) } }));
   await setLabels(issue, ['accepted'], ['candidate', 'invalid', 'rejected', 'approved']);
   await closeIssue(issue, 'completed');
@@ -471,6 +471,12 @@ function publish(issue, app, lang, votes, ctx) {
   const entry = { id: uniqueId(app.repo.split('/')[1], ctx.catalog, ctx.site), ...app, issue: issue.number, author: issue.user.login, lang, votes, addedAt: NOW.toISOString(), checkedAt: NOW.toISOString() };
   ctx.catalog.sandbox.push(entry);
   return entry;
+}
+
+// Итог для автора: ссылка на страницу и готовая строка со значком для README, та же, что на странице приложения (index.html)
+function publishedText(lang, tally, { id }) {
+  const page = code => `${siteURL()}${code}/app/${id}/`;
+  return `${msg(lang, 'accepted', { tally })}\n\n${msg(lang, 'published', { url: page(lang), badge: `[![Available on AppCommons](${siteURL()}badge.svg)](${page('en')})` })}`;
 }
 
 async function finishVoting(issue, meta, votes, ctx) {
@@ -490,8 +496,8 @@ async function finishVoting(issue, meta, votes, ctx) {
       app.mcp = voted.mcp;
     }
     if (!breaks.length) {
-      publish(issue, app, lang, votes.up, ctx);
-      await writeComment(issue, comment, msg(lang, 'accepted', { tally }), { ...meta, status: 'accepted' });
+      const entry = publish(issue, app, lang, votes.up, ctx);
+      await writeComment(issue, comment, publishedText(lang, tally, entry), { ...meta, status: 'accepted' });
       await setLabels(issue, ['accepted'], ['candidate']);
       await closeIssue(issue, 'completed');
       return;
