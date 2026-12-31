@@ -547,7 +547,7 @@ for (const issue of [220, 221, 200]) await post('/__label', { issue, name: 'appr
 await day(192);
 await day(193);
 const quiet = catalog().sandbox.find(a => a.repo === 'ana/quiet');
-check('одобренная заявка в песочнице, автору отправлена ссылка', quiet?.issue === 220 && labels(s, 220) === 'accepted,submission' && s.issues.find(i => i.number === 220).state === 'closed' && robotText(s, 220).includes(`/en/app/${quiet.id}/`) && robotText(s, 220).includes('Published in the sandbox.**\n') && robotText(s, 220).split('badge.svg').length === 2, labels(s, 220) + robotText(s, 220));
+check('одобренная заявка в песочнице, автору отправлена ссылка', quiet?.issue === 220 && labels(s, 220) === 'accepted,submission' && s.issues.find(i => i.number === 220).state === 'closed' && robotText(s, 220).includes(`/en/app/${quiet.id}/`) && robotText(s, 220).includes('Published in the sandbox.**\n') && robotText(s, 220).split('badge.svg').length === 2 && robotText(s, 220).includes('without a vote: there are few voters so far'), labels(s, 220) + robotText(s, 220));
 check('без лицензии одобренное не публикуется, автору сказано один раз', !catalog().sandbox.some(a => a.repo === 'li/unlicensed') && labels(s, 221) === 'approved,invalid,submission' && robotText(s, 221).split('maintainer approved your project').length === 2, labels(s, 221) + robotText(s, 221));
 check('MCP-серверу метка голосование не заменяет', !catalog().sandbox.some(a => a.repo === 'mcp/files-mcp') && cand(200)?.closesAt === null, labels(s, 200) + robotText(s, 200));
 await post('/__repo', { repo: 'li/unlicensed', patch: { license: { spdx_id: 'MIT' } } });
