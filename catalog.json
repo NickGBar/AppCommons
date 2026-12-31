@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-31T06:37:15.752Z",
+  "updated": "2026-12-31T15:22:28.082Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -13,102 +13,102 @@
     "reportsToHide": 3
   },
   "stars": {
-    "00-Evan/shattered-pixel-dungeon": 7033,
-    "ActivityWatch/activitywatch": 20297,
-    "amir1376/ab-download-manager": 20164,
-    "ankitects/anki": 33823,
-    "Anuken/Mindustry": 30292,
-    "AppFlowy-IO/AppFlowy": 81121,
-    "audacity/audacity": 19518,
-    "AUTOMATIC1111/stable-diffusion-webui": 165534,
-    "balena-io/etcher": 35040,
-    "bitwarden/clients": 14577,
-    "blender/blender": 24678,
-    "cjpais/Handy": 44414,
-    "Comfy-Org/ComfyUI": 154036,
-    "dbeaver/dbeaver": 52863,
-    "electerm/electerm": 16018,
-    "ente/ente": 31494,
-    "excalidraw/excalidraw": 138373,
-    "eythaann/Seelen-UI": 19389,
-    "flameshot-org/flameshot": 32047,
-    "flet-dev/flet": 17663,
-    "Foundry376/Mailspring": 18161,
-    "FreeTubeApp/FreeTube": 22834,
-    "gelenmedya/rustyfiles": 27786,
-    "ggml-org/llama.cpp": 141370,
-    "ggml-org/whisper.cpp": 56613,
+    "00-Evan/shattered-pixel-dungeon": 7034,
+    "ActivityWatch/activitywatch": 20307,
+    "amir1376/ab-download-manager": 20170,
+    "ankitects/anki": 33833,
+    "Anuken/Mindustry": 30299,
+    "AppFlowy-IO/AppFlowy": 81132,
+    "audacity/audacity": 19525,
+    "AUTOMATIC1111/stable-diffusion-webui": 165530,
+    "balena-io/etcher": 35042,
+    "bitwarden/clients": 14583,
+    "blender/blender": 24703,
+    "cjpais/Handy": 44443,
+    "Comfy-Org/ComfyUI": 154100,
+    "dbeaver/dbeaver": 52869,
+    "electerm/electerm": 16020,
+    "ente/ente": 31508,
+    "excalidraw/excalidraw": 138398,
+    "eythaann/Seelen-UI": 19396,
+    "flameshot-org/flameshot": 32054,
+    "flet-dev/flet": 17666,
+    "Foundry376/Mailspring": 18162,
+    "FreeTubeApp/FreeTube": 22839,
+    "gelenmedya/rustyfiles": 28137,
+    "ggml-org/llama.cpp": 141417,
+    "ggml-org/whisper.cpp": 56623,
     "GNOME/gimp": 6699,
-    "godotengine/godot": 123276,
-    "GopeedLab/gopeed": 30716,
-    "GyulyVGC/sniffnet": 44486,
-    "HandBrake/HandBrake": 25680,
-    "HeliBorg/HeliBoard": 6985,
-    "immich-app/immich": 124896,
-    "ImranR98/Obtainium": 23319,
-    "inkscape/inkscape": 4245,
-    "janhq/jan": 46979,
-    "jellyfin/jellyfin": 61165,
-    "jesseduffield/lazygit": 84876,
-    "jgraph/drawio-desktop": 64685,
+    "godotengine/godot": 123296,
+    "GopeedLab/gopeed": 30734,
+    "GyulyVGC/sniffnet": 44501,
+    "HandBrake/HandBrake": 25694,
+    "HeliBorg/HeliBoard": 6988,
+    "immich-app/immich": 124928,
+    "ImranR98/Obtainium": 23336,
+    "inkscape/inkscape": 4244,
+    "janhq/jan": 46991,
+    "jellyfin/jellyfin": 61179,
+    "jesseduffield/lazygit": 84890,
+    "jgraph/drawio-desktop": 64699,
     "jitsi/jitsi-meet-electron": 1643,
-    "KDE/krita": 11111,
-    "keepassxreboot/keepassxc": 31002,
-    "Kong/insomnia": 40242,
-    "l0ng-ai/openidea": 18228,
-    "laurent22/joplin": 57895,
-    "LibreOffice/core": 4871,
-    "localsend/localsend": 107498,
-    "logseq/logseq": 46114,
-    "luanti-org/luanti": 14036,
+    "KDE/krita": 11116,
+    "keepassxreboot/keepassxc": 31019,
+    "Kong/insomnia": 40243,
+    "l0ng-ai/openidea": 18317,
+    "laurent22/joplin": 57902,
+    "LibreOffice/core": 4872,
+    "localsend/localsend": 107575,
+    "logseq/logseq": 46117,
+    "luanti-org/luanti": 14040,
     "mattermost/desktop": 2297,
-    "MetrolistGroup/Metrolist": 16948,
-    "micro-editor/micro": 30179,
-    "mltframework/shotcut": 16112,
-    "MonitorControl/MonitorControl": 35126,
-    "moonlight-stream/moonlight-qt": 20628,
-    "mpv-player/mpv": 38902,
-    "mullvad/mullvadvpn-app": 7988,
-    "neovim/neovim": 104690,
+    "MetrolistGroup/Metrolist": 16976,
+    "micro-editor/micro": 30180,
+    "mltframework/shotcut": 16122,
+    "MonitorControl/MonitorControl": 35130,
+    "moonlight-stream/moonlight-qt": 20635,
+    "mpv-player/mpv": 38906,
+    "mullvad/mullvadvpn-app": 7989,
+    "neovim/neovim": 104693,
     "Nicoskin/LightBox": 0,
     "nomic-ai/gpt4all": 77331,
-    "notepad-plus-plus/notepad-plus-plus": 30324,
-    "nukeop/nuclear": 19251,
-    "obsproject/obs-studio": 82041,
+    "notepad-plus-plus/notepad-plus-plus": 30330,
+    "nukeop/nuclear": 19256,
+    "obsproject/obs-studio": 82065,
     "OlegChe77/GTA6Timer": 0,
-    "ollama/ollama": 192004,
-    "OpenTTD/OpenTTD": 8647,
-    "organicmaps/organicmaps": 16528,
-    "pear-devs/pear-desktop": 34318,
-    "penpot/penpot": 63977,
-    "PintaProject/Pinta": 4218,
+    "ollama/ollama": 192033,
+    "OpenTTD/OpenTTD": 8651,
+    "organicmaps/organicmaps": 16538,
+    "pear-devs/pear-desktop": 34319,
+    "penpot/penpot": 63993,
+    "PintaProject/Pinta": 4219,
     "posoxAI/posoxAI": 0,
-    "readest/readest": 27976,
-    "rizinorg/cutter": 20489,
-    "signalapp/Signal-Desktop": 16870,
-    "storytold/designcraft": 5703,
-    "storytold/effectcraft": 10320,
-    "storytold/filmcraft": 20570,
-    "storytold/lightcraft": 17504,
-    "storytold/pdfcraft": 25057,
-    "storytold/photocraft": 87037,
-    "storytold/vectorcraft": 12849,
-    "super-productivity/super-productivity": 25055,
-    "supertuxkart/stk-code": 5566,
-    "sxyazi/yazi": 44411,
-    "syncthing/syncthing": 92364,
-    "t8y2/dbx": 35422,
-    "tauri-apps/tauri": 114405,
-    "TeamNewPipe/NewPipe": 41728,
-    "thunderbird/thunderbird-android": 14488,
-    "TriliumNext/Trilium": 39785,
-    "ungoogled-software/ungoogled-chromium": 28622,
+    "readest/readest": 27991,
+    "rizinorg/cutter": 20490,
+    "signalapp/Signal-Desktop": 16869,
+    "storytold/designcraft": 5705,
+    "storytold/effectcraft": 10330,
+    "storytold/filmcraft": 20598,
+    "storytold/lightcraft": 17519,
+    "storytold/pdfcraft": 25094,
+    "storytold/photocraft": 87119,
+    "storytold/vectorcraft": 12855,
+    "super-productivity/super-productivity": 25068,
+    "supertuxkart/stk-code": 5569,
+    "sxyazi/yazi": 44416,
+    "syncthing/syncthing": 92386,
+    "t8y2/dbx": 35557,
+    "tauri-apps/tauri": 114417,
+    "TeamNewPipe/NewPipe": 41735,
+    "thunderbird/thunderbird-android": 14491,
+    "TriliumNext/Trilium": 39782,
+    "ungoogled-software/ungoogled-chromium": 28627,
     "v2rayA/v2rayA": 16012,
-    "videolan/vlc": 21021,
-    "VSCodium/vscodium": 34656,
+    "videolan/vlc": 21030,
+    "VSCodium/vscodium": 34659,
     "wesnoth/wesnoth": 7057,
-    "yorukot/superfile": 24308,
-    "zed-industries/zed": 97932
+    "yorukot/superfile": 24309,
+    "zed-industries/zed": 97958
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -6338,150 +6338,150 @@
     },
     "TriliumNext/Trilium": {
       "mac": {
-        "tag": "v0.109.0",
-        "date": "2026-12-25T19:27:08Z",
-        "page": "https://github.com/TriliumNext/Trilium/releases/tag/v0.109.0",
+        "tag": "v0.109.1",
+        "date": "2026-12-31T13:45:29Z",
+        "page": "https://github.com/TriliumNext/Trilium/releases/tag/v0.109.1",
         "files": [
           {
             "arch": "x64",
             "kind": "dmg",
-            "name": "TriliumNotes-v0.109.0-macos-x64.dmg",
-            "size": 209485378,
-            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-macos-x64.dmg",
-            "sha256": "edc79309e009b636937f79578a26634e97fe5b8414e0995573005ad14836ac9c"
+            "name": "TriliumNotes-v0.109.1-macos-x64.dmg",
+            "size": 209522177,
+            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.1/TriliumNotes-v0.109.1-macos-x64.dmg",
+            "sha256": "2756e109c07f15ce750f4b6dda2198598adae4496c5cd9296b5a18057f8746df"
           },
           {
             "arch": "arm64",
             "kind": "dmg",
-            "name": "TriliumNotes-v0.109.0-macos-arm64.dmg",
-            "size": 200617545,
-            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-macos-arm64.dmg",
-            "sha256": "5e5bb8cdef6b8f129f2c444d4545983ee071fe95c7c0d20054636a3dc8202e39"
+            "name": "TriliumNotes-v0.109.1-macos-arm64.dmg",
+            "size": 200615497,
+            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.1/TriliumNotes-v0.109.1-macos-arm64.dmg",
+            "sha256": "a364168b77f30e8f6a6a8e6178f3258bad96fba2d76e1414464ac145a2fcd3c9"
           },
           {
             "arch": "x64",
             "kind": "zip",
-            "name": "TriliumNotes-v0.109.0-macos-x64.zip",
-            "size": 208285155,
-            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-macos-x64.zip",
-            "sha256": "be3c00bbc46c79bd0dd0939dd1d1baa6b623ca8394be914e363af01fc4a2f3b2"
+            "name": "TriliumNotes-v0.109.1-macos-x64.zip",
+            "size": 208293880,
+            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.1/TriliumNotes-v0.109.1-macos-x64.zip",
+            "sha256": "6d36759289393391703271214d18b18e5cc4bf33fc6c43c5d2d3d321d6f0299b"
           },
           {
             "arch": "arm64",
             "kind": "zip",
-            "name": "TriliumNotes-v0.109.0-macos-arm64.zip",
-            "size": 199247641,
-            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-macos-arm64.zip",
-            "sha256": "f587ed3ff61bda7aa345a4ee013713d575060de3a243273272b86a595f8b3179"
+            "name": "TriliumNotes-v0.109.1-macos-arm64.zip",
+            "size": 199251582,
+            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.1/TriliumNotes-v0.109.1-macos-arm64.zip",
+            "sha256": "9e901f0f03483444f160fb8333f17940333212219c7a2d52452d04085f76bdf5"
           }
         ]
       },
       "win": {
-        "tag": "v0.109.0",
-        "date": "2026-12-25T19:27:08Z",
-        "page": "https://github.com/TriliumNext/Trilium/releases/tag/v0.109.0",
+        "tag": "v0.109.1",
+        "date": "2026-12-31T13:45:29Z",
+        "page": "https://github.com/TriliumNext/Trilium/releases/tag/v0.109.1",
         "files": [
           {
             "arch": "x64",
             "kind": "exe",
-            "name": "TriliumNotes-v0.109.0-windows-x64.exe",
-            "size": 225989280,
-            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-windows-x64.exe",
-            "sha256": "ee69133a8072791bb41ac3b44432acc1a9aaf141b8758ab6c0c90dbdb43c233c"
+            "name": "TriliumNotes-v0.109.1-windows-x64.exe",
+            "size": 225990304,
+            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.1/TriliumNotes-v0.109.1-windows-x64.exe",
+            "sha256": "f47c0f02b339781ae22a4f85373ef57a50f0aece1c66daaca08100ec02556391"
           },
           {
             "arch": "arm64",
             "kind": "exe",
-            "name": "TriliumNotes-v0.109.0-windows-arm64.exe",
-            "size": 222967968,
-            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-windows-arm64.exe",
-            "sha256": "4a0404a44668be7994e65702af957b70efd778aaa9ef4d1709b8cd8d40d83532"
+            "name": "TriliumNotes-v0.109.1-windows-arm64.exe",
+            "size": 222965920,
+            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.1/TriliumNotes-v0.109.1-windows-arm64.exe",
+            "sha256": "18a2fa9b83618b43591bc89ab93b15fb3d9bcc9409c588061d461c45509fa856"
           },
           {
             "arch": "x64",
             "kind": "zip",
-            "name": "TriliumNotes-v0.109.0-windows-x64.zip",
-            "size": 230373840,
-            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-windows-x64.zip",
-            "sha256": "e50645e7cbe94db4976f5cefd9582ab43a9d6490686b1766f314763be9517b10"
+            "name": "TriliumNotes-v0.109.1-windows-x64.zip",
+            "size": 230370790,
+            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.1/TriliumNotes-v0.109.1-windows-x64.zip",
+            "sha256": "d6ec993671c1d1709923031f543de023c700de35216ef9c18d339594dde42ac0"
           },
           {
             "arch": "arm64",
             "kind": "zip",
-            "name": "TriliumNotes-v0.109.0-windows-arm64.zip",
-            "size": 227478930,
-            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-windows-arm64.zip",
-            "sha256": "0e8bc58c95dfe30551d1d7488bf8ac96745c36002225ec243900f8e2f4fc78b6"
+            "name": "TriliumNotes-v0.109.1-windows-arm64.zip",
+            "size": 227477362,
+            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.1/TriliumNotes-v0.109.1-windows-arm64.zip",
+            "sha256": "8f11e7c82aaebca3db6f8477716e62da279d7068f55286f3f8b5f9737fa3aa97"
           }
         ]
       },
       "linux": {
-        "tag": "v0.109.0",
-        "date": "2026-12-25T19:27:08Z",
-        "page": "https://github.com/TriliumNext/Trilium/releases/tag/v0.109.0",
+        "tag": "v0.109.1",
+        "date": "2026-12-31T13:45:29Z",
+        "page": "https://github.com/TriliumNext/Trilium/releases/tag/v0.109.1",
         "files": [
           {
             "arch": "arm64",
             "kind": "appimage",
-            "name": "TriliumNotes-v0.109.0-linux-arm64.AppImage",
-            "size": 195176968,
-            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-linux-arm64.AppImage",
-            "sha256": "8297001ad48fbfee7d0887a432392418e57ab86f9f8fee9bbe106ab768af344b"
+            "name": "TriliumNotes-v0.109.1-linux-arm64.AppImage",
+            "size": 195181064,
+            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.1/TriliumNotes-v0.109.1-linux-arm64.AppImage",
+            "sha256": "59587b28763d95725a67213c74b18fecd212642de9af33567b8f5f3b86d0dc82"
           },
           {
             "arch": "x64",
             "kind": "appimage",
-            "name": "TriliumNotes-v0.109.0-linux-x64.AppImage",
-            "size": 192760312,
-            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-linux-x64.AppImage",
-            "sha256": "3714481cfbaf441ed8c1f1c5f40c2a5db4bc8fc0df791a9e8576d675657b9764"
+            "name": "TriliumNotes-v0.109.1-linux-x64.AppImage",
+            "size": 192768504,
+            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.1/TriliumNotes-v0.109.1-linux-x64.AppImage",
+            "sha256": "6405408a657c2fa341f060c9cc66a8f7d573fb56b8095f19f5a7e5f164457918"
           },
           {
             "arch": "x64",
             "kind": "deb",
-            "name": "TriliumNotes-v0.109.0-linux-x64.deb",
-            "size": 156848172,
-            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-linux-x64.deb",
-            "sha256": "1e5f8e8757b617a4c0366af1dc0e054f1a11625cca9b9c44dbd8ac28074844e3"
+            "name": "TriliumNotes-v0.109.1-linux-x64.deb",
+            "size": 156844812,
+            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.1/TriliumNotes-v0.109.1-linux-x64.deb",
+            "sha256": "261b02722e7d6c214443a5843b682e47a3f749c1d5ad20d11e7633703c87dc5b"
           },
           {
             "arch": "arm64",
             "kind": "deb",
-            "name": "TriliumNotes-v0.109.0-linux-arm64.deb",
-            "size": 152925280,
-            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-linux-arm64.deb",
-            "sha256": "952e449d030185db17dc0b1463c6072986a64b8b9e27f897b9f51f4498c94af4"
+            "name": "TriliumNotes-v0.109.1-linux-arm64.deb",
+            "size": 152920096,
+            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.1/TriliumNotes-v0.109.1-linux-arm64.deb",
+            "sha256": "b4c6a24f892a6fdd5827b3d0d90df6a526081a5b6ccdec159dc10f0aef86cbe5"
           },
           {
             "arch": "x64",
             "kind": "rpm",
-            "name": "TriliumNotes-v0.109.0-linux-x64.rpm",
-            "size": 171584257,
-            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-linux-x64.rpm",
-            "sha256": "08d068d05cab461cdf7905fbd4f6a2613c091b9e638750f908b6de9c30d00d9b"
+            "name": "TriliumNotes-v0.109.1-linux-x64.rpm",
+            "size": 171571497,
+            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.1/TriliumNotes-v0.109.1-linux-x64.rpm",
+            "sha256": "845e9a37c57b20eae4f7373d67643db39537968754815ab556b44bf7ade4c9c7"
           },
           {
             "arch": "arm64",
             "kind": "rpm",
-            "name": "TriliumNotes-v0.109.0-linux-arm64.rpm",
-            "size": 164779197,
-            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-linux-arm64.rpm",
-            "sha256": "9e89b51966612056e01cafaaf24267fdbe5471b5956c7758ddc16c60c73e2ee3"
+            "name": "TriliumNotes-v0.109.1-linux-arm64.rpm",
+            "size": 164760349,
+            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.1/TriliumNotes-v0.109.1-linux-arm64.rpm",
+            "sha256": "394198a720ef0f86ae4bfc6f1d3bd11c02090c86c7768cb5ea4ae52330039112"
           }
         ]
       },
       "android": {
-        "tag": "v0.109.0",
-        "date": "2026-12-25T19:27:08Z",
-        "page": "https://github.com/TriliumNext/Trilium/releases/tag/v0.109.0",
+        "tag": "v0.109.1",
+        "date": "2026-12-31T13:45:29Z",
+        "page": "https://github.com/TriliumNext/Trilium/releases/tag/v0.109.1",
         "files": [
           {
             "arch": "any",
             "kind": "apk",
-            "name": "TriliumNotes-v0.109.0-android.apk",
-            "size": 66573911,
-            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.0/TriliumNotes-v0.109.0-android.apk",
-            "sha256": "86020d948a79c76e6c8d723f21cde5506c964ddcda34cb746853897fc201da59"
+            "name": "TriliumNotes-v0.109.1-android.apk",
+            "size": 66582320,
+            "url": "https://github.com/TriliumNext/Trilium/releases/download/v0.109.1/TriliumNotes-v0.109.1-android.apk",
+            "sha256": "60d2224295435e1747340f16c0a5b275d3a4fc630c6d1ca152e57ca6384bbafe"
           }
         ]
       }
@@ -8141,7 +8141,7 @@
       }
     }
   },
-  "packagesChecked": "2026-12-30T09:26:22.105Z",
+  "packagesChecked": "2026-12-31T15:22:28.082Z",
   "sandbox": [
     {
       "id": "sb-posoxai",
@@ -8221,7 +8221,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52863,
+      "stars": 52869,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8232,7 +8232,7 @@
       "os": "mwl",
       "issue": 5,
       "addedAt": "2026-10-26T15:15:07.055Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "ab-download-manager",
@@ -8240,7 +8240,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 20164,
+      "stars": 20170,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8251,7 +8251,7 @@
       "os": "mwla",
       "issue": 41,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "activitywatch",
@@ -8259,7 +8259,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20297,
+      "stars": 20307,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8270,7 +8270,7 @@
       "os": "mwl",
       "issue": 40,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "readest",
@@ -8278,7 +8278,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 27976,
+      "stars": 27991,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8289,7 +8289,7 @@
       "os": "mwla",
       "issue": 32,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "gopeed",
@@ -8297,7 +8297,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 30716,
+      "stars": 30734,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8308,7 +8308,7 @@
       "os": "mwla",
       "issue": 29,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "flameshot",
@@ -8316,7 +8316,7 @@
       "cat": "work",
       "repo": "flameshot-org/flameshot",
       "lic": "GPL-3.0",
-      "stars": 32047,
+      "stars": 32054,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8327,7 +8327,7 @@
       "os": "mwl",
       "issue": 22,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "monitorcontrol",
@@ -8335,7 +8335,7 @@
       "cat": "work",
       "repo": "MonitorControl/MonitorControl",
       "lic": "MIT",
-      "stars": 35126,
+      "stars": 35130,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8346,7 +8346,7 @@
       "os": "m",
       "issue": 20,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "etcher",
@@ -8354,7 +8354,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 35040,
+      "stars": 35042,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8365,7 +8365,7 @@
       "os": "mwl",
       "issue": 19,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "trilium",
@@ -8373,7 +8373,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39785,
+      "stars": 39782,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8384,7 +8384,7 @@
       "os": "mwl",
       "issue": 17,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "insomnia",
@@ -8392,7 +8392,7 @@
       "cat": "dev",
       "repo": "Kong/insomnia",
       "lic": "Apache-2.0",
-      "stars": 40242,
+      "stars": 40243,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8403,7 +8403,7 @@
       "os": "mwl",
       "issue": 16,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "sniffnet",
@@ -8411,7 +8411,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 44486,
+      "stars": 44501,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -8422,7 +8422,7 @@
       "os": "mwl",
       "issue": 14,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "moonlight-qt",
@@ -8430,7 +8430,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20628,
+      "stars": 20635,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8441,7 +8441,7 @@
       "os": "mwl",
       "issue": 39,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "cutter",
@@ -8449,7 +8449,7 @@
       "cat": "dev",
       "repo": "rizinorg/cutter",
       "lic": "GPL-3.0",
-      "stars": 20489,
+      "stars": 20490,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -8460,7 +8460,7 @@
       "os": "mwl",
       "issue": 38,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "superfile",
@@ -8468,7 +8468,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24308,
+      "stars": 24309,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8479,7 +8479,7 @@
       "os": "mwl",
       "issue": 35,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "micro",
@@ -8487,7 +8487,7 @@
       "cat": "dev",
       "repo": "micro-editor/micro",
       "lic": "MIT",
-      "stars": 30179,
+      "stars": 30180,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8498,7 +8498,7 @@
       "os": "mwl",
       "issue": 24,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "dbx",
@@ -8506,7 +8506,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 35422,
+      "stars": 35557,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8517,7 +8517,7 @@
       "os": "mwl",
       "issue": 23,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "pear",
@@ -8525,7 +8525,7 @@
       "cat": "media",
       "repo": "pear-devs/pear-desktop",
       "lic": "MIT",
-      "stars": 34318,
+      "stars": 34319,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8536,7 +8536,7 @@
       "os": "mwl",
       "issue": 21,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "handy",
@@ -8544,7 +8544,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 44414,
+      "stars": 44443,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8555,7 +8555,7 @@
       "os": "mwl",
       "issue": 18,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "yazi",
@@ -8563,7 +8563,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44411,
+      "stars": 44416,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8574,7 +8574,7 @@
       "os": "mwl",
       "issue": 13,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-30T09:26:22.105Z"
+      "checkedAt": "2026-12-31T15:22:28.082Z"
     },
     {
       "id": "metrolist",
@@ -8582,7 +8582,7 @@
       "cat": "media",
       "repo": "MetrolistGroup/Metrolist",
       "lic": "GPL-3.0",
-      "stars": 16948,
+      "stars": 16976,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8601,7 +8601,7 @@
       "cat": "work",
       "repo": "flet-dev/flet",
       "lic": "Apache-2.0",
-      "stars": 17663,
+      "stars": 17666,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8620,7 +8620,7 @@
       "cat": "work",
       "repo": "Foundry376/Mailspring",
       "lic": "GPL-3.0",
-      "stars": 18161,
+      "stars": 18162,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8639,7 +8639,7 @@
       "cat": "work",
       "repo": "eythaann/Seelen-UI",
       "lic": "AGPL-3.0",
-      "stars": 19389,
+      "stars": 19396,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8658,7 +8658,7 @@
       "cat": "media",
       "repo": "nukeop/nuclear",
       "lic": "AGPL-3.0",
-      "stars": 19251,
+      "stars": 19256,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8677,7 +8677,7 @@
       "cat": "dev",
       "repo": "electerm/electerm",
       "lic": "MIT",
-      "stars": 16018,
+      "stars": 16020,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8715,7 +8715,7 @@
       "cat": "dev",
       "repo": "l0ng-ai/openidea",
       "lic": "Apache-2.0",
-      "stars": 18228,
+      "stars": 18317,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8734,7 +8734,7 @@
       "cat": "work",
       "repo": "gelenmedya/rustyfiles",
       "lic": "MIT",
-      "stars": 27786,
+      "stars": 28137,
       "glyph": "note",
       "c": [
         "#4AA8FF",
