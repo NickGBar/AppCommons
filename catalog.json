@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2027-01-01T11:16:44.171Z",
+  "updated": "2027-01-01T18:55:25.828Z",
   "home": "NickGBar/AppCommons",
   "rules": {
     "votesNeeded": 3,
@@ -13,102 +13,102 @@
     "reportsToHide": 3
   },
   "stars": {
-    "00-Evan/shattered-pixel-dungeon": 7038,
-    "ActivityWatch/activitywatch": 20318,
-    "amir1376/ab-download-manager": 20180,
-    "ankitects/anki": 33841,
-    "Anuken/Mindustry": 30312,
-    "AppFlowy-IO/AppFlowy": 81147,
-    "audacity/audacity": 19529,
-    "AUTOMATIC1111/stable-diffusion-webui": 165529,
-    "balena-io/etcher": 35045,
-    "bitwarden/clients": 14591,
-    "blender/blender": 24773,
-    "cjpais/Handy": 44506,
-    "Comfy-Org/ComfyUI": 154187,
-    "dbeaver/dbeaver": 52868,
-    "electerm/electerm": 16026,
-    "ente/ente": 31518,
-    "excalidraw/excalidraw": 138420,
-    "eythaann/Seelen-UI": 19412,
-    "flameshot-org/flameshot": 32059,
-    "flet-dev/flet": 17667,
-    "Foundry376/Mailspring": 18169,
-    "FreeTubeApp/FreeTube": 22843,
-    "gelenmedya/rustyfiles": 28601,
-    "ggml-org/llama.cpp": 141499,
-    "ggml-org/whisper.cpp": 56645,
-    "GNOME/gimp": 6699,
-    "godotengine/godot": 123376,
-    "GopeedLab/gopeed": 30772,
-    "GyulyVGC/sniffnet": 44533,
-    "HandBrake/HandBrake": 25709,
-    "HeliBorg/HeliBoard": 6999,
-    "immich-app/immich": 124994,
-    "ImranR98/Obtainium": 23380,
-    "inkscape/inkscape": 4246,
-    "janhq/jan": 47009,
-    "jellyfin/jellyfin": 61212,
-    "jesseduffield/lazygit": 84906,
-    "jgraph/drawio-desktop": 64701,
+    "00-Evan/shattered-pixel-dungeon": 7042,
+    "ActivityWatch/activitywatch": 20321,
+    "amir1376/ab-download-manager": 20184,
+    "ankitects/anki": 33848,
+    "Anuken/Mindustry": 30317,
+    "AppFlowy-IO/AppFlowy": 81158,
+    "audacity/audacity": 19538,
+    "AUTOMATIC1111/stable-diffusion-webui": 165533,
+    "balena-io/etcher": 35055,
+    "bitwarden/clients": 14594,
+    "blender/blender": 24798,
+    "cjpais/Handy": 44541,
+    "Comfy-Org/ComfyUI": 154252,
+    "dbeaver/dbeaver": 52869,
+    "electerm/electerm": 16027,
+    "ente/ente": 31527,
+    "excalidraw/excalidraw": 138438,
+    "eythaann/Seelen-UI": 19422,
+    "flameshot-org/flameshot": 32065,
+    "flet-dev/flet": 17668,
+    "Foundry376/Mailspring": 18171,
+    "FreeTubeApp/FreeTube": 22849,
+    "gelenmedya/rustyfiles": 28881,
+    "ggml-org/llama.cpp": 141546,
+    "ggml-org/whisper.cpp": 56654,
+    "GNOME/gimp": 6701,
+    "godotengine/godot": 123401,
+    "GopeedLab/gopeed": 30801,
+    "GyulyVGC/sniffnet": 44548,
+    "HandBrake/HandBrake": 25718,
+    "HeliBorg/HeliBoard": 7006,
+    "immich-app/immich": 125015,
+    "ImranR98/Obtainium": 23395,
+    "inkscape/inkscape": 4247,
+    "janhq/jan": 47010,
+    "jellyfin/jellyfin": 61232,
+    "jesseduffield/lazygit": 84920,
+    "jgraph/drawio-desktop": 64703,
     "jitsi/jitsi-meet-electron": 1643,
-    "KDE/krita": 11128,
-    "keepassxreboot/keepassxc": 31038,
-    "Kong/insomnia": 40243,
-    "l0ng-ai/openidea": 18381,
-    "laurent22/joplin": 57907,
-    "LibreOffice/core": 4871,
-    "localsend/localsend": 107713,
-    "logseq/logseq": 46121,
-    "luanti-org/luanti": 14041,
+    "KDE/krita": 11136,
+    "keepassxreboot/keepassxc": 31052,
+    "Kong/insomnia": 40242,
+    "l0ng-ai/openidea": 18414,
+    "laurent22/joplin": 57910,
+    "LibreOffice/core": 4877,
+    "localsend/localsend": 107820,
+    "logseq/logseq": 46123,
+    "luanti-org/luanti": 14044,
     "mattermost/desktop": 2297,
-    "MetrolistGroup/Metrolist": 17011,
-    "micro-editor/micro": 30183,
-    "mltframework/shotcut": 16130,
-    "MonitorControl/MonitorControl": 35137,
-    "moonlight-stream/moonlight-qt": 20647,
-    "mpv-player/mpv": 38924,
-    "mullvad/mullvadvpn-app": 7995,
-    "neovim/neovim": 104734,
+    "MetrolistGroup/Metrolist": 17026,
+    "micro-editor/micro": 30180,
+    "mltframework/shotcut": 16136,
+    "MonitorControl/MonitorControl": 35139,
+    "moonlight-stream/moonlight-qt": 20650,
+    "mpv-player/mpv": 38935,
+    "mullvad/mullvadvpn-app": 7997,
+    "neovim/neovim": 104744,
     "Nicoskin/LightBox": 0,
-    "nomic-ai/gpt4all": 77334,
-    "notepad-plus-plus/notepad-plus-plus": 30335,
-    "nukeop/nuclear": 19260,
-    "obsproject/obs-studio": 82100,
+    "nomic-ai/gpt4all": 77332,
+    "notepad-plus-plus/notepad-plus-plus": 30337,
+    "nukeop/nuclear": 19261,
+    "obsproject/obs-studio": 82130,
     "OlegChe77/GTA6Timer": 0,
-    "ollama/ollama": 192102,
-    "OpenTTD/OpenTTD": 8652,
-    "organicmaps/organicmaps": 16546,
-    "pear-devs/pear-desktop": 34318,
-    "penpot/penpot": 64016,
-    "PintaProject/Pinta": 4221,
+    "ollama/ollama": 192136,
+    "OpenTTD/OpenTTD": 8653,
+    "organicmaps/organicmaps": 16559,
+    "pear-devs/pear-desktop": 34322,
+    "penpot/penpot": 64031,
+    "PintaProject/Pinta": 4222,
     "posoxAI/posoxAI": 0,
-    "readest/readest": 28037,
+    "readest/readest": 28061,
     "rizinorg/cutter": 20503,
-    "signalapp/Signal-Desktop": 16870,
-    "storytold/designcraft": 5710,
-    "storytold/effectcraft": 10345,
-    "storytold/filmcraft": 20634,
-    "storytold/lightcraft": 17548,
-    "storytold/pdfcraft": 25149,
-    "storytold/photocraft": 87238,
-    "storytold/vectorcraft": 12871,
-    "super-productivity/super-productivity": 25090,
-    "supertuxkart/stk-code": 5572,
-    "sxyazi/yazi": 44427,
-    "syncthing/syncthing": 92420,
-    "t8y2/dbx": 35638,
-    "tauri-apps/tauri": 114446,
-    "TeamNewPipe/NewPipe": 41751,
-    "thunderbird/thunderbird-android": 14496,
-    "TriliumNext/Trilium": 39787,
-    "ungoogled-software/ungoogled-chromium": 28634,
-    "v2rayA/v2rayA": 16015,
-    "videolan/vlc": 21038,
-    "VSCodium/vscodium": 34662,
-    "wesnoth/wesnoth": 7058,
-    "yorukot/superfile": 24319,
-    "zed-industries/zed": 97992
+    "signalapp/Signal-Desktop": 16869,
+    "storytold/designcraft": 5715,
+    "storytold/effectcraft": 10355,
+    "storytold/filmcraft": 20650,
+    "storytold/lightcraft": 17563,
+    "storytold/pdfcraft": 25180,
+    "storytold/photocraft": 87314,
+    "storytold/vectorcraft": 12880,
+    "super-productivity/super-productivity": 25106,
+    "supertuxkart/stk-code": 5575,
+    "sxyazi/yazi": 44436,
+    "syncthing/syncthing": 92428,
+    "t8y2/dbx": 35663,
+    "tauri-apps/tauri": 114457,
+    "TeamNewPipe/NewPipe": 41756,
+    "thunderbird/thunderbird-android": 14498,
+    "TriliumNext/Trilium": 39794,
+    "ungoogled-software/ungoogled-chromium": 28638,
+    "v2rayA/v2rayA": 16016,
+    "videolan/vlc": 21040,
+    "VSCodium/vscodium": 34663,
+    "wesnoth/wesnoth": 7062,
+    "yorukot/superfile": 24323,
+    "zed-industries/zed": 98015
   },
   "downloads": {
     "00-Evan/shattered-pixel-dungeon": {
@@ -7294,6 +7294,10 @@
       }
     },
     "l0ng-ai/openidea": {
+      "winget": {
+        "id": "l0ng-ai.OpenIDEA",
+        "via": "repo"
+      },
       "scoop": {
         "id": "extras/openidea",
         "via": "repo"
@@ -8014,7 +8018,7 @@
       }
     }
   },
-  "packagesChecked": "2026-12-31T15:22:28.082Z",
+  "packagesChecked": "2027-01-01T18:55:25.828Z",
   "sandbox": [
     {
       "id": "sb-posoxai",
@@ -8094,7 +8098,7 @@
       "cat": "dev",
       "repo": "dbeaver/dbeaver",
       "lic": "Apache-2.0",
-      "stars": 52868,
+      "stars": 52869,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8105,7 +8109,7 @@
       "os": "mwl",
       "issue": 5,
       "addedAt": "2026-10-26T15:15:07.055Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "ab-download-manager",
@@ -8113,7 +8117,7 @@
       "cat": "work",
       "repo": "amir1376/ab-download-manager",
       "lic": "Apache-2.0",
-      "stars": 20180,
+      "stars": 20184,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8124,7 +8128,7 @@
       "os": "mwla",
       "issue": 41,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "activitywatch",
@@ -8132,7 +8136,7 @@
       "cat": "work",
       "repo": "ActivityWatch/activitywatch",
       "lic": "MPL-2.0",
-      "stars": 20318,
+      "stars": 20321,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8143,7 +8147,7 @@
       "os": "mwl",
       "issue": 40,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "readest",
@@ -8151,7 +8155,7 @@
       "cat": "work",
       "repo": "readest/readest",
       "lic": "AGPL-3.0",
-      "stars": 28037,
+      "stars": 28061,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8162,7 +8166,7 @@
       "os": "mwla",
       "issue": 32,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "gopeed",
@@ -8170,7 +8174,7 @@
       "cat": "work",
       "repo": "GopeedLab/gopeed",
       "lic": "GPL-3.0",
-      "stars": 30772,
+      "stars": 30801,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8181,7 +8185,7 @@
       "os": "mwla",
       "issue": 29,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "flameshot",
@@ -8189,7 +8193,7 @@
       "cat": "work",
       "repo": "flameshot-org/flameshot",
       "lic": "GPL-3.0",
-      "stars": 32059,
+      "stars": 32065,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8200,7 +8204,7 @@
       "os": "mwl",
       "issue": 22,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "monitorcontrol",
@@ -8208,7 +8212,7 @@
       "cat": "work",
       "repo": "MonitorControl/MonitorControl",
       "lic": "MIT",
-      "stars": 35137,
+      "stars": 35139,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8219,7 +8223,7 @@
       "os": "m",
       "issue": 20,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "etcher",
@@ -8227,7 +8231,7 @@
       "cat": "work",
       "repo": "balena-io/etcher",
       "lic": "Apache-2.0",
-      "stars": 35045,
+      "stars": 35055,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8238,7 +8242,7 @@
       "os": "mwl",
       "issue": 19,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "trilium",
@@ -8246,7 +8250,7 @@
       "cat": "work",
       "repo": "TriliumNext/Trilium",
       "lic": "AGPL-3.0",
-      "stars": 39787,
+      "stars": 39794,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8257,7 +8261,7 @@
       "os": "mwl",
       "issue": 17,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "insomnia",
@@ -8265,7 +8269,7 @@
       "cat": "dev",
       "repo": "Kong/insomnia",
       "lic": "Apache-2.0",
-      "stars": 40243,
+      "stars": 40242,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8276,7 +8280,7 @@
       "os": "mwl",
       "issue": 16,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "sniffnet",
@@ -8284,7 +8288,7 @@
       "cat": "privacy",
       "repo": "GyulyVGC/sniffnet",
       "lic": "Apache-2.0",
-      "stars": 44533,
+      "stars": 44548,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -8295,7 +8299,7 @@
       "os": "mwl",
       "issue": 14,
       "addedAt": "2026-12-12T09:21:24.052Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "moonlight-qt",
@@ -8303,7 +8307,7 @@
       "cat": "games",
       "repo": "moonlight-stream/moonlight-qt",
       "lic": "GPL-3.0",
-      "stars": 20647,
+      "stars": 20650,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8314,7 +8318,7 @@
       "os": "mwl",
       "issue": 39,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "cutter",
@@ -8333,7 +8337,7 @@
       "os": "mwl",
       "issue": 38,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "superfile",
@@ -8341,7 +8345,7 @@
       "cat": "dev",
       "repo": "yorukot/superfile",
       "lic": "MIT",
-      "stars": 24319,
+      "stars": 24323,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8352,7 +8356,7 @@
       "os": "mwl",
       "issue": 35,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "micro",
@@ -8360,7 +8364,7 @@
       "cat": "dev",
       "repo": "micro-editor/micro",
       "lic": "MIT",
-      "stars": 30183,
+      "stars": 30180,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8371,7 +8375,7 @@
       "os": "mwl",
       "issue": 24,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "dbx",
@@ -8379,7 +8383,7 @@
       "cat": "dev",
       "repo": "t8y2/dbx",
       "lic": "Apache-2.0",
-      "stars": 35638,
+      "stars": 35663,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8390,7 +8394,7 @@
       "os": "mwl",
       "issue": 23,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "pear",
@@ -8398,7 +8402,7 @@
       "cat": "media",
       "repo": "pear-devs/pear-desktop",
       "lic": "MIT",
-      "stars": 34318,
+      "stars": 34322,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8409,7 +8413,7 @@
       "os": "mwl",
       "issue": 21,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "handy",
@@ -8417,7 +8421,7 @@
       "cat": "ai",
       "repo": "cjpais/Handy",
       "lic": "MIT",
-      "stars": 44506,
+      "stars": 44541,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8428,7 +8432,7 @@
       "os": "mwl",
       "issue": 18,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "yazi",
@@ -8436,7 +8440,7 @@
       "cat": "dev",
       "repo": "sxyazi/yazi",
       "lic": "MIT",
-      "stars": 44427,
+      "stars": 44436,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8447,7 +8451,7 @@
       "os": "mwl",
       "issue": 13,
       "addedAt": "2026-12-12T09:22:33.898Z",
-      "checkedAt": "2026-12-31T15:22:28.082Z"
+      "checkedAt": "2027-01-01T18:55:25.828Z"
     },
     {
       "id": "metrolist",
@@ -8455,7 +8459,7 @@
       "cat": "media",
       "repo": "MetrolistGroup/Metrolist",
       "lic": "GPL-3.0",
-      "stars": 17011,
+      "stars": 17026,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8474,7 +8478,7 @@
       "cat": "work",
       "repo": "flet-dev/flet",
       "lic": "Apache-2.0",
-      "stars": 17667,
+      "stars": 17668,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8493,7 +8497,7 @@
       "cat": "work",
       "repo": "Foundry376/Mailspring",
       "lic": "GPL-3.0",
-      "stars": 18169,
+      "stars": 18171,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8512,7 +8516,7 @@
       "cat": "work",
       "repo": "eythaann/Seelen-UI",
       "lic": "AGPL-3.0",
-      "stars": 19412,
+      "stars": 19422,
       "glyph": "note",
       "c": [
         "#4AA8FF",
@@ -8531,7 +8535,7 @@
       "cat": "media",
       "repo": "nukeop/nuclear",
       "lic": "AGPL-3.0",
-      "stars": 19260,
+      "stars": 19261,
       "glyph": "play",
       "c": [
         "#4AA8FF",
@@ -8550,7 +8554,7 @@
       "cat": "dev",
       "repo": "electerm/electerm",
       "lic": "MIT",
-      "stars": 16026,
+      "stars": 16027,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8569,7 +8573,7 @@
       "cat": "privacy",
       "repo": "v2rayA/v2rayA",
       "lic": "AGPL-3.0",
-      "stars": 16015,
+      "stars": 16016,
       "glyph": "shield",
       "c": [
         "#4AA8FF",
@@ -8588,7 +8592,7 @@
       "cat": "dev",
       "repo": "l0ng-ai/openidea",
       "lic": "Apache-2.0",
-      "stars": 18381,
+      "stars": 18414,
       "glyph": "code",
       "c": [
         "#4AA8FF",
@@ -8607,7 +8611,7 @@
       "cat": "work",
       "repo": "gelenmedya/rustyfiles",
       "lic": "MIT",
-      "stars": 28601,
+      "stars": 28881,
       "glyph": "note",
       "c": [
         "#4AA8FF",
